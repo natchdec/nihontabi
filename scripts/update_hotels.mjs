@@ -6,7 +6,7 @@ const KEY = process.env.SERPAPI_KEY; if (!KEY) { console.log("no SERPAPI_KEY; no
 const FILE = "data/hotel_prices.json", today = new Date(), iso = d => d.toISOString().slice(0, 10);
 const FORCE = process.env.FORCE === "1";
 if (!FORCE && today.getUTCDate() !== 1) { console.log("hotel refresh runs on the 1st of the month only (set FORCE=1 to override)"); process.exit(0); }
-const AREA = { tokyo: "Ueno Tokyo", osaka: "Namba Osaka", sendai: "Sendai Station", nagoya: "Nagoya Station", fukuoka: "Hakata Station Fukuoka", sapporo: "Sapporo Station" };
+const AREA = { tokyo: "Ueno Tokyo", osaka: "Namba Osaka", sendai: "Sendai Station", nagoya: "Nagoya Station", fukuoka: "Hakata Station Fukuoka", sapporo: "Sapporo Station", okinawa: "Asahibashi Naha" };
 const MAX_CALLS = 100, sleep = ms => new Promise(r => setTimeout(r, ms));
 let calls = 0; const diag = { calls: 0, withProps: 0, noPrice: 0, errors: 0 };
 const midMonthWeekday = ym => { const [y, m] = ym.split("-").map(Number); let d = new Date(Date.UTC(y, m - 1, 14)); while ([0, 5, 6].includes(d.getUTCDay())) d = new Date(d.getTime() + 86400000); return d; }; // Mon-Thu night

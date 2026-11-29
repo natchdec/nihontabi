@@ -20,7 +20,7 @@
   const VERSION = "1.0.0";
   const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   const MONTH_TH = { jan: "ม.ค.", feb: "ก.พ.", mar: "มี.ค.", apr: "เม.ย.", may: "พ.ค.", jun: "มิ.ย.", jul: "ก.ค.", aug: "ส.ค.", sep: "ก.ย.", oct: "ต.ค.", nov: "พ.ย.", dec: "ธ.ค." };
-  const HUB_TH = { tokyo: "โตเกียว", osaka: "โอซาก้า", sendai: "เซนได", nagoya: "นาโกย่า", fukuoka: "ฟุกุโอกะ", sapporo: "ซัปโปโร" };
+  const HUB_TH = { tokyo: "โตเกียว", osaka: "โอซาก้า", sendai: "เซนได", nagoya: "นาโกย่า", fukuoka: "ฟุกุโอกะ", sapporo: "ซัปโปโร", okinawa: "โอกินาวา" };
   const THEME_TH = { sakura: "ซากุระ", foliage: "ใบไม้เปลี่ยนสี", shop: "ช้อปปิ้ง", food: "สายกิน", nature: "ธรรมชาติ", onsen: "ออนเซ็น", snow: "หิมะ & ฤดูหนาว", photo: "ถ่ายรูป/วิวสวย", festival: "เทศกาล/อีเวนต์", culture: "ประวัติศาสตร์/วัฒนธรรม", night: "ไนต์ไลฟ์/ซาเก", anime: "อนิเมะ/ป๊อปคัลเจอร์", park: "สวนสนุก", chill: "ชิลๆ เดินน้อย" };
   const THEMES = Object.keys(THEME_TH);
   // run = max consecutive long days before a rest/city/short day; maxMin = default one-way cap
@@ -54,7 +54,7 @@
   const RX_EST = /ประมาณ|ควรเช็ค|estimate|approx/i;
   const RX_JR_ROUTE = /shinkansen|ชินคันเซ็น|\bJR\b|limited express|ด่วนพิเศษ/i;
   const RX_NEG = /ไม่|not|except|ยกเว้น/i;
-  const HUB_EN = { tokyo: "Tokyo", osaka: "Osaka", sendai: "Sendai", nagoya: "Nagoya", fukuoka: "Fukuoka", sapporo: "Sapporo" };
+  const HUB_EN = { tokyo: "Tokyo", osaka: "Osaka", sendai: "Sendai", nagoya: "Nagoya", fukuoka: "Fukuoka", sapporo: "Sapporo", okinawa: "Okinawa" };
   const RX_GENERIC_STOP = /^(jr|station|สถานี|ร้าน|มื้อ|lunch|dinner|breakfast|hotel|โรงแรม|check|เช็ค|กลับ|return|เดิน|walk|ออก|shinkansen|limited|ขึ้น|นั่ง|ไป|ถึง|ฝาก|ซื้อ|กิน|ชิม|พัก|ช้อป|เที่ยว)/;
 
   // ------------------------------------------------------------------ small utils

@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const QUICK = process.argv.includes("--quick");
 const ONLY = (process.argv.find(a => a.startsWith("--hub=")) || "").slice(6);
-const HUBS = ["tokyo", "osaka", "nagoya", "sendai", "fukuoka", "sapporo"].filter(h => !ONLY || h === ONLY);
+const HUBS = ["tokyo", "osaka", "nagoya", "sendai", "fukuoka", "sapporo", "okinawa"].filter(h => !ONLY || h === ONLY);
 const fails = [];
 const fail = (where, msg) => { fails.push(`${where}: ${msg}`); console.log("  FAIL", where, "-", msg); };
 const exists = p => fs.existsSync(path.join(ROOT, p));

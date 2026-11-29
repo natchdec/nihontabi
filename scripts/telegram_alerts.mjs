@@ -8,7 +8,7 @@ import crypto from "node:crypto";
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN, SA = JSON.parse(process.env.SA || "{}"), POLL_ONLY = process.argv.includes("--poll-only");
 if (!TOKEN) { console.log("no TELEGRAM_BOT_TOKEN; nothing to do"); process.exit(0); }
 if (!SA.private_key) { console.log("no service account; nothing to do"); process.exit(0); }
-const HUBS = { tokyo: "Tokyo", osaka: "Osaka (Namba)", nagoya: "Nagoya", fukuoka: "Fukuoka (Hakata)", sapporo: "Sapporo", sendai: "Sendai" };
+const HUBS = { tokyo: "Tokyo", osaka: "Osaka (Namba)", nagoya: "Nagoya", fukuoka: "Fukuoka (Hakata)", sapporo: "Sapporo", sendai: "Sendai", okinawa: "Okinawa (Naha)" };
 const AIR = { XJ: "Thai AirAsia X", FD: "Thai AirAsia", VJ: "VietJet Air", VZ: "Thai VietJet", NX: "Air Macau", ZG: "ZIPAIR Tokyo", SL: "Thai Lion Air", TG: "Thai Airways", VN: "Vietnam Airlines", HO: "Juneyao Air", MU: "China Eastern", CA: "Air China", CZ: "China Southern", HX: "Hong Kong Airlines", "5J": "Cebu Pacific", UO: "HK Express", MH: "Malaysia Airlines", NH: "ANA", JL: "Japan Airlines", BR: "EVA Air" };
 const TH_M = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."], EN_M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const PROJECT = SA.project_id || "nihontabi-63523", FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;

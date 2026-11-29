@@ -3,7 +3,7 @@
 import fs from "node:fs";
 const FILE = "data/px_summary.json";
 const provider = process.env.PROVIDER || "travelpayouts";
-const HUBS = { tokyo: "TYO", osaka: "OSA", nagoya: "NGO", fukuoka: "FUK", sapporo: "SPK", sendai: "SDJ" };
+const HUBS = { tokyo: "TYO", osaka: "OSA", nagoya: "NGO", fukuoka: "FUK", sapporo: "SPK", sendai: "SDJ", okinawa: "OKA" };
 const MONTHS_AHEAD = 12, MIN_THB = 3000, MAX_THB = 150000;
 const prev = JSON.parse(fs.readFileSync(FILE, "utf8"));
 const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
