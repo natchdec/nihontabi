@@ -1730,5 +1730,185 @@
  "kume-island": {
   "p": 2,
   "why": "Quiet island with Hatenohama sandbar; needs flight or ferry"
+ },
+ "aka-island-kerama": {
+  "p": 3,
+  "why": "Kerama sub-island by fast ferry; secondary to Zamami"
+ },
+ "hamahiga-island": {
+  "p": 2,
+  "why": "Scenic bridge drive from Uruma; needs rental car"
+ },
+ "iheya-island": {
+  "p": 1,
+  "why": "Remote, few ferries; overnight needed"
+ },
+ "ikema-island": {
+  "p": 2,
+  "why": "Miyako flight plus bridge drive; niche"
+ },
+ "kita-daito-island": {
+  "p": 1,
+  "why": "Remote coral island; unreliable flights"
+ },
+ "minami-daito-island": {
+  "p": 1,
+  "why": "Remote coral island; unreliable flights"
+ },
+ "hateruma-island": {
+  "p": 1,
+  "why": "Southernmost point; far, overnight needed"
+ },
+ "hatoma-island": {
+  "p": 1,
+  "why": "Tiny remote island; ferries often cancelled"
+ },
+ "irabu-island": {
+  "p": 2,
+  "why": "Miyako bridge drive; far from Naha"
+ },
+ "kohama-island": {
+  "p": 1,
+  "why": "Remote small island; few ferries"
+ },
+ "cape-hedo-sunrise": {
+  "p": 2,
+  "why": "Far north sunrise; rental car, mostly niche"
+ },
+ "cape-kyan-sunset": {
+  "p": 3,
+  "why": "Cliff sunset in south; popular with photographers"
+ },
+ "ginowan-mihama-sunset": {
+  "p": 3,
+  "why": "Beach and American Village sunset; easy from Naha"
+ },
+ "zanpa-cape-sunset": {
+  "p": 2,
+  "why": "Lighthouse sunset; about 2 hours from Naha"
+ },
+ "bise-fukugi-motobu": {
+  "p": 3,
+  "why": "Famous fukugi tree tunnel; popular on social media"
+ },
+ "hiji-falls-kunigami": {
+  "p": 2,
+  "why": "Waterfall deep in Yanbaru; 4 hours away"
+ },
+ "minna-island-motobu": {
+  "p": 2,
+  "why": "Small island beach off Motobu; ferry-dependent"
+ },
+ "stargazing-kunigami-village": {
+  "p": 2,
+  "why": "Night stargazing in Yanbaru; far, niche"
+ },
+ "kumesen-distillery-naha": {
+  "p": 2,
+  "why": "Awamori distillery tour; modest draw"
+ },
+ "ryukyu-mura-onna": {
+  "p": 3,
+  "why": "Village theme park with daily eisa show"
+ },
+ "sashikino-onsen-nanjo": {
+  "p": 2,
+  "why": "Seaside onsen in south; mostly locals"
+ },
+ "zuisen-distillery-shuri": {
+  "p": 2,
+  "why": "Free distillery visit; small draw"
+ },
+ "kakazu-takadai-park": {
+  "p": 2,
+  "why": "Battlefield park with view; niche"
+ },
+ "karate-kaikan-tomigusuku": {
+  "p": 2,
+  "why": "Karate museum and park; niche"
+ },
+ "maeda-escarpment-urasoe": {
+  "p": 2,
+  "why": "WWII battle ridge; niche history stop"
+ },
+ "ryukyu-glass-village": {
+  "p": 2,
+  "why": "Glassblowing workshop village; modest draw"
+ },
+ "kitanakagusuku-castle": {
+  "p": 2,
+  "why": "Gusuku ruins; UNESCO but low foot traffic"
+ },
+ "nakamura-house-nakijin": {
+  "p": 2,
+  "why": "Old farmhouse; niche for foreign visitors"
+ },
+ "urasoe-castle-yoodore": {
+  "p": 2,
+  "why": "Ruins and royal tombs; modest draw"
+ },
+ "zakimi-castle-yomitan": {
+  "p": 3,
+  "why": "UNESCO gusuku with scenic stone walls"
+ },
+ "nago-castle-ruins": {
+  "p": 2,
+  "why": "Hilltop ruin view; mostly local"
+ },
+ "naha-marathon-december": {
+  "p": 2,
+  "why": "One-day race in December; spectators only"
+ },
+ "neo-park-okinawa": {
+  "p": 2,
+  "why": "Animal park in Nago; 2.5 hours away"
+ },
+ "yui-rail-tour": {
+  "p": 2,
+  "why": "Transit line, scenic but minimal attraction"
+ },
+ "eisa-summer-naha": {
+  "p": 2,
+  "why": "Summer eisa event; single-night festival"
+ },
+ "goya-champuru-lunch": {
+  "p": 2,
+  "why": "Single dish lunch tour; good but narrow"
+ },
+ "naha-tug-of-war-october": {
+  "p": 2,
+  "why": "Big October festival; mostly local crowds"
+ },
+ "okinawa-soba-tasting": {
+  "p": 2,
+  "why": "Single dish tasting; familiar but narrow"
+ },
+ "agu-pork-meal": {
+  "p": 2,
+  "why": "Shabu-shabu pork meal; single restaurant type"
+ },
+ "bingata-workshop-shuri": {
+  "p": 1,
+  "why": "Hands-on dye workshop; niche"
+ },
+ "okinawan-breakfast-asahibashi": {
+  "p": 2,
+  "why": "Local breakfast walk; food-focused"
+ },
+ "tofuyo-tasting": {
+  "p": 1,
+  "why": "Fermented tofu tasting; acquired taste"
+ },
+ "motobu-nago-cycling-loop": {
+  "p": 2,
+  "why": "Cycling loop over Kouri bridge; active travellers"
+ },
+ "ryukyu-kasuri-hall-haebaru": {
+  "p": 1,
+  "why": "Textile hall and shop; niche"
+ },
+ "shisa-workshop-naha": {
+  "p": 1,
+  "why": "Clay shisa making workshop; niche"
  }
 }

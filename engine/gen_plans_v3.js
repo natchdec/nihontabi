@@ -20,7 +20,7 @@ const LENS = [3, 4, 5, 6, 7, 8, 9, 10];
 const THEME_SETS = (mo) => {
   const sets = [[], ["food"], ["culture"], ["nature"], ["onsen"], ["shop"], ["photo"], ["night"], ["chill"], ["festival"], ["park"], ["anime"]];
   if (["dec", "jan", "feb", "mar"].includes(mo)) sets.push(["snow"]);
-  if (["mar", "apr", "may"].includes(mo)) sets.push(["sakura"]);
+  if (["mar", "apr", "may"].includes(mo) || (hub === "okinawa" && ["jan", "feb"].includes(mo))) sets.push(["sakura"]); // Okinawa cherry (kanhizakura) blooms Jan-Feb
   return sets;
 };
 const isEnd = id => id === "arrival" || id === "departure" || /arrival$|departure$/.test(id);

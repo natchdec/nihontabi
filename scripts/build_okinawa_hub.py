@@ -59,6 +59,37 @@ FALLBACK = {
     'yonaguni': (24.4670, 122.9880), 'tsuboya-sakaemachi-nostalgic-naha': (26.2130, 127.6860), 'rainy-day-indoor-okinawa': (26.2150, 127.6850),
     'mangrove-canoe-nature-activities': (26.6000, 128.2300), 'whale-watching-naha': (26.2200, 127.6700),
 }
+
+# batch 2 (modules_i..t): (cmap key, English, Thai) and fallback centre (lat, lon)
+SKIP_IDS = {'tonaki-island', 'izena-island'}  # ferry fares could not be verified, not realistic day trips
+_B2 = {
+    'aka-island-kerama': ('aka', 'Aka', 'เกาะอากะ', 26.2000, 127.2900), 'hamahiga-island': ('hamahiga', 'Hamahiga', 'ฮามาฮิกะ', 26.3330, 127.9890),
+    'iheya-island': ('iheya', 'Iheya', 'อิเฮยะ', 27.0500, 127.9700), 'ikema-island': ('ikema', 'Ikema', 'อิเคมะ', 24.9230, 125.2360),
+    'kita-daito-island': ('kitadaito', 'Kita-Daito', 'คิตะไดโตะ', 25.9450, 131.3000), 'minami-daito-island': ('minamidaito', 'Minami-Daito', 'มินามิไดโตะ', 25.8470, 131.2400),
+    'hateruma-island': ('hateruma', 'Hateruma', 'ฮาเทรุมะ', 24.0610, 123.7870), 'hatoma-island': ('hatoma', 'Hatoma', 'ฮาโตมะ', 24.4730, 123.8290),
+    'irabu-island': ('irabu', 'Irabu', 'อิราบุ', 24.8240, 125.1450), 'kohama-island': ('kohama', 'Kohama', 'โคฮามะ', 24.3400, 123.9850),
+    'cape-hedo-sunrise': ('hedo', 'Cape Hedo', 'แหลมเฮโดะ', 26.8690, 128.2610), 'cape-kyan-sunset': ('kyan', 'Cape Kyan', 'แหลมเคียน', 26.0770, 127.7180),
+    'ginowan-mihama-sunset': ('mihama', 'Mihama', 'มิฮามะ', 26.3170, 127.7570), 'zanpa-cape-sunset': ('zanpa', 'Cape Zanpa', 'แหลมซันปะ', 26.4400, 127.7140),
+    'bise-fukugi-motobu': ('bise', 'Bise', 'บิเสะ', 26.7010, 127.8800), 'hiji-falls-kunigami': ('hiji', 'Hiji Falls', 'น้ำตกฮิจิ', 26.7770, 128.1990),
+    'minna-island-motobu': ('minna', 'Minna', 'เกาะมินนะ', 26.6300, 127.8470), 'stargazing-kunigami-village': ('kunigami2', 'Kunigami', 'คูนิงามิ', 26.8400, 128.2300),
+    'kumesen-distillery-naha': ('naha', 'Naha', 'นาฮะ', 26.2230, 127.6890), 'ryukyu-mura-onna': ('ryukyumura', 'Ryukyu Mura', 'ริวกิวมูระ', 26.4350, 127.8020),
+    'sashikino-onsen-nanjo': ('sashiki', 'Sashiki', 'ซาชิกิ', 26.1450, 127.7800), 'zuisen-distillery-shuri': ('shuri', 'Shuri', 'ชูริ', 26.2150, 127.7150),
+    'kakazu-takadai-park': ('ginowan', 'Ginowan', 'กิโนวัน', 26.2640, 127.7430), 'karate-kaikan-tomigusuku': ('tomigusuku', 'Tomigusuku', 'โทมิกุสุกุ', 26.1820, 127.6950),
+    'maeda-escarpment-urasoe': ('urasoe', 'Urasoe', 'อุราโซเอะ', 26.2500, 127.7400), 'ryukyu-glass-village': ('itoman', 'Itoman', 'อิโตมัง', 26.0900, 127.6730),
+    'kitanakagusuku-castle': ('kitanakagusuku', 'Kitanakagusuku', 'คิตานากากุสุกุ', 26.3000, 127.7960), 'nakamura-house-nakijin': ('kitanakagusuku', 'Kitanakagusuku', 'คิตานากากุสุกุ', 26.3000, 127.7960),
+    'urasoe-castle-yoodore': ('urasoe', 'Urasoe', 'อุราโซเอะ', 26.2450, 127.7210), 'zakimi-castle-yomitan': ('yomitan', 'Yomitan', 'โยมิตัน', 26.4050, 127.7410),
+    'nago-castle-ruins': ('nago', 'Nago', 'นาโงะ', 26.6010, 127.9770), 'neo-park-okinawa': ('nago', 'Nago', 'นาโงะ', 26.6380, 127.9390),
+    'naha-marathon-december': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6790), 'yui-rail-tour': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6790),
+    'eisa-summer-naha': ('koza', 'Koza', 'โคซะ', 26.3340, 127.8000), 'goya-champuru-lunch': ('naha', 'Naha', 'นาฮะ', 26.2140, 127.6860),
+    'naha-tug-of-war-october': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6830), 'okinawa-soba-tasting': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6860),
+    'agu-pork-meal': ('nago', 'Nago', 'นาโงะ', 26.5900, 127.9730), 'bingata-workshop-shuri': ('shuri', 'Shuri', 'ชูริ', 26.2170, 127.7150),
+    'okinawan-breakfast-asahibashi': ('naha', 'Naha', 'นาฮะ', 26.2130, 127.6790), 'tofuyo-tasting': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6860),
+    'motobu-nago-cycling-loop': ('motobu', 'Motobu', 'โมโตบุ', 26.6500, 127.9000), 'ryukyu-kasuri-hall-haebaru': ('haebaru', 'Haebaru', 'ฮาเอบารุ', 26.1960, 127.7270),
+    'shisa-workshop-naha': ('naha', 'Naha', 'นาฮะ', 26.2130, 127.6860),
+}
+for _k, _v in _B2.items():
+    CMAP[_k] = _v[:3]
+    FALLBACK[_k] = _v[3:]
 SKIP_POS = {'arrival', 'departure'}
 BOX = (24.0, 28.6, 122.5, 131.5)
 
@@ -79,6 +110,8 @@ def main():
     for d in sorted(glob.glob(WORK + '/modules_*')):
         for f in sorted(glob.glob(d + '/*.json')):
             m = json.load(open(f, encoding='utf8'))
+            if m['id'] in SKIP_IDS:
+                continue
             m['fromUeno'] = json.loads(json.dumps(m['fromHub']))  # the page still reads the legacy key
             for s in (m['day'].get('stops') or []) + (m.get('more') or []):
                 fix_map(s)
@@ -109,17 +142,20 @@ def main():
     ld = lambda fn, default: json.load(open(hd + fn, encoding='utf8')) if os.path.exists(hd + fn) else default
     away = {k: v for k, v in ld('away.json', {}).items() if v}
     awayinfo = {k: v for k, v in ld('awayinfo.json', {}).items() if k in away}
-    hub = {'mods': mods, 'plans': [], 'pos': pos, 'lab': lab, 'decide': ld('decide.json', []), 'cover': {}, 'starters': ld('starters.json', []),
+    hub = {'mods': mods, 'plans': [], 'pos': pos, 'lab': lab, 'decide': ld('decide.json', []) + ld('decide_extra.json', []), 'cover': {}, 'starters': ld('starters.json', []),
            'events': ld('events.json', []), 'away': away, 'awayInfo': awayinfo, 'cmap': cmap}
     prev = json.load(open(OUT, encoding='utf8')) if os.path.exists(OUT) else None
     if prev:
         hub['plans'] = prev['hub'].get('plans', [])
     if '--plans' in sys.argv:
         gen = []
-        for f in ('gen_plans_okinawa.json', 'gen_plans_okinawa_long.json', 'gen_plans_okinawa_overnight.json'):
+        for f in ('gen_plans_okinawa.json', 'gen_plans_okinawa_long.json', 'gen_plans_okinawa_overnight.json', 'gen_plans_okinawa_extra.json', 'gen_plans_okinawa_long_extra.json', 'gen_plans_okinawa_sakura.json'):
             p = 'data/' + f
             if os.path.exists(p):
                 part = json.load(open(p, encoding='utf8'))
+                if f.endswith('_extra.json') or f.endswith('_sakura.json'):  # later generator passes (avoid the plans of the first one): ids +30000 (sakura pass +50000 below)
+                    for q in part:
+                        q['id'] = re.sub(r'-g-(\d+)$', lambda m: '-g-%d' % (int(m.group(1)) + (50000 if f.endswith('_sakura.json') else 30000)), q['id'])
                 if f.endswith('_overnight.json'):  # same id offset the older pipeline used so ids never collide
                     for q in part:
                         q['id'] = re.sub(r'-g-(\d+)$', lambda m: '-g-%d' % (int(m.group(1)) + 60000), q['id'])
