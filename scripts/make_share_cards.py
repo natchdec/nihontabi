@@ -3,12 +3,13 @@ import json, os, re, subprocess, tempfile, pathlib, html
 from PIL import Image
 CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe"
 ROOT = pathlib.Path(".").resolve()
-HUBS = {"tokyo": ("โตเกียว", "Ueno"), "osaka": ("โอซาก้า", "Namba"), "sendai": ("เซนได", "Sendai"), "nagoya": ("นาโกย่า", "Nagoya Station"), "fukuoka": ("ฟุกุโอกะ", "Hakata"), "sapporo": ("ซัปโปโร", "Sapporo")}
+HUBS = {"tokyo": ("โตเกียว", "Ueno"), "osaka": ("โอซาก้า", "Namba"), "sendai": ("เซนได", "Sendai"), "nagoya": ("นาโกย่า", "Nagoya Station"), "fukuoka": ("ฟุกุโอกะ", "Hakata"), "sapporo": ("ซัปโปโร", "Sapporo"), "okinawa": ("โอกินาวา", "Naha")}
 MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 pop = json.load(open("data/popularity.json", encoding="utf8")); pop.update(json.load(open("data/popularity_v3.json", encoding="utf8")))
 os.makedirs("share", exist_ok=True); E = html.escape
 for hub, (th, base) in HUBS.items():
+    if os.environ.get("ONLY") and hub != os.environ["ONLY"]: continue
     H = json.load(open(f"data/hub_{hub}.json", encoding="utf8"))["hub"]; mods = list(H["mods"])
     if hub == "tokyo": mods += json.load(open("data/modules.json", encoding="utf8"))
     cand = []

@@ -32,6 +32,17 @@ CMAP = {
     'miyako-island': ('miyako', 'Miyako', 'มิยาโกะ'),
     'ishigaki-taketomi': ('ishigaki', 'Ishigaki', 'อิชิงากิ'),
     'kume-island': ('kume', 'Kume', 'คุเมะ'),
+    'kaichu-road-henza-uruma': ('uruma', 'Uruma', 'อุรุมะ'),
+    'ie-island': ('ie', 'Ie Island', 'เกาะอิเอะ'),
+    'iriomote-yubu': ('iriomote', 'Iriomote', 'อิริโอโมเตะ'),
+    'ogimi-kijoka-bashofu': ('ogimi', 'Ogimi', 'โอกิมิ'),
+    'nanjo-gangala-tamagusuku': ('nanjo', 'Nanjo', 'นันโจ'),
+    'tomigusuku-navy-tunnel-outlet': ('tomigusuku', 'Tomigusuku', 'โทมิกุสุกุ'),
+    'yonaguni': ('yonaguni', 'Yonaguni', 'โยนากุนิ'),
+    'tsuboya-sakaemachi-nostalgic-naha': ('naha', 'Naha', 'นาฮะ'),
+    'rainy-day-indoor-okinawa': ('naha', 'Naha', 'นาฮะ'),
+    'mangrove-canoe-nature-activities': ('higashi', 'Higashi', 'ฮิงาชิ'),
+    'whale-watching-naha': ('naha', 'Naha', 'นาฮะ'),
 }
 # fallback centre points (lat, lon) when a module has no geocoded stop
 FALLBACK = {
@@ -43,6 +54,10 @@ FALLBACK = {
     'chinen-seifa-utaki': (26.1750, 127.8250), 'okinawa-world-gyokusendo': (26.1400, 127.7510), 'kudaka-island': (26.1590, 127.9000),
     'kerama-zamami-tokashiki': (26.2300, 127.3050), 'miyako-island': (24.7970, 125.2800), 'ishigaki-taketomi': (24.4000, 124.1800),
     'kume-island': (26.3400, 126.8040),
+    'kaichu-road-henza-uruma': (26.3830, 127.9900), 'ie-island': (26.7170, 127.7900), 'iriomote-yubu': (24.3500, 123.8300),
+    'ogimi-kijoka-bashofu': (26.7220, 128.1200), 'nanjo-gangala-tamagusuku': (26.1480, 127.7760), 'tomigusuku-navy-tunnel-outlet': (26.1700, 127.6650),
+    'yonaguni': (24.4670, 122.9880), 'tsuboya-sakaemachi-nostalgic-naha': (26.2130, 127.6860), 'rainy-day-indoor-okinawa': (26.2150, 127.6850),
+    'mangrove-canoe-nature-activities': (26.6000, 128.2300), 'whale-watching-naha': (26.2200, 127.6700),
 }
 SKIP_POS = {'arrival', 'departure'}
 BOX = (24.0, 28.6, 122.5, 131.5)

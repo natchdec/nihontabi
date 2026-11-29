@@ -4,7 +4,8 @@ import os, subprocess, tempfile, pathlib
 from PIL import Image, ImageDraw, ImageFont
 CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe"
 ROOT = pathlib.Path(".").resolve()
-HUBS = {"tokyo": ("โตเกียว", "東京"), "osaka": ("โอซาก้า", "大阪"), "sendai": ("เซนได", "仙台"), "nagoya": ("นาโกย่า", "名古屋"), "fukuoka": ("ฟุกุโอกะ", "福岡"), "sapporo": ("ซัปโปโร", "札幌")}
+HUBS = {"tokyo": ("โตเกียว", "東京"), "osaka": ("โอซาก้า", "大阪"), "sendai": ("เซนได", "仙台"), "nagoya": ("นาโกย่า", "名古屋"), "fukuoka": ("ฟุกุโอกะ", "福岡"), "sapporo": ("ซัปโปโร", "札幌"), "okinawa": ("โอกินาวา", "沖縄")}
+ONLY = os.environ.get("ONLY")
 os.makedirs("og", exist_ok=True); os.makedirs("icons", exist_ok=True)
 def html(title, sub, kanji, bg):
     return f"""<!doctype html><meta charset=utf-8><style>*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;position:relative;overflow:hidden;font-family:'Leelawadee UI','Yu Gothic',sans-serif;color:#fff;background:#1e2434}}
@@ -18,8 +19,9 @@ def card(out, title, sub, kanji, bgfile):
     f.write_text(html(title, sub, kanji, (ROOT / bgfile).as_uri()), encoding="utf8")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--screenshot={png}", "--window-size=1200,630", "--virtual-time-budget=3000", f.as_uri()], check=True, capture_output=True, timeout=90)
     Image.open(png).convert("RGB").crop((0, 0, 1200, 630)).save(out, "JPEG", quality=84, optimize=True)
-card("og/default.jpg", "วางแผนเที่ยวญี่ปุ่น", "6 เมืองฐาน · แพลน แผนที่ พาส ราคา", "日本", "img/tokyo_wide2.webp")
-for h, (t, k) in HUBS.items(): card(f"og/{h}.jpg", f"เที่ยวญี่ปุ่นจาก{t}", "ที่เที่ยวไป-กลับ วิธีเดินทาง เดือนที่เหมาะ และราคา", k, f"img/{h}_wide2.webp")
+if not ONLY: card("og/default.jpg", "วางแผนเที่ยวญี่ปุ่น", "6 เมืองฐาน · แพลน แผนที่ พาส ราคา", "日本", "img/tokyo_wide2.webp")
+for h, (t, k) in HUBS.items():
+    if not ONLY or h == ONLY: card(f"og/{h}.jpg", f"เที่ยวญี่ปุ่นจาก{t}", "ที่เที่ยวไป-กลับ วิธีเดินทาง เดือนที่เหมาะ และราคา", k, f"img/{h}_wide2.webp")
 for n in (192, 512):
     im = Image.new("RGB", (n, n), (231, 76, 60)); d = ImageDraw.Draw(im); f = ImageFont.truetype("C:/Windows/Fonts/YuGothB.ttc", int(n * .62)); w = d.textlength("旅", font=f)
     d.text(((n - w) / 2, n * .12), "旅", font=f, fill="white"); im.save(f"icons/icon-{n}.png")
