@@ -110,8 +110,23 @@ def main():
                         q['id'] = re.sub(r'-g-(\d+)$', lambda m: '-g-%d' % (int(m.group(1)) + 60000), q['id'])
                 gen += part
         seen = set()
-        hub['plans'] = [p for p in hub['plans'] if not p.get('gen')] + [p for p in gen if not (p['id'] in seen or seen.add(p['id']))]
-    out = {'hub': hub, 'photos': prev['photos'] if prev else {}, 'dmaps': prev['dmaps'] if prev else {}}
+        tmods = {m['id']: set(m['themes']) for m in mods}
+        def supported(p):  # drop generated plans whose theme no visited module carries (the engine loops over every theme)
+            used = [d['mod'] for d in p['days'] if d.get('mod') and d['mod'] not in ('arrival', 'departure')]
+            have = set().union(*[tmods.get(i, set()) for i in used]) if used else set()
+            if len(used) != len(set(used)):  # the same place twice in one plan
+                return False
+            if p['title'].rstrip().endswith(':'):  # no day trip: the engine title would be empty
+                return False
+            return all(t in have for t in (p.get('themes') or []))
+        kept = [p for p in gen if supported(p)]
+        print('generated plans', len(gen), 'kept (theme supported by the modules)', len(kept))
+        hub['plans'] = [p for p in hub['plans'] if not p.get('gen')] + [p for p in kept if not (p['id'] in seen or seen.add(p['id']))]
+    photos = dict(prev['photos']) if prev else {}
+    pf = WORK + '/photos_okinawa_curated.json'  # hand-reviewed Commons photos {stop name: {f, a, l, p}}
+    if os.path.exists(pf):
+        photos.update(json.load(open(pf, encoding='utf8')))
+    out = {'hub': hub, 'photos': photos, 'dmaps': prev['dmaps'] if prev else {}}
     json.dump(out, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print('modules', len(mods), '| pos', len(pos), '| events', len(hub['events']), '| decide', len(hub['decide']), '| starters', len(hub['starters']),
           '| away', len(away), '| plans', len(hub['plans']), '| bytes', os.path.getsize(OUT))
