@@ -1,6 +1,6 @@
 {
  "tokyo": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
     "dep": "2026-12-10",
@@ -13,14 +13,14 @@
     "directThb": 13706
    },
    {
-    "dep": "2027-02-23",
-    "thb": 13627,
-    "directThb": 14148
+    "dep": "2027-02-26",
+    "thb": 14113,
+    "directThb": 14113
    },
    {
-    "dep": "2027-03-09",
-    "thb": 13507,
-    "directThb": 13507
+    "dep": "2027-03-21",
+    "thb": 11603,
+    "directThb": 12681
    },
    {
     "dep": "2027-04-30",
@@ -28,14 +28,9 @@
     "directThb": 10383
    },
    {
-    "dep": "2027-05-01",
-    "thb": 15463,
-    "directThb": 18368
-   },
-   {
-    "dep": "2027-06-23",
-    "thb": 13109,
-    "directThb": 13300
+    "dep": "2027-06-10",
+    "thb": 13679,
+    "directThb": 13961
    },
    {
     "dep": "2027-07-25",
@@ -62,16 +57,16 @@
   "source": "travelpayouts"
  },
  "osaka": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
-    "dep": "2026-12-14",
-    "thb": 13518,
-    "directThb": 13518
+    "dep": "2026-12-11",
+    "thb": 12502,
+    "directThb": 12502
    },
    {
-    "dep": "2027-01-08",
-    "thb": 12921,
+    "dep": "2027-01-07",
+    "thb": 12974,
     "directThb": 12974
    },
    {
@@ -81,8 +76,8 @@
    },
    {
     "dep": "2027-03-27",
-    "thb": 13700,
-    "directThb": 13802
+    "thb": 13699,
+    "directThb": 13828
    },
    {
     "dep": "2027-04-10",
@@ -109,7 +104,7 @@
   "source": "travelpayouts"
  },
  "nagoya": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
     "dep": "2026-12-21",
@@ -136,12 +131,12 @@
   "source": "travelpayouts"
  },
  "fukuoka": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
     "dep": "2026-12-08",
-    "thb": 13905,
-    "directThb": 13905
+    "thb": 13719,
+    "directThb": 13719
    },
    {
     "dep": "2027-01-08",
@@ -193,7 +188,7 @@
   "source": "travelpayouts"
  },
  "sapporo": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
     "dep": "2026-12-02",
@@ -207,8 +202,8 @@
    },
    {
     "dep": "2027-02-10",
-    "thb": 18353,
-    "directThb": 19266
+    "thb": 19010,
+    "directThb": 19739
    },
    {
     "dep": "2027-03-28",
@@ -225,7 +220,7 @@
   "source": "travelpayouts"
  },
  "sendai": {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "flights": [
    {
     "dep": "2026-12-10",
@@ -238,14 +233,14 @@
     "directThb": 13706
    },
    {
-    "dep": "2027-02-23",
-    "thb": 13627,
-    "directThb": 14148
+    "dep": "2027-02-26",
+    "thb": 14113,
+    "directThb": 14113
    },
    {
-    "dep": "2027-03-09",
-    "thb": 13507,
-    "directThb": 13507
+    "dep": "2027-03-21",
+    "thb": 11603,
+    "directThb": 12681
    },
    {
     "dep": "2027-04-30",
@@ -253,14 +248,9 @@
     "directThb": 10383
    },
    {
-    "dep": "2027-05-01",
-    "thb": 15463,
-    "directThb": 18368
-   },
-   {
-    "dep": "2027-06-23",
-    "thb": 13109,
-    "directThb": 13300
+    "dep": "2027-06-10",
+    "thb": 13679,
+    "directThb": 13961
    },
    {
     "dep": "2027-07-25",
@@ -284,6 +274,37 @@
    "n": 8
   },
   "via": "tokyo",
+  "source": "travelpayouts"
+ },
+ "okinawa": {
+  "asOf": "2026-11-29",
+  "flights": [
+   {
+    "dep": "2026-12-02",
+    "thb": 14017,
+    "directThb": 16992
+   },
+   {
+    "dep": "2027-01-30",
+    "thb": 12424,
+    "directThb": 12424
+   },
+   {
+    "dep": "2027-02-22",
+    "thb": 13122,
+    "directThb": 13122
+   },
+   {
+    "dep": "2027-03-08",
+    "thb": 12119,
+    "directThb": 12119
+   }
+  ],
+  "hotel": {
+   "low": null,
+   "median": null,
+   "n": 0
+  },
   "source": "travelpayouts"
  }
 }
