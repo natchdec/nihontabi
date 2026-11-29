@@ -1,7 +1,7 @@
 name: telegram-poll
 on:
   schedule:
-    - cron: "*/30 * * * *"   # answers /start, /stop, /list messages sent to the price-alert bot (exits at once when no bot token is set)
+    - cron: "17 * * * *"   # hourly at :17 (avoid :00/:30, the busiest minutes; GitHub ran the old */30 schedule only ~3x/day). Answers /start, /stop, /list messages sent to the price-alert bot (exits at once when no bot token is set)
   workflow_dispatch:
 permissions:
   contents: read
