@@ -32,7 +32,7 @@ def page(title, desc, canon, body, ld, img="default"):
             + share_bar(canon) +
             '<p class="m">ดูเพิ่ม: <a href="/guide/">คู่มือรายเมือง</a> · <a href="/guide/month/nov.html">ตามเดือน</a> · <a href="/guide/theme/foliage.html">ตามธีม</a> · <a href="/guide/pass/">พาสท่องเที่ยว</a> · <a href="/guide/pass-compare.html">เปรียบเทียบพาส</a></p>'
             f'<p class="m">ข้อมูลรวบรวม ณ {UPDATED} จากแหล่งทางการและเว็บท่องเที่ยว ราคา เวลาเปิด-ปิด และเงื่อนไขอาจเปลี่ยน ตรวจกับผู้ให้บริการก่อนเดินทางทุกครั้ง · '
-            '<a href="/privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="/credits.html">เครดิตรูปภาพ</a></p></main><script src="/analytics.js" defer></script></body></html>')
+            '<a href="/privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="/credits.html">เครดิตรูปภาพ</a> · <a href="/about.html">เกี่ยวกับ/ติดต่อ</a></p></main><script src="/analytics.js" defer></script></body></html>')
 
 
 MTH_EN = {"Sep": "ก.ย.", "Oct": "ต.ค.", "Nov": "พ.ย.", "Dec": "ธ.ค.", "Aug": "ส.ค."}
@@ -71,7 +71,7 @@ def clean(x):
 
 px = json.load(open("data/px_summary.json", encoding="utf8"))
 os.makedirs("guide", exist_ok=True)
-urls = [SITE + "/", SITE + "/privacy.html", SITE + "/guide/"]
+urls = [SITE + "/", SITE + "/privacy.html", SITE + "/about.html", SITE + "/guide/"]
 llm = []
 hub_links = []
 total = 0
@@ -205,6 +205,7 @@ Facts are compiled from official sites and travel sites (data as of {UPDATED}); 
 
 ## Policy
 - [Privacy]({SITE}/privacy.html)
+- [About and contact]({SITE}/about.html)
 """)
 print("pages:", total, "urls:", len(urls))
 if LOCKED:
