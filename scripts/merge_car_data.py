@@ -1,0 +1,54 @@
+"""Merge driving data into the modules of hubs: m['car'].  usage (repo root): python scripts/merge_car_data.py okinawa [tokyo ...]
+Sources (work folder, outside the repo): hubs/<hub>/car_osrm.json (OSRM time / km / toll estimate, see build_car_routes.py)
+and hubs/<hub>/car_extra_NN.json (parking, road notes, car restrictions, researched by Haiku with sources + confidence).
+m['car'] = {ok, min, km, tollEst, metroKm, rate ('good' <=180 min one way | 'long' <=300 | 'far' >300 | 'city' for city modules | 'none' when no road route),
+            parking, parkingYenDay, roadNotes, carRestriction, bestStart, conf ('verified'|'partial'|'unverified'|'route-only'), why}"""
+import sys, os, glob, json
+
+ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
+
+
+def rate(kind, mins):
+    if kind == 'city':
+        return 'city'
+    return 'good' if mins <= 180 else 'long' if mins <= 300 else 'far'
+
+
+def apply(hub, mods):
+    routes = json.load(open(ROOT + hub + '/car_osrm.json', encoding='utf8')) if os.path.exists(ROOT + hub + '/car_osrm.json') else {}
+    extra = {}
+    for f in sorted(glob.glob(ROOT + hub + '/car_extra_*.json')):
+        extra.update(json.load(open(f, encoding='utf8')))
+    n = 0
+    for m in mods:
+        r = routes.get(m['id'])
+        if m['kind'] in ('arrival', 'departure') or r is None:
+            m.pop('car', None)
+            continue
+        if not r.get('ok'):
+            m['car'] = {'ok': False, 'rate': 'none', 'why': r.get('why')}
+            n += 1
+            continue
+        e = extra.get(m['id']) or {}
+        c = {'ok': True, 'min': r['min'], 'km': r['km'], 'tollEst': r['tollEst'], 'metroKm': r.get('metroKm', 0), 'rate': rate(m['kind'], r['min']),
+             'conf': e.get('confidence') or 'route-only'}
+        for k in ('parking', 'parkingYenDay', 'roadNotes', 'carRestriction', 'bestStart'):
+            if e.get(k) not in (None, ''):
+                c[k] = e[k]
+        m['car'] = c
+        n += 1
+    return n
+
+
+if __name__ == '__main__':
+    for hub in sys.argv[1:]:
+        f = 'data/hub_%s.json' % hub
+        d = json.load(open(f, encoding='utf8'))
+        n = apply(hub, d['hub']['mods'])
+        json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+        print(hub, 'hub modules with car data', n)
+        if hub == 'tokyo' and os.path.exists('data/modules.json'):
+            mods = json.load(open('data/modules.json', encoding='utf8'))
+            n2 = apply(hub, mods)
+            json.dump(mods, open('data/modules.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+            print('tokyo data/modules.json with car data', n2)

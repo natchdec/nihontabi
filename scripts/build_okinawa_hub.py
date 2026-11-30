@@ -162,6 +162,8 @@ def main():
     ld = lambda fn, default: json.load(open(hd + fn, encoding='utf8')) if os.path.exists(hd + fn) else default
     away = {k: v for k, v in ld('away.json', {}).items() if v}
     awayinfo = {k: v for k, v in ld('awayinfo.json', {}).items() if k in away}
+    import merge_car_data  # driving data (OSRM + researched facts), see scripts/merge_car_data.py
+    merge_car_data.apply('okinawa', mods)
     hub = {'mods': mods, 'plans': [], 'pos': pos, 'lab': lab, 'decide': ld('decide.json', []) + ld('decide_extra.json', []), 'cover': {}, 'starters': ld('starters.json', []),
            'events': ld('events.json', []), 'away': away, 'awayInfo': awayinfo, 'cmap': cmap}
     prev = json.load(open(OUT, encoding='utf8')) if os.path.exists(OUT) else None

@@ -3323,6 +3323,13 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     const head = !r.best.set.length ? `ไม่ต้องซื้อ Pass — ตั๋วเดี่ยว/ตามเที่ยวถูกกว่า (รวม ~${yen(r.singles)})` : r.best.set.length === 1 ? `ซื้อ ${E(names[0])} 1 ชุด` : dup ? `ซื้อ ${E(names[0])} ${names.length} ชุด (แยกคนละช่วงวัน)` : `ซื้อ ${mix ? "Pass ผสมกัน (mix)" : ""}: ${names.map(E).join(" + ")}`;
     return sec(`${ic("ticket", "sm")} ตั๋วที่แนะนำสำหรับทริปนี้`, "", `<p style="margin:0"><b>${head}</b>${r.best.set.length ? ` — ที่เหลือซื้อตั๋วเดี่ยว รวมค่ารถทั้งทริปประมาณ ${yen(r.total)} (แทน ${yen(r.singles)})` : ""}</p>${lines ? `<ul class="plain" style="margin-top:6px">${lines}</ul>` : ""}<p class="sub" style="margin:8px 0 0">คำนวณจากค่าตั๋วเดี่ยวไป-กลับของแต่ละเมือง (ประมาณ) ไม่รวมวันมาถึง/กลับ — เช็คราคาจริงก่อนซื้อ</p>`, 2);
   }
+  // self-drive info (m.car from scripts/merge_car_data.py: OSRM estimate + researched parking/road facts)
+  const carRow = m => { const c = m && m.car; if (!c || !c.ok) return "";
+    if (c.rate === "city") return `<div class="mc-row"><span class="tag">${tx("🚗 ในเมือง: ไม่แนะนำขับ ใช้รถไฟ/เดิน", "🚗 City: not worth driving, use trains/walking")}</span></div>`;
+    const toll = c.tollEst > 0 ? " · " + tx("ทางด่วน ~", "toll ~") + yen(c.tollEst) + " " + tx("(ถ้าใช้)", "(if used)") : "";
+    const lab = c.rate === "far" ? tx("ไกลมาก ควรพิจารณารถไฟ/เครื่องบิน", "very far, consider train/flight") : c.rate === "long" ? tx("ขับนาน", "long drive") : "";
+    return `<div class="mc-row"><span class="tag ${c.rate === "good" ? "shu" : "warn"}">🚗 ${tx("ขับเอง ~", "Drive ~")}${c.min} ${tx("นาที", "min")} / ${Math.round(c.km)} ${tx("กม.", "km")}${toll}${lab ? " · " + lab : ""}</span>${c.carRestriction ? `<span class="tag warn">⚠ ${tx("รถส่วนตัวมีข้อจำกัด", "private cars restricted")}</span>` : ""}</div>`; };
+  const carNotes = m => { const c = m && m.car; if (!c || !c.ok || c.rate === "city") return []; return [c.carRestriction && "⚠ " + c.carRestriction, c.parking && tx("จอดรถ: ", "Parking: ") + c.parking, c.roadNotes && tx("ถนน: ", "Road: ") + c.roadNotes, c.bestStart && tx("ออกเดินทาง: ", "Start: ") + c.bestStart, tx("เวลาและค่าทางด่วนเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ", "Times and tolls are map-based estimates, without traffic or snow")].filter(Boolean); };
   function modCard(m, i, rank) {
     const sc = mscore(m, S.month), mo = m.months && m.months[S.month], w = S.want[m.id] || [];
     const stops = ((m.day && m.day.stops) || []).map(s => `<li data-ph="${esc(s.name)}">${w.includes(s.name) ? "★ " : ""}${E(s.name)}</li>`).join("") + ((m.more || []).length ? `</ul><p><b>สถานที่เพิ่มเติมแถวนี้ (${m.more.length})</b></p><ul class="plain">${m.more.map(s => `<li data-ph="${esc(s.name)}">${E(s.name)}</li>`).join("")}` : "");
@@ -3336,6 +3343,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
       <p class="mc-pitch" data-act="expand" role="button" tabindex="0" title="แตะเพื่ออ่านเต็ม">${E(m.pitch)}</p>
       <div class="mc-row">${m.overnight ? `<span class="tag warn">ต้องค้างคืน</span>` : ""}${mThemes(m).slice(0, 3).map(t => `<span class="tag ${S.lt.includes(t) ? "shu" : ""}">${esc(MTH_NAME[t] || t)}</span>`).join("")}</div>
       <div class="mc-row"><span class="mc-m">${esc(MTH[S.month])} ${pips(sc)}</span>${m.fare && m.fare.singleRT ? `<span class="price">ตั๋วไป-กลับ ~${yen(m.fare.singleRT)}</span>` : ""}</div>
+      ${carRow(m)}
       <div class="mc-row">${HB.id === "tokyo" ? [[m.passes && m.passes.tokyoWide, "Tokyo Wide"], [m.passes && m.passes.jrEast, "JR East"]].filter(x => x[0] === true || x[0] === "verify").map(x => passBadge(x[0], x[1])).join("") : ((m.passes && m.passes.ok) || []).slice(0, 2).map(id => { const p = PASSCAT.find(x => x.id === id); return p ? `<span class="tag ok">${E(p.n.replace(/\s*[(/].*$/, ""))} ✓</span>` : ""; }).join("")}</div>
       ${dpBtn(m)}
       <details class="more"><summary>${ic("chev", "sm")}ไฮไลต์ · เดือนนี้ · ควรรู้</summary><div class="more-body">
@@ -3347,7 +3355,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
         const noteTxt = mo && mo.note ? mo.note : (!mo ? "ยังไม่มีข้อมูลเดือน " + MTH[S.month] + " สำหรับเมืองนี้ — เช็คฤดูกาลและวันปิดก่อนไป" : "");
         const note = noteTxt.split(/\s*;\s*/).map(x => cut(x, 120)).filter(Boolean);
         const clo = (m.closures || []).map(x => cut(x, 110));
-        return list("ไฮไลต์", hl, 4) + list("เดือนนี้", note, 2) + list("ควรรู้", clo, 1); })()}
+        return list("ไฮไลต์", hl, 4) + list("เดือนนี้", note, 2) + list("ควรรู้", clo, 1) + list(tx("ขับรถ", "Driving"), carNotes(m).map(x => cut(x, 150)), 2); })()}
       </div></details>
       <div class="actions"><button class="btn ${on ? "" : "pri"}" data-act="sel" data-id="${esc(m.id)}" aria-pressed="${on}">${on ? "✓ เลือกแล้ว (แตะเพื่อเอาออก)" : "+ เลือกเมืองนี้"}</button><button class="btn sm" data-act="addday" data-id="${esc(m.id)}">เป็นวันใหม่ทันที</button>${inTrip ? `<span class="tag ok">อยู่ในทริปแล้ว</span>` : ""}</div>
     </article>`;
