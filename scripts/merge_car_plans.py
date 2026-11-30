@@ -2,6 +2,18 @@
 usage (repo root): python scripts/merge_car_plans.py okinawa:OKA tokyo:HND tokyo:NRT   (all codes of one hub in one call)"""
 import sys, json
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
+CAP = 6   # max plans per length (nDays) per hub, shared between the airport codes, keeps hub.plans small
+
+
+def cap_per_length(plans, ncodes):
+    per = max(1, round(CAP / ncodes))
+    out, cnt = [], {}
+    for p in plans:
+        if cnt.get(p['nDays'], 0) < per:
+            out.append(p); cnt[p['nDays']] = cnt.get(p['nDays'], 0) + 1
+    return out
+
+
 by = {}
 for s in sys.argv[1:]:
     h, c = s.split(':')
@@ -12,7 +24,7 @@ for hub, codes in by.items():
     plans = [p for p in d['hub']['plans'] if not p.get('car')]
     new = []
     for c in codes:
-        new += json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8'))
+        new += cap_per_length(json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8')), len(codes))
         import os
         mx = ROOT + '%s/car_mix_%s.json' % (hub, c)
         if os.path.exists(mx):

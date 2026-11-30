@@ -89,13 +89,14 @@ def build(hub, code, max_leg=200, code_back=None):
     print(hub, code, 'candidates', len(cand), flush=True)
     plans, seen_sets = [], []
     pid = 0
-    for N in (3, 4, 5, 6, 7):
+    for N in range(3, 16):
+        seen_sets = []   # de-duplicate only among plans of the same length (so every length 3-15 keeps its own plans)
         for sk, (slabel, sthemes) in STYLES.items():
             def sc(k):
                 c = cand[k]
                 s = c['p'] * 2.0 + (3.0 if sthemes and c['themes'] & sthemes else 0) - (2.5 if sthemes and not (c['themes'] & sthemes) else 0)
                 return s
-            starts = sorted([k for k in cand if cand[k]['air'] <= AIR_RADIUS[hub]], key=lambda k: -sc(k))[:4]
+            starts = sorted([k for k in cand if cand[k]['air'] <= AIR_RADIUS[hub]], key=lambda k: -sc(k))[:(4 if N <= 7 else 8)]
             tried = []
             for A in starts:
                 chain = [A]
@@ -148,6 +149,8 @@ def order_chain(cand, chain, apt, hub, apt_end=None):
     apt_end = apt_end or apt
     # best visiting order (brute force, N <= 7): short total drive, light arrival day, last day (leg + way back) <= 200 min
     best = None
+    if len(chain) > 8:
+        return order_chain_big(cand, chain, apt, hub, apt_end)
     for perm in itertools.permutations(chain):
         first = est_min(apt, cand[perm[0]]['g'])
         back = est_min(cand[perm[-1]]['g'], apt_end)
@@ -157,6 +160,30 @@ def order_chain(cand, chain, apt, hub, apt_end=None):
         if best is None or tot < best[0]:
             best = (tot, list(perm))
     return best[1] if best else None
+
+
+def order_chain_big(cand, chain, apt, hub, apt_end):
+    # N > 8: permutations are too many; nearest neighbour from the airport + 2-opt, then the same arrival / last-day limits as the brute force
+    g = lambda k: cand[k]['g']
+    rest, cur, order = list(chain), apt, []
+    while rest:
+        k = min(rest, key=lambda x: est_min(cur, g(x)))
+        order.append(k); rest.remove(k); cur = g(k)
+    def tot(o):
+        pts = [apt] + [g(k) for k in o] + [apt_end]
+        return sum(est_min(a, b) for a, b in zip(pts, pts[1:]))
+    improved = True
+    while improved:
+        improved = False
+        for i in range(len(order) - 1):
+            for j in range(i + 1, len(order)):
+                o2 = order[:i] + order[i:j + 1][::-1] + order[j + 1:]
+                if tot(o2) < tot(order) - 1e-9:
+                    order, improved = o2, True
+    first = est_min(apt, g(order[0])); back = est_min(g(order[-1]), apt_end)
+    if first > (150 if hub == 'tokyo' else 120) or est_min(g(order[-2]), g(order[-1])) + back > LAST_DAY.get(hub, 220):
+        return None
+    return order
 
 
 def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
@@ -181,14 +208,14 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
         return None
     # months where every module scores >= 4
     sthemes = STYLES[sk][1]
-    if sthemes and sum(1 for k in chain if cand[k]['themes'] & sthemes) < len(chain) - 1:
+    if sthemes and sum(1 for k in chain if cand[k]['themes'] & sthemes) < (len(chain) - 1 if N <= 7 else math.ceil(0.7 * len(chain))):
         return None
     ms = [mon for mon in MONTHS if min(month_ok(cand[k]['m'], mon) for k in chain) >= 3 and sum(month_ok(cand[k]['m'], mon) for k in chain) / len(chain) >= 3.3]
     if hub == 'sendai':  # snow / ice in Tohoku mountains Dec-Mar
         ms = [x for x in ms if x in ('apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov')]
     if hub == 'sapporo':  # snow / ice on Hokkaido roads Nov-Apr: self-drive plans only for May-Oct
         ms = [x for x in ms if x in ('may', 'jun', 'jul', 'aug', 'sep', 'oct')]
-    if len(ms) < 2:
+    if len(ms) < (2 if N <= 7 else 1):
         return None
     days, base = [], []
     tot_km = sum(l['km'] for l in legs) + back['km'] + LOCAL_KM_DAY * N
@@ -235,7 +262,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
         'base': base, 'passes': [], 'xpass': [],
         'transportBudget': {'adultJPY': round(total / 2 / 100) * 100, 'note': 'ค่ารถเช่า %d วัน (24 ชม.) ~¥%s + น้ำมัน ~¥%s + ทางด่วน ~¥%s (ถ้าใช้ทุกช่วง) + ที่จอด ~¥%s รวม ~¥%s แบ่งจ่าย 2 คน ต่อคน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (rental_days, '{:,}'.format(rental), '{:,}'.format(fuel), '{:,}'.format(toll), '{:,}'.format(park), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100))},
         'bestSeason': 'เดือนที่ทุกจุดเหมาะ: ' + ', '.join(MONTH_TH[x] for x in ms),
-        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['รับรถและคืนรถคนละสนามบิน: ค่าธรรมเนียมคืนต่างสาขาไม่รวมในงบ ถามบริษัทเช่ารถก่อนจอง (ควรเช็คอีกครั้ง)'] if code_back else []) + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
+        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ต้องมีใบขับขี่สากล (IDP แบบอนุสัญญาเจนีวา 1949) พร้อมใบขับขี่ไทยฉบับจริงและพาสปอร์ต ขอ IDP ที่กรมการขนส่งทางบกก่อนเดินทาง'] + (['รับรถและคืนรถคนละสนามบิน: ค่าธรรมเนียมคืนต่างสาขาไม่รวมในงบ ถามบริษัทเช่ารถก่อนจอง (ควรเช็คอีกครั้ง)'] if code_back else []) + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
         'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
         'months': ms,
         'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'airportBack': cb, 'airportBackTh': aptb_th, 'airportBackName': aptb_en, 'oneWay': bool(code_back), 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code], 'rentalNational': code in RENTAL_NATIONAL,
