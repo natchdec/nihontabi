@@ -20,8 +20,9 @@ STYLES = {  # key: (Thai label, themes, mode name for title)
 MONTH_TH = {'jan': 'ม.ค.', 'feb': 'ก.พ.', 'mar': 'มี.ค.', 'apr': 'เม.ย.', 'may': 'พ.ค.', 'jun': 'มิ.ย.', 'jul': 'ก.ค.', 'aug': 'ส.ค.', 'sep': 'ก.ย.', 'oct': 'ต.ค.', 'nov': 'พ.ย.', 'dec': 'ธ.ค.'}
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 # cost assumptions (see rental_rates.json: only Toyota Tokyo figures were verifiable; everything else is an assumption shown as such)
-RENTAL_DAY = {'OKA': 8000, 'HND': 11990, 'NRT': 11990, 'CTS': 8000, 'FUK': 8000, 'KIX': 8000, 'ITM': 8000, 'NGO': 8000, 'SDJ': 8000}
-RENTAL_VERIFIED = {'OKA': False, 'HND': True, 'NRT': True, 'CTS': False, 'FUK': False, 'KIX': False, 'ITM': False, 'NGO': False, 'SDJ': False}
+RENTAL_DAY = {'OKA': 8580, 'HND': 11990, 'NRT': 11990, 'CTS': 8580, 'FUK': 8580, 'KIX': 8580, 'ITM': 8580, 'NGO': 8580, 'SDJ': 8580}  # 8580 = Toyota Rent a Car nationwide standard table, compact 24 h (hubs/rental_rates_v2.json); 11990 = Toyota Tokyo table
+RENTAL_VERIFIED = {k: True for k in ('OKA', 'HND', 'NRT', 'CTS', 'FUK', 'KIX', 'ITM', 'NGO', 'SDJ')}
+RENTAL_NATIONAL = {'OKA', 'CTS', 'FUK', 'KIX', 'ITM', 'NGO', 'SDJ'}  # nationwide table, not airport/season specific
 FUEL_PER_KM = 12      # ~ 15 km/l at ~175 yen/l, assumption
 LOCAL_KM_DAY = 25     # extra local driving per day
 PARKING_DAY = 700     # average parking at sights/hotels, assumption
@@ -234,7 +235,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
         'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
         'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
         'months': ms,
-        'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code],
+        'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code], 'rentalNational': code in RENTAL_NATIONAL,
                     'fuel': fuel, 'toll': toll, 'parking': park, 'total': total, 'perPerson2': round(total / 2 / 100) * 100, 'style': sk, 'days': [{'mod': k, 'min': legs[i]['min'], 'km': round(legs[i]['km']), 'toll': legs[i]['tollEst']} for i, k in enumerate(chain)],
                     'back': {'min': back['min'], 'km': round(back['km'])}},
         'days': days,
