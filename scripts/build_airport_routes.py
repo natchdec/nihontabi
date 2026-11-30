@@ -3,7 +3,7 @@ usage (repo root): python scripts/build_airport_routes.py okinawa:OKA tokyo:HND 
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import car_osrm
-AIRPORTS = {'OKA': (26.1958, 127.6459), 'HND': (35.5494, 139.7798), 'NRT': (35.7720, 140.3929), 'CTS': (42.7752, 141.6923), 'FUK': (33.5859, 130.4507)}
+AIRPORTS = {'OKA': (26.1958, 127.6459), 'HND': (35.5494, 139.7798), 'NRT': (35.7720, 140.3929), 'CTS': (42.7752, 141.6923), 'FUK': (33.5859, 130.4507), 'KIX': (34.4320, 135.2304), 'ITM': (34.7855, 135.4382), 'NGO': (34.8584, 136.8054), 'SDJ': (38.1397, 140.9170)}
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
 for spec in sys.argv[1:]:
     hub, code = spec.split(':')

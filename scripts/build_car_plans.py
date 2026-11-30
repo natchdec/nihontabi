@@ -10,7 +10,9 @@ import car_osrm
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
 AIRPORTS = {'OKA': ((26.1958, 127.6459), 'Naha Airport (OKA)', 'สนามบินนาฮะ (OKA)'), 'HND': ((35.5494, 139.7798), 'Haneda Airport (HND)', 'สนามบินฮาเนดะ (HND)'),
             'NRT': ((35.7720, 140.3929), 'Narita Airport (NRT)', 'สนามบินนาริตะ (NRT)'),
-            'CTS': ((42.7752, 141.6923), 'New Chitose Airport (CTS)', 'สนามบินชิโตเสะใหม่ (CTS)'), 'FUK': ((33.5859, 130.4507), 'Fukuoka Airport (FUK)', 'สนามบินฟุกุโอกะ (FUK)')}
+            'CTS': ((42.7752, 141.6923), 'New Chitose Airport (CTS)', 'สนามบินชิโตเสะใหม่ (CTS)'), 'FUK': ((33.5859, 130.4507), 'Fukuoka Airport (FUK)', 'สนามบินฟุกุโอกะ (FUK)'),
+            'KIX': ((34.4320, 135.2304), 'Kansai Airport (KIX)', 'สนามบินคันไซ (KIX)'), 'ITM': ((34.7855, 135.4382), 'Osaka Itami Airport (ITM)', 'สนามบินอิตามิ โอซาก้า (ITM)'),
+            'NGO': ((34.8584, 136.8054), 'Chubu Centrair Airport (NGO)', 'สนามบินชูบุ เซ็นแทรร์ (NGO)'), 'SDJ': ((38.1397, 140.9170), 'Sendai Airport (SDJ)', 'สนามบินเซนได (SDJ)')}
 STYLES = {  # key: (Thai label, themes, mode name for title)
     'highlights': ('ไฮไลต์รอบเมือง', None), 'nature': ('ธรรมชาติและวิว', {'nature', 'photo', 'park', 'snow'}), 'culture': ('วัฒนธรรมและประวัติศาสตร์', {'culture', 'festival'}),
     'food': ('กินและช้อปปิ้ง', {'food', 'shop'}), 'onsen': ('ออนเซ็นและพักผ่อน', {'onsen'}),
@@ -18,8 +20,8 @@ STYLES = {  # key: (Thai label, themes, mode name for title)
 MONTH_TH = {'jan': 'ม.ค.', 'feb': 'ก.พ.', 'mar': 'มี.ค.', 'apr': 'เม.ย.', 'may': 'พ.ค.', 'jun': 'มิ.ย.', 'jul': 'ก.ค.', 'aug': 'ส.ค.', 'sep': 'ก.ย.', 'oct': 'ต.ค.', 'nov': 'พ.ย.', 'dec': 'ธ.ค.'}
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 # cost assumptions (see rental_rates.json: only Toyota Tokyo figures were verifiable; everything else is an assumption shown as such)
-RENTAL_DAY = {'OKA': 8000, 'HND': 11990, 'NRT': 11990, 'CTS': 8000, 'FUK': 8000}
-RENTAL_VERIFIED = {'OKA': False, 'HND': True, 'NRT': True, 'CTS': False, 'FUK': False}
+RENTAL_DAY = {'OKA': 8000, 'HND': 11990, 'NRT': 11990, 'CTS': 8000, 'FUK': 8000, 'KIX': 8000, 'ITM': 8000, 'NGO': 8000, 'SDJ': 8000}
+RENTAL_VERIFIED = {'OKA': False, 'HND': True, 'NRT': True, 'CTS': False, 'FUK': False, 'KIX': False, 'ITM': False, 'NGO': False, 'SDJ': False}
 FUEL_PER_KM = 12      # ~ 15 km/l at ~175 yen/l, assumption
 LOCAL_KM_DAY = 25     # extra local driving per day
 PARKING_DAY = 700     # average parking at sights/hotels, assumption
@@ -55,8 +57,11 @@ def load(hub, code):
     return H, mods, routes, air, pop
 
 
-EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|disney|odaiba|yokohama|sakura-spring|puroland|night|matsuri|city-rides|summer-mat|hanabi|shibazakura|hydrangea|lotus|gongendo|kairakuen|seaside|oze-national|gala-yuzawa|fukuroda|sakura|momiji|foliage|plum|ume|ainoshima|nokonoshima|yakushima|tsushima|rishiri|rebun|okushiri|teuri|yagishiri|awaji|kawachi|balloon|lantern|illumination|snow|uminonakamichi|itoshima-beach|yoichi|otaru-asari')  # not a full drive day, closed, or inside the big city
-AIR_RADIUS = {'okinawa': 90, 'tokyo': 150, 'sapporo': 150, 'fukuoka': 150}
+EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|disney|odaiba|yokohama|sakura-spring|puroland|night|matsuri|city-rides|summer-mat|hanabi|shibazakura|hydrangea|lotus|gongendo|kairakuen|seaside|oze-national|gala-yuzawa|fukuroda|sakura|momiji|foliage|plum|ume|ainoshima|nokonoshima|yakushima|tsushima|rishiri|rebun|okushiri|teuri|yagishiri|awaji|kawachi|balloon|lantern|illumination|snow|uminonakamichi|itoshima-beach|yoichi|otaru-asari|juhyo|hanagasa|ishidori|tanabata|nebuta|kanto|awa-odori|gion|tenjin-matsuri|festival|-fes')  # not a full drive day, closed, or inside the big city
+AIR_RADIUS = {'okinawa': 90, 'tokyo': 150, 'sapporo': 170, 'fukuoka': 150, 'osaka': 150, 'nagoya': 150, 'sendai': 150}
+LEG_MAX = {'sapporo': 190}      # longest single drive day (min); Hokkaido distances are large
+LAST_DAY = {'sapporo': 260}     # last day: last leg + the way back to the airport
+SNOW_ONLY = re.compile(r'ski|winter|ice|drift|offseason|fireworks|foliage|nov|sunflower|shibazakura|illumination')
 
 
 def month_ok(m, mon):
@@ -65,6 +70,7 @@ def month_ok(m, mon):
 
 
 def build(hub, code, max_leg=200):
+    max_leg = LEG_MAX.get(hub, 150) + 40
     H, mods, routes, air, pop = load(hub, code)
     apt, apt_en, apt_th = AIRPORTS[code]
     cand = {}
@@ -73,9 +79,9 @@ def build(hub, code, max_leg=200):
         r, a = routes.get(m['id']), air.get(m['id'])
         if not c.get('ok') or c.get('rate') not in ('good', 'long') or m['kind'] != 'daytrip' or not r or not a or not a.get('ok'):
             continue
-        if m.get('overnight') or c.get('carRestriction') or EXCLUDE.search(m['id']):
+        if m.get('overnight') or c.get('carRestriction') or (EXCLUDE.search(m['id']) and hub != 'sapporo') or (hub == 'sapporo' and (SNOW_ONLY.search(m['id']) or re.search(r'disney|night|matsuri|overnight|-v8|-v9', m['id']))):
             continue
-        if hub in ('tokyo', 'sapporo', 'fukuoka') and r['min'] <= 25:  # inside the big city: not a drive-day sight
+        if hub in ('tokyo', 'sapporo', 'fukuoka', 'osaka', 'nagoya', 'sendai') and r['min'] <= 25:  # inside the big city: not a drive-day sight
             continue
         la, lo = [float(x) for x in r['tgps'].split(',')]
         cand[m['id']] = {'m': m, 'g': (la, lo), 'air': a['min'], 'p': (pop.get(m['id']) or {}).get('p', 3), 'themes': set(m.get('themes') or [])}
@@ -143,7 +149,7 @@ def order_chain(cand, chain, apt, hub):
     for perm in itertools.permutations(chain):
         first = est_min(apt, cand[perm[0]]['g'])
         back = est_min(cand[perm[-1]]['g'], apt)
-        if first > (150 if hub == 'tokyo' else 120) or (est_min(cand[perm[-2]]['g'], cand[perm[-1]]['g']) if len(perm) > 1 else 0) + back > 220:
+        if first > (150 if hub == 'tokyo' else 120) or (est_min(cand[perm[-2]]['g'], cand[perm[-1]]['g']) if len(perm) > 1 else 0) + back > LAST_DAY.get(hub, 220):
             continue
         tot = first + back + sum(est_min(cand[a]['g'], cand[b]['g']) for a, b in zip(perm, perm[1:]))
         if best is None or tot < best[0]:
@@ -162,18 +168,20 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
     for i, k in enumerate(chain):
         c = cand[k]
         r = car_osrm.leg(prev, c['g'])
-        if not r.get('ok') or r['min'] > (240 if i == 0 else 150):
+        if not r.get('ok') or r['min'] > (240 if i == 0 else LEG_MAX.get(hub, 150)):
             return None
         legs.append(r)
         prev = c['g']
     back = car_osrm.leg(prev, apt)
-    if not back.get('ok') or back['min'] > (150 if hub == 'tokyo' else 120):
+    if not back.get('ok') or back['min'] > (170 if hub == 'sapporo' else 150 if hub == 'tokyo' else 120):
         return None
     # months where every module scores >= 4
     sthemes = STYLES[sk][1]
     if sthemes and sum(1 for k in chain if cand[k]['themes'] & sthemes) < len(chain) - 1:
         return None
     ms = [mon for mon in MONTHS if min(month_ok(cand[k]['m'], mon) for k in chain) >= 3 and sum(month_ok(cand[k]['m'], mon) for k in chain) / len(chain) >= 3.3]
+    if hub == 'sendai':  # snow / ice in Tohoku mountains Dec-Mar
+        ms = [x for x in ms if x in ('apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov')]
     if hub == 'sapporo':  # snow / ice on Hokkaido roads Nov-Apr: self-drive plans only for May-Oct
         ms = [x for x in ms if x in ('may', 'jun', 'jul', 'aug', 'sep', 'oct')]
     if len(ms) < 2:
@@ -223,7 +231,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
         'base': base, 'passes': [], 'xpass': [],
         'transportBudget': {'adultJPY': round(total / 2 / 100) * 100, 'note': 'ค่ารถเช่า %d วัน (24 ชม.) ~¥%s + น้ำมัน ~¥%s + ทางด่วน ~¥%s (ถ้าใช้ทุกช่วง) + ที่จอด ~¥%s รวม ~¥%s แบ่งจ่าย 2 คน ต่อคน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (rental_days, '{:,}'.format(rental), '{:,}'.format(fuel), '{:,}'.format(toll), '{:,}'.format(park), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100))},
         'bestSeason': 'เดือนที่ทุกจุดเหมาะ: ' + ', '.join(MONTH_TH[x] for x in ms),
-        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else []),
+        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
         'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
         'months': ms,
         'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code],
