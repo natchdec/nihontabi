@@ -1910,5 +1910,105 @@
  "shisa-workshop-naha": {
   "p": 1,
   "why": "Clay shisa making workshop; niche"
+ },
+ "heiwa-dori-cafes-naha": {
+  "p": 2,
+  "why": "Covered arcade with a few cafes and sweets shops; quieter side street, modest draw"
+ },
+ "helios-brewery-nago": {
+  "p": 2,
+  "why": "Awamori distillery tour in Nago; booking required and far north"
+ },
+ "naha-haarii-dragon-boat": {
+  "p": 3,
+  "why": "Annual dragon boat race in early May; free but only during Golden Week"
+ },
+ "sunabe-seawall-sunset": {
+  "p": 2,
+  "why": "Seawall sunset spot in Chatan; free, but mostly a local photo stop"
+ },
+ "tomari-iyumachi-fish-market": {
+  "p": 2,
+  "why": "Small Naha fish market for fresh sashimi; Makishi covers the same need"
+ },
+ "higashi-hennazaki-sunrise": {
+  "p": 2,
+  "why": "Miyako cape sunrise; needs flight and overnight stay, niche"
+ },
+ "ishigaki-manta-snorkel": {
+  "p": 3,
+  "why": "Popular manta ray snorkel tour, not guaranteed; requires flight and overnight"
+ },
+ "kadena-marina-complex": {
+  "p": 1,
+  "why": "Base-adjacent beach area with restricted access; little tourist draw"
+ },
+ "okinawa-fruits-land-nago": {
+  "p": 2,
+  "why": "Tropical fruit farm in Nago; family stop about 80 min by car"
+ },
+ "yonehara-beach-ishigaki": {
+  "p": 2,
+  "why": "Clear-water snorkel beach on Ishigaki; flight needed, niche"
+ },
+ "aeon-rycom-kitanakagusuku": {
+  "p": 1,
+  "why": "Suburban AEON mall; shopping only, far from Naha centre"
+ },
+ "dmm-kariyushi-aquarium": {
+  "p": 3,
+  "why": "Large indoor aquarium in iias mall; good rainy-day option, family draw"
+ },
+ "itoman-fish-market": {
+  "p": 2,
+  "why": "Fishing-town market and seafood; about an hour by bus, mostly morning"
+ },
+ "nahart-cultural-arts-theater": {
+  "p": 1,
+  "why": "Local arts centre with performances on set schedules; little tourist draw"
+ },
+ "nishihara-marine-park": {
+  "p": 2,
+  "why": "Seaside park and swimming beach south of Naha; summer-only swimming"
+ },
+ "ishigaki-yaima-village-nagura": {
+  "p": 2,
+  "why": "Traditional Okinawan village on Ishigaki; flight and car or taxi needed"
+ },
+ "nago-cafe-hopping": {
+  "p": 1,
+  "why": "Scattered north Okinawa cafes; needs a car and no single anchor draw"
+ },
+ "rikka-rikka-yu-naha-onsen": {
+  "p": 2,
+  "why": "Indoor onsen and sauna in central Naha; day-use, handy after walking"
+ },
+ "sueyoshi-park-naha": {
+  "p": 2,
+  "why": "Hilltop park with city views near Sueyoshi-gu; quiet, moderate draw"
+ },
+ "tamagusuku-coffee-roasters-naha": {
+  "p": 1,
+  "why": "Small single roastery cafe with few seats and short hours"
+ },
+ "bios-no-oka-uruma": {
+  "p": 3,
+  "why": "Large nature park with boat lake, flower garden and greenhouse; family day trip"
+ },
+ "gushikawa-castle-ruins": {
+  "p": 2,
+  "why": "Small clifftop castle ruin near Cape Kyan; quiet, low foot traffic"
+ },
+ "naha-main-place-shopping": {
+  "p": 2,
+  "why": "Large indoor mall in Omoromachi with food court; handy for rain and souvenirs"
+ },
+ "sakima-art-museum-ginowan": {
+  "p": 2,
+  "why": "Small museum of Okinawa war paintings; niche but quiet and easy"
+ },
+ "tsuken-island-uruma": {
+  "p": 2,
+  "why": "Small island reached by fast boat; beach and rice fields, modest draw"
  }
 }

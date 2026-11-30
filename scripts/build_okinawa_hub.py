@@ -90,6 +90,26 @@ _B2 = {
 for _k, _v in _B2.items():
     CMAP[_k] = _v[:3]
     FALLBACK[_k] = _v[3:]
+
+# batch 3 (modules_v..z)
+_B3 = {
+    'sunabe-seawall-sunset': ('chatan', 'Chatan', 'ชาตัน', 26.3190, 127.7500), 'tomari-iyumachi-fish-market': ('naha', 'Naha', 'นาฮะ', 26.2200, 127.6710),
+    'heiwa-dori-cafes-naha': ('naha', 'Naha', 'นาฮะ', 26.2160, 127.6870), 'naha-haarii-dragon-boat': ('naha', 'Naha', 'นาฮะ', 26.2290, 127.6680),
+    'helios-brewery-nago': ('nago', 'Nago', 'นาโงะ', 26.5955, 127.9680), 'higashi-hennazaki-sunrise': ('miyako', 'Miyako', 'มิยาโกะ', 24.7350, 125.4700),
+    'yonehara-beach-ishigaki': ('ishigaki', 'Ishigaki', 'อิชิงากิ', 24.5900, 124.1700), 'ishigaki-manta-snorkel': ('ishigaki', 'Ishigaki', 'อิชิงากิ', 24.4570, 124.1480),
+    'okinawa-fruits-land-nago': ('nago', 'Nago', 'นาโงะ', 26.5960, 127.9750), 'kadena-marina-complex': ('kadena', 'Kadena', 'คาเดนะ', 26.3550, 127.7350),
+    'dmm-kariyushi-aquarium': ('tomigusuku', 'Tomigusuku', 'โทมิกุสุกุ', 26.1700, 127.6600), 'itoman-fish-market': ('itoman', 'Itoman', 'อิโตมัง', 26.1240, 127.6650),
+    'aeon-rycom-kitanakagusuku': ('kitanakagusuku', 'Kitanakagusuku', 'คิตานากากุสุกุ', 26.2900, 127.7900), 'nahart-cultural-arts-theater': ('naha', 'Naha', 'นาฮะ', 26.2140, 127.6760),
+    'nishihara-marine-park': ('nishihara', 'Nishihara', 'นิชิฮาระ', 26.2440, 127.7650), 'rikka-rikka-yu-naha-onsen': ('naha', 'Naha', 'นาฮะ', 26.2150, 127.6690),
+    'ishigaki-yaima-village-nagura': ('ishigaki', 'Ishigaki', 'อิชิงากิ', 24.4300, 124.1700), 'sueyoshi-park-naha': ('naha', 'Naha', 'นาฮะ', 26.2290, 127.7000),
+    'tamagusuku-coffee-roasters-naha': ('naha', 'Naha', 'นาฮะ', 26.2120, 127.6810), 'nago-cafe-hopping': ('nago', 'Nago', 'นาโงะ', 26.6000, 127.9700),
+    'naha-main-place-shopping': ('naha', 'Naha', 'นาฮะ', 26.2300, 127.6950), 'sakima-art-museum-ginowan': ('ginowan', 'Ginowan', 'กิโนวัน', 26.2800, 127.7490),
+    'gushikawa-castle-ruins': ('itoman', 'Itoman', 'อิโตมัง', 26.1300, 127.6800), 'tsuken-island-uruma': ('tsuken', 'Tsuken', 'ซึเคน', 26.2850, 127.9400),
+    'bios-no-oka-uruma': ('uruma', 'Uruma', 'อุรุมะ', 26.3680, 127.8590),
+}
+for _k, _v in _B3.items():
+    CMAP[_k] = _v[:3]
+    FALLBACK[_k] = _v[3:]
 SKIP_POS = {'arrival', 'departure'}
 BOX = (24.0, 28.6, 122.5, 131.5)
 
