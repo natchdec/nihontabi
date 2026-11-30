@@ -3,9 +3,18 @@ Sources (work folder, outside the repo): hubs/<hub>/car_osrm.json (OSRM time / k
 and hubs/<hub>/car_extra_NN.json (parking, road notes, car restrictions, researched by Haiku with sources + confidence).
 m['car'] = {ok, min, km, tollEst, metroKm, rate ('good' <=180 min one way | 'long' <=300 | 'far' >300 | 'city' for city modules | 'none' when no road route),
             parking, parkingYenDay, roadNotes, carRestriction, bestStart, conf ('verified'|'partial'|'unverified'|'route-only'), why}"""
-import sys, os, glob, json
+import sys, os, glob, json, math
 
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
+
+
+BASES = {'tokyo': (35.7141, 139.7774), 'osaka': (34.6659, 135.5013), 'nagoya': (35.1709, 136.8815), 'sendai': (38.2601, 140.8824), 'fukuoka': (33.5902, 130.4207), 'sapporo': (43.0687, 141.3508), 'okinawa': (26.2124, 127.6792)}
+
+
+def hav(a, b):
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
 
 
 # modules whose main sight is on an island: OSRM snaps the target to the nearest road on the main island, so the 'drive' time is meaningless
@@ -29,7 +38,8 @@ def apply(hub, mods):
         if m['kind'] in ('arrival', 'departure') or r is None:
             m.pop('car', None)
             continue
-        if not r.get('ok') or m['id'] in FERRY.get(hub, ()):
+        island = bool(r.get('ok') and r.get('tgps') and r['km'] < 0.9 * hav(BASES[hub], [float(x) for x in r['tgps'].split(',')]))  # a road route shorter than the straight line = the sight is on an island and OSRM snapped it to the mainland
+        if not r.get('ok') or island or m['id'] in FERRY.get(hub, ()):
             m['car'] = {'ok': False, 'rate': 'none', 'why': r.get('why') or 'island: ferry or flight'}
             n += 1
             continue
