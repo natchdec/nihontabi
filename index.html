@@ -1869,7 +1869,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   const HB = (() => { let b = "tokyo"; try { b = (JSON.parse(localStorage.getItem("jp:state")) || {}).base || "tokyo"; } catch (e) { } return HUBCFG[b] || HUBCFG.tokyo; })();
   const MODS_RAW = JSON.parse(document.getElementById("modules").textContent), TX = HUBDATA.tokyo || { mods: [], plans: [], monthsExtra: {} };
   const fillDay = (d, M) => { const m = d.mod && M[d.mod]; if (m && m.day) ["title", "area", "transit", "passUsed", "must", "planB", "season", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) d[k] = JSON.parse(JSON.stringify(m.day[k])); }); return d; };
-  const PLANS = HB.id === "tokyo" ? (() => { const P = JSON.parse(document.getElementById("plans").textContent), M = Object.fromEntries(MODS_RAW.concat(TX.mods).map(m => [m.id, m])); TX.plans.forEach(p => { p.days.forEach(d => fillDay(d, M)); P.push(p); }); return P; })() : (() => { const hp = HUBDATA[HB.id].plans, mm = Object.fromEntries(HUBDATA[HB.id].mods.map(m => [m.id, m])); hp.forEach(p => { if (p.gen) p.days.forEach(d => { const m = mm[d.mod]; if (m && m.day) ["title", "area", "transit", "must", "planB", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) d[k] = m.day[k]; }); }); }); return hp; })();
+  const PLANS = HB.id === "tokyo" ? (() => { const P = JSON.parse(document.getElementById("plans").textContent), M = Object.fromEntries(MODS_RAW.concat(TX.mods).map(m => [m.id, m])); TX.plans.forEach(p => { p.days.forEach(d => fillDay(d, M)); P.push(p); }); return P; })() : (() => { const hp = HUBDATA[HB.id].plans, mm = Object.fromEntries(HUBDATA[HB.id].mods.map(m => [m.id, m])); hp.forEach(p => { if (p.gen || p.car) p.days.forEach(d => { const m = mm[d.mod]; if (m && m.day) ["title", "area", "transit", "must", "planB", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) d[k] = m.day[k]; }); }); }); return hp; })();
   const GUIDE = JSON.parse(document.getElementById("guide").textContent);
   const PASSTH = JSON.parse(document.getElementById("passth").textContent);
   const PASSCAT = JSON.parse(document.getElementById("passcat").textContent), JPMAP = JSON.parse(document.getElementById("jpmap").textContent);
@@ -1888,7 +1888,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   PLANS.forEach(p => p.days.forEach(d => { if (!d.mod && !d.bgk && DMAPS[p.id + "-d" + d.n]) d.bgk = p.id + "-d" + d.n; }));
   const MODES = HB.modes;
   const MODE_KJ = {city:"街",wide:"広",east:"東",hakone:"富",zone:"線",osaka:"関",sendai:"仙",nagoya:"名",fukuoka:"福",sapporo:"札",okinawa:"沖"};
-  const MODE_NAME = {city:"ในเมือง",wide:"Tokyo Wide",east:"JR East",hakone:"Hakone·Fuji",zone:"Pass โซน",osaka:"Kansai",sendai:"Tohoku",nagoya:"Chubu",fukuoka:"Kyushu",sapporo:"Hokkaido",okinawa:"Okinawa"}; MODE_NAME.auto = "แผนอัตโนมัติ"; MODE_KJ.auto = "自";
+  const MODE_NAME = {city:"ในเมือง",wide:"Tokyo Wide",east:"JR East",hakone:"Hakone·Fuji",zone:"Pass โซน",osaka:"Kansai",sendai:"Tohoku",nagoya:"Chubu",fukuoka:"Kyushu",sapporo:"Hokkaido",okinawa:"Okinawa"}; MODE_NAME.auto = "แผนอัตโนมัติ"; MODE_KJ.auto = "自"; MODE_NAME.car = "แผนขับรถ"; MODE_KJ.car = "車";
   const THEMES = [["sakura","ซากุระ"],["foliage","ใบไม้เปลี่ยนสี"],["shop","ช้อปปิ้ง"],["food","สายกิน"],["nature","ธรรมชาติ"],["onsen","ออนเซ็น"],["snow","หิมะ & ฤดูหนาว"],["photo","ถ่ายรูป/วิวสวย"],["festival","เทศกาล/อีเวนต์"],["culture","ประวัติศาสตร์/วัฒนธรรม"],["night","ไนต์ไลฟ์/ซาเก"],["anime","อนิเมะ/ป๊อปคัลเจอร์"],["park","สวนสนุก"],["chill","ชิลๆ เดินน้อย"]];
   const TH = Object.fromEntries(THEMES);
   const store = { get(k){ try { return JSON.parse(localStorage.getItem("jp:"+k)); } catch { return null; } },
@@ -1896,6 +1896,9 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   const S = Object.assign({ tab:"pick", mode:"all", themes:[], len:6, planId:null, day:0 }, store.get("state") || {});
   S.base = HB.id;
   if (S.planId && !PLANS.find(p => p.id === S.planId)) S.planId = null;
+  // self-drive plans: the module day was written for public transport, so drop the station / bus terminal / ferry stops and the train-based clock times
+  const CAR_TRANSIT_RX = /Terminal|Station|Airport|Port|Ferry|ターミナル|駅|空港|港|สถานี|เทอร์มินัล|ท่าเรือ|ขึ้นรถ|นั่งรถ|ยุยเรล|รถด่วน|รถบัส|รถไฟ|Skyliner|Shinkansen/i;
+  PLANS.filter(p => p.car).forEach(p => p.days.forEach(d => { if (d._carFixed) return; d._carFixed = 1; d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(s.name || "")).map(s => Object.assign({}, s, { time: "" })); }));
   const ORIG = PLANS.map(p => JSON.parse(JSON.stringify(p.days)));
   let EDITS = store.get("edits") || {};
   const applyEdits = () => PLANS.forEach((p, pi) => { p.days = ORIG[pi].map(d => JSON.parse(JSON.stringify((EDITS[p.id] || {})[d.n] || d))); });
@@ -2163,7 +2166,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     const byW = {}; hot.forEach(h => { (byW[h.wid] = byW[h.wid] || []).push(h.perNightTHB); });
     const lows = Object.values(byW).map(a => Math.min(...a)), meds = Object.values(byW).map(a => { const q = a.slice().sort((x, y) => x - y); return q[Math.floor(q.length / 2)]; });
     const base = (p.transportBudget && p.transportBudget.adultJPY) || 0, extra = days.filter(d => d.extra).reduce((a, d) => a + (dayFare(d) || 2000), 0);
-    const trans = base + 5000 + extra, fa = planFoodAct(days), other = (trans + fa.food + fa.act) * rate;
+    const trans = base + (p.car ? 0 : 5000) + extra, fa = planFoodAct(days), other = (trans + fa.food + fa.act) * rate;
     const av = pxAvg(), fl1 = av.flight, hot1 = av.hotelNight / 2 * nights;
     return { n, other, trans, full: true, avg: fl1 + hot1 + other, flight: fl1, hotel: hot1, src: av.src, asOf: av.asOf };
   }
@@ -2575,7 +2578,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     const diverse = arr => { if (arr.length < 3) return arr; const sets = new Map(arr.map(p => [p, modSet(p)])), out = [], rest = arr.slice();
       while (out.length < LIM && rest.length) { let k = rest.findIndex(p => out.every(o => jac(sets.get(p), sets.get(o)) < 0.5)); if (k < 0) k = 0; out.push(rest.splice(k, 1)[0]); }
       return out.concat(rest); };
-    const byScore = arr => diverse(arr.filter(planVisible).filter(p => !S.themes.length || score(p) > 0).sort((a, b) => (S.month === "apr" ? aprS(b) - aprS(a) : 0) || score(b) - score(a) || planScoreTop(b) - planScoreTop(a)));
+    const byScore = arr => diverse(arr.filter(p => !p.car).filter(planVisible).filter(p => !S.themes.length || score(p) > 0).sort((a, b) => (S.month === "apr" ? aprS(b) - aprS(a) : 0) || score(b) - score(a) || planScoreTop(b) - planScoreTop(a)));
     const xsel = String(S.pcat).startsWith("x:"), xids = xsel ? xcatPasses(S.pcat).map(p => p.id) : [];
     const xgroup = xsel ? grp(esc((XCATS.find(c => c[0] === S.pcat) || [])[1] || "Pass"), esc(passLine(S.pcat)), byScore(PLANS.filter(p => p.mode === "zone" && (p.xpass || []).some(x => xids.includes(x)))), 2) : "";
     const hsel = String(S.pcat).startsWith("p:"), hgroup = false && hsel ? grp(esc((HPC.find(c => c[0] === S.pcat) || [])[1] || "Pass"), "แพลนที่ใช้ Pass นี้", byScore(PLANS.filter(p => hpcMatch(p, S.pcat) && lenOk(p))), 2) : "";
@@ -2614,6 +2617,8 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     ].map(c => ({ ...c, f2: p => c.f(p) && (!hsel || hpcMatch(p, S.pcat)), dst: c.k === "pop" || c.k === "city" ? "" : destOf(p => c.f(p) && lenOk(p)) }));
     const useNew = HB.id !== "tokyo" || S.pcat === "all" || String(S.pcat).startsWith("p:");
     const groups = xgroup || (useNew ? (() => { const seenP = new Set(), seenS = new Set(); return NC.map((c, i) => { let L = byScore(PLANS.filter(p => c.f2(p) && lenOk(p) && !seenP.has(p.id))).filter(p => { const sg = (p.days || []).map(d => d.mod).join(","); if (seenS.has(sg)) return false; return true; }); if (c.k === "pop") L = L.slice(0, 6); L.forEach(p => { seenP.add(p.id); seenS.add((p.days || []).map(d => d.mod).join(",")); }); return grp(esc(c.t), esc(c.sb + (c.dst ? tx(" · ปลายทางเด่น: ", " · Highlights: ") + c.dst : "")), L, i + 2); }).join(""); })() : (hubCat ? hubSecs.map((c, i) => grp(esc(c.t), esc(c.sb), byScore(PLANS.filter(p => c.f(p) && lenOk(p))), i + 2)).join("") : CATS.filter(c => S.pcat === "all" || S.pcat === c[0]).map((c, i) => grp(esc(c[1]), esc(c[2]), byScore(PLANS.filter(p => p.mode === c[0] && lenOk(p))), i + 2)).join("")));
+    const carAll = PLANS.filter(p => p.car), carMo = carAll.filter(p => S.mall || !p.months || p.months.includes(S.month)), carList = (carMo.length ? carMo : carAll).slice().sort((x, y) => nd(x) - nd(y));
+    const carGroup = carList.length ? grp(tx("🚗 แผนขับรถ · รับ-คืนรถที่สนามบิน", "🚗 Self-drive plans · pick up and return at the airport"), tx("ขับต่อเนื่องหลายวัน เที่ยวนอกเมืองใหญ่ ไม่ต้องขับกลางเมือง", "Several days on the road outside the big city, no downtown driving"), carList, 1) : "";
     const legacy = PLANS.filter(p => p.legacy);
     const legacyHtml = (false && legacy.length) ? `<details class="pgrp rv" style="--i:7"><summary class="listhead" style="cursor:pointer"><h2>แพลนเดิม (ฐานนอนเดิม ไม่ใช่ Tokyo)</h2><span>${legacy.length} แพลน</span></summary><div class="cards" style="margin-top:12px">${byScore(legacy).map((p, k) => card(p, score(p), k)).join("")}</div></details>` : "";
     return `<div class="hero glass rv" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">${HB.kanji}</span>
@@ -2628,6 +2633,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
         <div class="step"><span class="label"><i>3</i>จำนวนวัน</span><div class="chips">${lenCtl()}</div></div>
       </div></section>
       ${(() => { const vis = PLANS.filter(p => planVisible(p) && lenOk(p) && (!S.themes.length || score(p) > 0) && (!String(S.pcat).startsWith("p:") || hpcMatch(p, S.pcat)) && (HB.id !== "tokyo" || (xsel ? p.mode === "zone" && (p.xpass || []).some(x => xids.includes(x)) : S.pcat === "all" || p.mode === S.pcat))).length; const pnote = String(S.pcat).startsWith("p:") && S.pcat !== "p:none" && vis === 0 ? `<p class="ap-warn" style="margin:4px 2px 10px">${NOPLAN.has(S.pcat.slice(2)) ? "Pass นี้ยังจัดแผนอัตโนมัติไม่ได้ (ไม่ครอบคลุมสถานที่ในฐานนี้หรือยังไม่มีราคาในระบบ) ดูรายละเอียด Pass ด้านล่างได้" : "ไม่มีแผนที่ใช้ Pass นี้ในเดือน/จำนวนวันที่เลือก ลองเปลี่ยนเดือนหรือจำนวนวัน"}</p>` : ""; return pnote + `<p class="sub" style="margin:4px 2px 10px;font-size:13px;color:var(--ink-2)">แสดง <b>${vis}</b> แพลน (${S.mall ? "ทุกเดือน" : "เดือน " + esc(MTH[S.month])} · ยาว ${Math.max(3, (S.len || 6) - 1) + "–" + ((S.len || 6) + 1) + " วัน" + (lenFB() ? " + แผนที่สั้นกว่าเล็กน้อย ปรับให้พอดีเมื่อเปิดแผน" : "")}) จากแผนทั้งหมด ${PLANS.length} แผน (ยาว 3–15 วัน ทุกเดือน) · เปลี่ยนจำนวนวันด้านบนเพื่อดูแผนช่วงอื่น แต่ละหมวดแสดง 5 แผนแรก กด “ดูเพิ่ม” เพื่อดูที่เหลือ</p>`; })()}
+      ${carGroup}
       ${groups || (String(S.pcat).startsWith("x:") ? `<p class="empty">ยังไม่มีแพลนสำเร็จรูปสำหรับ Pass นี้ — แตะเมืองบนแผนที่เพื่อเพิ่มเข้าทริป หรือดูรายละเอียดที่แท็บ "ข้อมูล"</p>` : `<p class="empty">ไม่มีแพลนที่ตรงเงื่อนไขนี้ ลองเลือกแนวอื่น หรือกดปุ่มด้านล่าง</p><div class="actions"><button class="btn" data-act="themeall">เลือกทุกแนว</button><button class="btn" data-act="mall">ดูทุกเดือน</button></div>`)}${legacyHtml}
       <div class="actions"><button class="btn" data-act="tab" data-tab="cmp">เทียบทุกแพลน</button></div>`;
   }
@@ -3919,12 +3925,12 @@ ${apSteps()}</div></section>
   };
   const apBanner = () => sec(`${ic("route", "sm")} แผนอัตโนมัติ`, "จัดจากเงื่อนไขที่คุณเลือก", `<p class="sub" style="margin:0">ระบบเลือกเมืองและช่วงวันที่ใช้ Pass จากเดือน แนวที่ชอบ และจำนวนวัน ปรับเงื่อนไขแล้วจัดใหม่ได้</p><div class="actions" style="margin-top:10px"><button class="btn" data-act="tab" data-tab="lib">แก้เงื่อนไขแผนอัตโนมัติ</button></div>`, 1, "ap");
   function planBudgetCard(p, days) {
-    const base = (p.transportBudget && p.transportBudget.adultJPY) || 0, AIR = HB.id === "tokyo" ? 5000 : 0;
+    const base = (p.transportBudget && p.transportBudget.adultJPY) || 0, AIR = HB.id === "tokyo" && !p.car ? 5000 : 0;
     const extra = days.filter(d => d.extra).reduce((a, d) => a + (dayFare(d) || 2000), 0);
     const trans = base + AIR + extra;
-    const passes = p.mode === "city" || !(p.passes || []).length ? tx("ค่ารถตามแพลน (ตั๋วเดี่ยว/", "Transport per plan (single tickets / ") + HB.ic + ")" : (p.passes[0].name || "").replace(/\s*\(.*$/, "") + tx(" + ตั๋วเดี่ยวส่วนที่เหลือ", " + single tickets for the rest");
+    const passes = p.car ? tx("ค่ารถเช่า+น้ำมัน+ทางด่วน+ที่จอด (แบ่ง 2 คน)", "Rental car + fuel + tolls + parking (split by 2)") : p.mode === "city" || !(p.passes || []).length ? tx("ค่ารถตามแพลน (ตั๋วเดี่ยว/", "Transport per plan (single tickets / ") + HB.ic + ")" : (p.passes[0].name || "").replace(/\s*\(.*$/, "") + tx(" + ตั๋วเดี่ยวส่วนที่เหลือ", " + single tickets for the rest");
     const fa = planFoodAct(days);
-    return budgetCard({ n: days.length, trans, food: fa.food, act: fa.act, foodNote: `เฉลี่ย ~${yen(Math.round(fa.food / days.length))}/วัน จากราคาร้านและเมนูที่แนะนำในแพลน (${fa.foodDays} จาก ${days.length} วันมีข้อมูลร้าน ที่เหลือใช้ ¥3,500)`, actNote: fa.paid ? `รวมค่าเข้า/ตั๋วลิฟต์ที่ระบุใน ${fa.paid} จุดของแพลน ไม่รวมค่ารถและของกิน` : "แพลนนี้เข้าฟรีเป็นส่วนใหญ่", sub: `${passes} ${yen(base)}${extra ? " + วันเสริม ~" + yen(extra) : ""} ${HB.id === "tokyo" ? ` + รถสนามบินไป-กลับ (Skyliner ~${yen(AIR)})` : " (รวมรถสนามบินแล้ว)"} — ค่าประมาณ ไม่รวมรถบัสท้องถิ่น/ค่าเข้า` });
+    return budgetCard({ n: days.length, trans, food: fa.food, act: fa.act, foodNote: `เฉลี่ย ~${yen(Math.round(fa.food / days.length))}/วัน จากราคาร้านและเมนูที่แนะนำในแพลน (${fa.foodDays} จาก ${days.length} วันมีข้อมูลร้าน ที่เหลือใช้ ¥3,500)`, actNote: fa.paid ? `รวมค่าเข้า/ตั๋วลิฟต์ที่ระบุใน ${fa.paid} จุดของแพลน ไม่รวมค่ารถและของกิน` : "แพลนนี้เข้าฟรีเป็นส่วนใหญ่", sub: `${passes} ${yen(base)}${extra ? " + วันเสริม ~" + yen(extra) : ""} ${p.car ? "" : HB.id === "tokyo" ? ` + รถสนามบินไป-กลับ (Skyliner ~${yen(AIR)})` : " (รวมรถสนามบินแล้ว)"} — ค่าประมาณ ไม่รวมรถบัสท้องถิ่น/ค่าเข้า` });
   }
   function budgetCard(o) {
     const n = o ? o.n : TRIP.days.length, nights = Math.max(0, n - 1), r = o ? { singles: 0, extras: 0, tw: null, je: null } : passRows(), rate = S.rate;
@@ -4174,6 +4180,26 @@ ${apSteps()}</div></section>
     return out; };
   const applyTitlePass = (p, days) => { if (!p || p.gen || p.sakura) return days; const w = titleWins(p); if (!w.length || w.some(x => x.b >= days.length || x.a > x.b)) return days;
     return days.map((d, i) => { const x = w.find(y => i >= y.a && i <= y.b), k = x ? x.k : "none"; return (passInfo(d) === k && (k !== "other" || d._pn === x.nm)) ? d : Object.assign({}, d, { _pk: k, _pn: x ? x.nm : null }); }); };
+  // self-drive plan: pickup / return airport, cost breakdown, day-by-day legs and a checklist
+  function carPlanCard(p) { const c = p.carPlan; if (!c) return "";
+    const row = (a, b, note) => `<tr><td>${a}${note ? `<div class="sub">${note}</div>` : ""}</td><td class="num">${b}</td></tr>`;
+    const legs = c.days.map((d, i) => { const m = MOD[d.mod]; return `<li><b>D${i + 1}</b> ${i === 0 ? E(tx(c.airportTh, c.airportName)) : E(shortT(MOD[c.days[i - 1].mod]))} → ${E(m ? shortT(m) : d.mod)} · ${tx("ขับ ~", "drive ~")}${d.min} ${tx("นาที", "min")} / ${d.km} ${tx("กม.", "km")}${d.toll ? " · " + tx("ทางด่วน ~", "toll ~") + yen(d.toll) : ""}</li>`; }).join("") + `<li><b>↩ D${c.returnDay}</b> ${E(shortT(MOD[c.days[c.days.length - 1].mod]))} → ${E(tx(c.airportTh, c.airportName))} · ${tx("ขับ ~", "drive ~")}${c.back.min} ${tx("นาที", "min")} / ${c.back.km} ${tx("กม.", "km")} · ${tx("คืนรถ", "return the car")}</li>`;
+    const body = `<p style="margin:0 0 8px">${tx("รับรถที่", "Pick up at")} <b>${E(tx(c.airportTh, c.airportName))}</b> ${tx("วันที่ 1 และคืนที่เดิมวันที่", "on day 1 and return it there on day")} ${c.returnDay} · ${tx("ขับรวมราว", "about")} ${c.km} ${tx("กม.", "km")}</p>
+      <div class="tblwrap"><table class="cmp"><tbody>
+      ${row(tx("ค่าเช่ารถ ", "Car rental ") + c.rentalDays + tx(" วัน (24 ชม.)", " days (24 h)"), yen(c.rental), c.rentalVerified ? tx("รุ่นเล็ก ~", "compact ~") + yen(c.rentalPerDay) + tx("/วัน (ตารางราคา Toyota Rent a Car สาขา Tokyo)", "/day (Toyota Rent a Car Tokyo table)") : tx("สมมติ ~", "assumed ~") + yen(c.rentalPerDay) + tx("/วัน ยังไม่ยืนยัน ควรเช็คราคาจริง", "/day, not verified: check real prices"))}
+      ${row(tx("น้ำมัน", "Fuel"), yen(c.fuel), tx("ประมาณ ¥12 ต่อ กม. (รถเล็ก)", "about ¥12 per km (compact car)"))}
+      ${row(tx("ทางด่วน", "Expressway tolls"), yen(c.toll), tx("ถ้าใช้ทางด่วนทุกช่วง (ประมาณ)", "if you use expressways on every leg (estimate)"))}
+      ${row(tx("ที่จอดรถ", "Parking"), yen(c.parking), tx("เฉลี่ย ~¥700 ต่อวัน (ประมาณ)", "average ~¥700 per day (estimate)"))}
+      ${row("<b>" + tx("รวมค่ารถ", "Total car cost") + "</b>", "<b>" + yen(c.total) + "</b>", tx("แบ่ง 2 คน ~", "split by 2: ~") + yen(c.perPerson2) + tx(" ต่อคน", " each"))}
+      </tbody></table></div>
+      <h4 style="margin:12px 0 4px">${tx("เส้นทางรายวัน", "Daily legs")}</h4><ul class="plain">${legs}</ul>
+      <h4 style="margin:12px 0 4px">${tx("เช็คลิสต์รับ-คืนรถ", "Pickup / return checklist")}</h4><ul class="plain">
+        <li>${tx("จองรถล่วงหน้า เลือกรับ-คืนสาขาสนามบินเดียวกัน (ไม่มีค่าคืนต่างสาขา)", "Book ahead and pick the same airport branch for return (no one-way fee)")}</li>
+        <li>${tx("เช่า ETC card ที่เคาน์เตอร์ ถ้าจะใช้ทางด่วน", "Rent an ETC card at the counter if you will use expressways")}</li>
+        <li>${tx("เติมน้ำมันให้เต็มถังก่อนคืนรถ และคืนก่อนเวลาเช็คอินอย่างน้อย 3 ชม.", "Refuel to full before returning, and return at least 3 h before check-in")}</li>
+        <li>${tx("ตรวจเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (เว็บนี้ยังไม่ยืนยัน)", "Check the driving documents a Thai driver needs with JAF / the embassy before booking (not verified here)")}</li></ul>
+      <p class="sub" style="margin:8px 0 0">${tx("เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/ฝน/หิมะ เผื่อเวลาเพิ่ม 20–30% ราคาทั้งหมดเป็นค่าประมาณ ควรเช็คอีกครั้ง", "Drive times are map-based estimates without traffic, rain or snow: add 20–30%. All prices are estimates, please re-check.")}</p>`;
+    return sec(`🚗 ${tx("แผนขับรถ · รับ-คืนรถที่สนามบิน", "Self-drive plan · pick up and return at the airport")}`, "", body, 3); }
   function vPlan() {
     const p = cur();
     if (!p) return sec("ยังไม่ได้เลือกแพลน", "", `<p class="empty">ไปที่แท็บเลือกแพลน แล้วแตะการ์ดแพลนที่สนใจ</p><div class="actions"><button class="btn pri" data-act="tab" data-tab="pick">เลือกแพลน</button></div>`);
@@ -4187,16 +4213,16 @@ ${apSteps()}</div></section>
     const ptabBar = `<div class="chips ptabs" role="tablist" aria-label="${esc(tx("หมวดของแผน", "Plan sections"))}">${ptabs.map(([k, l]) => `<button class="chip" role="tab" aria-selected="${pt === k}" aria-pressed="${pt === k}" data-act="ptab" data-v="${k}">${l}</button>`).join("")}</div>`;
     return `<header class="ph glass rv" style="--i:0" data-mode="${esc(p.mode)}">
         <div class="cover"><span class="kj" aria-hidden="true">${MODE_KJ[p.mode] || "旅"}</span><div class="label">${esc(MODE_NAME[p.mode])} · ${p.themes.map(t => esc(TH[t] || t)).join(" · ")}</div>
-        <h1>${E(planTitle(p))}</h1></div><div class="ph-body"><p class="tl">${E(p.tagline)}</p>${!p.gen && days.length !== (S.len || 6) ? `<p class="ap-warn" style="margin:6px 0">แพลนนี้ออกแบบไว้ ${days.length} วัน (คุณเลือก ${S.len || 6} วัน) จึงแสดงเป็น ${days.length} วัน ถ้าต้องการวันอื่น ดูแพลนที่ตรงจำนวนวันในรายการ หรือคัดลอกไปปรับในแท็บ "ทริปของฉัน"</p>` : ""}
+        <h1>${E(planTitle(p))}</h1></div><div class="ph-body"><p class="tl">${E(p.tagline)}</p>${!p.gen && !p.car && days.length !== (S.len || 6) ? `<p class="ap-warn" style="margin:6px 0">แพลนนี้ออกแบบไว้ ${days.length} วัน (คุณเลือก ${S.len || 6} วัน) จึงแสดงเป็น ${days.length} วัน ถ้าต้องการวันอื่น ดูแพลนที่ตรงจำนวนวันในรายการ หรือคัดลอกไปปรับในแท็บ "ทริปของฉัน"</p>` : ""}
         <dl class="facts">
           <div><dt>จำนวนวัน</dt><dd class="big">${days.length} วัน</dd></div>
-          <div><dt>ค่าเดินทาง / ผู้ใหญ่</dt><dd class="big">${yen(p.transportBudget?.adultJPY)}${days.length !== 6 ? ` <small style="font-weight:400;font-size:11px">ประมาณจากแพลน 6 วัน</small>` : ""}</dd></div>
+          <div><dt>ค่าเดินทาง / ผู้ใหญ่</dt><dd class="big">${yen(p.transportBudget?.adultJPY)}${days.length !== 6 && !p.car ? ` <small style="font-weight:400;font-size:11px">ประมาณจากแพลน 6 วัน</small>` : ""}</dd></div>
           <div class="wide"><dt>เหมาะกับ</dt><dd>${E(p.who)}</dd></div>
-          <div class="wide"><dt>วันไหนใช้ Pass / วันไหนไม่ต้องใช้</dt><dd>${passSummary(days)}</dd></div>
+          <div class="wide"><dt>วันไหนใช้ Pass / วันไหนไม่ต้องใช้</dt><dd>${p.car ? tx("ไม่ใช้ Pass — ขับรถเช่าทุกวัน", "No pass: self-drive every day") : passSummary(days)}</dd></div>
           <div class="wide"><dt>ฤดูที่ดีที่สุด</dt><dd>${E(p.bestSeason)}</dd></div>
           ${p.april ? `<div class="wide"><dt>${esc("เดือนเมษายน " + starStr(p.april.stars))}</dt><dd><b>${E(p.april.verdict)}</b><br>${E(p.april.bloom)}<br><span class="sub">${E(p.april.tips)}</span></dd></div>` : ""}
         </dl>
-        <div class="actions">${lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
+        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
       </div></header>
       ${ptabBar}
       ${pt === "days" ? `
@@ -4217,7 +4243,7 @@ ${apSteps()}</div></section>
           <div class="note"><span>ฝนตก</span><p>${E(d.planB)}</p></div>
           <div class="note"><span>ตามฤดู</span>${(() => { const t = daySeasonLine(d), short = t.length > 230 ? t.slice(0, t.lastIndexOf(" ", 230) > 120 ? t.lastIndexOf(" ", 230) : 230) + "…" : t; return `${short ? `<p>${E(short)}</p>` : ""}${t.length > 230 ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ดูทั้งหมด</summary><p>${E(t)}</p></details>` : ""}`; })()}${d.whyFull ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ทำไมระบบเลือกวันนี้</summary><p>${E(d.whyFull)}</p></details>` : ""}</div>
           ${timingNote(d, !d.extra)}
-          ${farSuggest(d) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d))}</p></div>` : ""}
+          ${!p.car && farSuggest(d) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d))}</p></div>` : ""}
         </div>
       </header>
       ${dayMap(d)}
@@ -4229,10 +4255,10 @@ ${apSteps()}</div></section>
       <div class="pager">${S.day > 0 ? `<button class="btn" data-act="day" data-v="${S.day - 1}">${ic("left","sm")}D${S.day}</button>` : "<span></span>"}${S.day < days.length - 1 ? `<button class="btn" data-act="day" data-v="${S.day + 1}">D${S.day + 2}${ic("chev","sm")}</button>` : ""}</div>
 ` : ""}
       ${pt === "money" ? `
-      ${passPlanCard(p, days)}
+      ${p.car ? carPlanCard(p) : passPlanCard(p, days)}
       ${passes ? sec(`${ic("train","sm")} Pass และตั๋ว`, "", `<ul class="xl">${passes}</ul>${p.transportBudget?.note ? `<p class="sub" style="margin:10px 0 0;font-size:13px;color:var(--ink-2);white-space:pre-line">${E(p.transportBudget.note)}</p>` : ""}`, 5) : ""}
-      ${planWinCard(p)}
-      ${p.auto ? apBanner() : mixCard(days.map(d => modOfDay(d)))}
+      ${p.car ? "" : planWinCard(p)}
+      ${p.car ? "" : p.auto ? apBanner() : mixCard(days.map(d => modOfDay(d)))}
       ${planBudgetCard(p, days)}
 ` : ""}
       ${pt === "prep" ? `

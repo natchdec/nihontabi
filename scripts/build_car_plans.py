@@ -1,0 +1,216 @@
+"""Ready-made self-drive plans: rent a car at an airport, drive several days through places around (not inside) the big city, return the car at the same airport.
+usage (repo root): python scripts/build_car_plans.py okinawa:OKA tokyo:HND tokyo:NRT     -> hubs/<hub>/car_plans_<CODE>.json (list of plans, same shape as hub.plans)
+Inputs: data/hub_<hub>.json modules (+ data/modules.json for tokyo) with m['car'] (merge_car_data.py), hubs/<hub>/car_osrm.json (module target gps),
+hubs/<hub>/car_airport_<CODE>.json (airport -> module drive), popularity_v3.json, hubs/rental_rates.json. Legs between stops come from OSRM (car_osrm.leg).
+All times / tolls are ESTIMATES; rental and fuel prices are assumptions unless verified (flagged in the plan)."""
+import sys, os, json, math, re, itertools
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import car_osrm
+
+ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
+AIRPORTS = {'OKA': ((26.1958, 127.6459), 'Naha Airport (OKA)', 'สนามบินนาฮะ (OKA)'), 'HND': ((35.5494, 139.7798), 'Haneda Airport (HND)', 'สนามบินฮาเนดะ (HND)'),
+            'NRT': ((35.7720, 140.3929), 'Narita Airport (NRT)', 'สนามบินนาริตะ (NRT)')}
+STYLES = {  # key: (Thai label, themes, mode name for title)
+    'highlights': ('ไฮไลต์รอบเมือง', None), 'nature': ('ธรรมชาติและวิว', {'nature', 'photo', 'park', 'snow'}), 'culture': ('วัฒนธรรมและประวัติศาสตร์', {'culture', 'festival'}),
+    'food': ('กินและช้อปปิ้ง', {'food', 'shop'}), 'onsen': ('ออนเซ็นและพักผ่อน', {'onsen', 'chill'}),
+}
+MONTH_TH = {'jan': 'ม.ค.', 'feb': 'ก.พ.', 'mar': 'มี.ค.', 'apr': 'เม.ย.', 'may': 'พ.ค.', 'jun': 'มิ.ย.', 'jul': 'ก.ค.', 'aug': 'ส.ค.', 'sep': 'ก.ย.', 'oct': 'ต.ค.', 'nov': 'พ.ย.', 'dec': 'ธ.ค.'}
+MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+# cost assumptions (see rental_rates.json: only Toyota Tokyo figures were verifiable; everything else is an assumption shown as such)
+RENTAL_DAY = {'OKA': 8000, 'HND': 11990, 'NRT': 11990}
+RENTAL_VERIFIED = {'OKA': False, 'HND': True, 'NRT': True}
+FUEL_PER_KM = 12      # ~ 15 km/l at ~175 yen/l, assumption
+LOCAL_KM_DAY = 25     # extra local driving per day
+PARKING_DAY = 700     # average parking at sights/hotels, assumption
+
+
+def hav(a, b):
+    r = 6371.0
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dl = math.radians(b[1] - a[1]); dp = p2 - p1
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def est_min(a, b):
+    return hav(a, b) * 1.35 / 50 * 60
+
+
+def short_title(m):
+    return re.split(r'[:：(（]', m['title'])[0].strip()
+
+
+def load(hub, code):
+    H = json.load(open('data/hub_%s.json' % hub, encoding='utf8'))['hub']
+    mods = list(H['mods'])
+    if hub == 'tokyo':
+        ex = {m['id'] for m in mods}
+        mods += [m for m in json.load(open('data/modules.json', encoding='utf8')) if m['id'] not in ex]
+    routes = json.load(open(ROOT + hub + '/car_osrm.json', encoding='utf8'))
+    air = json.load(open(ROOT + '%s/car_airport_%s.json' % (hub, code), encoding='utf8'))
+    pop = json.load(open('data/popularity_v3.json', encoding='utf8'))
+    if os.path.exists('data/popularity.json'):
+        pop = {**json.load(open('data/popularity.json', encoding='utf8')), **pop}
+    return H, mods, routes, air, pop
+
+
+EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|disney|odaiba|yokohama|sakura-spring|puroland|night|matsuri|city-rides|summer-mat|hanabi')  # not a full drive day, closed, or inside the big city
+AIR_RADIUS = {'okinawa': 90, 'tokyo': 150}
+
+
+def month_ok(m, mon):
+    v = (m.get('months') or {}).get(mon)
+    return (v or {}).get('score', 3) if isinstance(v, dict) else 3
+
+
+def build(hub, code, max_leg=200):
+    H, mods, routes, air, pop = load(hub, code)
+    apt, apt_en, apt_th = AIRPORTS[code]
+    cand = {}
+    for m in mods:
+        c = m.get('car') or {}
+        r, a = routes.get(m['id']), air.get(m['id'])
+        if not c.get('ok') or c.get('rate') not in ('good', 'long') or m['kind'] != 'daytrip' or not r or not a or not a.get('ok'):
+            continue
+        if m.get('overnight') or c.get('carRestriction') or EXCLUDE.search(m['id']):
+            continue
+        la, lo = [float(x) for x in r['tgps'].split(',')]
+        cand[m['id']] = {'m': m, 'g': (la, lo), 'air': a['min'], 'p': (pop.get(m['id']) or {}).get('p', 3), 'themes': set(m.get('themes') or [])}
+    print(hub, code, 'candidates', len(cand), flush=True)
+    plans, seen_sets = [], []
+    pid = 0
+    for N in (3, 4, 5, 6, 7):
+        for sk, (slabel, sthemes) in STYLES.items():
+            def sc(k):
+                c = cand[k]
+                s = c['p'] * 2.0 + (3.0 if sthemes and c['themes'] & sthemes else 0) - (2.5 if sthemes and not (c['themes'] & sthemes) else 0)
+                return s
+            starts = sorted([k for k in cand if cand[k]['air'] <= AIR_RADIUS[hub]], key=lambda k: -sc(k))[:4]
+            tried = []
+            for A in starts:
+                chain = [A]
+                for d in range(N - 2):
+                    best = None
+                    for k in cand:
+                        if k in chain or hav(cand[k]['g'], cand[chain[-1]]['g']) > 90:
+                            continue
+                        leg = est_min(cand[chain[-1]]['g'], cand[k]['g'])
+                        if leg > max_leg:
+                            continue
+                        v = sc(k) - 0.04 * leg - 0.01 * cand[k]['air']
+                        if best is None or v > best[0]:
+                            best = (v, k)
+                    if not best:
+                        chain = None
+                        break
+                    chain.append(best[1])
+                if not chain:
+                    continue
+                bz = None
+                for k in cand:
+                    if k in chain or cand[k]['air'] > AIR_RADIUS[hub] + 20:
+                        continue
+                    leg = est_min(cand[chain[-1]]['g'], cand[k]['g'])
+                    if leg > max_leg:
+                        continue
+                    v = sc(k) - 0.04 * leg - 0.02 * cand[k]['air']
+                    if bz is None or v > bz[0]:
+                        bz = (v, k)
+                if not bz:
+                    continue
+                chain.append(bz[1])
+                tried.append((sum(sc(k) for k in chain) - 0.03 * sum(est_min(cand[a]['g'], cand[b]['g']) for a, b in zip(chain, chain[1:])), chain))
+            tried.sort(key=lambda x: -x[0])
+            made = 0
+            for _, chain in tried:
+                S = set(chain)
+                if any(len(S & o) / len(S | o) >= 0.6 for o in seen_sets):
+                    continue
+                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid)
+                if p:
+                    plans.append(p); seen_sets.append(S); pid += 1; made += 1
+                if made >= 2:
+                    break
+    return plans
+
+
+def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
+    apt, apt_en, apt_th = AIRPORTS[code]
+    legs = []
+    prev = apt
+    for i, k in enumerate(chain):
+        c = cand[k]
+        r = car_osrm.leg(prev, c['g'])
+        if not r.get('ok') or r['min'] > (240 if i == 0 else 150):
+            return None
+        legs.append(r)
+        prev = c['g']
+    back = car_osrm.leg(prev, apt)
+    if not back.get('ok') or back['min'] > (150 if hub == 'tokyo' else 120):
+        return None
+    # months where every module scores >= 3
+    ms = [mon for mon in MONTHS if all(month_ok(cand[k]['m'], mon) >= 3 for k in chain)]
+    if len(ms) < 2:
+        return None
+    days, base = [], []
+    tot_km = sum(l['km'] for l in legs) + back['km'] + LOCAL_KM_DAY * N
+    tot_toll = sum(l['tollEst'] for l in legs) + back['tollEst']
+    cmap = (H.get('cmap') or {})
+    for i, k in enumerate(chain):
+        m = cand[k]['m']; l = legs[i]
+        prev_name = apt_th if i == 0 else short_title(cand[chain[i - 1]]['m'])
+        d = {'n': i + 1, 'optional': False, 'mod': k, 'passUsed': 'ขับรถเช่า (ไม่ใช้ตั๋ว/Pass) — ค่ารถรวมอยู่ในงบรถเช่าของแพลน',
+             'transit': ''}
+        parts = []
+        if i == 0:
+            parts.append('ลงเครื่องและรับรถเช่าที่ %s (เผื่อเวลารับรถ ~60–90 นาที)' % apt_th)
+        parts.append('ขับจาก %s ไป %s ~%d นาที (%s กม.)%s' % (prev_name, short_title(m), l['min'], round(l['km']), (' · ทางด่วนประมาณ ¥{:,} (ถ้าใช้)'.format(l['tollEst']) if l['tollEst'] else '')))
+        c = m.get('car') or {}
+        if c.get('parking'):
+            parts.append('จอดรถ: ' + c['parking'])
+        if c.get('roadNotes'):
+            parts.append('ถนน: ' + c['roadNotes'])
+        if i == len(chain) - 1:
+            parts.append('ขากลับ: ขับจาก %s ไปคืนรถที่ %s ~%d นาที (%s กม.) เติมน้ำมันให้เต็มถังก่อนคืน และคืนรถให้ทันก่อนเช็คอินอย่างน้อย 3 ชม.' % (short_title(m), apt_th, back['min'], round(back['km'])))
+        d['transit'] = ' · '.join(parts)
+        d['driveMin'] = l['min'] + (back['min'] if i == len(chain) - 1 else 0)
+        days.append(d)
+        area = (cmap.get(k) or [None, None, None])[2] or (m.get('region') or '')
+        if not base or base[-1]['area'] != area:
+            if i < len(chain) - 1:
+                base.append({'area': area, 'nights': '1 คืน', 'why': 'ใกล้จุดเที่ยววันถัดไป หาโรงแรมที่มีที่จอดรถ (ถามค่าจอดก่อนจอง)', '_n': 1})
+        elif base:
+            base[-1]['_n'] += 1
+            base[-1]['nights'] = '%d คืน' % base[-1]['_n']
+    for b in base:
+        b.pop('_n', None)
+    rd = RENTAL_DAY[code]; rental_days = max(1, N - 1)
+    rental = rd * rental_days; fuel = round(tot_km * FUEL_PER_KM / 100) * 100; park = PARKING_DAY * N; toll = round(tot_toll / 100) * 100
+    total = rental + fuel + park + toll
+    names = [short_title(cand[k]['m']) for k in chain]
+    title = 'ขับรถ %d วัน · %s: %s' % (N, slabel, ' · '.join(names[:3]) + (' ฯลฯ' if len(names) > 3 else ''))
+    plan = {
+        'id': '%s-car-%s-%d' % (hub, code.lower(), pid), 'mode': 'car', 'hub': hub, 'car': True, 'gen': False, 'nDays': N,
+        'title': title,
+        'tagline': 'แผนขับรถ %d วัน รับรถและคืนรถที่ %s · ขับรวมราว %d กม. · ค่ารถทั้งหมดประมาณ ¥%s (แบ่ง 2 คน ~¥%s ต่อคน ค่าประมาณ ควรเช็คอีกครั้ง)' % (N, apt_th, round(tot_km), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100)),
+        'who': 'เหมาะกับผู้ที่ขับรถเป็นและอยากเที่ยวนอกเมืองใหญ่ต่อเนื่องหลายวัน รับรถที่สนามบินและคืนที่เดิม ไม่ต้องขับในใจกลางเมือง',
+        'base': base, 'passes': [], 'xpass': [],
+        'transportBudget': {'adultJPY': round(total / 2 / 100) * 100, 'note': 'ค่ารถเช่า %d วัน (24 ชม.) ~¥%s + น้ำมัน ~¥%s + ทางด่วน ~¥%s (ถ้าใช้ทุกช่วง) + ที่จอด ~¥%s รวม ~¥%s แบ่งจ่าย 2 คน ต่อคน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (rental_days, '{:,}'.format(rental), '{:,}'.format(fuel), '{:,}'.format(toll), '{:,}'.format(park), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100))},
+        'bestSeason': 'เดือนที่ทุกจุดเหมาะ: ' + ', '.join(MONTH_TH[x] for x in ms),
+        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'],
+        'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
+        'months': ms,
+        'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code],
+                    'fuel': fuel, 'toll': toll, 'parking': park, 'total': total, 'perPerson2': round(total / 2 / 100) * 100, 'style': sk, 'days': [{'mod': k, 'min': legs[i]['min'], 'km': round(legs[i]['km']), 'toll': legs[i]['tollEst']} for i, k in enumerate(chain)],
+                    'back': {'min': back['min'], 'km': round(back['km'])}},
+        'days': days,
+    }
+    return plan
+
+
+if __name__ == '__main__':
+    for spec in sys.argv[1:]:
+        hub, code = spec.split(':')
+        plans = build(hub, code)
+        json.dump(plans, open(ROOT + '%s/car_plans_%s.json' % (hub, code), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        print(spec, 'plans', len(plans), flush=True)

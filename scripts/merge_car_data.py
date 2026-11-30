@@ -8,6 +8,10 @@ import sys, os, glob, json
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
 
 
+# modules whose main sight is on an island: OSRM snaps the target to the nearest road on the main island, so the 'drive' time is meaningless
+FERRY = {'okinawa': {'kerama-zamami-tokashiki', 'kume-island', 'ie-island'}}
+
+
 def rate(kind, mins):
     if kind == 'city':
         return 'city'
@@ -25,8 +29,8 @@ def apply(hub, mods):
         if m['kind'] in ('arrival', 'departure') or r is None:
             m.pop('car', None)
             continue
-        if not r.get('ok'):
-            m['car'] = {'ok': False, 'rate': 'none', 'why': r.get('why')}
+        if not r.get('ok') or m['id'] in FERRY.get(hub, ()):
+            m['car'] = {'ok': False, 'rate': 'none', 'why': r.get('why') or 'island: ferry or flight'}
             n += 1
             continue
         e = extra.get(m['id']) or {}
