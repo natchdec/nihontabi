@@ -70,7 +70,7 @@ def month_ok(m, mon):
     return (v or {}).get('score', 3) if isinstance(v, dict) else 3
 
 
-def build(hub, code, max_leg=200):
+def build(hub, code, max_leg=200, code_back=None):
     max_leg = LEG_MAX.get(hub, 150) + 40
     H, mods, routes, air, pop = load(hub, code)
     apt, apt_en, apt_th = AIRPORTS[code]
@@ -136,7 +136,7 @@ def build(hub, code, max_leg=200):
                 S = set(chain)
                 if any(len(S & o) / len(S | o) >= 0.6 for o in seen_sets):
                     continue
-                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid)
+                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back)
                 if p:
                     plans.append(p); seen_sets.append(S); pid += 1; made += 1
                 if made >= 2:
@@ -144,12 +144,13 @@ def build(hub, code, max_leg=200):
     return plans
 
 
-def order_chain(cand, chain, apt, hub):
+def order_chain(cand, chain, apt, hub, apt_end=None):
+    apt_end = apt_end or apt
     # best visiting order (brute force, N <= 7): short total drive, light arrival day, last day (leg + way back) <= 200 min
     best = None
     for perm in itertools.permutations(chain):
         first = est_min(apt, cand[perm[0]]['g'])
-        back = est_min(cand[perm[-1]]['g'], apt)
+        back = est_min(cand[perm[-1]]['g'], apt_end)
         if first > (150 if hub == 'tokyo' else 120) or (est_min(cand[perm[-2]]['g'], cand[perm[-1]]['g']) if len(perm) > 1 else 0) + back > LAST_DAY.get(hub, 220):
             continue
         tot = first + back + sum(est_min(cand[a]['g'], cand[b]['g']) for a, b in zip(perm, perm[1:]))
@@ -158,12 +159,14 @@ def order_chain(cand, chain, apt, hub):
     return best[1] if best else None
 
 
-def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
+def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
     apt0 = AIRPORTS[code][0]
-    chain = order_chain(cand, chain, apt0, hub)
+    cb = code_back or code
+    chain = order_chain(cand, chain, apt0, hub, AIRPORTS[cb][0])
     if not chain:
         return None
     apt, apt_en, apt_th = AIRPORTS[code]
+    aptb, aptb_en, aptb_th = AIRPORTS[cb]
     legs = []
     prev = apt
     for i, k in enumerate(chain):
@@ -173,7 +176,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
             return None
         legs.append(r)
         prev = c['g']
-    back = car_osrm.leg(prev, apt)
+    back = car_osrm.leg(prev, AIRPORTS[cb][0])
     if not back.get('ok') or back['min'] > (170 if hub == 'sapporo' else 150 if hub == 'tokyo' else 120):
         return None
     # months where every module scores >= 4
@@ -206,7 +209,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
         if c.get('roadNotes'):
             parts.append('ถนน: ' + c['roadNotes'])
         if i == len(chain) - 1:
-            parts.append('ขากลับ: ขับจาก %s ไปคืนรถที่ %s ~%d นาที (%s กม.) เติมน้ำมันให้เต็มถังก่อนคืน และคืนรถให้ทันก่อนเช็คอินอย่างน้อย 3 ชม.' % (short_title(m), apt_th, back['min'], round(back['km'])))
+            parts.append('ขากลับ: ขับจาก %s ไปคืนรถที่ %s ~%d นาที (%s กม.) เติมน้ำมันให้เต็มถังก่อนคืน และคืนรถให้ทันก่อนเช็คอินอย่างน้อย 3 ชม.' % (short_title(m), aptb_th, back['min'], round(back['km'])))
         d['transit'] = ' · '.join(parts)
         d['driveMin'] = l['min'] + (back['min'] if i == len(chain) - 1 else 0)
         days.append(d)
@@ -225,17 +228,17 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
     names = [short_title(cand[k]['m']) for k in chain]
     title = 'ขับรถ %d วัน · %s: %s' % (N, slabel, ' · '.join(names[:3]) + (' ฯลฯ' if len(names) > 3 else ''))
     plan = {
-        'id': '%s-car-%s-%d' % (hub, code.lower(), pid), 'mode': 'car', 'hub': hub, 'car': True, 'gen': False, 'nDays': N,
+        'id': '%s-car-%s-%d' % (hub, code.lower() + ('-' + cb.lower() if code_back else ''), pid), 'mode': 'car', 'hub': hub, 'car': True, 'gen': False, 'nDays': N,
         'title': title,
-        'tagline': 'แผนขับรถ %d วัน รับรถและคืนรถที่ %s · ขับรวมราว %d กม. · ค่ารถทั้งหมดประมาณ ¥%s (แบ่ง 2 คน ~¥%s ต่อคน ค่าประมาณ ควรเช็คอีกครั้ง)' % (N, apt_th, round(tot_km), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100)),
+        'tagline': ('แผนขับรถ %d วัน ' + ('รับรถที่ %s คืนรถที่ ' + aptb_th + ' (คืนต่างสนามบิน มีค่าธรรมเนียมเพิ่ม ไม่รวมในงบ)' if code_back else 'รับรถและคืนรถที่ %s') + ' · ขับรวมราว %d กม. · ค่ารถทั้งหมดประมาณ ¥%s (แบ่ง 2 คน ~¥%s ต่อคน ค่าประมาณ ควรเช็คอีกครั้ง)') % (N, apt_th, round(tot_km), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100)),
         'who': 'เหมาะกับผู้ที่ขับรถเป็นและอยากเที่ยวนอกเมืองใหญ่ต่อเนื่องหลายวัน รับรถที่สนามบินและคืนที่เดิม ไม่ต้องขับในใจกลางเมือง',
         'base': base, 'passes': [], 'xpass': [],
         'transportBudget': {'adultJPY': round(total / 2 / 100) * 100, 'note': 'ค่ารถเช่า %d วัน (24 ชม.) ~¥%s + น้ำมัน ~¥%s + ทางด่วน ~¥%s (ถ้าใช้ทุกช่วง) + ที่จอด ~¥%s รวม ~¥%s แบ่งจ่าย 2 คน ต่อคน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (rental_days, '{:,}'.format(rental), '{:,}'.format(fuel), '{:,}'.format(toll), '{:,}'.format(park), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100))},
         'bestSeason': 'เดือนที่ทุกจุดเหมาะ: ' + ', '.join(MONTH_TH[x] for x in ms),
-        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
+        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ตรวจเรื่องเอกสารขับรถของคนไทยกับ JAF/สถานทูตก่อนจอง (ยังไม่ยืนยันในเว็บนี้)'] + (['รับรถและคืนรถคนละสนามบิน: ค่าธรรมเนียมคืนต่างสาขาไม่รวมในงบ ถามบริษัทเช่ารถก่อนจอง (ควรเช็คอีกครั้ง)'] if code_back else []) + (['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
         'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
         'months': ms,
-        'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code], 'rentalNational': code in RENTAL_NATIONAL,
+        'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'airportBack': cb, 'airportBackTh': aptb_th, 'airportBackName': aptb_en, 'oneWay': bool(code_back), 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code], 'rentalNational': code in RENTAL_NATIONAL,
                     'fuel': fuel, 'toll': toll, 'parking': park, 'total': total, 'perPerson2': round(total / 2 / 100) * 100, 'style': sk, 'days': [{'mod': k, 'min': legs[i]['min'], 'km': round(legs[i]['km']), 'toll': legs[i]['tollEst']} for i, k in enumerate(chain)],
                     'back': {'min': back['min'], 'km': round(back['km'])}},
         'days': days,
@@ -246,6 +249,9 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid):
 if __name__ == '__main__':
     for spec in sys.argv[1:]:
         hub, code = spec.split(':')
-        plans = build(hub, code)
-        json.dump(plans, open(ROOT + '%s/car_plans_%s.json' % (hub, code), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        back = None
+        if '>' in code:
+            code, back = code.split('>')
+        plans = build(hub, code, code_back=back)
+        json.dump(plans, open(ROOT + '%s/car_plans_%s.json' % (hub, code + ('_' + back if back else '')), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
         print(spec, 'plans', len(plans), flush=True)

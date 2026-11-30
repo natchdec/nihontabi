@@ -13,6 +13,10 @@ for hub, codes in by.items():
     new = []
     for c in codes:
         new += json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8'))
+        import os
+        mx = ROOT + '%s/car_mix_%s.json' % (hub, c)
+        if os.path.exists(mx):
+            new += json.load(open(mx, encoding='utf8'))
     d['hub']['plans'] = plans + new
     json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(hub, 'plans', len(plans), '+ car', len(new))
