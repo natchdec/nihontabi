@@ -223,6 +223,8 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=
     back = car_osrm.leg(prev, AIRPORTS[cb][0])
     if not back.get('ok') or back['min'] > (170 if hub == 'sapporo' else 150 if hub == 'tokyo' else 120):
         return None
+    if legs and legs[-1]['min'] + back['min'] > (270 if hub == 'sapporo' else 240):
+        return None   # last drive day (last leg + way back to the airport) too long on the real route
     # months where every module scores >= 4
     sthemes = STYLES[sk][1]
     if sthemes and sum(1 for k in chain if cand[k]['themes'] & sthemes) < (len(chain) - 1 if N <= 7 else math.ceil(0.7 * len(chain))):
@@ -280,7 +282,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=
         'base': base, 'passes': [], 'xpass': [],
         'transportBudget': {'adultJPY': round(total / 2 / 100) * 100, 'note': 'ค่ารถเช่า %d วัน (24 ชม.) ~¥%s + น้ำมัน ~¥%s + ทางด่วน ~¥%s (ถ้าใช้ทุกช่วง) + ที่จอด ~¥%s รวม ~¥%s แบ่งจ่าย 2 คน ต่อคน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (rental_days, '{:,}'.format(rental), '{:,}'.format(fuel), '{:,}'.format(toll), '{:,}'.format(park), '{:,}'.format(total), '{:,}'.format(round(total / 2 / 100) * 100))},
         'bestSeason': 'เดือนที่ทุกจุดเหมาะ: ' + ', '.join(MONTH_TH[x] for x in ms),
-        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ต้องมีใบขับขี่สากล (IDP แบบอนุสัญญาเจนีวา 1949) พร้อมใบขับขี่ไทยฉบับจริงและพาสปอร์ต ขอ IDP ที่กรมการขนส่งทางบกก่อนเดินทาง'] + (['รับรถและคืนรถคนละสนามบิน: ค่าธรรมเนียมคืนต่างสาขาไม่รวมในงบ ถามบริษัทเช่ารถก่อนจอง (ควรเช็คอีกครั้ง)'] if code_back else []) + ([] if winter else ['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
+        'warnings': ['ขับชิดซ้าย พวงมาลัยขวา ทางด่วนเก็บเงิน (เช่า ETC card ที่เคาน์เตอร์)', 'เวลาขับเป็นค่าประมาณจากแผนที่ ไม่รวมรถติด/หิมะ/ฝน เผื่อเวลาเพิ่ม 20–30%', 'ต้องมีใบขับขี่สากล (IDP แบบอนุสัญญาเจนีวา 1949) พร้อมใบขับขี่ไทยฉบับจริงและพาสปอร์ต IDP ใช้ได้ไม่เกิน 1 ปีนับจากวันออกและไม่เกิน 1 ปีนับจากวันเข้าญี่ปุ่น ขอ IDP ที่กรมการขนส่งทางบกก่อนเดินทาง'] + (['รับรถและคืนรถคนละสนามบิน: ค่าธรรมเนียมคืนต่างสาขาไม่รวมในงบ ถามบริษัทเช่ารถก่อนจอง (ควรเช็คอีกครั้ง)'] if code_back else []) + ([] if winter else ['ถนนฮอกไกโดช่วง พ.ย.–เม.ย. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน พ.ค.–ต.ค.'] if hub == 'sapporo' else ['ถนนโทโฮคุช่วง ธ.ค.–มี.ค. มีหิมะและน้ำแข็ง แผนนี้แนะนำเฉพาะเดือน เม.ย.–พ.ย.'] if hub == 'sendai' else []),
         'sources': [], 'themes': sorted({t for k in chain for t in cand[k]['themes']} & {'nature', 'photo', 'culture', 'food', 'shop', 'onsen', 'chill', 'park', 'festival', 'snow'})[:4] or ['nature'],
         'months': ms,
         'carPlan': {'airport': code, 'airportName': apt_en, 'airportTh': apt_th, 'airportBack': cb, 'airportBackTh': aptb_th, 'airportBackName': aptb_en, 'oneWay': bool(code_back), 'pickupDay': 1, 'returnDay': N, 'rentalDays': rental_days, 'km': round(tot_km), 'rental': rental, 'rentalPerDay': rd, 'rentalVerified': RENTAL_VERIFIED[code], 'rentalNational': code in RENTAL_NATIONAL,

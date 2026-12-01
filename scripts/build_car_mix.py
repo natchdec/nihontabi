@@ -36,17 +36,31 @@ def main():
         if len(city) < 2:
             print(spec, 'not enough city modules'); json.dump([], open(ROOT + '%s/car_mix_%s.json' % (hub, code), 'w')); continue
         plans = json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, code), encoding='utf8'))
-        base_plans = [p for p in plans if 3 <= p['nDays'] <= 13]   # drive N days + 2 city days = 5..15 days in total
-        out, used_styles, k = [], {}, 0
-        for p in base_plans:
-            st = p['carPlan']['style']
-            if used_styles.get((p['nDays'], st), 0) >= 1 or sum(1 for (n, _), v in used_styles.items() if n == p['nDays'] for _ in range(v)) >= 2:
-                continue
-            ms = [m for m in p['months'] if all(score(c, m) >= 3 for c in city[:3])]
-            if len(ms) < 2:
-                continue
+        out, k = [], 0
+        covered = {}   # drive-days N -> months already served by a mix plan; every (N, month) that has a base plan and two city days that suit the month gets one
+        for Nb in range(3, 14):
+            for mo in MONTHS:
+                if mo in covered.get(Nb, set()):
+                    continue
+                pick = [c for c in city if score(c, mo) >= 3][:2]
+                cs = [p for p in plans if p['nDays'] == Nb and mo in p['months']]
+                if len(pick) < 2 or not cs:
+                    continue
+                p = max(cs, key=lambda x: len([m for m in x['months'] if all(score(c, m) >= 3 for c in pick)]))
+                st = p['carPlan']['style']
+                ms = [m for m in p['months'] if all(score(c, m) >= 3 for c in pick)]
+                if mo not in ms:
+                    ms.append(mo)
+                covered.setdefault(Nb, set()).update(ms)
+                k = _mk(hub, code, p, pick, ms, st, byid, dep_fare, out, k)
+        json.dump(out, open(ROOT + '%s/car_mix_%s.json' % (hub, code), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        print(spec, 'mix plans', len(out))
+
+
+def _mk(hub, code, p, pick, ms, st, byid, dep_fare, out, k):
+    if True:
+        if True:
             q = copy.deepcopy(p)
-            pick = city[:2]
             n_city = len(pick)
             c = q['carPlan']
             N = p['nDays'] + n_city
@@ -74,9 +88,9 @@ def main():
             q['transportBudget'] = {'adultJPY': perperson, 'note': 'ค่ารถเช่า %d วัน + น้ำมัน + ทางด่วน + ที่จอด รวม ~¥%s (แบ่ง 2 คน ต่อคน ~¥%s) + รถไฟ/รถเมล์วันในเมืองและไปสนามบิน ~¥%s ค่าประมาณ ไม่รวมประกัน NOC/ที่พัก (ควรเช็คอีกครั้ง)' % (c['rentalDays'], '{:,}'.format(c['total']), '{:,}'.format(round(c['total'] / 2 / 100) * 100), '{:,}'.format(round(tr_fare / 100) * 100))}
             q['base'] = [dict(b) for b in q['base']] + [{'area': 'ในเมือง (ใกล้สถานีรถไฟ)', 'nights': '%d คืน' % n_city, 'why': 'เที่ยวในเมืองด้วยรถไฟ ไม่ต้องมีรถ เลือกที่พักใกล้สถานีหลัก', }]
             q['warnings'] = q['warnings'] + ['ค่าเดินทางวันในเมืองเป็นค่าประมาณของตั๋วเที่ยวเดียว/ไป-กลับตามข้อมูลโมดูล (ควรเช็คอีกครั้ง)']
-            out.append(q); used_styles[(p['nDays'], st)] = used_styles.get((p['nDays'], st), 0) + 1; k += 1
-        json.dump(out, open(ROOT + '%s/car_mix_%s.json' % (hub, code), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-        print(spec, 'mix plans', len(out))
+            out.append(q); k += 1
+            return k
+
 
 
 def st_label(sk):

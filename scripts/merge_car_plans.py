@@ -5,6 +5,12 @@ ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 
+def last_day_ok(hub, p):
+    """real (OSRM) drive time of the last day = last leg + the way back to the airport; the generator limits the estimate, this guards the real figure"""
+    c = p['carPlan']
+    return c['days'][-1]['min'] + c['back']['min'] <= (270 if hub == 'sapporo' else 240)
+
+
 def pick_plans(allp):
     """allp: [(code, plan)]. Per length (nDays): greedily choose plans until every month that any plan covers is covered, then make sure every airport code
     that has plans of that length keeps at least one (so the list stays small but every (length, month) cell with a plan is served)."""
@@ -36,14 +42,16 @@ for hub, codes in by.items():
     f = 'data/hub_%s.json' % hub
     d = json.load(open(f, encoding='utf8'))
     plans = [p for p in d['hub']['plans'] if not p.get('car')]
-    new, raw_plans = [], []
+    new, raw_plans, mix_raw = [], [], []
     for c in codes:
         raw_plans += [(c, p) for p in json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8'))]
         import os
         mx = ROOT + '%s/car_mix_%s.json' % (hub, c)
         if os.path.exists(mx):
-            new += json.load(open(mx, encoding='utf8'))
-    new = pick_plans(raw_plans) + new
+            mix_raw += [(c, p) for p in json.load(open(mx, encoding='utf8'))]
+    raw_plans = [(c, p) for c, p in raw_plans if last_day_ok(hub, p)]
+    mix_raw = [(c, p) for c, p in mix_raw if last_day_ok(hub, p)]
+    new = pick_plans(raw_plans) + pick_plans(mix_raw) + new
     d['hub']['plans'] = plans + new
     json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(hub, 'plans', len(plans), '+ car', len(new))
