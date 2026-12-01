@@ -2,15 +2,29 @@
 usage (repo root): python scripts/merge_car_plans.py okinawa:OKA tokyo:HND tokyo:NRT   (all codes of one hub in one call)"""
 import sys, json
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
-CAP = 6   # max plans per length (nDays) per hub, shared between the airport codes, keeps hub.plans small
+MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 
-def cap_per_length(plans, ncodes):
-    per = max(1, round(CAP / ncodes))
-    out, cnt = [], {}
-    for p in plans:
-        if cnt.get(p['nDays'], 0) < per:
-            out.append(p); cnt[p['nDays']] = cnt.get(p['nDays'], 0) + 1
+def pick_plans(allp):
+    """allp: [(code, plan)]. Per length (nDays): greedily choose plans until every month that any plan covers is covered, then make sure every airport code
+    that has plans of that length keeps at least one (so the list stays small but every (length, month) cell with a plan is served)."""
+    out = []
+    for n in sorted({p['nDays'] for _, p in allp}):
+        pool = [(c, p) for c, p in allp if p['nDays'] == n]
+        want = set(m for _, p in pool for m in (p.get('months') or MONTHS))
+        have, chosen, per = set(), [], {}
+        while have != want:
+            best = max(pool, key=lambda cp: (len(set(cp[1].get('months') or MONTHS) - have), -per.get(cp[0], 0)))
+            gain = set(best[1].get('months') or MONTHS) - have
+            if not gain:
+                break
+            chosen.append(best); have |= gain; per[best[0]] = per.get(best[0], 0) + 1; pool.remove(best)
+        for code in {c for c, _ in allp if any(c == x for x, _ in pool + chosen)}:
+            if per.get(code, 0) == 0:
+                cand = [cp for cp in pool if cp[0] == code]
+                if cand:
+                    b = max(cand, key=lambda cp: len(cp[1].get('months') or MONTHS)); chosen.append(b); pool.remove(b)
+        out += [p for _, p in chosen]
     return out
 
 
@@ -22,13 +36,14 @@ for hub, codes in by.items():
     f = 'data/hub_%s.json' % hub
     d = json.load(open(f, encoding='utf8'))
     plans = [p for p in d['hub']['plans'] if not p.get('car')]
-    new = []
+    new, raw_plans = [], []
     for c in codes:
-        new += cap_per_length(json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8')), len(codes))
+        raw_plans += [(c, p) for p in json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, c), encoding='utf8'))]
         import os
         mx = ROOT + '%s/car_mix_%s.json' % (hub, c)
         if os.path.exists(mx):
             new += json.load(open(mx, encoding='utf8'))
+    new = pick_plans(raw_plans) + new
     d['hub']['plans'] = plans + new
     json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(hub, 'plans', len(plans), '+ car', len(new))

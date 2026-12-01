@@ -62,6 +62,7 @@ EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|dis
 AIR_RADIUS = {'okinawa': 90, 'tokyo': 150, 'sapporo': 170, 'fukuoka': 150, 'osaka': 150, 'nagoya': 150, 'sendai': 150}
 LEG_MAX = {'sapporo': 190}      # longest single drive day (min); Hokkaido distances are large
 LAST_DAY = {'sapporo': 260}     # last day: last leg + the way back to the airport
+SNOW_MONTHS = {'sapporo': ('nov', 'dec', 'jan', 'feb', 'mar', 'apr'), 'sendai': ('dec', 'jan', 'feb', 'mar')}
 SNOW_ONLY = re.compile(r'ski|winter|ice|drift|offseason|fireworks|foliage|nov|sunflower|shibazakura|illumination')
 
 
@@ -70,7 +71,7 @@ def month_ok(m, mon):
     return (v or {}).get('score', 3) if isinstance(v, dict) else 3
 
 
-def build(hub, code, max_leg=200, code_back=None):
+def build(hub, code, max_leg=200, code_back=None, fill=False):
     max_leg = LEG_MAX.get(hub, 150) + 40
     H, mods, routes, air, pop = load(hub, code)
     apt, apt_en, apt_th = AIRPORTS[code]
@@ -87,11 +88,27 @@ def build(hub, code, max_leg=200, code_back=None):
         la, lo = [float(x) for x in r['tgps'].split(',')]
         cand[m['id']] = {'m': m, 'g': (la, lo), 'air': a['min'], 'p': (pop.get(m['id']) or {}).get('p', 3), 'themes': set(m.get('themes') or [])}
     print(hub, code, 'candidates', len(cand), flush=True)
-    plans, seen_sets = [], []
-    pid = 0
-    for N in range(3, 16):
-        seen_sets = []   # de-duplicate only among plans of the same length (so every length 3-15 keeps its own plans)
+    plans = []
+    fill_out = ROOT + '%s/car_plans_%s.json' % (hub, code + ('_' + code_back if code_back else ''))
+    if fill:   # gap-fill pass: keep the plans already built, only add plans for (length, month) cells nobody covers, allowing places that score 2 in that month (with a warning)
+        plans = json.load(open(fill_out, encoding='utf8'))
+    seen = {n: [] for n in range(4, 16)}
+    for pl in plans:
+        seen[pl['nDays']].append(({d['mod'] for d in pl['days']}, pl))   # per length: (module set, plan); a candidate is a duplicate only of a plan that is also valid for the target month
+    pid = 1000 if fill else 0
+    cand_all = cand
+    for mo in MONTHS:
+      winter = mo in SNOW_MONTHS.get(hub, ())
+      cand = {k: v for k, v in cand_all.items() if month_ok(v['m'], mo) >= (2 if fill else 3)}
+      if len(cand) < 6:
+        continue
+      max_leg = (LEG_MAX.get(hub, 150) + 40) * (0.75 if winter else 1)
+      for N in range(4, 16):
+        if sum(1 for o, pl in seen[N] if mo in pl['months']) >= (1 if fill else 2):
+            continue
         for sk, (slabel, sthemes) in STYLES.items():
+            if sum(1 for o, pl in seen[N] if mo in pl['months']) >= (1 if fill else 2):
+                break
             def sc(k):
                 c = cand[k]
                 s = c['p'] * 2.0 + (3.0 if sthemes and c['themes'] & sthemes else 0) - (2.5 if sthemes and not (c['themes'] & sthemes) else 0)
@@ -103,7 +120,7 @@ def build(hub, code, max_leg=200, code_back=None):
                 for d in range(N - 2):
                     best = None
                     for k in cand:
-                        if k in chain or hav(cand[k]['g'], cand[chain[-1]]['g']) > 90:
+                        if k in chain or hav(cand[k]['g'], cand[chain[-1]]['g']) > (150 if fill and hub == 'tokyo' and N >= 15 else 90):
                             continue
                         leg = est_min(cand[chain[-1]]['g'], cand[k]['g'])
                         if leg > max_leg:
@@ -135,11 +152,11 @@ def build(hub, code, max_leg=200, code_back=None):
             made = 0
             for _, chain in tried:
                 S = set(chain)
-                if any(len(S & o) / len(S | o) >= 0.6 for o in seen_sets):
+                if any(len(S & o) / len(S | o) >= 0.6 and mo in pl['months'] for o, pl in seen[N]):
                     continue
-                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back)
+                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back, mo=mo, winter=winter)
                 if p:
-                    plans.append(p); seen_sets.append(S); pid += 1; made += 1
+                    plans.append(p); seen[N].append((S, p)); pid += 1; made += 1
                 if made >= 2:
                     break
     return plans
@@ -186,7 +203,7 @@ def order_chain_big(cand, chain, apt, hub, apt_end):
     return order
 
 
-def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
+def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=None, winter=False):
     apt0 = AIRPORTS[code][0]
     cb = code_back or code
     chain = order_chain(cand, chain, apt0, hub, AIRPORTS[cb][0])
@@ -199,7 +216,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
     for i, k in enumerate(chain):
         c = cand[k]
         r = car_osrm.leg(prev, c['g'])
-        if not r.get('ok') or r['min'] > (240 if i == 0 else LEG_MAX.get(hub, 150)):
+        if not r.get('ok') or r['min'] > (240 if i == 0 else LEG_MAX.get(hub, 150)) * (0.75 if winter else 1):
             return None
         legs.append(r)
         prev = c['g']
@@ -211,11 +228,12 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
     if sthemes and sum(1 for k in chain if cand[k]['themes'] & sthemes) < (len(chain) - 1 if N <= 7 else math.ceil(0.7 * len(chain))):
         return None
     ms = [mon for mon in MONTHS if min(month_ok(cand[k]['m'], mon) for k in chain) >= 3 and sum(month_ok(cand[k]['m'], mon) for k in chain) / len(chain) >= 3.3]
-    if hub == 'sendai':  # snow / ice in Tohoku mountains Dec-Mar
-        ms = [x for x in ms if x in ('apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov')]
-    if hub == 'sapporo':  # snow / ice on Hokkaido roads Nov-Apr: self-drive plans only for May-Oct
-        ms = [x for x in ms if x in ('may', 'jun', 'jul', 'aug', 'sep', 'oct')]
-    if len(ms) < (2 if N <= 7 else 1):
+    snow = SNOW_MONTHS.get(hub, ())
+    # snow / ice months (Sapporo Nov-Apr, Sendai Dec-Mar): a plan built for such a month is a winter-driving plan (shorter days, warning); other plans never claim those months
+    ms = [x for x in ms if (x in snow) == winter]
+    if mo and mo not in ms:
+        ms = sorted(ms + [mo], key=MONTHS.index)
+    if not ms:
         return None
     days, base = [], []
     tot_km = sum(l['km'] for l in legs) + back['km'] + LOCAL_KM_DAY * N
@@ -270,15 +288,19 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None):
                     'back': {'min': back['min'], 'km': round(back['km'])}},
         'days': days,
     }
+    if mo and min(month_ok(cand[k]['m'], mo) for k in chain) < 3:
+        plan['warnings'].insert(0, 'บางจุดในแผนนี้เหมาะกับเดือน %s ในระดับพอใช้เท่านั้น (อากาศหรือฤดูไม่เอื้อ) ดูหมายเหตุเดือนของแต่ละจุดก่อนตัดสินใจ' % MONTH_TH[mo])
+    if winter:
+        plan['warnings'].insert(0, 'แผนหน้าหนาว: ถนนมีหิมะและน้ำแข็ง ต้องใช้ยางสำหรับหิมะ (รถเช่าส่วนใหญ่ติดตั้งให้ ถามตอนจอง) ขับช้าลง เผื่อเวลาเพิ่ม 30–50% และเช็คสภาพถนนก่อนออกทุกวัน บางเส้นทางปิดหน้าหนาว (ควรเช็คอีกครั้ง) ถ้าไม่เคยขับบนหิมะ แนะนำใช้รถไฟหรือรถบัสแทน')
     return plan
 
 
 if __name__ == '__main__':
-    for spec in sys.argv[1:]:
+    for spec in [a for a in sys.argv[1:] if not a.startswith('--')]:
         hub, code = spec.split(':')
         back = None
         if '>' in code:
             code, back = code.split('>')
-        plans = build(hub, code, code_back=back)
+        plans = build(hub, code, code_back=back, fill='--fill' in sys.argv)
         json.dump(plans, open(ROOT + '%s/car_plans_%s.json' % (hub, code + ('_' + back if back else '')), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
         print(spec, 'plans', len(plans), flush=True)
