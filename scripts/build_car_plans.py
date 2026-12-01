@@ -94,6 +94,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
     fill_out = ROOT + '%s/car_plans_%s.json' % (hub, code + ('_' + code_back if code_back else ''))
     if fill:   # gap-fill pass: keep the plans already built, only add plans for (length, month) cells nobody covers, allowing places that score 2 in that month (with a warning)
         plans = json.load(open(fill_out, encoding='utf8'))
+        plans = [pl for pl in plans if pl['carPlan']['days'][-1]['min'] + pl['carPlan']['back']['min'] <= (270 if hub == 'sapporo' else 240)]   # plans over the real last-day limit do not count as coverage
     seen = {n: [] for n in range(4, 16)}
     for pl in plans:
         seen[pl['nDays']].append(({d['mod'] for d in pl['days']}, pl))   # per length: (module set, plan); a candidate is a duplicate only of a plan that is also valid for the target month
@@ -115,7 +116,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
                 c = cand[k]
                 s = c['p'] * 2.0 + (3.0 if sthemes and c['themes'] & sthemes else 0) - (2.5 if sthemes and not (c['themes'] & sthemes) else 0)
                 return s
-            starts = sorted([k for k in cand if cand[k]['air'] <= AIR_RADIUS[hub]], key=lambda k: -sc(k))[:(4 if N <= 7 else 8)]
+            starts = sorted([k for k in cand if cand[k]['air'] <= AIR_RADIUS[hub]], key=lambda k: -sc(k))[:(4 if N <= 7 else 25 if fill and N >= 15 else 8)]
             tried = []
             for A in starts:
                 chain = [A]
