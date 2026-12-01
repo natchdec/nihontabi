@@ -8,7 +8,9 @@ import sys, os, re, json, io, time, html, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 
 HUB, PREFIX, NAMES = sys.argv[1], sys.argv[2], sys.argv[3]
-BOX = {'okinawa': (24.0, 27.9, 122.5, 131.5)}[HUB]
+BOX = {'okinawa': (24.0, 27.9, 122.5, 131.5), 'tokyo': (33.0, 37.6, 137.0, 141.2), 'osaka': (33.4, 35.8, 134.0, 136.9), 'nagoya': (34.4, 36.8, 136.0, 138.2),
+       'sendai': (37.0, 41.6, 139.0, 142.2), 'fukuoka': (30.2, 34.8, 128.5, 132.2), 'sapporo': (41.3, 45.6, 139.3, 146.0)}[HUB]
+BADFILE = re.compile(r'montage|collage|map[_ .-]|flag|logo|emblem|symbol|sign[_ .]|poster|diagram|aerial|satellite|\.svg|\.pdf', re.I)
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/'
 OUTJ = ROOT + 'hubs/%s/photos_wiki_%s.json' % (HUB, HUB)
 UA = {'User-Agent': 'NihontabiPhotoBot/1.0 (https://nihontabi.web.app)'}
@@ -57,6 +59,8 @@ def page_image(lang, term):
 
 
 def commons(file):
+    if BADFILE.search(file):
+        return None
     r = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', titles='File:' + file, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=640)))
     time.sleep(1.0)
     for pg in ((r or {}).get('query', {}).get('pages', {})).values():
@@ -76,6 +80,12 @@ def commons(file):
 names = json.load(open(NAMES, encoding='utf8'))
 res = json.load(open(OUTJ, encoding='utf8')) if os.path.exists(OUTJ) else {}
 used = {v['t'] for v in res.values() if v}
+try:
+    for v in json.load(open(ROOT + 'deploy/data/hub_%s.json' % HUB, encoding='utf8'))['photos'].values():
+        if isinstance(v, dict) and v.get('p'):
+            used.add(urllib.parse.unquote(str(v['p']).split('File:')[-1]).replace(' ', '_'))
+except Exception:
+    pass
 print('targets', len(names), 'done', len(res), flush=True)
 for i, n in enumerate(names):
     if n in res or GENERIC.match(n):

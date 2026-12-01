@@ -20,7 +20,7 @@ STYLES = {  # key: (Thai label, themes, mode name for title)
 MONTH_TH = {'jan': 'ม.ค.', 'feb': 'ก.พ.', 'mar': 'มี.ค.', 'apr': 'เม.ย.', 'may': 'พ.ค.', 'jun': 'มิ.ย.', 'jul': 'ก.ค.', 'aug': 'ส.ค.', 'sep': 'ก.ย.', 'oct': 'ต.ค.', 'nov': 'พ.ย.', 'dec': 'ธ.ค.'}
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 # cost assumptions (see rental_rates.json: only Toyota Tokyo figures were verifiable; everything else is an assumption shown as such)
-RENTAL_DAY = {'OKA': 8580, 'HND': 11990, 'NRT': 11990, 'CTS': 8580, 'FUK': 8580, 'KIX': 8580, 'ITM': 8580, 'NGO': 8580, 'SDJ': 8580}  # 8580 = Toyota Rent a Car nationwide standard table, compact 24 h (hubs/rental_rates_v2.json); 11990 = Toyota Tokyo table
+RENTAL_DAY = {'OKA': 8580, 'HND': 10010, 'NRT': 10010, 'CTS': 8580, 'FUK': 8580, 'KIX': 8580, 'ITM': 8580, 'NGO': 8580, 'SDJ': 8580}  # 8580 = Toyota Rent a Car nationwide standard table, compact 24 h (hubs/rental_rates_v2.json); 11990 = Toyota Tokyo table
 RENTAL_VERIFIED = {k: True for k in ('OKA', 'HND', 'NRT', 'CTS', 'FUK', 'KIX', 'ITM', 'NGO', 'SDJ')}
 RENTAL_NATIONAL = {'OKA', 'CTS', 'FUK', 'KIX', 'ITM', 'NGO', 'SDJ'}  # nationwide table, not airport/season specific
 FUEL_PER_KM = 12      # ~ 15 km/l at ~175 yen/l, assumption
@@ -58,7 +58,9 @@ def load(hub, code):
     return H, mods, routes, air, pop
 
 
-EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|disney|odaiba|yokohama|sakura-spring|puroland|night|matsuri|city-rides|summer-mat|hanabi|shibazakura|hydrangea|lotus|gongendo|kairakuen|seaside|oze-national|gala-yuzawa|fukuroda|sakura|momiji|foliage|plum|ume|ainoshima|nokonoshima|yakushima|tsushima|rishiri|rebun|okushiri|teuri|yagishiri|awaji|kawachi|balloon|lantern|illumination|snow|uminonakamichi|itoshima-beach|yoichi|otaru-asari|juhyo|hanagasa|ishidori|tanabata|nebuta|kanto|awa-odori|gion|tenjin-matsuri|festival|-fes')  # not a full drive day, closed, or inside the big city
+EXCLUDE = re.compile(r'sunset|sunrise|stargazing|hiji-falls|cycling|mangrove|disney|odaiba|yokohama|sakura-spring|puroland|night|matsuri|city-rides|summer-mat|hanabi|oze-national|gala-yuzawa|fukuroda|ainoshima|nokonoshima|yakushima|tsushima|rishiri|rebun|okushiri|teuri|yagishiri|awaji|kawachi|balloon|lantern|illumination|snow|uminonakamichi|itoshima-beach|yoichi|otaru-asari|juhyo|hanagasa|ishidori|tanabata|nebuta|kanto|awa-odori|gion|tenjin-matsuri|festival|-fes')  # not a full drive day, closed, or inside the big city
+SEASONAL = re.compile(r'shibazakura|hydrangea|lotus|gongendo|kairakuen|seaside|sakura|momiji|foliage|plum|ume')   # flower / foliage places: only in the months where they score >= 4
+SOFT_RESTRICT = {'nikko', 'oku-nikko-yumoto', 'kawaguchiko', 'kamakura-enoshima', 'mitaka-ghibli-inokashira', 'kusatsu', 'nagano-zenkoji-obuse', 'zao-juhyo', 'hakkoda-juhyo', 'magome-tsumago', 'shirakawago', 'shizuoka-nihondaira', 'yoshino-v9'}   # restriction = park outside / season closure: still a drive day, the text is shown in the plan
 AIR_RADIUS = {'okinawa': 90, 'tokyo': 150, 'sapporo': 170, 'fukuoka': 150, 'osaka': 150, 'nagoya': 150, 'sendai': 150}
 LEG_MAX = {'sapporo': 190}      # longest single drive day (min); Hokkaido distances are large
 LAST_DAY = {'sapporo': 260}     # last day: last leg + the way back to the airport
@@ -81,7 +83,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
         r, a = routes.get(m['id']), air.get(m['id'])
         if not c.get('ok') or c.get('rate') not in ('good', 'long') or m['kind'] != 'daytrip' or not r or not a or not a.get('ok'):
             continue
-        if m.get('overnight') or c.get('carRestriction') or (EXCLUDE.search(m['id']) and hub != 'sapporo') or (hub == 'sapporo' and (SNOW_ONLY.search(m['id']) or re.search(r'disney|night|matsuri|overnight|-v8|-v9', m['id']))):
+        if m.get('overnight') or (c.get('carRestriction') and m['id'] not in SOFT_RESTRICT) or (EXCLUDE.search(m['id']) and hub != 'sapporo') or (hub == 'sapporo' and (SNOW_ONLY.search(m['id']) or re.search(r'disney|night|matsuri|overnight|-v8|-v9', m['id']))):
             continue
         if hub in ('tokyo', 'sapporo', 'fukuoka', 'osaka', 'nagoya', 'sendai') and r['min'] <= 25:  # inside the big city: not a drive-day sight
             continue
@@ -99,7 +101,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
     cand_all = cand
     for mo in MONTHS:
       winter = mo in SNOW_MONTHS.get(hub, ())
-      cand = {k: v for k, v in cand_all.items() if month_ok(v['m'], mo) >= (2 if fill else 3)}
+      cand = {k: v for k, v in cand_all.items() if month_ok(v['m'], mo) >= (2 if fill else 3) and (not SEASONAL.search(k) or month_ok(v['m'], mo) >= 4)}
       if len(cand) < 6:
         continue
       max_leg = (LEG_MAX.get(hub, 150) + 40) * (0.75 if winter else 1)
@@ -120,7 +122,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
                 for d in range(N - 2):
                     best = None
                     for k in cand:
-                        if k in chain or hav(cand[k]['g'], cand[chain[-1]]['g']) > (150 if fill and hub == 'tokyo' and N >= 15 else 90):
+                        if k in chain or hav(cand[k]['g'], cand[chain[-1]]['g']) > (150 if fill and N >= 15 else 90):
                             continue
                         leg = est_min(cand[chain[-1]]['g'], cand[k]['g'])
                         if leg > max_leg:
@@ -255,6 +257,8 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=
             parts.append('จอดรถ: ' + c['parking'])
         if c.get('roadNotes'):
             parts.append('ถนน: ' + c['roadNotes'])
+        if c.get('carRestriction'):
+            parts.append('ข้อควรระวังการขับรถ: ' + c['carRestriction'])
         if i == len(chain) - 1:
             parts.append('ขากลับ: ขับจาก %s ไปคืนรถที่ %s ~%d นาที (%s กม.) เติมน้ำมันให้เต็มถังก่อนคืน และคืนรถให้ทันก่อนเช็คอินอย่างน้อย 3 ชม.' % (short_title(m), aptb_th, back['min'], round(back['km'])))
         d['transit'] = ' · '.join(parts)
@@ -273,7 +277,7 @@ def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=
     rental = rd * rental_days; fuel = round(tot_km * FUEL_PER_KM / 100) * 100; park = PARKING_DAY * N; toll = round(tot_toll / 100) * 100
     total = rental + fuel + park + toll
     names = [short_title(cand[k]['m']) for k in chain]
-    title = 'ขับรถ %d วัน · %s: %s' % (N, slabel, ' · '.join(names[:3]) + (' ฯลฯ' if len(names) > 3 else ''))
+    title = 'ขับรถ %d วัน · %s: %s' % (N, slabel, ' · '.join(names[:3]) + (' · ฯลฯ' if len(names) > 3 else ''))
     plan = {
         'id': '%s-car-%s-%d' % (hub, code.lower() + ('-' + cb.lower() if code_back else ''), pid), 'mode': 'car', 'hub': hub, 'car': True, 'gen': False, 'nDays': N,
         'title': title,

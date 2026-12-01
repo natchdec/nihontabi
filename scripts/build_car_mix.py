@@ -33,6 +33,9 @@ def main():
         # Tokyo city modules have no popularity entries, so list order (akihabara, bunkyo...) won out; rank by hand instead
         PRIO = {'tokyo': ['ueno-asakusa', 'shibuya-harajuku', 'ginza-tsukiji-toyosu', 'marunouchi-yurakucho', 'yanaka-nezu']}.get(hub, [])
         city.sort(key=lambda m: (PRIO.index(m['id']) if m['id'] in PRIO else len(PRIO), -((pop.get(m['id']) or {}).get('p', 3))))
+        if hub in ('sendai', 'sapporo'):   # no permanent 'city' modules here: use the in-city places (<= 25 min from the base); event places only count in months where their score is >= 3
+            city = [m for m in mods if m['kind'] in ('city', 'daytrip') and (m.get('car') or {}).get('ok') and ((m.get('car') or {}).get('min') or 99) <= 25 and (m.get('fare') or {}).get('singleRT') is not None and not re.search(r'night|starlight|overnight', m['id'])]
+            city.sort(key=lambda m: -((pop.get(m['id']) or {}).get('p', 3)))
         if len(city) < 2:
             print(spec, 'not enough city modules'); json.dump([], open(ROOT + '%s/car_mix_%s.json' % (hub, code), 'w')); continue
         plans = json.load(open(ROOT + '%s/car_plans_%s.json' % (hub, code), encoding='utf8'))
