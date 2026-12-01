@@ -83,7 +83,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
         r, a = routes.get(m['id']), air.get(m['id'])
         if not c.get('ok') or c.get('rate') not in ('good', 'long') or m['kind'] != 'daytrip' or not r or not a or not a.get('ok'):
             continue
-        if m.get('overnight') or (c.get('carRestriction') and m['id'] not in SOFT_RESTRICT) or (EXCLUDE.search(m['id']) and hub != 'sapporo') or (hub == 'sapporo' and (SNOW_ONLY.search(m['id']) or re.search(r'disney|night|matsuri|overnight|-v8|-v9', m['id']))):
+        if (m.get('overnight') and not fill) or (c.get('carRestriction') and m['id'] not in SOFT_RESTRICT) or (EXCLUDE.search(m['id']) and hub != 'sapporo') or (hub == 'sapporo' and (SNOW_ONLY.search(m['id']) or re.search(r'disney|night|matsuri|overnight|-v8|-v9', m['id']))):
             continue
         if hub in ('tokyo', 'sapporo', 'fukuoka', 'osaka', 'nagoya', 'sendai') and r['min'] <= 25:  # inside the big city: not a drive-day sight
             continue
@@ -97,7 +97,7 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
     seen = {n: [] for n in range(4, 16)}
     for pl in plans:
         seen[pl['nDays']].append(({d['mod'] for d in pl['days']}, pl))   # per length: (module set, plan); a candidate is a duplicate only of a plan that is also valid for the target month
-    pid = 1000 if fill else 0
+    pid = (max([int(pl['id'].rsplit('-', 1)[1]) for pl in plans] + [999]) + 1) if fill else 0   # fill passes continue the numbering, ids stay unique
     cand_all = cand
     for mo in MONTHS:
       winter = mo in SNOW_MONTHS.get(hub, ())
@@ -150,13 +150,19 @@ def build(hub, code, max_leg=200, code_back=None, fill=False):
                     continue
                 chain.append(bz[1])
                 tried.append((sum(sc(k) for k in chain) - 0.03 * sum(est_min(cand[a]['g'], cand[b]['g']) for a, b in zip(chain, chain[1:])), chain))
+            if fill and N >= 12:   # gap pass, long plans: also build the tour in travel order so every leg is feasible by construction
+                for A in starts:
+                    ch = seq_chain(cand, A, N, apt, hub, sc, max_leg)
+                    if ch:
+                        tried.append((sum(sc(k) for k in ch) - 0.03 * sum(est_min(cand[a]['g'], cand[b]['g']) for a, b in zip(ch, ch[1:])), ch, True))
+            tried = [t if len(t) == 3 else (t[0], t[1], False) for t in tried]
             tried.sort(key=lambda x: -x[0])
             made = 0
-            for _, chain in tried:
+            for _, chain, keep in tried:
                 S = set(chain)
                 if any(len(S & o) / len(S | o) >= 0.6 and mo in pl['months'] for o, pl in seen[N]):
                     continue
-                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back, mo=mo, winter=winter)
+                p = make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back, mo=mo, winter=winter, keep_order=keep)
                 if p:
                     plans.append(p); seen[N].append((S, p)); pid += 1; made += 1
                 if made >= 2:
@@ -179,6 +185,33 @@ def order_chain(cand, chain, apt, hub, apt_end=None):
         if best is None or tot < best[0]:
             best = (tot, list(perm))
     return best[1] if best else None
+
+
+def seq_chain(cand, start, N, apt, hub, sc, max_leg):
+    """tour built in travel order from the airport: every leg <= max_leg, the last stop must be close enough to the airport"""
+    first_max = 150 if hub == 'tokyo' else 120
+    last_max = LAST_DAY.get(hub, 220)
+    if cand[start]['air'] > first_max:
+        return None
+    chain, cur = [start], cand[start]['g']
+    while len(chain) < N:
+        left = N - len(chain) - 1
+        best = None
+        for k in cand:
+            if k in chain:
+                continue
+            leg = est_min(cur, cand[k]['g'])
+            if leg > max_leg:
+                continue
+            if left == 0 and leg + cand[k]['air'] > last_max:
+                continue
+            v = sc(k) - 0.04 * leg - (0.03 * cand[k]['air'] if left <= 3 else 0.005 * cand[k]['air'])
+            if best is None or v > best[0]:
+                best = (v, k)
+        if not best:
+            return None
+        chain.append(best[1]); cur = cand[best[1]]['g']
+    return chain
 
 
 def order_chain_big(cand, chain, apt, hub, apt_end):
@@ -205,10 +238,10 @@ def order_chain_big(cand, chain, apt, hub, apt_end):
     return order
 
 
-def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=None, winter=False):
+def make_plan(hub, code, H, cand, chain, N, sk, slabel, pid, code_back=None, mo=None, winter=False, keep_order=False):
     apt0 = AIRPORTS[code][0]
     cb = code_back or code
-    chain = order_chain(cand, chain, apt0, hub, AIRPORTS[cb][0])
+    chain = chain if keep_order else order_chain(cand, chain, apt0, hub, AIRPORTS[cb][0])
     if not chain:
         return None
     apt, apt_en, apt_th = AIRPORTS[code]
