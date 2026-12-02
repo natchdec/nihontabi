@@ -45,7 +45,7 @@
           ]
         },
         {
-          "source": "/data/hub_*.json",
+          "source": "/data/hotel_prices.json",
           "headers": [
             {
               "key": "Cache-Control",
@@ -54,20 +54,11 @@
           ]
         },
         {
-          "source": "/data/i18n_en.json",
+          "source": "/data/@(hub_*|modules|plans|i18n_en|car_geo|car_rules|photos|events|xpass|flowers).json",
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/data/car_geo.json",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
+              "value": "public, max-age=31536000, immutable"
             }
           ]
         },
@@ -76,34 +67,7 @@
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/data/photos.json",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/data/modules.json",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/data/hotel_prices.json",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
+              "value": "public, max-age=31536000, immutable"
             }
           ]
         },

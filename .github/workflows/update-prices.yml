@@ -51,6 +51,8 @@ jobs:
         run: python3 scripts/build_seasons.py
       - name: Rebuild guide pages (price tables) and sitemap
         run: python3 scripts/build_pages.py
+      - name: Stamp data URLs (content hashes in index.html; long-cache data files depend on this)
+        run: node scripts/stamp_data.mjs
       - name: Safety check (never publish mock data live)
         run: |
           if grep -q '"mock": true' data/px_summary.json && [ "$TARGET" != "preview" ]; then echo "mock data must not go live"; exit 1; fi
@@ -58,7 +60,7 @@ jobs:
         if: env.TARGET == 'live'
         run: |
           git config user.name "price-bot"; git config user.email "price-bot@users.noreply.github.com"
-          git add data/px_summary.json data/px_history.json data/px_months.json data/seasons.json data/season_stations.json data/fx.json guide sitemap.xml llms.txt && { [ ! -f data/hotel_prices.json ] || git add data/hotel_prices.json; } && (git diff --cached --quiet || git commit -m "update prices $(date -u +%F)") && git push || true
+          git add index.html data/px_summary.json data/px_history.json data/px_months.json data/seasons.json data/season_stations.json data/fx.json guide sitemap.xml llms.txt && { [ ! -f data/hotel_prices.json ] || git add data/hotel_prices.json; } && (git diff --cached --quiet || git commit -m "update prices $(date -u +%F)") && git push || true
       - name: Remove old hosting versions before deploying
         if: env.TARGET == 'live'
         continue-on-error: true

@@ -19,6 +19,7 @@ const exists = p => fs.existsSync(path.join(ROOT, p));
 
 // ---------- 1. static checks ----------
 console.log("== static checks");
+try { (await import("node:child_process")).execFileSync(process.execPath, [path.join(ROOT, "scripts/stamp_data.mjs"), "--check"], { stdio: "pipe" }); } catch (e) { fail("stamps", "index.html data stamps are out of date: run node scripts/stamp_data.mjs"); }
 const readJson = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { fail(f, "does not parse: " + e.message); return null; } };
 for (const f of fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".json"))) readJson("data/" + f);
 const dishes = readJson("data/dishes.json");
