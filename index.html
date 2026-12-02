@@ -2079,7 +2079,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     }
     if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
   }
-  const save = () => store.set("state", { base:S.base, mode:S.mode, themes:S.themes, len:S.len, planId:S.planId, day:S.day, tab:S.tab, month:S.month, people:S.people, rooms:S.rooms, lt:S.lt, chk:S.chk, trip:(() => { try { return TRIP; } catch (e) { return undefined; } })(), sel:S.sel, want:S.want, planDays:S.planDays, pairOn:S.pairOn, arrOn:S.arrOn, depOn:S.depOn, pcat:S.pcat, pmap:S.pmap, pxw:S.pxw, lpass:S.lpass, hsel:S.hsel, hcity:S.hcity, fwin:S.fwin, pxn:S.pxn, pxd:S.pxd, pxt:S.pxt });
+  const save = () => store.set("state", { base:S.base, mode:S.mode, themes:S.themes, len:S.len, planId:S.planId, day:S.day, tab:S.tab, month:S.month, people:S.people, rooms:S.rooms, lt:S.lt, chk:S.chk, trip:(() => { try { return TRIP; } catch (e) { return undefined; } })(), sel:S.sel, want:S.want, planDays:S.planDays, pairOn:S.pairOn, arrOn:S.arrOn, depOn:S.depOn, pcat:S.pcat, pmap:S.pmap, pxw:S.pxw, lpass:S.lpass, hsel:S.hsel, hcity:S.hcity, fwin:S.fwin, pxn:S.pxn, pxd:S.pxd, pxt:S.pxt, tstart:S.tstart, spend:S.spend, spcap:S.spcap });
   const render = () => { draw(); save(); };
   const go = tab => { S.tab = tab; anim = true; render(); window.scrollTo({ top: 0 }); };
   const sec = (title, aside, body, i = 0, cls = "") => `<section class="glass rv ${cls}" style="--i:${i}"><div class="sec-h"><h2>${title}</h2>${aside ? `<span class="aside">${aside}</span>` : ""}</div>${body}</section>`;
@@ -2088,7 +2088,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   function draw() {
     const grp = ["pick", "plan", "cmp"].includes(S.tab) ? "pick" : S.tab; document.querySelectorAll(".tab").forEach(el => el.setAttribute("aria-selected", String(el.dataset.tab === grp)));
     const p = cur(); $("#selPill").textContent = grp === "pick" ? (p ? `${planTitle(p)} · ${p.nDays || S.len} วัน` : "แพลนสำเร็จรูป") : `ทริปของฉัน · ${TRIP.days.length} วัน`; $("#selPill").dataset.tab = grp === "pick" ? (p ? "plan" : "pick") : "trip";
-    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => vInfo() + eventsCalendar() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
+    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => safetySec() + phraseSec() + vInfo() + eventsCalendar() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
     $("#app").innerHTML = `<section class="view ${anim ? "anim" : ""}">${v}</section>`;
     anim = false;
     try { postProcess(); i18nShell(); } catch (e) { console.warn("pp", e && e.message); } initRegionMaps(); setTimeout(initDayMaps, 0); setTimeout(initIgMaps, 0); setTimeout(initSeasonMap, 0);
@@ -3498,6 +3498,31 @@ ${apSteps()}</div></section>
       <div class="pager">${S.tday > 0 ? `<button class="btn" data-act="viewday" data-v="${S.tday - 1}">${ic("left","sm")}D${S.tday}</button>` : "<span></span>"}${S.tday < tp.days.length - 1 ? `<button class="btn" data-act="viewday" data-v="${S.tday + 1}">D${S.tday + 2}${ic("chev","sm")}</button>` : ""}</div>`;
   }
   const fold = (title, sub, html) => html ? `<details class="fold glass"><summary><b>${E(title)}</b><span class="sub">${E(sub)}</span></summary>${html}</details>` : "";
+  // ---------- "today" card on the trip tab: remembers the trip start date and opens the matching day
+  const todayCard = () => {
+    const n = TRIP.days.length, ts = /^\d{4}-\d{2}-\d{2}$/.test(S.tstart || "") ? S.tstart : "";
+    const inp = `<label class="sub">${tx("วันเริ่มทริป", "Trip start date")} <input type="date" data-tstart value="${esc(ts)}" style="margin-left:6px"></label>`;
+    let body = `<p class="sub" style="margin:8px 0 0">${E(tx("ใส่วันเริ่มทริป แล้วระหว่างเที่ยวหน้านี้จะเปิดวันนี้ให้เลย", "Set your start date and, during the trip, this page opens today's day for you"))}</p>`;
+    if (ts) {
+      const t0 = new Date(ts + "T00:00:00"), now = new Date(), t1 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), k = Math.round((t1 - t0) / 864e5);
+      if (k < 0) body = `<p style="margin:8px 0 0"><b>${E(tx(`อีก ${-k} วันถึงวันเดินทาง`, `${-k} day${-k === 1 ? "" : "s"} to go`))}</b></p>`;
+      else if (k >= n) body = `<p class="sub" style="margin:8px 0 0">${E(tx("ทริปนี้จบแล้ว หวังว่าสนุกนะ", "This trip is over. Hope it was great"))}</p>`;
+      else { const d = TRIP.days[k], t = d ? pickOf(d).title : ""; body = `<p style="margin:8px 0 0"><b>${E(tx(`วันนี้คือวันที่ ${k + 1} จาก ${n}`, `Today is day ${k + 1} of ${n}`))}</b><br>${E(t)}</p><div class="actions" style="margin-top:8px"><button class="btn pri" data-act="todaygo" data-v="${k}">${E(tx("เปิดแผนวันนี้", "Open today's plan"))}</button><button class="btn" data-act="tab" data-tab="info">${E(tx("เบอร์ฉุกเฉิน / ประโยคยื่นให้ดู", "Emergency numbers / show-the-staff phrases"))}</button></div>`; }
+    }
+    return sec(`${ic("clock", "sm")} ${tx("วันนี้ในทริป", "Today in your trip")}`, "", inp + body, 0);
+  };
+  // ---------- real spending log (trip tab > budget): yen entries, converted to baht with data/fx.json, compared with a baht cap the user types in. Stored in the saved state (and synced when signed in).
+  const SPCAT = [["food", "อาหาร", "Food"], ["move", "เดินทาง", "Transport"], ["stay", "ที่พัก", "Hotel"], ["shop", "ช้อปปิ้ง", "Shopping"], ["tix", "ตั๋ว/ค่าเข้า", "Tickets"], ["oth", "อื่นๆ", "Other"]];
+  const spendCard = () => {
+    const L = Array.isArray(S.spend) ? S.spend : [], fx = FX && FX.r ? FX.r : 0, tot = L.reduce((a, x) => a + (+x.y || 0), 0), cap = +S.spcap || 0, thb = v => fx ? Math.round(v * fx) : 0;
+    const by = SPCAT.map(([k, th, en]) => [tx(th, en), L.filter(x => x.c === k).reduce((a, x) => a + (+x.y || 0), 0)]).filter(x => x[1] > 0);
+    const left = cap ? cap - thb(tot) : 0;
+    const rows = L.slice().reverse().slice(0, 40).map(x => { const c = SPCAT.find(z => z[0] === x.c) || SPCAT[5]; return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.2))"><span><b>¥${(+x.y || 0).toLocaleString()}</b>${fx ? ` <span class="sub">≈ ฿${thb(+x.y || 0).toLocaleString()}</span>` : ""} · ${E(tx(c[1], c[2]))}${x.n ? " · " + E(x.n) : ""}<br><span class="sub">${E(x.d || "")}</span></span><button class="btn sm" data-act="spenddel" data-v="${esc(x.id)}" aria-label="${esc(tx("ลบรายการ", "Delete entry"))}">×</button></div>`; }).join("");
+    const form = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input class="inp" id="spY" type="number" inputmode="numeric" min="1" placeholder="${esc(tx("จำนวนเงิน (เยน)", "Amount (yen)"))}" style="width:150px"><select class="inp" id="spC">${SPCAT.map(([k, th, en]) => `<option value="${k}">${E(tx(th, en))}</option>`).join("")}</select><input class="inp" id="spN" type="text" maxlength="60" placeholder="${esc(tx("บันทึกสั้นๆ (ไม่บังคับ)", "Short note (optional)"))}" style="flex:1;min-width:140px"><button class="btn pri" data-act="spendadd">${E(tx("เพิ่ม", "Add"))}</button></div>`;
+    const sum = `<p style="margin:10px 0 0"><b>${E(tx("ใช้ไปแล้ว", "Spent so far"))}: ¥${tot.toLocaleString()}${fx ? ` ≈ ฿${thb(tot).toLocaleString()}` : ""}</b>${cap ? ` · ${E(tx("งบ", "cap"))} ฿${cap.toLocaleString()} · ${left >= 0 ? E(tx("เหลือ", "left")) + " ฿" + left.toLocaleString() : `<span style="color:var(--warn)">${E(tx("เกินงบ", "over by"))} ฿${(-left).toLocaleString()}</span>`}` : ""}</p>${by.length ? `<p class="sub" style="margin:4px 0 0">${by.map(x => `${E(x[0])} ¥${x[1].toLocaleString()}`).join(" · ")}</p>` : ""}`;
+    const capIn = `<label class="sub" style="display:block;margin-top:10px">${E(tx("งบรวมทั้งทริป (บาท)", "Total trip cap (baht)"))} <input class="inp" data-spcap type="number" inputmode="numeric" min="0" value="${cap || ""}" style="width:130px;margin-left:6px"></label>`;
+    return sec(`${ic("coin", "sm")} ${tx("บันทึกค่าใช้จ่ายจริง", "Log real spending")}`, tx("เก็บในเครื่องนี้ (ซิงก์เมื่อเข้าสู่ระบบ)", "Saved on this device (synced when signed in)"), form + sum + capIn + (rows ? `<div style="margin-top:8px">${rows}</div>` : "") + `<p class="sub" style="margin:8px 0 0">${E(fx ? tx(`แปลงเป็นบาทด้วยเรทอ้างอิง ¥1 = ฿${fx.toFixed(4)} (${FX.d || ""}) ไม่ใช่เรทบัตรหรือร้านแลกเงิน`, `Converted with the reference rate ¥1 = ฿${fx.toFixed(4)} (${FX.d || ""}), not your card or exchange rate`) : tx("ยังโหลดเรทเยน-บาทไม่ได้ จึงแสดงเป็นเยนอย่างเดียว", "Yen-baht rate not loaded yet, showing yen only"))}</p>`, 5);
+  };
   function vTrip() {
     const n = TRIP.days.length;
     const days = TRIP.days.map((d, i) => {
@@ -3521,9 +3546,9 @@ ${apSteps()}</div></section>
       + (() => { const tb = S.ttab || "days", td = tripPlan().days, tt = [["days", tx("แผนรายวัน", "Daily plan")], ["money", tx("งบและ Pass", "Budget & passes")], ["prep", tx("เตรียมตัว", "Prepare")]];
         const bar = `<div class="chips ptabs" role="tablist" aria-label="${esc(tx("หมวดของทริป", "Trip sections"))}">${tt.map(([k, l]) => `<button class="chip" role="tab" aria-selected="${tb === k}" aria-pressed="${tb === k}" data-act="ttab" data-v="${k}">${l}</button>`).join("")}</div>`;
         const strip = `<div class="stripw"><button type="button" class="sn l" data-act="stripgo" data-v="-1" aria-label="ก่อนหน้า">‹</button><button type="button" class="sn r" data-act="stripgo" data-v="1" aria-label="ถัดไป">›</button><div class="strip rv" style="--i:3" role="tablist" aria-label="ดูแผนรายวัน">${TRIP.days.map((d, i) => `<button class="dchip" aria-current="${i === S.tday}" data-act="viewday" data-v="${i}"><b>D${i + 1}</b><span>${E(pickOf(d).title)}</span>${passBadge2(modDay(pickOf(d)))}</button>`).join("")}</div></div>`;
-        if (tb === "money") return bar + tripBudget() + ticketRecCard(td.map(x => ({ id: x.mid }))) + mixCard(td.map(x => x.mid)) + sec(`${ic("ticket", "sm")} วันไหนใช้ Pass / วันไหนไม่ต้องใช้`, "", `<p style="margin:0">${passSummary(td)}</p>`, 4) + passCard() + budgetCard();
+        if (tb === "money") return bar + tripBudget() + spendCard() + ticketRecCard(td.map(x => ({ id: x.mid }))) + mixCard(td.map(x => x.mid)) + sec(`${ic("ticket", "sm")} วันไหนใช้ Pass / วันไหนไม่ต้องใช้`, "", `<p style="margin:0">${passSummary(td)}</p>`, 4) + passCard() + budgetCard();
         if (tb === "prep") return bar + packCard() + prepCard() + tripWarnsCard() + tripSourcesCard() + fold("ส่งออกและแชร์", "ปฏิทิน · Google Maps · ส่งเพื่อน", tripExport() + mapsCard() + icsCard("icstrip")) + checklistCard();
-        return bar + editSec + (infoTrip(td) || overviewCard(td)) + strip + hubCard(td.map(x => Object.assign({}, x, { mod: x.mid })), "") + tripDayDetail(); })();
+        return bar + todayCard() + editSec + (infoTrip(td) || overviewCard(td)) + strip + hubCard(td.map(x => Object.assign({}, x, { mod: x.mid })), "") + tripDayDetail(); })();
   }
 
   const tripTools = () => [{ name: "set_trip_day", description: "เปลี่ยนเมือง/ตัวเลือกของหนึ่งวันในทริปของฉัน (planId mytrip) mode=replace แทนที่ตัวเลือกที่เลือกอยู่ด้วย moduleId, addOption เพิ่มเป็นตัวเลือกให้แยกกลุ่ม, remove เอา moduleId ออกจากวัน, newDay (dayN=0) เพิ่มเป็นวันใหม่ moduleId ต้องเป็น id จากรายการเมืองในแอปเท่านั้น",
@@ -4266,7 +4291,7 @@ ${apSteps()}</div></section>
     return sec("เตรียมของ + อากาศ", `${esc(MTH[S.month])} · ${esc(HB.short)}`, `<p class="sub" style="margin:0 0 8px">อากาศโดยประมาณ (ค่าเฉลี่ยระยะยาว ตรวจพยากรณ์ก่อนเดินทาง): สูง ~${hi}°C · ต่ำ ~${lo}°C · ฝนตก ~${rain} วัน/เดือน</p><ul class="xl"><li><b>เสื้อผ้า</b><p>${esc(cl)}</p></li>${ex.length ? `<li><b>เพิ่มตามฤดู</b><p>${esc(ex.join(" · "))}</p></li>` : ""}<li><b>ของที่ต้องมีเสมอ</b><p>${esc(base)}</p></li></ul>${affPrep()}${affNote()}`, 6);
   };
   const icsEsc = s => String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-  const icsCard = (act) => `<section class="glass" style="padding:12px;margin:12px 0"><div class="label">ส่งออกเป็นปฏิทิน</div><div class="actions" style="margin-top:8px;align-items:center"><label class="sub">วันเริ่มทริป <input type="date" id="icsDate" style="margin-left:6px"></label><button class="btn" data-act="${act || "icsplan"}">ดาวน์โหลดปฏิทิน (.ics)</button></div><p class="sub" style="margin:6px 0 0" id="icsMsg"></p></section>`;
+  const icsCard = (act) => `<section class="glass" style="padding:12px;margin:12px 0"><div class="label">ส่งออกเป็นปฏิทิน</div><div class="actions" style="margin-top:8px;align-items:center"><label class="sub">วันเริ่มทริป <input type="date" id="icsDate" data-tstart value="${esc(S.tstart || "")}" style="margin-left:6px"></label><button class="btn" data-act="${act || "icsplan"}">ดาวน์โหลดปฏิทิน (.ics)</button></div><p class="sub" style="margin:6px 0 0" id="icsMsg"></p></section>`;
   const buildIcs = (days, id, iv) => {
     const ymd = d0 => d0.toISOString().slice(0, 10).replace(/-/g, ""), base = new Date(iv + "T00:00:00Z"), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     const ev = days.map((d, i) => { const s0 = new Date(base.getTime() + i * 86400000), e0 = new Date(base.getTime() + (i + 1) * 86400000), desc = (d.stops || []).map(x => (x.time ? x.time + " " : "") + x.name).join("\n") + (d.transit ? "\nการเดินทาง: " + d.transit : "");
@@ -4328,7 +4353,7 @@ ${apSteps()}</div></section>
           <div class="wide"><dt>ฤดูที่ดีที่สุด</dt><dd>${E(pen(p, "bestSeason"))}</dd></div>
           ${p.april ? `<div class="wide"><dt>${esc("เดือนเมษายน " + starStr(p.april.stars))}</dt><dd><b>${E(p.april.verdict)}</b><br>${E(p.april.bloom)}<br><span class="sub">${E(p.april.tips)}</span></dd></div>` : ""}
         </dl>
-        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
+        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="reportplan" title="${esc(tx("ข้อมูลผิด ราคาเปลี่ยน ที่ปิดถาวร ฯลฯ", "Wrong info, changed price, closed place ..."))}">${ic("warn","sm")}${tx("แจ้งข้อมูลผิดในแพลนนี้", "Report a mistake in this plan")}</button><button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
       </div></header>
       ${ptabBar}
       ${pt === "days" ? `
@@ -4444,6 +4469,62 @@ ${apSteps()}</div></section>
     return sec("สรุป: เลือก Pass ยังไงดี", "เฉพาะ Pass ที่ใช้กับแพลนของฐานนี้ — แตะแต่ละ Pass เพื่อดูรายละเอียด", `<ul class="plain xps">${bullets.join("")}</ul>`, 0)
       + g("Pass หลักของทริป", "ตัวเลือกที่ควรตัดสินใจก่อน", main, 1) + g("Pass เฉพาะโซน / รถไฟเอกชน", "ถ้าเที่ยวโซนเดียวหลายวัน", zone, 2) + g("ตั๋วเที่ยวในเมือง", "วันเที่ยวในเมือง", city, 3);
   }
+  // ---------- emergency card + show-the-staff phrase card (Info tab). Only verified numbers: JNTO hotline and the Thai MFA 24 h call center were read on their official pages on 2026-12-02; 110/119 are the national police / fire-ambulance numbers.
+  const EMERG = [
+    { k: ["ตำรวจ", "Police"], n: "110", tel: "110", note: ["โทรฟรี ใช้ได้ทุกที่ในญี่ปุ่น", "Free, nationwide"] },
+    { k: ["ดับเพลิง / รถพยาบาล", "Fire / ambulance"], n: "119", tel: "119", note: ["บอกว่า「救急です」(คิวคิว) เมื่อต้องการรถพยาบาล", "Say 「救急です」 (kyūkyū desu) for an ambulance"] },
+    { k: ["สายด่วนนักท่องเที่ยว JNTO (24 ชม. ทุกวัน)", "JNTO Japan Visitor Hotline (24 h, every day)"], n: "050-3816-2787", tel: "+81-50-3816-2787", note: ["ภาษาอังกฤษ จีน เกาหลี ไม่มีภาษาไทย ช่วยเรื่องป่วย ภัยพิบัติ และข้อมูลท่องเที่ยว ไม่รับจองและไม่ต่อสาย 3 ฝ่าย", "English, Chinese, Korean (no Thai). Illness, disasters and sightseeing info; no bookings and no three-way interpreting"], src: "https://www.jnto.go.jp/projects/visitor-support/safetravelinfo.html" },
+    { k: ["ศูนย์บริการกงสุล กระทรวงต่างประเทศไทย (Call Center 24 ชม.)", "Thai MFA consular call center (24 h)"], n: "+66 2 572 8442", tel: "+6625728442", note: ["โทรจากญี่ปุ่นกดรหัสประเทศไทย +66 แล้วตัด 0 หน้าเลขเขต", "From Japan dial +66 and drop the leading 0 of the area code"], src: "https://consular.mfa.go.th/th/index" }
+  ];
+  const EMB = [{ k: ["สถานกงสุลใหญ่ไทย โอซาก้า (เวลาทำการ)", "Royal Thai Consulate-General, Osaka (office hours)"], n: "06-6262-9226", tel: "+81-6-6262-9226", note: ["Bangkok Bank Bldg, 1-9-16 Kyutaro-machi, Chuo-ku, Osaka · จันทร์–ศุกร์ ไม่มีเบอร์นอกเวลาบนเว็บ", "Bangkok Bank Bldg, 1-9-16 Kyutaro-machi, Chuo-ku, Osaka · Mon–Fri, no after-hours line on the site"], src: "https://osaka.thaiembassy.org/en/" },
+    { k: ["สถานกงสุลใหญ่ไทย ฟุกุโอกะ (เวลาทำการ)", "Royal Thai Consulate-General, Fukuoka (office hours)"], n: "092-739-9090", tel: "+81-92-739-9090", note: ["งานกงสุล โทรสอบถาม 15:30–17:30 · สำนักงาน 092-739-9088 · 2F Dai Ichi Myojo, 4-1-37 Tenjin, Chuo-ku, Fukuoka", "Consular line, phone enquiries 15:30–17:30 · office 092-739-9088 · 2F Dai Ichi Myojo, 4-1-37 Tenjin, Chuo-ku, Fukuoka"], src: "https://fukuoka.thaiembassy.org/en" },
+    { k: ["สถานทูตไทย โตเกียว", "Royal Thai Embassy, Tokyo"], n: "", tel: "", note: ["ยังยืนยันเบอร์จากเว็บทางการไม่ได้ (เว็บสถานทูตเข้าไม่ได้ตอนตรวจ) ตอนฉุกเฉินให้โทรศูนย์กงสุล 24 ชม. ด้านบน", "Official site was unreachable when checked, so no number is shown. In an emergency use the 24 h consular call center above"] }];
+  const safetySec = () => {
+    const r = EMERG.map(e => `<div><dt>${E(tx(e.k[0], e.k[1]))}</dt><dd><a class="btn pri" style="display:inline-block;padding:6px 12px;margin-right:8px" href="tel:${e.tel}">${E(e.n)}</a><span class="sub">${E(tx(e.note[0], e.note[1]))}</span>${e.src ? ` <a href="${e.src}" target="_blank" rel="noopener nofollow" class="sub">${tx("ที่มา", "source")}</a>` : ""}</dd></div>`).join("");
+    const emb = EMB.map(e => `<div><dt>${E(tx(e.k[0], e.k[1]))}</dt><dd>${e.tel ? `<a class="btn" style="display:inline-block;padding:6px 12px;margin-right:8px" href="tel:${e.tel}">${E(e.n)}</a>` : ""}<span class="sub">${E(tx(e.note[0], e.note[1]))}</span>${e.src ? ` <a href="${e.src}" target="_blank" rel="noopener nofollow" class="sub">${tx("ที่มา", "source")}</a>` : ""}</dd></div>`).join("");
+    return sec(`${ic("warn", "sm")} ${tx("เบอร์ฉุกเฉินในญี่ปุ่น", "Emergency contacts in Japan")}`, tx("เปิดได้แม้ไม่มีเน็ต", "Works offline once loaded"), `<dl class="pairs">${r}${emb}</dl><p class="sub" style="margin:8px 0 0">${E(tx("ข้อมูลอ่านจากหน้าทางการเมื่อ 2 ธ.ค. 2026 เบอร์อาจเปลี่ยน ควรเช็คอีกครั้งก่อนเดินทาง ถ้าไม่ได้ต่อสายภาษาไทย ให้บอกสถานที่ที่อยู่และคำว่า 「タイ人です」 (เป็นคนไทย)", "Read from the official pages on 2 Dec 2026. Numbers can change, re-check before you go. If nobody speaks Thai, say where you are and 「タイ人です」 (I am Thai)."))}</p>`, 0);
+  };
+  const PHRASES = [
+    { g: ["อาหารและร้านอาหาร", "Food and restaurants"], l: [
+      ["ฉันแพ้ถั่ว/นัท", "I am allergic to nuts", "私はナッツ類にアレルギーがあります。"],
+      ["ฉันแพ้กุ้งและปู", "I am allergic to shrimp and crab", "私はエビ・カニにアレルギーがあります。"],
+      ["ฉันแพ้ไข่", "I am allergic to eggs", "私は卵にアレルギーがあります。"],
+      ["ฉันแพ้นมและผลิตภัณฑ์จากนม", "I am allergic to milk and dairy", "私は乳製品にアレルギーがあります。"],
+      ["ฉันกินหมูไม่ได้ น้ำซุปหรือน้ำมันที่ทำจากหมูก็ไม่ได้ด้วย", "I cannot eat pork, including pork broth or lard", "豚肉は食べられません。豚のだしや豚の油も使っていませんか？"],
+      ["ฉันกินของดิบไม่ได้", "I cannot eat raw food", "生ものは食べられません。"],
+      ["ขอไม่เผ็ด", "Not spicy, please", "辛くしないでください。"],
+      ["ขอน้ำเปล่า", "Water, please", "お水をください。"],
+      ["เช็คบิลด้วย", "The bill, please", "お会計をお願いします。"],
+      ["จ่ายด้วยบัตรเครดิตได้ไหม", "Can I pay by credit card?", "クレジットカードは使えますか？"]
+    ] },
+    { g: ["เดินทางและที่พัก", "Getting around and hotels"], l: [
+      ["ฉันอยากไปที่นี่ (ชี้แผนที่) ไปยังไง", "I want to go here (show the map). How do I get there?", "ここへ行きたいです。行き方を教えてください。"],
+      ["สถานีรถไฟอยู่ที่ไหน", "Where is the station?", "駅はどこですか？"],
+      ["ห้องน้ำอยู่ที่ไหน", "Where is the toilet?", "トイレはどこですか？"],
+      ["ฝากกระเป๋าไว้ก่อนเช็คอินได้ไหม", "Can you keep my luggage before check-in?", "チェックインの前に荷物を預かってもらえますか？"]
+    ] },
+    { g: ["รถเช่าและการขับรถ", "Rental car and driving"], l: [
+      ["เติมน้ำมันธรรมดาเต็มถังด้วย", "Regular gasoline, full tank, please", "レギュラー満タンでお願いします。"],
+      ["ตอนคืนรถต้องเติมน้ำมันเต็มถังไหม", "Do I have to return the car with a full tank?", "返却のとき、満タン返しが必要ですか？"],
+      ["ขอเช่าบัตร ETC (ทางด่วน)", "I would like to rent an ETC card", "ETCカードを借りたいです。"],
+      ["ที่จอดรถนี้คิดค่าจอดเท่าไร", "How much is parking here?", "この駐車場はいくらですか？"],
+      ["ฉันเกิดอุบัติเหตุ ขอติดต่อตำรวจและบริษัทรถเช่า", "I had an accident. I need to contact the police and the rental company", "事故にあいました。警察とレンタカー会社に連絡したいです。"]
+    ] },
+    { g: ["ช้อปปิ้ง", "Shopping"], l: [
+      ["ขอคืนภาษี (Tax Free) นี่คือพาสปอร์ต", "Tax free, please. Here is my passport", "免税でお願いします。パスポートです。"],
+      ["ขอใบเสร็จด้วย", "A receipt, please", "領収書をください。"]
+    ] },
+    { g: ["ป่วย ของหาย ฉุกเฉิน", "Illness, lost items, emergencies"], l: [
+      ["ฉันไม่สบาย อยากไปโรงพยาบาล", "I feel sick. I want to go to a hospital", "具合が悪いです。病院に行きたいです。"],
+      ["กรุณาเรียกรถพยาบาล", "Please call an ambulance", "救急車を呼んでください。"],
+      ["ฉันทำกระเป๋าสตางค์หาย", "I lost my wallet", "財布をなくしました。"],
+      ["ฉันทำพาสปอร์ตหาย", "I lost my passport", "パスポートをなくしました。"],
+      ["ฉันพูดภาษาญี่ปุ่นไม่ได้ มีใครพูดภาษาอังกฤษได้ไหม", "I do not speak Japanese. Does anyone speak English?", "日本語が話せません。英語を話せる方はいますか？"]
+    ] }
+  ];
+  const phraseSec = () => sec(`${ic("book", "sm")} ${tx("ประโยคยื่นให้พนักงานดู (ไทย → ญี่ปุ่น)", "Show-the-staff phrases (Thai → Japanese)")}`, tx("ตัวใหญ่ ยื่นหน้าจอได้เลย", "Large text, just show the screen"),
+    `<p class="sub" style="margin:0 0 8px">${E(tx("ประโยคมาตรฐานที่เขียนโดย AI ยังไม่ได้ให้เจ้าของภาษาตรวจ ถ้าเรื่องสำคัญ (แพ้อาหารรุนแรง ยา) ให้ยืนยันซ้ำกับคนญี่ปุ่นหรือล่ามอีกครั้ง", "Standard phrases written by AI and not yet checked by a native speaker. For anything serious (severe allergy, medicine) confirm again with a Japanese speaker or interpreter."))}</p>` +
+    PHRASES.map(g => `<details class="ph" style="margin:6px 0"><summary style="cursor:pointer;font-weight:600">${E(tx(g.g[0], g.g[1]))} <span class="sub">(${g.l.length})</span></summary>${g.l.map(x => `<div style="margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px"><div lang="ja" style="font-size:22px;line-height:1.5;font-weight:600">${E(x[2])}</div><div class="sub" style="margin-top:4px">${E(tx(x[0], x[1]))}</div></div>`).join("")}</details>`).join(""), 1);
   function vInfo() {
     if (HB.id !== "tokyo") return hubPassSec();
     return xpassSec() + (GUIDE.sections || []).map((g, i) => sec(E(g.title), E(g.aside || ""), `<dl class="pairs">${g.items.map(x => `<div><dt>${E(x.k)}</dt><dd>${E(x.v)}</dd></div>`).join("")}</dl>`, i)).join("")
@@ -4453,6 +4534,7 @@ ${apSteps()}</div></section>
   document.addEventListener("change", e => { if (e.target && e.target.id === "lq") { S.lq = e.target.value; render(); } if (e.target && e.target.id === "impPlan" && e.target.value) importPlan(e.target.value); });
   const igSync = (e, on) => { const el = e.target.closest && e.target.closest("[data-ig]"); if (!el) return; const wrap = el.closest(".igwrap"); if (!wrap) return; if (on && innerWidth > 760) wrap.querySelectorAll(".ign.on,.igpin.on").forEach(x => { if (x !== el) x.classList.remove("on"); }); const ids = el.dataset.ig.split(","); wrap.querySelectorAll(".ign,.igpin[data-ig]").forEach(x => { if (x === el) return; const m = x.dataset.ig.split(",").some(i => ids.includes(i)); x.classList.toggle("hl", on && m); }); };
   document.addEventListener("change", e => { const el = e.target; if (!el || !el.matches) return; if (el.matches("[data-tgthr]")) S.tgthr = Math.round(+el.value) || 0; else if (el.matches("[data-tgmonth]")) S.tgm = el.value; else if (el.matches("[data-tgdirect]")) S.tgd = el.checked; });
+  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.max(0, Math.round(+el.value) || 0); render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
   document.addEventListener("input", e => { const el = e.target; if (!el || !el.matches || !el.matches("[data-sslider]")) return; S.sdate = +el.value; const l = document.getElementById("seaDateL"); if (l) l.textContent = doyLab(S.sdate); const t = document.getElementById("seaTbl"); if (t) t.innerHTML = seaTable(); try { if (SMAP && SMAP.ready) SMAP.map.getSource("st").setData(seaFeatures(S.sk, S.sdate)); } catch (x) { } });
   document.addEventListener("mouseover", e => igSync(e, true)); document.addEventListener("mouseout", e => igSync(e, false));
   document.addEventListener("click", e => {
@@ -4547,6 +4629,10 @@ ${apSteps()}</div></section>
       S.tday = Math.min(S.tday, TRIP.days.length - 1); saveTrip(); return render(); }
     if (a === "rmday") { if (TRIP.days.length > 1) { TRIP.days.splice(+v, 1); S.tday = Math.min(S.tday, TRIP.days.length - 1); saveTrip(); } return render(); }
     if (a === "mvday") { const i = +v, j = i + (+t.dataset.d); if (TRIP.days[j]) { [TRIP.days[i], TRIP.days[j]] = [TRIP.days[j], TRIP.days[i]]; S.tday = j; saveTrip(); } return render(); }
+    if (a === "todaygo") { S.tday = +v; S.ttab = "days"; saveTrip(); anim = true; render(); const el = document.querySelector(".dh"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    if (a === "spendadd") { const y = Math.round(+(document.getElementById("spY") || {}).value); if (!(y > 0) || y > 100000000) return; const L = Array.isArray(S.spend) ? S.spend : []; const d = new Date(); L.push({ id: d.getTime().toString(36) + Math.random().toString(36).slice(2, 5), d: d.toISOString().slice(0, 10), y, c: (document.getElementById("spC") || {}).value || "oth", n: String((document.getElementById("spN") || {}).value || "").slice(0, 60) }); S.spend = L.slice(-300); return render(); }
+    if (a === "spenddel") { S.spend = (Array.isArray(S.spend) ? S.spend : []).filter(x => x.id !== v); return render(); }
+    if (a === "reportplan") { const b0 = document.getElementById("fbBtn"); if (b0) b0.click(); const kb = document.querySelector('#fbKinds button[data-k="data"]'); if (kb) kb.click(); const ta = document.getElementById("fbText"); if (ta && !ta.value) ta.placeholder = tx("ผิดตรงไหน (ชื่อจุด วันที่เท่าไร ข้อมูลที่ถูกคืออะไร ถ้ามีลิงก์แหล่งที่มาจะดีมาก)", "What is wrong (stop name, day, the right info; a source link helps)"); return; }
     if (a === "viewday") { S.tday = +v; saveTrip(); anim = true; render(); const el = document.querySelector(".dh"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (a === "starter") { const st = STARTERS[+v]; const days = st.days.map(o => o.filter(id => MOD[id])).filter(o => o.length).map(o => ({ opts: o, pick: 0 })); if (days.length) { TRIP = { days }; S.tday = 0; saveTrip(); } return render(); }
     if (a === "resetmday") { delete MEDITS[t.dataset.id]; saveMEdits(); return render(); }
@@ -4714,8 +4800,14 @@ ${apSteps()}</div></section>
       if (Date.now() - last < 20000) { say("ส่งถี่เกินไป รอสักครู่แล้วลองใหม่"); return; }
       busy = true; $a("fbSend").disabled = true; say("กำลังส่ง…");
       try {
-        const user = await window.claude.use("user"), db = await window.claude.use("db");
-        if (!user || !db) { say("ส่งความเห็นต้องเปิดจากแอป Claude หรือ claude.ai ที่ล็อกอินอยู่"); return; }
+        let user = null, db = null; try { user = await window.claude.use("user"); db = await window.claude.use("db"); } catch (e) { /* not inside the Claude app */ }
+        if (!user || !db) { // the live site: send through Firestore (reports/<uid>_<n>), needs the Google sign-in in the header
+          if (!window.__ntSend) { say("ส่งความเห็นไม่ได้ในเบราว์เซอร์นี้ ลองใหม่อีกครั้ง"); return; }
+          const r = await window.__ntSend({ k: kind, t: text.slice(0, 600), hub: String(HB.id), plan: String(S.planId || "").slice(0, 80), day: +S.day || 0, tab: String(S.tab || "").slice(0, 20), lang: String(LANG || "th").slice(0, 5) });
+          if (r === "signin") { say("ต้องเข้าสู่ระบบ Google ก่อนจึงจะส่งได้ (ปุ่มมุมบนของหน้า) ข้อความที่พิมพ์ยังอยู่"); return; }
+          if (r !== "ok") { say("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"); return; }
+          last = Date.now(); $a("fbText").value = ""; say("ส่งแล้ว ขอบคุณมากครับ"); setTimeout(close, 1200); return;
+        }
         const id = (await user.me()).id, ref = db.doc("fb/" + id), snap = await ref.get();
         const old = snap.exists && snap.data() && Array.isArray(snap.data().m) ? snap.data().m : [];
         await ref.set({ m: old.concat([{ k: kind, t: text.slice(0, 1000), tab: String(S.tab || ""), at: new Date().toISOString() }]).slice(-20) });
@@ -4810,6 +4902,7 @@ try {
   paint(null);
   getRedirectResult(auth).catch(e => { if (e && e.code) alert("เข้าสู่ระบบไม่สำเร็จ (" + e.code + ")"); });
   btn.onclick = async () => { try { if (auth.currentUser) { if (confirm("ออกจากระบบ? แพลนในเครื่องนี้ยังอยู่")) await signOut(auth); } else { if (/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent)) { alert("Google ไม่อนุญาตให้ล็อกอินในเบราว์เซอร์ของแอป (LINE/Facebook) กรุณากดเมนู แล้วเลือก \"เปิดใน Chrome/Safari\" ก่อนเข้าสู่ระบบ"); return; } if (IS_MOBILE) await signInWithRedirect(auth, new GoogleAuthProvider()); else await signInWithPopup(auth, new GoogleAuthProvider()); } } catch (e) { if (e && e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("เข้าสู่ระบบไม่สำเร็จ (" + (e.code || e.message || "") + ")"); } };
+  window.__ntSend = async o => { try { const u = auth.currentUser; if (!u) return "signin"; await setDoc(doc(db, "reports", u.uid + "_" + Date.now().toString(36)), Object.assign({ uid: u.uid, at: Date.now() }, o)); return "ok"; } catch (e) { console.warn("report", e); return "err"; } };
   const push = async str => { try { await setDoc(doc(db, "users", uid), { state: str, t: Date.now() }); } catch (e) { console.warn("sync", e); } };
   onAuthStateChanged(auth, async u => {
     paint(u); if (!u) { uid = null; return; } uid = u.uid;

@@ -8,5 +8,20 @@ service cloud.firestore {
         && request.resource.data.state is string
         && request.resource.data.state.size() < 200000;
     }
+    match /reports/{rid} {
+      allow create: if request.auth != null
+        && rid.matches(request.auth.uid + '_[a-z0-9]{1,16}')
+        && request.resource.data.keys().hasOnly(['uid', 'k', 't', 'hub', 'plan', 'day', 'tab', 'lang', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.k in ['idea', 'bug', 'data', 'like']
+        && request.resource.data.t is string && request.resource.data.t.size() >= 3 && request.resource.data.t.size() <= 600
+        && request.resource.data.hub is string && request.resource.data.hub.size() <= 20
+        && request.resource.data.plan is string && request.resource.data.plan.size() <= 80
+        && request.resource.data.day is number
+        && request.resource.data.tab is string && request.resource.data.tab.size() <= 20
+        && request.resource.data.lang is string && request.resource.data.lang.size() <= 5
+        && request.resource.data.at is number;
+      allow read, update, delete: if false;
+    }
   }
 }

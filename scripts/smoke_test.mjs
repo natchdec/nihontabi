@@ -76,6 +76,8 @@ async function walk(hub, lang) {
   const click = (sel, i = 0) => pg.evaluate((s, i) => { const e = document.querySelectorAll(s)[i]; if (e) { e.click(); return true; } return false; }, sel, i);
   const act = (a, id, v) => pg.evaluate((a, id, v) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; if (v) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, a, id, v);
   for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); }
+  await click('.tab[data-tab="info"]'); await sl(900); // emergency + phrase cards (static, offline)
+  { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); if (!/ここへ行きたいです/.test(it) && !(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); }
   await click('.tab[data-tab="pick"]'); await sl(600);
   if (!await click('[data-act="open"]')) fail(tag, "no plan card to open"); await sl(2200);
   const nTabs = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
