@@ -1,7 +1,7 @@
 // Smoke test for Nihontabi. Run from the repo root:  node scripts/smoke_test.mjs [--quick] [--hub=tokyo]
 //  1. static checks: every data file parses, every photo / dish atlas / map image that the data points at exists on disk
 //  2. browser walk (headless Chrome via puppeteer-core): each hub, every tab, a plan with all its sub-tabs, "use as my trip" with its sub-tabs,
-//     plus English mode on one hub. Fails on any uncaught page error or any same-origin request that returns >= 400.
+//     plus English mode on one hub, the self-drive auto builder (library tab) and an English ready-made car plan (no Thai left). Fails on any uncaught page error or any same-origin request that returns >= 400.
 // Needs puppeteer-core (npm i puppeteer-core --no-save) and Chrome: set CHROME_PATH, or the usual install locations are tried.
 import fs from "node:fs";
 import path from "node:path";
@@ -46,7 +46,8 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
   if (process.env.SMOKE_BREAK && new RegExp(process.env.SMOKE_BREAK).test(p)) { res.writeHead(404); res.end("simulated"); return; } // self-test hook: pretend matching files are missing
-  const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end("not found"); return; }
+  let f = path.join(ROOT, p); if (p === "/data/car_rules.json" && !fs.existsSync(f) && process.env.SMOKE_CAR_RULES) f = process.env.SMOKE_CAR_RULES; // temporary rules file while data/car_rules.json has not been generated yet
+  if (!f.startsWith(ROOT) && f !== process.env.SMOKE_CAR_RULES || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end("not found"); return; }
   res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
 });
 await new Promise(r => server.listen(0, "127.0.0.1", r));
@@ -60,6 +61,8 @@ const chrome = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Applica
 if (!puppeteer || !chrome) { console.log("== browser walk skipped (puppeteer-core or Chrome not found)"); fail("setup", "browser walk could not run: install puppeteer-core and set CHROME_PATH"); server.close(); finish(); }
 
 const sl = ms => new Promise(r => setTimeout(r, ms));
+// once the ready-made car plans carry an `en` object the English check below fails on Thai instead of warning
+let CAR_EN = false; for (const h of HUBS) { const H = (readJson(`data/hub_${h}.json`) || {}).hub; if (H && (H.plans || []).some(p => p.car && p.en)) CAR_EN = true; }
 const browser = await puppeteer.launch({ executablePath: chrome, headless: "new", protocolTimeout: 240000, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], defaultViewport: { width: 430, height: 900, isMobile: true } });
 
 async function walk(hub, lang) {
@@ -70,7 +73,7 @@ async function walk(hub, lang) {
   await pg.evaluateOnNewDocument(l => { try { localStorage.setItem("jp:lang", l); } catch (e) { /* ignore */ } }, lang);
   await pg.goto(`${BASE}/?hub=${hub}`, { waitUntil: "domcontentloaded", timeout: 90000 }); await sl(4500);
   const click = (sel, i = 0) => pg.evaluate((s, i) => { const e = document.querySelectorAll(s)[i]; if (e) { e.click(); return true; } return false; }, sel, i);
-  const act = (a, id) => pg.evaluate((a, id) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; document.body.appendChild(x); x.click(); x.remove(); }, a, id);
+  const act = (a, id, v) => pg.evaluate((a, id, v) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; if (v) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, a, id, v);
   for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); }
   await click('.tab[data-tab="pick"]'); await sl(600);
   if (!await click('[data-act="open"]')) fail(tag, "no plan card to open"); await sl(2200);
@@ -87,6 +90,24 @@ async function walk(hub, lang) {
     for (const id of ids) { await act("pcity", id); await sl(500); await act("sel", id); await sl(300); }
     await act("apgo"); await sl(3500);
     if (!await pg.evaluate(() => document.querySelectorAll(".ptabs button").length)) fail(tag, "auto plan did not render the plan page");
+  }
+  if (lang === "th" && hub === HUBS[0]) { // self-drive auto builder
+    await click('.tab[data-tab="lib"]'); await sl(1200);
+    await act("apset", null, "mode:car"); await sl(3000);
+    await act("apgo"); await sl(3000);
+    const car = await pg.evaluate(() => ({ tabs: document.querySelectorAll(".ptabs button").length, warn: (document.querySelector(".ap-warn") || {}).textContent || "" }));
+    if (!car.tabs) fail(tag, "self-drive builder did not render a plan page" + (car.warn ? " (" + car.warn.slice(0, 80) + ")" : ""));
+  }
+  if (lang === "en") { // ready-made self-drive plan: no Thai in the title or the first day's transit text (needs data with an `en` object)
+    await click('.tab[data-tab="pick"]'); await sl(800);
+    const has = await pg.evaluate(() => { const hs = [...document.querySelectorAll("h2,h3")].find(h => /Self-drive plans/.test(h.textContent)); if (!hs) return "nogroup"; const sec = hs.closest("section,details,div.pgrp") || hs.parentElement.parentElement; const b = sec.querySelector('[data-act="open"]'); if (!b) return "nocard"; b.click(); return "ok"; });
+    if (has !== "ok") fail(tag, "no ready-made self-drive plan card to open (" + has + ")");
+    else {
+      await sl(2000);
+      const r = await pg.evaluate(() => ({ title: (document.querySelector("h1") || {}).textContent || "", transit: (document.querySelector(".dh .facts dd") || {}).textContent || "" }));
+      const thai = /[ก-ฺเ-๛]/;
+      if (thai.test(r.title) || thai.test(r.transit)) { const msg = "English car plan still has Thai: " + (thai.test(r.title) ? "title " : "") + (thai.test(r.transit) ? "day-1 transit: " + r.transit.slice(0, 160) : ""); if (CAR_EN) fail(tag, msg); else console.log("  WARN", tag, "-", msg, "(data has no `en` object yet)"); }
+    }
   }
   errs.forEach(e => fail(tag, "page error: " + e)); bad.forEach(b => fail(tag, "request failed: " + b));
   if (!errs.length && !bad.size) console.log("  ok");
