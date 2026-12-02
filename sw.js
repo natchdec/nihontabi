@@ -3,6 +3,7 @@ const V = "nt-v4", MAXIMG = 500, NET_WAIT = 3000;
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(["/", "/manifest.webmanifest", "/analytics.js"])).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("nt-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 async function trim(cache) { const ks = await cache.keys(); const img = ks.filter(r => r.url.includes("/img/p/")); for (let i = 0; i < img.length - MAXIMG; i++) await cache.delete(img[i]); }
+// NOTE: the page loads hub data, dictionaries, modules and photos with SYNCHRONOUS XHR, which Chrome never routes through a service worker: those files are governed only by the HTTP headers in firebase.json (no-cache). This race applies to the data fetched with fetch() (other hubs on switch, prices, seasons ...).
 // data files: ask the network, but when it has not answered within NET_WAIT ms hand out the cached copy (the cache is still refreshed when the network finishes); offline: cache
 async function dataFetch(r, e) {
   const ca = await caches.open(V), hit = await ca.match(r);
