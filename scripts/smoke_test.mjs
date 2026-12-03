@@ -66,6 +66,8 @@ const sl = ms => new Promise(r => setTimeout(r, ms));
 let CAR_EN = false; for (const h of HUBS) { const H = (readJson(`data/hub_${h}.json`) || {}).hub; if (H && (H.plans || []).some(p => p.car && p.en)) CAR_EN = true; }
 const browser = await puppeteer.launch({ executablePath: chrome, headless: "new", protocolTimeout: 240000, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], defaultViewport: { width: 430, height: 900, isMobile: true } });
 
+// content clipped by an overflow:hidden ancestor (a card that cuts its own text on a phone) or a page wider than the screen
+const clipReport = pg => pg.evaluate(() => { const out = []; for (const e of document.querySelectorAll("#app *")) { const b = e.getBoundingClientRect(); if (b.width === 0 || b.height === 0) continue; let hid = null; for (let p = e.parentElement; p && p.id !== "app"; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll") { hid = null; break; } if (!hid && (o === "hidden" || o === "clip")) hid = p; } if (!hid) continue; const pb = hid.getBoundingClientRect(); if (b.right > pb.right + 2 && (e.innerText || "").trim().length > 2 && getComputedStyle(e).position !== "absolute") out.push((e.className || e.tagName) + " +" + Math.round(b.right - pb.right) + "px"); } return out.slice(0, 3); });
 async function walk(hub, lang) {
   const tag = `${hub}/${lang}`; console.log("== browser", tag);
   const pg = await browser.newPage(); const errs = []; const bad = new Set();
@@ -75,14 +77,14 @@ async function walk(hub, lang) {
   await pg.goto(`${BASE}/?hub=${hub}`, { waitUntil: "domcontentloaded", timeout: 90000 }); await sl(4500);
   const click = (sel, i = 0) => pg.evaluate((s, i) => { const e = document.querySelectorAll(s)[i]; if (e) { e.click(); return true; } return false; }, sel, i);
   const act = (a, id, v) => pg.evaluate((a, id, v) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; if (v) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, a, id, v);
-  for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); const ow = await pg.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, cw: document.documentElement.clientWidth })); if (ow.sw > ow.cw + 1) fail(tag, `tab ${t} is ${ow.sw}px wide on a ${ow.cw}px screen (sideways overflow; iPhone Safari zooms out)`); }
+  for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); const ow = await pg.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, cw: document.documentElement.clientWidth })); if (ow.sw > ow.cw + 1) fail(tag, `tab ${t} is ${ow.sw}px wide on a ${ow.cw}px screen (sideways overflow; iPhone Safari zooms out)`); const cl = await clipReport(pg); if (cl.length) fail(tag, `tab ${t} has content clipped by its card: ${cl.join(", ")}`); }
   await click('.tab[data-tab="info"]'); await sl(900); // emergency + phrase cards (static, offline)
   { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); if (!/ここへ行きたいです/.test(it) && !(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); }
   await click('.tab[data-tab="pick"]'); await sl(600);
   if (!await click('[data-act="open"]')) fail(tag, "no plan card to open"); await sl(2200);
   const nTabs = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
   if (nTabs !== 4) fail(tag, `plan page has ${nTabs} sub-tabs, expected 4`);
-  for (const k of ["money", "prep", "stay", "days"]) { await click(`[data-act="ptab"][data-v="${k}"]`); await sl(700); }
+  for (const k of ["money", "prep", "stay", "days"]) { await click(`[data-act="ptab"][data-v="${k}"]`); await sl(700); const cl = await clipReport(pg); if (cl.length) fail(tag, `plan tab ${k} has content clipped by its card: ${cl.join(", ")}`); }
   if (!QUICK) {
     await click('[data-act="useplan"]'); await sl(2000);
     const nT = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
