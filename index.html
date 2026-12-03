@@ -197,7 +197,7 @@ main{padding-top:20px}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chip small{font:500 11px/1 var(--f-mono);padding:3px 6px;border-radius:999px;background:var(--tile);color:var(--muted)}
 .chip[aria-pressed="true"] small{background:rgba(255,255,255,.18);color:inherit}
-.listhead{display:flex;align-items:baseline;justify-content:space-between;padding:6px 4px 0}
+.listhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:6px 4px 0}.listhead h2{flex:1 1 220px;min-width:0}.listhead span{flex:0 1 auto;max-width:100%}
 .listhead h2{font-size:19px}
 .listhead span{font-size:12.5px;color:var(--muted)}
 
@@ -580,6 +580,7 @@ details.pgrp>summary::-webkit-details-marker{display:none}
 .mc-ev{margin:0;font-size:12.5px;color:var(--ink-2)}
 .mc-ev b{font-weight:600}
 .eat.has-ph{grid-template-columns:64px minmax(0,1fr) auto}
+@media(max-width:600px){.eat{grid-template-columns:36px minmax(0,1fr)}.eat.has-ph{grid-template-columns:64px minmax(0,1fr)}.eat>.price{grid-column:2;justify-self:start}}
 .eat-ph{width:56px;height:56px;border-radius:12px;background-color:var(--tile);background-repeat:no-repeat;display:block}
 #phTip .ph-at{display:block;width:100%;aspect-ratio:16/10;background-repeat:no-repeat;background-color:var(--tile)}
 .eat-cr{font-size:10.5px;color:var(--faint)}
