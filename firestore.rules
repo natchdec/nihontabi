@@ -10,7 +10,7 @@ service cloud.firestore {
     }
     match /reports/{rid} {
       allow create: if request.auth != null
-        && rid.matches(request.auth.uid + '_[a-z0-9]{1,16}')
+        && rid.matches(request.auth.uid + '_' + string(request.time.year()) + '-' + string(request.time.month()) + '-' + string(request.time.day()) + '_[0-4]')
         && request.resource.data.keys().hasOnly(['uid', 'k', 't', 'hub', 'plan', 'day', 'tab', 'lang', 'at'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.k in ['idea', 'bug', 'data', 'like']
