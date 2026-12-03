@@ -79,7 +79,7 @@ async function walk(hub, lang) {
   const act = (a, id, v) => pg.evaluate((a, id, v) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; if (v) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, a, id, v);
   for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); const ow = await pg.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, cw: document.documentElement.clientWidth })); if (ow.sw > ow.cw + 1) fail(tag, `tab ${t} is ${ow.sw}px wide on a ${ow.cw}px screen (sideways overflow; iPhone Safari zooms out)`); const cl = await clipReport(pg); if (cl.length) fail(tag, `tab ${t} has content clipped by its card: ${cl.join(", ")}`); }
   await click('.tab[data-tab="info"]'); await sl(900); // emergency + phrase cards (static, offline)
-  { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); if (!/ここへ行きたいです/.test(it) && !(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); }
+  { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); await click('[data-act="itab"][data-v="phr"]'); await sl(500); if (!(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); await click('[data-act="itab"][data-v="emg"]'); }
   await click('.tab[data-tab="pick"]'); await sl(600);
   if (!await click('[data-act="open"]')) fail(tag, "no plan card to open"); await sl(2200);
   const nTabs = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
@@ -105,7 +105,7 @@ async function walk(hub, lang) {
   }
   if (lang === "en") { // ready-made self-drive plan: no Thai in the title or the first day's transit text (needs data with an `en` object)
     await click('.tab[data-tab="pick"]'); await sl(800);
-    const has = await pg.evaluate(() => { const hs = [...document.querySelectorAll("h2,h3")].find(h => /Self-drive plans/.test(h.textContent)); if (!hs) return "nogroup"; const sec = hs.closest("section,details,div.pgrp") || hs.parentElement.parentElement; const b = sec.querySelector('[data-act="open"]'); if (!b) return "nocard"; b.click(); return "ok"; });
+    let has = await pg.evaluate(() => { const hs = [...document.querySelectorAll("h2,h3")].find(h => /Self-drive plans/.test(h.textContent)); if (!hs) return "nogroup"; const sec = hs.closest("section,details,div.pgrp") || hs.parentElement.parentElement; let b = sec.querySelector('[data-act="open"]'); if (!b) { const g = sec.querySelector('[data-act="pgo"]'); if (g) { g.click(); return "expanded"; } return "nocard"; } b.click(); return "ok"; }); if (has === "expanded") { await sl(600); has = await pg.evaluate(() => { const hs = [...document.querySelectorAll("h2,h3")].find(h => /Self-drive plans/.test(h.textContent)); const sec = hs.closest("section,details,div.pgrp") || hs.parentElement.parentElement; const b = sec.querySelector('[data-act="open"]'); if (!b) return "nocard"; b.click(); return "ok"; }); }
     if (has !== "ok") fail(tag, "no ready-made self-drive plan card to open (" + has + ")");
     else {
       await sl(2000);
