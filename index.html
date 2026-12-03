@@ -2089,7 +2089,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   function draw() {
     const grp = ["pick", "plan", "cmp"].includes(S.tab) ? "pick" : S.tab; document.querySelectorAll(".tab").forEach(el => el.setAttribute("aria-selected", String(el.dataset.tab === grp)));
     const p = cur(); $("#selPill").textContent = grp === "pick" ? (p ? `${planTitle(p)} · ${p.nDays || S.len} วัน` : "แพลนสำเร็จรูป") : `ทริปของฉัน · ${TRIP.days.length} วัน`; $("#selPill").dataset.tab = grp === "pick" ? (p ? "plan" : "pick") : "trip";
-    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => safetySec() + phraseSec() + vInfo() + eventsCalendar() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
+    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => safetySec() + phraseSec() + vInfo() + photoHelpSec() + eventsCalendar() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
     $("#app").innerHTML = `<section class="view ${anim ? "anim" : ""}">${v}</section>`;
     anim = false;
     try { postProcess(); i18nShell(); } catch (e) { console.warn("pp", e && e.message); } initRegionMaps(); setTimeout(initDayMaps, 0); setTimeout(initIgMaps, 0); setTimeout(initSeasonMap, 0);
@@ -4499,7 +4499,7 @@ ${apSteps()}</div></section>
       ["ฉันแพ้กุ้งและปู", "I am allergic to shrimp and crab", "私はエビ・カニにアレルギーがあります。"],
       ["ฉันแพ้ไข่", "I am allergic to eggs", "私は卵にアレルギーがあります。"],
       ["ฉันแพ้นมและผลิตภัณฑ์จากนม", "I am allergic to milk and dairy", "私は乳製品にアレルギーがあります。"],
-      ["ฉันกินหมูไม่ได้ น้ำซุปหรือน้ำมันที่ทำจากหมูก็ไม่ได้ด้วย", "I cannot eat pork, including pork broth or lard", "豚肉は食べられません。豚のだしや豚の油も使っていませんか？"],
+      ["ฉันกินหมูไม่ได้ ถ้ามีน้ำซุปหรือน้ำมันหมูผสมอยู่ ช่วยบอกด้วย", "I cannot eat pork. Please tell me if pork broth or lard is used", "豚肉は食べられません。豚のだしや豚の油が入っていたら教えてください。"],
       ["ฉันกินของดิบไม่ได้", "I cannot eat raw food", "生ものは食べられません。"],
       ["ขอไม่เผ็ด", "Not spicy, please", "辛くしないでください。"],
       ["ขอน้ำเปล่า", "Water, please", "お水をください。"],
@@ -4516,6 +4516,9 @@ ${apSteps()}</div></section>
       ["เติมน้ำมันธรรมดาเต็มถังด้วย", "Regular gasoline, full tank, please", "レギュラー満タンでお願いします。"],
       ["ตอนคืนรถต้องเติมน้ำมันเต็มถังไหม", "Do I have to return the car with a full tank?", "返却のとき、満タン返しが必要ですか？"],
       ["ขอเช่าบัตร ETC (ทางด่วน)", "I would like to rent an ETC card", "ETCカードを借りたいです。"],
+      ["ปั๊มน้ำมันอยู่ที่ไหน", "Where is the gas station?", "ガソリンスタンドはどこですか？"],
+      ["รถของฉันเสีย", "My car broke down", "車が故障しました。"],
+      ["จอดรถตรงนี้ได้ไหม", "Can I park here?", "ここに駐車してもいいですか？"],
       ["ที่จอดรถนี้คิดค่าจอดเท่าไร", "How much is parking here?", "この駐車場はいくらですか？"],
       ["ฉันเกิดอุบัติเหตุ ขอติดต่อตำรวจและบริษัทรถเช่า", "I had an accident. I need to contact the police and the rental company", "事故にあいました。警察とレンタカー会社に連絡したいです。"]
     ] },
@@ -4534,6 +4537,18 @@ ${apSteps()}</div></section>
   const phraseSec = () => sec(`${ic("book", "sm")} ${tx("ประโยคยื่นให้พนักงานดู (ไทย → ญี่ปุ่น)", "Show-the-staff phrases (Thai → Japanese)")}`, tx("ตัวใหญ่ ยื่นหน้าจอได้เลย", "Large text, just show the screen"),
     `<p class="sub" style="margin:0 0 8px">${E(tx("ประโยคมาตรฐานที่เขียนโดย AI ยังไม่ได้ให้เจ้าของภาษาตรวจ ถ้าเรื่องสำคัญ (แพ้อาหารรุนแรง ยา) ให้ยืนยันซ้ำกับคนญี่ปุ่นหรือล่ามอีกครั้ง", "Standard phrases written by AI and not yet checked by a native speaker. For anything serious (severe allergy, medicine) confirm again with a Japanese speaker or interpreter."))}</p>` +
     PHRASES.map(g => `<details class="ph" style="margin:6px 0"><summary style="cursor:pointer;font-weight:600">${E(tx(g.g[0], g.g[1]))} <span class="sub">(${g.l.length})</span></summary>${g.l.map(x => `<div style="margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px"><div lang="ja" style="font-size:22px;line-height:1.5;font-weight:600">${E(x[2])}</div><div class="sub" style="margin-top:4px">${E(tx(x[0], x[1]))}</div></div>`).join("")}</details>`).join(""), 1, "sec-safety");
+  // ---------- "help add a photo" card (Info tab): lists sight-like stops of this hub without a photo; the contributor uploads to Wikimedia Commons (their own photo, CC BY-SA) and sends the file link through the report channel for the owner to check. Nothing is added to the site automatically.
+  const NOT_SIGHT = /เรือ|สนามบิน|ขับรถ|บัส|ข้าว|ที่พัก|ค้างคืน|การแสดง|ช่วง|ขบวน|ถึง |กลับ|เช็ค|รถไฟ|แท็กซี่|airport|ferry|check|bus stop/i;
+  const NOT_SIGHT_START = /^(jr|station|สถานี|ร้าน|มื้อ|lunch|dinner|breakfast|hotel|โรงแรม|check|เช็ค|กลับ|return|เดิน|walk|ออก|shinkansen|limited|ขึ้น|นั่ง|ไป|ถึง|ฝาก|ซื้อ|กิน|ชิม|พัก|ช้อป|เที่ยว)/;
+  const missingStops = () => { if (!PHR) return []; const seen = new Set(), out = []; Object.values(MOD).forEach(m => ((m.day && m.day.stops) || []).forEach(st => { const n = st && st.name; if (!n || seen.has(n)) return; seen.add(n); if (n.length < 4 || phOf(n) || NOT_SIGHT.test(n) || NOT_SIGHT_START.test(n.toLowerCase())) return; out.push({ n, m: m.id, star: st.star ? 1 : 0 }); })); return out.sort((a, b) => b.star - a.star); };
+  const photoHelpSec = () => {
+    const L = missingStops(); if (!L.length) return "";
+    const off = ((+S.phoff || 0) % Math.max(1, Math.ceil(L.length / 8))) * 8, show = L.slice(off, off + 8), pk = S.phpick && L.find(x => x.n === S.phpick);
+    const chips = show.map(x => `<button class="chip" data-act="phpick" data-v="${esc(x.n)}" aria-pressed="${S.phpick === x.n}">${E(x.n.length > 48 ? x.n.slice(0, 46) + "…" : x.n)}</button>`).join("");
+    const form = pk ? `<div style="margin-top:10px"><p class="sub" style="margin:0 0 6px">${E(tx("จุดที่เลือก", "Selected stop"))}: <b>${E(pk.n)}</b></p><div class="actions" style="align-items:center"><a class="btn" href="https://commons.wikimedia.org/wiki/Special:UploadWizard" target="_blank" rel="noopener">${E(tx("1) อัปโหลดรูปที่ Wikimedia Commons", "1) Upload at Wikimedia Commons"))}</a></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="phUrl" type="url" placeholder="https://commons.wikimedia.org/wiki/File:..." style="flex:1;min-width:200px"><button class="btn pri" data-act="phsend">${E(tx("2) ส่งลิงก์ให้ตรวจ", "2) Send the link for review"))}</button></div><p class="sub" id="phMsg" style="margin:6px 0 0"></p></div>` : "";
+    return sec(`${ic("map", "sm")} ${tx("ช่วยเพิ่มรูปให้จุดเที่ยว", "Help add a photo")}`, tx("ยังไม่มีรูปของจุดเหล่านี้", "These stops have no photo yet"),
+      `<p class="sub" style="margin:0 0 8px">${E(tx("ถ้าคุณมีรูปถ่ายเอง (ไม่ใช่รูปที่โหลดมา) ของจุดไหนด้านล่าง อัปโหลดขึ้น Wikimedia Commons ด้วยใบอนุญาต CC BY-SA แล้วส่งลิงก์ไฟล์มาให้ตรวจ เจ้าของเว็บจะดูว่าเป็นสถานที่จริงและใบอนุญาตถูกต้องก่อนใช้ ต้องเข้าสู่ระบบ Google เพื่อส่ง", "If you have your own photo (not a downloaded one) of a stop below, upload it to Wikimedia Commons under CC BY-SA and send the file link. The site owner checks the place and licence before using it. Google sign-in is needed to send."))}</p><div class="chips">${chips}</div>${L.length > 8 ? `<div class="actions" style="margin-top:6px"><button class="btn sm" data-act="phmore">${E(tx("ดูจุดอื่น", "Show others"))}</button></div>` : ""}${form}`, 2);
+  };
   function vInfo() {
     if (HB.id !== "tokyo") return hubPassSec();
     return xpassSec() + (GUIDE.sections || []).map((g, i) => sec(E(g.title), E(g.aside || ""), `<dl class="pairs">${g.items.map(x => `<div><dt>${E(x.k)}</dt><dd>${E(x.v)}</dd></div>`).join("")}</dl>`, i)).join("")
@@ -4643,6 +4658,12 @@ ${apSteps()}</div></section>
     if (a === "spenddel") { S.spend = (Array.isArray(S.spend) ? S.spend : []).filter(x => x.id !== v); return render(); }
     if (a === "reportplan") { const b0 = document.getElementById("fbBtn"); if (b0) b0.click(); const kb = document.querySelector('#fbKinds button[data-k="data"]'); if (kb) kb.click(); const ta = document.getElementById("fbText"); if (ta && !ta.value) ta.placeholder = tx("ผิดตรงไหน (ชื่อจุด วันที่เท่าไร ข้อมูลที่ถูกคืออะไร ถ้ามีลิงก์แหล่งที่มาจะดีมาก)", "What is wrong (stop name, day, the right info; a source link helps)"); return; }
     if (a === "printsafety") return printSafety();
+    if (a === "phpick") { S.phpick = v; return render(); }
+    if (a === "phmore") { S.phoff = (+S.phoff || 0) + 1; S.phpick = ""; return render(); }
+    if (a === "phsend") { const u = String((document.getElementById("phUrl") || {}).value || "").trim(), msg = document.getElementById("phMsg"), say = x => { if (msg) msg.textContent = x; }, pk = S.phpick;
+      if (!pk) return; if (!/^https:[/][/]commons[.]wikimedia[.]org[/]wiki[/]File:[^ ]{3,300}$/.test(u)) { say(tx("ใส่ลิงก์หน้าไฟล์ของ Commons (ขึ้นต้น https://commons.wikimedia.org/wiki/File:)", "Paste the Commons file page link (https://commons.wikimedia.org/wiki/File:...)")); return; }
+      if (!window.__ntSend) { say(tx("ส่งไม่ได้ในเบราว์เซอร์นี้", "Cannot send from this browser")); return; } say(tx("กำลังส่ง…", "Sending…"));
+      window.__ntSend({ k: "data", t: ("PHOTO | " + pk + " | " + u).slice(0, 600), hub: String(HB.id), plan: "", day: 0, tab: "info", lang: String(LANG || "th").slice(0, 5) }).then(r => { say(r === "ok" ? tx("ส่งแล้ว ขอบคุณมาก", "Sent, thank you") : r === "signin" ? tx("ต้องเข้าสู่ระบบ Google ก่อน (ปุ่มมุมบนของหน้า)", "Please sign in with Google first (button at the top)") : tx("ส่งไม่สำเร็จ ลองใหม่", "Could not send, try again")); }); return; }
     if (a === "viewday") { S.tday = +v; saveTrip(); anim = true; render(); const el = document.querySelector(".dh"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (a === "starter") { const st = STARTERS[+v]; const days = st.days.map(o => o.filter(id => MOD[id])).filter(o => o.length).map(o => ({ opts: o, pick: 0 })); if (days.length) { TRIP = { days }; S.tday = 0; saveTrip(); } return render(); }
     if (a === "resetmday") { delete MEDITS[t.dataset.id]; saveMEdits(); return render(); }
