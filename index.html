@@ -556,7 +556,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 .msel{display:grid;gap:3px;min-width:0}.msel span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .msel select{width:100%;min-width:0;padding:11px 28px 11px 12px;border-radius:14px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 @media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}#app:not([data-pass="1"]) .kmapcard .kside .step:has([data-act="pcat"]),#app:not([data-pass="1"]) .kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
-@media(min-width:601px){.mfilter{display:none}}
+@media(min-width:601px){.mfilter{display:none}#topScrim{display:none}}
+@media(max-width:600px){header.top,.tabbar,#fbBtn,#aiBtn,.fab{transition:transform .22s ease,opacity .22s ease}header.top .brand b{display:none}html.chrome-hide header.top{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 24px));pointer-events:none}html.chrome-hide .tabbar{transform:translateY(calc(100% + 30px))}html.chrome-hide #fbBtn,html.chrome-hide #aiBtn,html.chrome-hide .fab{transform:translateY(120px);opacity:0;pointer-events:none}.stripw{transition:top .22s ease}html.chrome-hide .stripw{top:calc(env(safe-area-inset-top,0px) + 12px)}}
 .mfilter.m2{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.pick.mfx>.step,.pick.mfx>p.sub{display:none}
 .foldbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
 .foldbar b{display:block;font-size:14.5px;font-weight:600}.foldbar small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}.foldbar i{font-style:normal;color:var(--muted);flex:none}
@@ -564,7 +565,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 @media(max-width:600px){.stripw{position:sticky;top:var(--hdrb,110px);z-index:3;background:var(--bg);margin:0 -4px;padding:2px 4px;border-radius:12px}.stripw .dchip{min-width:0;max-width:none;grid-template-columns:auto;padding:4px 12px}.stripw .dchip span,.stripw .dchip .opt,.stripw .dchip .pkb{display:none}.stripw .dchip b{grid-row:auto;width:auto;height:auto;background:none;font-size:13px}.stripw .dchip[aria-current="true"] b{background:none;color:#fff}.stripw .sn{display:none}}
 @media(max-width:600px){.hero-in p{display:none}.hero-in{padding:20px 18px 18px}.hero h1{margin-bottom:0}}
 
-body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 10px);background:var(--bg);z-index:4;pointer-events:none}
+#topScrim{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 10px);background:var(--bg);z-index:6;pointer-events:none}
 @media(max-width:600px){header.top{flex-wrap:wrap !important;row-gap:8px !important}header.top .brand{flex:0 0 auto !important}header.top .brand span{display:none !important}header.top #selPill{flex:1 1 0 !important;min-width:0 !important;max-width:none !important}header.top .pill{font-size:12.5px !important;padding:6px 11px !important;margin-left:0 !important}}
 .kgrid.kgrid-city{grid-template-columns:minmax(0,1fr) !important}.kgrid.kgrid-city .kmap,.kgrid.kgrid-city .kmap.kmapr,.kgrid.kgrid-city .kmap.wide{width:100%;max-width:min(1000px,calc(105vh * var(--ar,1))) !important}.kgrid-city .citypanel .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important}.kgrid-city .kside{min-width:0}
 .kd.nat i{background:#E0A526 !important;border-radius:2px;transform:rotate(45deg)}.klegend i.nat{background:#E0A526;border-radius:3px;transform:rotate(45deg)}.citypanel h3{margin:0 0 4px}.citypanel .citypl{columns:2;column-gap:18px;margin:6px 0}.citypanel .citypl li{break-inside:avoid;padding:2px 0}@media(max-width:620px){.citypanel .citypl{columns:1}}
@@ -1957,6 +1958,15 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     }).join("");
     pick.classList.add("mfx"); pick.insertAdjacentHTML("afterbegin", `<div class="mfilter m2">${html}</div>`);
   };
+  // Phone chrome: scrolling down hides the header, tab bar and floating buttons, scrolling up brings them back (CSS class on <html>, phone only)
+  (() => {
+    try { if (!document.getElementById("topScrim")) { const sc = document.createElement("div"); sc.id = "topScrim"; sc.setAttribute("aria-hidden", "true"); document.body.appendChild(sc); } } catch (e) { /* no body yet */ }
+    const root = document.documentElement; let ly = window.scrollY, tick = false;
+    const upd = () => { tick = false; if (!MOB()) { root.classList.remove("chrome-hide"); return; } const y = window.scrollY, d = y - ly;
+      if (y < 90) root.classList.remove("chrome-hide"); else if (d > 8) root.classList.add("chrome-hide"); else if (d < -6) root.classList.remove("chrome-hide");
+      if (Math.abs(d) > 6) ly = y; };
+    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  })();
   const foldBar = (k, label, sum) => `<button class="foldbar" data-act="fo" data-v="${k}" aria-expanded="${!!(S.fo || {})[k]}"><span><b>${E(label)}</b>${sum ? `<small>${E(sum)}</small>` : ""}</span><i aria-hidden="true">${(S.fo || {})[k] ? "▴" : "▾"}</i></button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
@@ -4997,7 +5007,7 @@ try {
   const host = document.querySelector("header.top"), btn = document.createElement("button");
   btn.className = "pill"; btn.id = "authBtn"; btn.type = "button"; btn.style.marginLeft = "8px"; host && host.appendChild(btn);
   let uid = null, last = null;
-  const paint = u => { btn.textContent = u ? ((u.displayName || u.email || "บัญชี").split(" ")[0] + " · ออก") : "เข้าสู่ระบบ Google"; btn.title = u ? "แพลนของคุณซิงก์ข้ามเครื่องแล้ว" : "เข้าสู่ระบบเพื่อเก็บแพลนข้ามเครื่อง"; };
+  const paint = u => { const small = window.matchMedia && window.matchMedia("(max-width:600px)").matches; btn.textContent = u ? ((u.displayName || u.email || "บัญชี").split(" ")[0] + " · ออก") : (small ? "เข้าสู่ระบบ" : "เข้าสู่ระบบ Google"); btn.title = u ? "แพลนของคุณซิงก์ข้ามเครื่องแล้ว" : "เข้าสู่ระบบเพื่อเก็บแพลนข้ามเครื่อง"; };
   paint(null);
   getRedirectResult(auth).catch(e => { if (e && e.code) alert("เข้าสู่ระบบไม่สำเร็จ (" + e.code + ")"); });
   btn.onclick = async () => { try { if (auth.currentUser) { if (confirm("ออกจากระบบ? แพลนในเครื่องนี้ยังอยู่")) await signOut(auth); } else { if (/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent)) { alert("Google ไม่อนุญาตให้ล็อกอินในเบราว์เซอร์ของแอป (LINE/Facebook) กรุณากดเมนู แล้วเลือก \"เปิดใน Chrome/Safari\" ก่อนเข้าสู่ระบบ"); return; } if (IS_MOBILE) await signInWithRedirect(auth, new GoogleAuthProvider()); else await signInWithPopup(auth, new GoogleAuthProvider()); } } catch (e) { if (e && e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("เข้าสู่ระบบไม่สำเร็จ (" + (e.code || e.message || "") + ")"); } };
