@@ -10,7 +10,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const STAMPED = /^(hub_[a-z]+|modules|plans|i18n_en|car_geo|car_rules|photos|events|xpass|flowers)\.json$/;
+const STAMPED = /^(hub_[a-z]+|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers)\.json$/;
 const rel = [];
 for (const f of fs.readdirSync(path.join(ROOT, "data")).sort()) if (STAMPED.test(f)) rel.push("data/" + f);
 if (fs.existsSync(path.join(ROOT, "data/en"))) for (const f of fs.readdirSync(path.join(ROOT, "data/en")).sort()) if (f.endsWith(".json")) rel.push("data/en/" + f);

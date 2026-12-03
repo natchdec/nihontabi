@@ -18,6 +18,7 @@
 <script>(function(){var b=document.getElementById("gaOff"),m=document.getElementById("gaMsg");function st(){try{return localStorage.getItem("jp:consent")==="no"}catch(e){return false}}function paint(){b.textContent=st()?"เปิดการวัดผลอีกครั้ง":"ปิดการวัดผล";m.textContent=st()?"ตอนนี้ปิดอยู่ (มีผลหลังโหลดหน้าใหม่)":""}b.onclick=function(){try{if(st())localStorage.removeItem("jp:consent");else localStorage.setItem("jp:consent","no")}catch(e){}paint()};paint()})();</script>
 <h2>บริการของบุคคลที่สาม</h2>
 <p>เว็บนี้โฮสต์และใช้ระบบเข้าสู่ระบบ/ฐานข้อมูลของ Google Firebase ซึ่งประมวลผลข้อมูลตามนโยบายของ Google ส่วนการแจ้งเตือนผ่าน Telegram ใช้บริการบอตของ Telegram และรันงานตรวจราคาบน GitHub Actions โดยข้อความถึงคุณผ่านระบบของ Telegram ตามนโยบายของ Telegram นอกจากนี้เว็บมีลิงก์ไปยังบริการภายนอก (เช่น Klook, KKday, Booking.com, Google Flights/Hotels) เมื่อคุณกดลิงก์ ผู้ให้บริการนั้นจะเก็บข้อมูลตามนโยบายของตนเอง</p>
+<p><b>ภาพถ่ายทางอากาศ (ถ้ามี):</b> ตอนชี้เมาส์ที่จุดเที่ยวบางจุดที่ไม่มีรูปถ่ายจริง เบราว์เซอร์จะโหลดภาพ tile จากเซิร์ฟเวอร์ของสำนักงานสารสนเทศภูมิสถานแห่งญี่ปุ่น (国土地理院 cyberjapandata.gsi.go.jp) ซึ่งจะเห็นที่อยู่ IP ของคุณตามปกติของการโหลดรูป ใช้ตามข้อกำหนดการใช้ข้อมูล GSI และใส่เครดิต "出典：地理院タイル"</p>
 <h2>ลิงก์พันธมิตร (affiliate)</h2>
 <p>ลิงก์บางส่วนในเว็บเป็นลิงก์พันธมิตร ถ้าคุณซื้อผ่านลิงก์ เราอาจได้ค่าคอมมิชชันโดยที่คุณไม่ต้องจ่ายแพงขึ้น ลิงก์เหล่านี้มีเครื่องหมาย ↗ และข้อความแจ้งในหน้าที่เกี่ยวข้อง</p>
 <h2>การลบข้อมูล</h2>

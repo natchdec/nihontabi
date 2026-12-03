@@ -54,7 +54,7 @@
           ]
         },
         {
-          "source": "/data/@(hub_*|modules|plans|i18n_en|car_geo|car_rules|photos|events|xpass|flowers).json",
+          "source": "/data/@(hub_*|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers).json",
           "headers": [
             {
               "key": "Cache-Control",
