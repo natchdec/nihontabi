@@ -557,6 +557,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 .msel select{width:100%;min-width:0;padding:11px 28px 11px 12px;border-radius:14px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 @media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}#app:not([data-pass="1"]) .kmapcard .kside .step:has([data-act="pcat"]),#app:not([data-pass="1"]) .kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
 @media(min-width:601px){.mfilter{display:none}}
+.mfilter.m2{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.pick.mfx>.step,.pick.mfx>p.sub{display:none}
 .foldbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
 .foldbar b{display:block;font-size:14.5px;font-weight:600}.foldbar small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}.foldbar i{font-style:normal;color:var(--muted);flex:none}
 .itabs{display:flex;flex-wrap:wrap;gap:7px}
@@ -1934,6 +1935,28 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   // ---------- phone-only density helpers (max-width 600px, same breakpoint as the CSS): the desktop layout is untouched
   const MOB = () => { try { return window.matchMedia("(max-width:600px)").matches; } catch (e) { return false; } };
   try { window.matchMedia("(max-width:600px)").addEventListener("change", () => { try { draw(); } catch (e) { /* not ready yet */ } }); } catch (e) { /* old browser */ }
+  // Build-your-own page on a phone: the option chips (month, style, travel mode, days, Pass, pace ...) are turned into drop-downs.
+  // The drop-downs only press the original buttons, so the planner logic is untouched; wide screens keep the chips.
+  const fireAct = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); };
+  const mobLib = () => {
+    const pick = document.querySelector("#app .pick"); if (!pick || pick.classList.contains("mfx")) return;
+    const LBL = { month: tx("เดือนที่ไป", "Month"), lt: tx("แนวที่ชอบ", "Style"), mode: tx("วิธีเดินทาง", "Travel"), len: tx("จำนวนวัน", "Days"), strat: tx("Pass", "Pass"), maxP: tx("Pass สูงสุด", "Max passes"), pace: tx("จังหวะ", "Pace"), maxMin: tx("เดินทางไกลสุด", "Longest leg"), over: tx("เมืองไกลที่ต้องค้าง", "Far overnight towns") };
+    const by = {}, order = [];
+    pick.querySelectorAll("button[data-act]").forEach(b => {
+      const a = b.dataset.act, v = b.dataset.v || ""; let key, val;
+      if (a === "month" || a === "len") { key = a; val = v; } else if (a === "lt") { key = "lt"; val = v; } else if (a === "ltall") { key = "lt"; val = ""; }
+      else if (a === "apset") { const i = v.indexOf(":"); key = v.slice(0, i); val = v.slice(i + 1); } else return;
+      if (!by[key]) { by[key] = { act: a === "ltall" ? "lt" : a, opts: [], cur: "" }; order.push(key); }
+      const g = by[key], on = b.getAttribute("aria-pressed") === "true"; g.opts.push([val, b.textContent.trim()]); if (on) g.cur = val;
+    });
+    const html = order.filter(k => LBL[k] && !(k === "maxP" && by.strat && by.strat.cur === "none")).map(k => {
+      const g = by[k]; let opts = g.opts, cur = g.cur;
+      if (k === "over") { opts = [["0", tx("ไม่รวม", "No")], ["1", opts[0][1]]]; cur = g.cur === "1" ? "1" : "0"; }
+      if (k === "lt") { opts = opts.map(o => o[0] === "" ? ["", tx("ทุกแนว", "All styles")] : o); }
+      return `<label class="msel"><span>${E(LBL[k])}</span><select data-mk="${k}" data-ma="${g.act}" data-mcur="${esc(cur)}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
+    }).join("");
+    pick.classList.add("mfx"); pick.insertAdjacentHTML("afterbegin", `<div class="mfilter m2">${html}</div>`);
+  };
   const foldBar = (k, label, sum) => `<button class="foldbar" data-act="fo" data-v="${k}" aria-expanded="${!!(S.fo || {})[k]}"><span><b>${E(label)}</b>${sum ? `<small>${E(sum)}</small>` : ""}</span><i aria-hidden="true">${(S.fo || {})[k] ? "▴" : "▾"}</i></button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
@@ -2117,6 +2140,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     anim = false;
     try { document.getElementById("app").dataset.pass = S.pcat && S.pcat !== "all" ? "1" : "0"; } catch (e) { /* no app yet */ }
     try { const hd = document.querySelector("header.top"); if (hd) document.documentElement.style.setProperty("--hdrb", (parseFloat(getComputedStyle(hd).top) || 0) + hd.offsetHeight + 6 + "px"); } catch (e) { /* no header yet */ }
+    try { if (MOB() && S.tab === "lib") mobLib(); } catch (e) { console.warn("mobLib", e && e.message); }
     try { postProcess(); i18nShell(); } catch (e) { console.warn("pp", e && e.message); } initRegionMaps(); setTimeout(initDayMaps, 0); setTimeout(initIgMaps, 0); setTimeout(initSeasonMap, 0);
   }
 
@@ -4597,7 +4621,7 @@ ${apSteps()}</div></section>
   document.addEventListener("change", e => { if (e.target && e.target.id === "lq") { S.lq = e.target.value; render(); } if (e.target && e.target.id === "impPlan" && e.target.value) importPlan(e.target.value); });
   const igSync = (e, on) => { const el = e.target.closest && e.target.closest("[data-ig]"); if (!el) return; const wrap = el.closest(".igwrap"); if (!wrap) return; if (on && innerWidth > 760) wrap.querySelectorAll(".ign.on,.igpin.on").forEach(x => { if (x !== el) x.classList.remove("on"); }); const ids = el.dataset.ig.split(","); wrap.querySelectorAll(".ign,.igpin[data-ig]").forEach(x => { if (x === el) return; const m = x.dataset.ig.split(",").some(i => ids.includes(i)); x.classList.toggle("hl", on && m); }); };
   document.addEventListener("change", e => { const el = e.target; if (!el || !el.matches) return; if (el.matches("[data-tgthr]")) S.tgthr = Math.round(+el.value) || 0; else if (el.matches("[data-tgmonth]")) S.tgm = el.value; else if (el.matches("[data-tgdirect]")) S.tgd = el.checked; });
-  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
+  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-mk]")) { const k = el.dataset.mk, a = el.dataset.ma, v = el.value; if (k === "lt") { fireAct("ltall"); if (v) fireAct("lt", v); } else if (a === "apset") { if (k === "over") { if (v !== el.dataset.mcur) fireAct("apset", "over:1"); } else fireAct("apset", k + ":" + v); } else fireAct(a, v); return; } if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
   document.addEventListener("input", e => { const el = e.target; if (!el || !el.matches || !el.matches("[data-sslider]")) return; S.sdate = +el.value; const l = document.getElementById("seaDateL"); if (l) l.textContent = doyLab(S.sdate); const t = document.getElementById("seaTbl"); if (t) t.innerHTML = seaTable(); try { if (SMAP && SMAP.ready) SMAP.map.getSource("st").setData(seaFeatures(S.sk, S.sdate)); } catch (x) { } });
   document.addEventListener("mouseover", e => igSync(e, true)); document.addEventListener("mouseout", e => igSync(e, false));
   document.addEventListener("click", e => {
