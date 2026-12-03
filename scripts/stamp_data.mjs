@@ -15,7 +15,8 @@ const rel = [];
 for (const f of fs.readdirSync(path.join(ROOT, "data")).sort()) if (STAMPED.test(f)) rel.push("data/" + f);
 if (fs.existsSync(path.join(ROOT, "data/en"))) for (const f of fs.readdirSync(path.join(ROOT, "data/en")).sort()) if (f.endsWith(".json")) rel.push("data/en/" + f);
 const map = {};
-for (const r of rel) map[r] = crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, r))).digest("hex").slice(0, 10);
+// line endings are normalised: a Windows checkout (CRLF) and the Linux runner (LF) must give the same stamp
+for (const r of rel) map[r] = crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, r), "utf8").split(String.fromCharCode(13, 10)).join(String.fromCharCode(10))).digest("hex").slice(0, 10);
 const json = JSON.stringify(map);
 
 const idx = path.join(ROOT, "index.html");
