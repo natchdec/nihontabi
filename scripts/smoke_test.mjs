@@ -75,7 +75,7 @@ async function walk(hub, lang) {
   await pg.goto(`${BASE}/?hub=${hub}`, { waitUntil: "domcontentloaded", timeout: 90000 }); await sl(4500);
   const click = (sel, i = 0) => pg.evaluate((s, i) => { const e = document.querySelectorAll(s)[i]; if (e) { e.click(); return true; } return false; }, sel, i);
   const act = (a, id, v) => pg.evaluate((a, id, v) => { const x = document.createElement("button"); x.dataset.act = a; if (id) x.dataset.id = id; if (v) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, a, id, v);
-  for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); }
+  for (const t of ["pick", "trip", "lib", "season", "px", "info"]) { if (!await click(`.tab[data-tab="${t}"]`)) fail(tag, `tab ${t} not found`); await sl(1200); const ow = await pg.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, cw: document.documentElement.clientWidth })); if (ow.sw > ow.cw + 1) fail(tag, `tab ${t} is ${ow.sw}px wide on a ${ow.cw}px screen (sideways overflow; iPhone Safari zooms out)`); }
   await click('.tab[data-tab="info"]'); await sl(900); // emergency + phrase cards (static, offline)
   { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); if (!/ここへ行きたいです/.test(it) && !(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); }
   await click('.tab[data-tab="pick"]'); await sl(600);
