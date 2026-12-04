@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Phone layout sweeps. Usage: nt-sweeps [hubs-comma-list]   (default: tokyo,osaka,okinawa). Runs at widths 390 and 360.
+set -o pipefail
+source /var/lib/orca-sdlc/nihontabi-browser-env/env.sh
+cd /var/lib/orca-sdlc/orca/workspaces/nihontabi
+H="${1:-tokyo,osaka,okinawa}"
+for w in 390 360; do
+  for s in clip_sweep overflow_sweep narrow_sweep; do
+    echo "== $s $w $H"; timeout 900 node tools/mobile_checks/$s.mjs "$w" "$H" 2>&1 | tail -6
+  done
+done
+echo "== chips_scan / dark_scan"; timeout 600 node tools/mobile_checks/chips_scan.mjs 2>&1 | tail -4; timeout 600 node tools/mobile_checks/dark_scan.mjs 2>&1 | tail -4
+pkill -f chrome-headless-shell -u "$(id -un)" 2>/dev/null || true

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Deploy the CURRENT checkout to a temporary Firebase preview channel and print the URL. NEVER touches the live channel.
+# Open the URL on an iPhone to look at a change before anything goes live.
+# Usage (from any repo clone or worktree):  nt-preview <name> [days]      e.g.  nt-preview cards 3
+# Needs a clean stamp check. The preview is a new Hosting version (counts toward the Hosting storage quota; a 429 is fixed with cleanup_local.mjs).
+set -eo pipefail
+source /var/lib/orca-sdlc/nihontabi-browser-env/env.sh
+name="${1:-}"; days="${2:-3}"
+[ -n "$name" ] || { echo "usage: nt-preview <name> [days]"; exit 2; }
+id="nt-$(echo "$name" | tr 'A-Z_' 'a-z-' | tr -cd 'a-z0-9-' | cut -c1-30)"
+cd "$(git rev-parse --show-toplevel)"
+echo "preview of $(git rev-parse --short HEAD) on branch $(git branch --show-current) -> channel $id (expires in ${days}d)"
+git status --porcelain --untracked-files=no | grep -q . && echo "WARNING: tracked files are modified; the preview uses the working tree as it is now"
+node scripts/stamp_data.mjs --check
+# the pipeline symlink "C:" is a cycle that breaks Firebase's file scan: move it away while deploying, restore on exit
+HELD=/var/lib/orca-sdlc/nihontabi-work/held-C-link-preview
+if [ -L "C:" ]; then mv "C:" "$HELD"; trap 'mv "$HELD" "C:" 2>/dev/null || true' EXIT; fi
+out=$(npx --yes firebase-tools hosting:channel:deploy "$id" --only nihontabi --expires "${days}d" --project nihontabi-63523 2>&1) || { echo "$out" | tail -15; echo "PREVIEW FAILED"; exit 1; }
+echo "$out" | grep -i -E "channel url|expire|Deploy complete|error" | head -6
+git diff --quiet -- .firebase 2>/dev/null || git checkout -- .firebase/ 2>/dev/null || true

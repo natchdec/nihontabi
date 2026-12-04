@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Regenerate data/hub_*.json from the FROZEN PC sources (nihontabi-data/hubs, uploaded 2026-12-04) exactly as committed.
+# merge_car_plans.py now pins PYTHONHASHSEED=5 itself and applies the "City highlights" wording fix, so this is a plain run.
+# Verified 2026-12-04: byte-identical to the committed data/hub_*.json (git status empty), also when started with other seeds.
+# Usage: nt-merge     (runs in the main clone; afterwards `git status` shows what changed; empty = nothing changed)
+set -eo pipefail
+source /var/lib/orca-sdlc/nihontabi-browser-env/env.sh
+export PYTHONIOENCODING=utf-8
+cd /var/lib/orca-sdlc/orca/workspaces/nihontabi
+[ -L "C:" ] || { echo "ABORT: pipeline link C: missing in the repo root (see tools/oci/README.md)"; exit 1; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "ABORT: tracked files are modified; commit or stash first"; git status --short; exit 1; }
+python scripts/merge_car_plans.py okinawa:OKA tokyo:HND tokyo:NRT tokyo:HND_NRT tokyo:NRT_HND sapporo:CTS fukuoka:FUK osaka:KIX osaka:ITM osaka:KIX_ITM osaka:ITM_KIX nagoya:NGO sendai:SDJ
+python scripts/check_car_plans.py | tail -2
+node scripts/stamp_data.mjs --check | tail -1
+echo "changed files vs HEAD (empty = identical to committed):"; git status --short

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Rewrite the integrity manifest after the OCI data changed ON PURPOSE (pipeline output, files received from the PC).
+# The old manifest is kept next to it with a timestamp. Run nt-verify-data afterwards.
+set -eo pipefail
+D=/var/lib/orca-sdlc/nihontabi-data; M=/var/lib/orca-sdlc/nihontabi-data-MANIFEST.sha256
+[ -f "$M" ] && cp "$M" "$M.$(date -u +%Y%m%d-%H%M%S).bak"
+( cd $D && find hubs extra -type f -print0 | sort -z | xargs -0 sha256sum > "$M" )
+echo "manifest rewritten: $(wc -l < "$M") files"

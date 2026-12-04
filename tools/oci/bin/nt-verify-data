@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Integrity check of the data that exists only on OCI (and the PC): hubs/ + extra/ against the manifest written on 2026-12-04.
+# Usage: nt-verify-data      -> prints OK count and any FAILED/missing file; exit code 0 only if everything matches
+set -o pipefail
+cd /var/lib/orca-sdlc/nihontabi-data || exit 2
+M=/var/lib/orca-sdlc/nihontabi-data-MANIFEST.sha256
+[ -f "$M" ] || { echo "manifest missing: $M"; exit 2; }
+out=$(sha256sum -c --quiet "$M" 2>&1); rc=$?
+total=$(wc -l < "$M")
+if [ $rc -eq 0 ]; then echo "OK: all $total files match the manifest"; else echo "PROBLEM: some of $total files do not match:"; echo "$out" | head -20; fi
+extra=$(find hubs extra -type f | wc -l)
+[ "$extra" -eq "$total" ] || echo "NOTE: $extra files on disk vs $total in the manifest (files were added or removed since the manifest was made)"
+exit $rc

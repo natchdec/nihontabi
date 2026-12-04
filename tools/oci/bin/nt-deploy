@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Deploy Nihontabi to Firebase Hosting from OCI-ARM01. Only run when the owner said "deploy".
+# Usage: nt-deploy --yes-deploy      (without the flag it only shows what it would do)
+set -eo pipefail
+source /var/lib/orca-sdlc/nihontabi-browser-env/env.sh
+cd /var/lib/orca-sdlc/orca/workspaces/nihontabi
+if [ "$1" != "--yes-deploy" ]; then echo "dry run: would pull --rebase, run nt-check tokyo okinawa, then firebase deploy --only hosting --project nihontabi-63523. Add --yes-deploy to do it."; git log --oneline -1; exit 0; fi
+git diff --quiet -- .firebase 2>/dev/null || git checkout -- .firebase/
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "ABORT: tracked files are modified; commit or stash first"; git status --short; exit 1; }
+git pull --rebase
+"$(dirname "$0")/nt-check" tokyo okinawa
+node scripts/stamp_data.mjs --check
+set +e
+# The pipeline symlink "C:" (-> ...japan-planner/deploy -> repo root) is a cycle; Firebase's glob follows it and counts 134k files then fails. Move it away during deploy, restore on exit.
+HELD=/var/lib/orca-sdlc/nihontabi-work/held-C-link
+if [ -L "C:" ]; then mv "C:" "$HELD"; trap 'mv "$HELD" "C:" 2>/dev/null || true' EXIT; fi
+npx --yes firebase-tools deploy --only hosting --project nihontabi-63523; rc=$?
+if [ $rc -ne 0 ]; then echo "DEPLOY FAILED (rc=$rc). If the error is 429 / storage quota: run  node tools/mobile_checks/cleanup_local.mjs  (keeps live + newest 2, owner-authorised) and deploy again."; exit $rc; fi
+echo "deployed. last-modified now:"; curl -sI https://nihontabi.web.app/ | grep -i last-modified

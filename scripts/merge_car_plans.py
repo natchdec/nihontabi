@@ -1,10 +1,25 @@
 """Add the self-drive plans (hubs/<hub>/car_plans_<CODE>.json, from build_car_plans.py) to data/hub_<hub>.json hub.plans (replacing earlier car plans).
 usage (repo root): python scripts/merge_car_plans.py okinawa:OKA tokyo:HND tokyo:NRT   (all codes of one hub in one call)"""
-import sys, os, json, copy
+import sys, os, json, copy, subprocess
+# The order of some hubs' plans (tokyo, osaka) depends on set iteration order, i.e. on the string hash seed.
+# The committed data was produced with seed 5 (byte-for-byte reproduction verified on 2026-12-04), so pin it: re-run ourselves once.
+if os.environ.get('PYTHONHASHSEED') != '5':
+    sys.exit(subprocess.call([sys.executable] + sys.argv, env=dict(os.environ, PYTHONHASHSEED='5')))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_car_plans import last_day_limit, refresh_season, WINTER_PREFIX
 ROOT = 'C:/Users/hmath/OneDrive/Claude/japan-planner/hubs/'
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+
+
+def en_fix(x):
+    """owner-approved wording (review fixes of 2026-12-02): the generated sources still say 'City highlights'"""
+    if isinstance(x, str):
+        return x.replace('City highlights', 'Highlights around the city')
+    if isinstance(x, list):
+        return [en_fix(i) for i in x]
+    if isinstance(x, dict):
+        return {k: en_fix(v) for k, v in x.items()}
+    return x
 
 
 def last_day_ok(hub, p):
@@ -83,5 +98,8 @@ for hub, codes in by.items():
     print(hub, 'duplicates merged', n_raw - len(raw_plans) - len(mix_raw))
     new = pick_plans(raw_plans) + pick_plans(mix_raw) + new
     d['hub']['plans'] = plans + new
+    for p in d['hub']['plans']:
+        if 'en' in p:
+            p['en'] = en_fix(p['en'])
     json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(hub, 'plans', len(plans), '+ car', len(new))

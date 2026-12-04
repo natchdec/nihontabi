@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Pack the OCI-only data into ONE archive plus a SHA256 file, ready to copy OFF this machine.
+# This does NOT protect against the loss of this disk by itself: the archive is written under /var/lib/orca-sdlc/backups/ on the SAME disk.
+# Copy the two files to a second location (object storage, another machine) and keep the manifest to verify them.
+set -eo pipefail
+D=/var/lib/orca-sdlc/nihontabi-data; B=/var/lib/orca-sdlc/backups; mkdir -p "$B"
+"$(dirname "$0")/nt-verify-data"
+A="$B/nihontabi-data-$(date -u +%Y%m%d-%H%M).tgz"
+tar -czf "$A" -C /var/lib/orca-sdlc nihontabi-data nihontabi-data-MANIFEST.sha256
+( cd "$B" && sha256sum "$(basename "$A")" > "$(basename "$A").sha256" )
+ls -l "$A" "$A.sha256"; cat "$A.sha256"
+echo "next: copy $A and $A.sha256 to a second place, then verify there with: sha256sum -c $(basename "$A").sha256"
