@@ -61,3 +61,9 @@ Everything outside GitHub now exists in 2 places only: OCI (`/var/lib/orca-sdlc/
 - Delete only Nihontabi folders on the PC. Do NOT touch the AGW/Herdr scheduled tasks and Startup entries found there (`Colab-T4-IdleShutdown`, `GitHub-CI-Runner`, `Qwen-Chat-UI`, `Herdr-Discord`, `GitHub-Actions-AgentGateway.cmd`).
 - Do not commit or push from the PC while OCI is the working copy (the PC clone is behind `origin/main`); if the PC must be used, `git pull` first.
 - When the migration is final: `gh auth logout`, `firebase logout`, `gcloud auth revoke` on OCI if OCI should no longer hold those logins.
+
+## Update 2026-12-04 (later): the owner chose to keep BOTH machines in sync instead of retiring the PC
+Rules so that two-way sync cannot destroy data (nothing on the PC is deleted by this plan):
+- CODE (the repo): sync ONLY through GitHub (`git pull --ff-only` / `git push` of branches). Never file-sync a repo folder (CRLF/LF mix in `index.html`, `.git`, `node_modules`, the `C:` symlink on OCI). Always `git pull` before working or pushing on either machine; work on branches; only one machine pushes to `main` at a time; deploy from OCI (`nt-deploy`) unless the owner says otherwise.
+- DATA outside git (`hubs/`, `extra/`): OCI is the master. OCI -> PC: dated one-way snapshots (never overwrite, never delete on the PC, SHA256 checked against the manifest). PC -> OCI: explicit pushes of named files into `/var/lib/orca-sdlc/nihontabi-data/extra/from-pc/` (an inbox); a file only moves into `hubs/` after review on OCI. No automatic bidirectional folder sync of `hubs/`: the pipeline rewrites `_osrm_leg_cache.json` and `car_*` files, so edits on both sides would conflict and a deletion on one side would propagate.
+- Tools on OCI: `nt-verify-data` (integrity), `nt-manifest-update` (rewrite the manifest after an intentional change), `nt-backup-pack` (single archive + SHA256; same disk, copy it elsewhere to count as a backup).
