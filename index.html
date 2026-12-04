@@ -555,8 +555,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 .mfilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .msel{display:grid;gap:3px;min-width:0}.msel span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .msel select{width:100%;min-width:0;padding:11px 28px 11px 12px;border-radius:14px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-@media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}#app:not([data-pass="1"]) .kmapcard .kside .step:has([data-act="pcat"]),#app:not([data-pass="1"]) .kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
+@media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}.kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
 @media(min-width:601px){.mfilter{display:none}#topScrim{display:none}}
+.msel.mpc{margin-bottom:2px}
+@media(max-width:600px){.tcards{display:grid;gap:10px;margin-top:10px}.tcard{padding:12px 14px;border-radius:16px;background:var(--tile);border:1px solid var(--tile-edge,var(--line))}.tc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tc-top b{font-size:15.5px}.tc-st{font-size:13px;display:inline-flex;align-items:center;gap:4px;max-width:100%}.tc-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line-2)}.tc-row span:first-child{color:var(--muted);white-space:nowrap}.tc-row span:last-child{text-align:right;font-family:var(--f-mono)}.gantt{margin-top:10px;display:grid;gap:9px}.gmon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:9px;color:var(--muted);text-align:center;letter-spacing:-.02em}.grow{display:grid;gap:3px}.gname{font-size:13.5px}.gbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}.gbar i{display:block;height:12px;border-radius:4px;background:var(--tile)}.gbar i.now{outline:1.5px solid var(--ink);outline-offset:1px}}
 .mpbar{flex:1 1 100%;width:100%}.mfilter.mpbar{margin-bottom:4px}
 #miniToast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(88vw,420px);padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#miniToast.on{opacity:1;transform:translate(-50%,0)}
 .hi-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}.hi-list li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.6;color:var(--ink-2);white-space:pre-line;overflow-wrap:anywhere}.hi-list li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--shu)}.hi-list li.alt::before{background:var(--muted)}.hi-list li.alt{color:var(--muted)}.hi-list ul{margin:5px 0 0;padding:0;list-style:none;display:grid;gap:4px}.hi-list ul li{font-size:14px}.hi-list ul li::before{width:4px;height:4px;top:.75em;background:var(--muted)}
@@ -1997,6 +1999,57 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     document.querySelectorAll("#app .st-body p.hi").forEach(p => { if (p.dataset.b) return; const t = p.textContent; if (t.length < 70) { p.dataset.b = "1"; return; } p.replaceWith(hiBullets(t)); });
     document.querySelectorAll("#app p.mp-note").forEach(p => { if (/OpenStreetMap|OpenFreeMap/.test(p.textContent)) p.remove(); });
   };
+  // Pass options and the Season page on a phone: option chips become drop-downs (they press the original hidden buttons); the two wide tables become cards / a 12-month bar.
+  const mobPass = () => {
+    document.querySelectorAll("#app .kmapcard .kside .step").forEach(step => {
+      if (step.dataset.m || !step.querySelector('[data-act="pcat"],[data-act="hpass"]')) return; step.dataset.m = "1";
+      const groups = []; let g = { label: "", opts: [] }, cur = "";
+      groups.push(g);
+      [...step.children].forEach(c => {
+        if (c.classList.contains("label")) { g = { label: c.textContent.trim(), opts: [] }; groups.push(g); return; }
+        c.querySelectorAll('button[data-act="pcat"], button[data-act="hpass"], button[data-act="hubpass"]').forEach(b => {
+          const hub = b.dataset.act === "hubpass", v = b.dataset.act + "|" + (b.dataset.v || ""); let lab = b.textContent.trim(); if (!hub && /^อีก \d+/.test(lab)) return;
+          (hub ? (groups.find(x => x.label === "§") || groups[groups.push({ label: "§", opts: [] }) - 1]) : g).opts.push([v, lab]);
+          if (b.getAttribute("aria-pressed") === "true") cur = v;
+        });
+      });
+      const hubGroup = groups.find(x => x.label === "§"); if (hubGroup) hubGroup.label = tx("เพิ่มเติม", "More");
+      const html = groups.filter(x => x.opts.length).map(x => x.label ? `<optgroup label="${esc(x.label)}">${x.opts.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${E(l)}</option>`).join("")}</optgroup>` : x.opts.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${E(l)}</option>`).join("")).join("");
+      step.insertAdjacentHTML("beforebegin", `<label class="msel mpc"><span>${E(tx("Pass / หมวดทริป", "Pass / trip type"))}</span><select data-mpc>${html}</select></label>`);
+      step.style.display = "none";
+    });
+  };
+  const mobSeason = () => {
+    const fm = [...document.querySelectorAll('#app [data-act="fmon"]')];
+    if (fm.length && !fm[0].parentElement.dataset.m) {
+      const box = fm[0].parentElement; box.dataset.m = "1"; const cur = (fm.find(b => b.getAttribute("aria-pressed") === "true") || { dataset: {} }).dataset.v || "";
+      box.insertAdjacentHTML("beforebegin", `<label class="msel" style="max-width:240px"><span>${E(tx("เดือน", "Month"))}</span><select data-mfm>${fm.map(b => `<option value="${esc(b.dataset.v)}"${b.dataset.v === cur ? " selected" : ""}>${E(b.textContent.trim())}</option>`).join("")}</select></label>`);
+      box.style.display = "none";
+    }
+    document.querySelectorAll("#app table.cmp").forEach(tb => {
+      if (tb.dataset.m) return; tb.dataset.m = "1";
+      const wrap = tb.closest(".tblwrap") || tb, heads = [...tb.querySelectorAll("thead th")].map(th => th.textContent.trim()), rows = [...tb.querySelectorAll("tbody tr")];
+      if (heads.length === 13) { // flowers x 12 months: one name line + a 12-cell bar per flower
+        const g = document.createElement("div"); g.className = "gantt"; const head = document.createElement("div"); head.className = "gmon";
+        heads.slice(1).forEach(h => { const sp = document.createElement("span"); sp.textContent = h; head.appendChild(sp); }); g.appendChild(head);
+        rows.forEach(tr => { const tds = [...tr.children], row = document.createElement("div"); row.className = "grow";
+          const nm = document.createElement("div"); nm.className = "gname"; nm.textContent = tds[0].textContent.trim(); row.appendChild(nm);
+          const bar = document.createElement("div"); bar.className = "gbar";
+          tds.slice(1).forEach(td => { const c = document.createElement("i"), sp = td.querySelector("span"); if (sp) c.style.background = sp.style.background; if (td.style.background && td.style.background !== "transparent") c.classList.add("now"); bar.appendChild(c); });
+          row.appendChild(bar); g.appendChild(row); });
+        wrap.insertAdjacentElement("afterend", g); wrap.style.display = "none";
+      } else { // city table: one card per row
+        const list = document.createElement("div"); list.className = "tcards";
+        rows.forEach(tr => { const tds = [...tr.children], card = document.createElement("div"); card.className = "tcard"; if (tr.style.background) card.style.background = tr.style.background;
+          const top = document.createElement("div"); top.className = "tc-top"; const nm = document.createElement("b"); nm.textContent = tds[0].textContent.trim(); top.appendChild(nm);
+          if (tds[1]) { const st = document.createElement("span"); st.className = "tc-st"; [...tds[1].childNodes].forEach(n => st.appendChild(n.cloneNode(true))); top.appendChild(st); } card.appendChild(top);
+          tds.slice(2).forEach((td, i) => { const t = td.textContent.trim(); if (!t || t === "—" || t === "-") return; const r = document.createElement("div"); r.className = "tc-row";
+            const k = document.createElement("span"); k.textContent = heads[i + 2] || ""; const v = document.createElement("span"); v.textContent = t; r.appendChild(k); r.appendChild(v); card.appendChild(r); });
+          list.appendChild(card); });
+        wrap.insertAdjacentElement("afterend", list); wrap.style.display = "none";
+      }
+    });
+  };
   const foldBar = (k, label, sum) => `<button class="foldbar" data-act="fo" data-v="${k}" aria-expanded="${!!(S.fo || {})[k]}"><span><b>${E(label)}</b>${sum ? `<small>${E(sum)}</small>` : ""}</span><i aria-hidden="true">${(S.fo || {})[k] ? "▴" : "▾"}</i></button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
@@ -2181,7 +2234,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     try { document.getElementById("app").dataset.pass = S.pcat && S.pcat !== "all" ? "1" : "0"; } catch (e) { /* no app yet */ }
     try { const hd = document.querySelector("header.top"); if (hd) document.documentElement.style.setProperty("--hdrb", (parseFloat(getComputedStyle(hd).top) || 0) + hd.offsetHeight + 6 + "px"); } catch (e) { /* no header yet */ }
     try { if (MOB() && S.tab === "lib") mobLib(); } catch (e) { console.warn("mobLib", e && e.message); }
-    try { if (MOB()) { if (S.tab === "plan") mobPlan(); mobDay(); } } catch (e) { console.warn("mobPlan", e && e.message); }
+    try { if (MOB()) { if (S.tab === "plan") mobPlan(); mobDay(); mobPass(); if (S.tab === "season") mobSeason(); } } catch (e) { console.warn("mobPlan", e && e.message); }
     try { postProcess(); i18nShell(); } catch (e) { console.warn("pp", e && e.message); } initRegionMaps(); setTimeout(initDayMaps, 0); setTimeout(initIgMaps, 0); setTimeout(initSeasonMap, 0);
   }
 
@@ -4662,7 +4715,7 @@ ${apSteps()}</div></section>
   document.addEventListener("change", e => { if (e.target && e.target.id === "lq") { S.lq = e.target.value; render(); } if (e.target && e.target.id === "impPlan" && e.target.value) importPlan(e.target.value); });
   const igSync = (e, on) => { const el = e.target.closest && e.target.closest("[data-ig]"); if (!el) return; const wrap = el.closest(".igwrap"); if (!wrap) return; if (on && innerWidth > 760) wrap.querySelectorAll(".ign.on,.igpin.on").forEach(x => { if (x !== el) x.classList.remove("on"); }); const ids = el.dataset.ig.split(","); wrap.querySelectorAll(".ign,.igpin[data-ig]").forEach(x => { if (x === el) return; const m = x.dataset.ig.split(",").some(i => ids.includes(i)); x.classList.toggle("hl", on && m); }); };
   document.addEventListener("change", e => { const el = e.target; if (!el || !el.matches) return; if (el.matches("[data-tgthr]")) S.tgthr = Math.round(+el.value) || 0; else if (el.matches("[data-tgmonth]")) S.tgm = el.value; else if (el.matches("[data-tgdirect]")) S.tgd = el.checked; });
-  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-mp]")) { const k = el.dataset.mp, v = el.value, act = document.querySelector("#app header.ph .actions"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (k === "len") press(`button[data-act="len"][data-v="${v}"]`); else { if (v === "share") { press('button[data-act="shareplan"]'); miniToast(tx("แชร์ลิงก์แพลนนี้", "Share link")); } else if (v === "copy") { press('button[data-act="copyplan"]'); miniToast(tx("คัดลอกสรุปแล้ว วางใน LINE ได้เลย", "Summary copied")); } else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); el.value = ""; } return; } if (el && el.matches && el.matches("select[data-mk]")) { const k = el.dataset.mk, a = el.dataset.ma, v = el.value; if (k === "lt") { fireAct("ltall"); if (v) fireAct("lt", v); } else if (a === "apset") { if (k === "over") { if (v !== el.dataset.mcur) fireAct("apset", "over:1"); } else fireAct("apset", k + ":" + v); } else fireAct(a, v); return; } if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
+  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-mfm]")) { const b = [...document.querySelectorAll('#app [data-act="fmon"]')].find(x => x.dataset.v === el.value); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mpc]")) { const v = el.value, i = v.indexOf("|"), a2 = v.slice(0, i), v2 = v.slice(i + 1), b = [...document.querySelectorAll('#app .kmapcard [data-act]')].find(x => x.dataset.act === a2 && (x.dataset.v || "") === v2); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mp]")) { const k = el.dataset.mp, v = el.value, act = document.querySelector("#app header.ph .actions"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (k === "len") press(`button[data-act="len"][data-v="${v}"]`); else { if (v === "share") { press('button[data-act="shareplan"]'); miniToast(tx("แชร์ลิงก์แพลนนี้", "Share link")); } else if (v === "copy") { press('button[data-act="copyplan"]'); miniToast(tx("คัดลอกสรุปแล้ว วางใน LINE ได้เลย", "Summary copied")); } else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); el.value = ""; } return; } if (el && el.matches && el.matches("select[data-mk]")) { const k = el.dataset.mk, a = el.dataset.ma, v = el.value; if (k === "lt") { fireAct("ltall"); if (v) fireAct("lt", v); } else if (a === "apset") { if (k === "over") { if (v !== el.dataset.mcur) fireAct("apset", "over:1"); } else fireAct("apset", k + ":" + v); } else fireAct(a, v); return; } if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
   document.addEventListener("input", e => { const el = e.target; if (!el || !el.matches || !el.matches("[data-sslider]")) return; S.sdate = +el.value; const l = document.getElementById("seaDateL"); if (l) l.textContent = doyLab(S.sdate); const t = document.getElementById("seaTbl"); if (t) t.innerHTML = seaTable(); try { if (SMAP && SMAP.ready) SMAP.map.getSource("st").setData(seaFeatures(S.sk, S.sdate)); } catch (x) { } });
   document.addEventListener("mouseover", e => igSync(e, true)); document.addEventListener("mouseout", e => igSync(e, false));
   document.addEventListener("click", e => {
@@ -4831,7 +4884,7 @@ ${apSteps()}</div></section>
     if (a === "cq") { const [k, x] = String(v).split(":"); S.cq = k === "reset" ? {} : Object.assign({}, S.cq, { [k]: (S.cq || {})[k] === x ? "" : x }); S.pexp = S.pexp; return render(); }
     if (a === "skind") { S.sk = v; S.sdkind = null; return render(); }
     if (a === "sall") { S.sall = !S.sall; return render(); }
-    if (a === "fmon") { S.fm = +v; const w = document.getElementById("flwrap"); if (w) { w.innerHTML = flowersCard(); try { i18nApply(w); } catch (e) { } return; } return render(); }
+    if (a === "fmon") { S.fm = +v; const w = document.getElementById("flwrap"); if (w) { w.innerHTML = flowersCard(); try { if (MOB()) mobSeason(); } catch (e) { } try { i18nApply(w); } catch (e) { } return; } return render(); }
     if (a === "seaplan") { S.month = v; S.mall = false; return go("pick"); }
     if (a === "pmap") { S.pmap = v; S.__fitOff = true; return render(); }
     if (a === "pcat" && HB.id !== "tokyo") { S.__fitOff = false; S.pcat = v; S.hpass = String(v).startsWith("p:") ? v.slice(2) : null; if (S.hpass) { const pv = passView(HB.id, S.hpass); if (pv) S.hmv = pv; } return render(); }
