@@ -558,6 +558,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 @media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}.kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
 @media(min-width:601px){.mfilter{display:none}#topScrim{display:none}}
 .msel.mpc{margin-bottom:2px}
+.cmin{display:grid;gap:14px;margin-top:10px}.cax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-family:var(--f-mono)}.crow{display:grid;gap:5px;padding-left:10px;border-left:2px solid transparent}.crow.hi{border-left-color:var(--shu)}.cr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.cr-top b{font-size:14.5px;font-weight:600}.cbar{position:relative;height:12px;border-radius:6px;background:var(--tile)}.cbar i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--shu);opacity:.55}.cbar u{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);text-decoration:none}.cr-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
 @media(max-width:600px){.tcards{display:grid;gap:10px;margin-top:10px}.tcard{padding:12px 14px;border-radius:16px;background:var(--tile);border:1px solid var(--tile-edge,var(--line))}.tc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tc-top b{font-size:15.5px}.tc-st{font-size:13px;display:inline-flex;align-items:center;gap:4px;max-width:100%}.tc-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line-2)}.tc-row span:first-child{color:var(--muted);white-space:nowrap}.tc-row span:last-child{text-align:right;font-family:var(--f-mono)}.gantt{margin-top:10px;display:grid;gap:9px}.gmon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:9px;color:var(--muted);text-align:center;letter-spacing:-.02em}.grow{display:grid;gap:3px}.gname{font-size:13.5px}.gbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}.gbar i{display:block;height:12px;border-radius:4px;background:var(--tile)}.gbar i.now{outline:1.5px solid var(--ink);outline-offset:1px}}
 .mpbar{flex:1 1 100%;width:100%}.mfilter.mpbar{margin-bottom:4px}
 #miniToast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(88vw,420px);padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#miniToast.on{opacity:1;transform:translate(-50%,0)}
@@ -2038,15 +2039,38 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
           tds.slice(1).forEach(td => { const c = document.createElement("i"), sp = td.querySelector("span"); if (sp) c.style.background = sp.style.background; if (td.style.background && td.style.background !== "transparent") c.classList.add("now"); bar.appendChild(c); });
           row.appendChild(bar); g.appendChild(row); });
         wrap.insertAdjacentElement("afterend", g); wrap.style.display = "none";
-      } else { // city table: one card per row
-        const list = document.createElement("div"); list.className = "tcards";
-        rows.forEach(tr => { const tds = [...tr.children], card = document.createElement("div"); card.className = "tcard"; if (tr.style.background) card.style.background = tr.style.background;
-          const top = document.createElement("div"); top.className = "tc-top"; const nm = document.createElement("b"); nm.textContent = tds[0].textContent.trim(); top.appendChild(nm);
-          if (tds[1]) { const st = document.createElement("span"); st.className = "tc-st"; [...tds[1].childNodes].forEach(n => st.appendChild(n.cloneNode(true))); top.appendChild(st); } card.appendChild(top);
-          tds.slice(2).forEach((td, i) => { const t = td.textContent.trim(); if (!t || t === "—" || t === "-") return; const r = document.createElement("div"); r.className = "tc-row";
-            const k = document.createElement("span"); k.textContent = heads[i + 2] || ""; const v = document.createElement("span"); v.textContent = t; r.appendChild(k); r.appendChild(v); card.appendChild(r); });
-          list.appendChild(card); });
-        wrap.insertAdjacentElement("afterend", list); wrap.style.display = "none";
+      } else { // city table: one line per city + a thin timeline on a shared date axis (recommended range as a bar, dot = expected peak); falls back to cards when dates cannot be read
+        const MN = { "ม.ค.": 1, "ก.พ.": 2, "มี.ค.": 3, "เม.ย.": 4, "พ.ค.": 5, "มิ.ย.": 6, "ก.ค.": 7, "ส.ค.": 8, "ก.ย.": 9, "ต.ค.": 10, "พ.ย.": 11, "ธ.ค.": 12 }, CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], NAMES = Object.keys(MN);
+        const DRE = /(\d{1,2})\s*(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)/g;
+        const doy = m => CUM[MN[m[2]] - 1] + (+m[1]), lab = d => { let mi = 11; while (CUM[mi] >= d) mi--; return (d - CUM[mi]) + " " + NAMES[mi]; };
+        const data = rows.map(tr => { const tds = [...tr.children]; let peak = null, peakTxt = "", peakHead = "", a = null, b = null, rangeTxt = "", rangeHead = "";
+          tds.slice(2).forEach((td, ix) => { const t = td.textContent.trim(), ms = [...t.matchAll(DRE)], head = (heads[ix + 2] || "").replace(/\s*\(.*?\)\s*/g, "").trim();
+            if (ms.length === 2 && /[–-]/.test(t) && a === null) { a = doy(ms[0]); b = doy(ms[1]); rangeTxt = t; rangeHead = head; }
+            else if (ms.length === 1 && peak === null) { peak = doy(ms[0]); peakTxt = t; peakHead = head; } });
+          return { tr, tds, peak, peakTxt, peakHead, a, b, rangeTxt, rangeHead }; });
+        const ok = data.filter(d => d.a !== null && d.b !== null && d.b >= d.a);
+        let node = null;
+        if (ok.length >= 2) {
+          const lo = Math.min(...ok.map(d => Math.min(d.a, d.peak == null ? d.a : d.peak))) - 2, hi = Math.max(...ok.map(d => Math.max(d.b, d.peak == null ? d.b : d.peak))) + 2, span = Math.max(1, hi - lo), pct = v => (100 * (v - lo) / span).toFixed(1) + "%";
+          node = document.createElement("div"); node.className = "cmin";
+          const ax = document.createElement("div"); ax.className = "cax"; [lab(lo), lab(Math.round((lo + hi) / 2)), lab(hi)].forEach(t => { const sp = document.createElement("span"); sp.textContent = t; ax.appendChild(sp); }); node.appendChild(ax);
+          data.forEach(d => { const row = document.createElement("div"); row.className = "crow"; if (d.tr.style.background) row.classList.add("hi");
+            const top = document.createElement("div"); top.className = "cr-top"; const nm = document.createElement("b"); nm.textContent = d.tds[0].textContent.trim(); top.appendChild(nm);
+            if (d.tds[1]) { const st = document.createElement("span"); st.className = "tc-st"; [...d.tds[1].childNodes].forEach(n => st.appendChild(n.cloneNode(true))); top.appendChild(st); } row.appendChild(top);
+            if (d.a !== null && d.b !== null && d.b >= d.a) { const bar = document.createElement("div"); bar.className = "cbar"; const fill = document.createElement("i"); fill.style.left = pct(d.a); fill.style.width = (100 * (d.b - d.a + 1) / span).toFixed(1) + "%"; bar.appendChild(fill);
+              if (d.peak !== null) { const dot = document.createElement("u"); dot.style.left = pct(d.peak); bar.appendChild(dot); } row.appendChild(bar); }
+            const sub = document.createElement("div"); sub.className = "cr-sub"; sub.textContent = [d.peakTxt ? (d.peakHead + " " + d.peakTxt).trim() : "", d.rangeTxt ? (d.rangeHead + " " + d.rangeTxt).trim() : ""].filter(Boolean).join(" · "); if (sub.textContent) row.appendChild(sub);
+            node.appendChild(row); });
+        } else {
+          node = document.createElement("div"); node.className = "tcards";
+          rows.forEach(tr => { const tds = [...tr.children], card = document.createElement("div"); card.className = "tcard"; if (tr.style.background) card.style.background = tr.style.background;
+            const top = document.createElement("div"); top.className = "tc-top"; const nm = document.createElement("b"); nm.textContent = tds[0].textContent.trim(); top.appendChild(nm);
+            if (tds[1]) { const st = document.createElement("span"); st.className = "tc-st"; [...tds[1].childNodes].forEach(n => st.appendChild(n.cloneNode(true))); top.appendChild(st); } card.appendChild(top);
+            tds.slice(2).forEach((td, ix) => { const t = td.textContent.trim(); if (!t || t === "—" || t === "-") return; const r = document.createElement("div"); r.className = "tc-row";
+              const k = document.createElement("span"); k.textContent = heads[ix + 2] || ""; const v = document.createElement("span"); v.textContent = t; r.appendChild(k); r.appendChild(v); card.appendChild(r); });
+            node.appendChild(card); });
+        }
+        wrap.insertAdjacentElement("afterend", node); wrap.style.display = "none";
       }
     });
   };
