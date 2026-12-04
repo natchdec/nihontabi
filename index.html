@@ -557,6 +557,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:cl
 .msel select{width:100%;min-width:0;padding:11px 28px 11px 12px;border-radius:14px;border:1px solid var(--card-edge,var(--line));background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 @media(max-width:600px){.hubmap{display:block}.hubmap .hubcards,.hubmap ~ p.sub{display:none}.pgrp .listhead span{display:none}.kmapcard .kside .passline{display:none}.kmapcard .kside{gap:6px}}
 @media(min-width:601px){.mfilter{display:none}#topScrim{display:none}}
+.howbtn{display:none}
+@media(max-width:600px){.howbtn{display:inline-flex;justify-self:start;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--hero-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;opacity:.88}.hero.how-on .hero-in p{display:block}}
 .cmp th.num{text-align:right}
 .msel.mpc{margin-bottom:2px}
 .cmin{display:grid;gap:14px;margin-top:10px}.cax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-family:var(--f-mono)}.crow{display:grid;gap:5px;padding-left:10px;border-left:2px solid transparent}.crow.hi{border-left-color:var(--shu)}.cr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.cr-top b{font-size:14.5px;font-weight:600}.cbar{position:relative;height:12px;border-radius:6px;background:var(--tile)}.cbar i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--shu);opacity:.55}.cbar u{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);text-decoration:none}.cr-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
@@ -2102,6 +2104,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     document.querySelectorAll("#app p.sub").forEach(p => { if (/A\/B\/C/.test(p.textContent)) p.remove(); });
   };
   document.addEventListener("click", e => { const n = e.target.closest && e.target.closest("#app .dh [data-nt]"); if (!n || e.target.closest("a, button, summary, details")) return; n.classList.toggle("ncl"); });
+  const howBtn = () => `<button class="howbtn" type="button" data-act="howto" aria-expanded="${!!S.how}">${E(tx("วิธีใช้", "How to use"))} ${S.how ? "▴" : "▾"}</button>`;
   const foldBar = (k, label, sum) => `<button class="foldbar" data-act="fo" data-v="${k}" aria-expanded="${!!(S.fo || {})[k]}"><span><b>${E(label)}</b>${sum ? `<small>${E(sum)}</small>` : ""}</span><i aria-hidden="true">${(S.fo || {})[k] ? "▴" : "▾"}</i></button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
@@ -2835,9 +2838,9 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     const carGroup = carList.length ? grp(tx("🚗 แผนขับรถ · รับ-คืนรถที่สนามบิน", "🚗 Self-drive plans · pick up and return at the airport"), (carShort ? tx("แผนขับรถเริ่มที่ 4 วัน ", "Self-drive plans start at 4 days. ") : "") + (carDmin ? tx("ไม่มีแผนขับรถ " + carL + " วันที่เหมาะกับเดือนนี้ (ลองกด “ทุกเดือน”) แสดงแผนที่ใกล้เคียงที่สุด (" + nd(carList[0]) + " วัน) ", "No " + carL + "-day self-drive plan fits this month (try “All months”), showing the closest (" + nd(carList[0]) + " days). ") : "") + tx("ขับต่อเนื่องหลายวัน เที่ยวนอกเมืองใหญ่ ไม่ต้องขับกลางเมือง", "Several days on the road outside the big city, no downtown driving"), carList, 1) : "";
     const legacy = PLANS.filter(p => p.legacy);
     const legacyHtml = (false && legacy.length) ? `<details class="pgrp rv" style="--i:7"><summary class="listhead" style="cursor:pointer"><h2>แพลนเดิม (ฐานนอนเดิม ไม่ใช่ Tokyo)</h2><span>${legacy.length} แพลน</span></summary><div class="cards" style="margin-top:12px">${byScore(legacy).map((p, k) => card(p, score(p), k)).join("")}</div></details>` : "";
-    return `<div class="hero glass rv" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">${HB.kanji}</span>
+    return `<div class="hero glass rv${S.how ? " how-on" : ""}" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">${HB.kanji}</span>
         <span class="eyebrow">Japan trip planner</span>
-        <h1><span class="jp">${HB.jp}</span>เลือกทริปญี่ปุ่นแบบที่ใช่</h1>
+        <h1><span class="jp">${HB.jp}</span>เลือกทริปญี่ปุ่นแบบที่ใช่</h1>${howBtn()}
         <p>เริ่มจากฐาน ${HB.short} เลือกเดือนที่จะไป ระบบเรียงที่เที่ยวและแพลนตามฤดู ดูเมืองบนแผนที่ หรือเลือกแพลนสำเร็จรูปตามวิธีเดินทาง ทุกแพลนปรับจำนวนวันได้ ${LEN_MIN}–${LEN_MAX} วัน (ตัดวันหรือเติมวันเสริมให้อัตโนมัติ)</p><p style="font-size:13px;opacity:.8">หรือเลือกเอง: ① แตะเมืองบนแผนที่ (เปลี่ยนฐานทันที) ② เลือกเดือนและแนวที่ชอบ ③ เลือกแพลนด้านล่าง</p></div></div>
       ${hubMapSec()}
       ${hubRegion()}
@@ -3622,8 +3625,8 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
         <div class="chips" style="margin-top:10px">${selChips}</div>
         <div class="actions"><button class="btn pri" data-act="apgo">จัดแพลนให้</button><button class="btn" data-act="selclear">ล้างที่เลือก</button></div>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}</section>` : "";
     const placeHtml = places.length ? sec("สถานที่ที่พบ", "แตะเพื่อเลือกเมืองและปักหมุดสถานที่นี้", `<div class="chips" style="margin-top:10px">${places.map(p => `<button class="chip" aria-pressed="${(S.want[p.m.id] || []).includes(p.s.name)}" data-act="wantstop" data-id="${esc(p.m.id)}" data-name="${esc(p.s.name)}" data-ph="${esc(p.s.name)}">${E(p.s.name)} · ${E(shortT(p.m))}</button>`).join("")}</div>`, 2) : "";
-    return dpBanner() + `<div class="hero glass rv" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">旅</span><span class="eyebrow">Build your own</span>
-      <h1><span class="jp">行きたい所を選ぶ</span>เลือกเมืองหรือสถานที่ แล้วให้ระบบจัดวันให้</h1>
+    return dpBanner() + `<div class="hero glass rv${S.how ? " how-on" : ""}" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">旅</span><span class="eyebrow">Build your own</span>
+      <h1><span class="jp">行きたい所を選ぶ</span>เลือกเมืองหรือสถานที่ แล้วให้ระบบจัดวันให้</h1>${howBtn()}
       <p>เลือกเมืองหรือสถานที่ที่อยากไป ระบบจะจัดเป็นแผนรายวันให้ โดยดูว่าเมืองไหนไปด้วยกันได้ในวันเดียว และเรียงเมืองที่ใช้ pass ตัวเดียวกันให้ติดกัน</p></div></div>
       <section class="glass rv" style="--i:1"><div class="pick">
         <div class="step"><span class="label"><i>1</i>เดือนที่ไป</span><div class="chips">${mchips}</div></div>
@@ -4880,6 +4883,7 @@ ${apSteps()}</div></section>
     if (a === "itab") { S.itab = v; render(); window.scrollTo({ top: 0 }); return; }
     if (a === "seapromo") { S.sk = t.dataset.k; S.sdkind = S.sk; S.sdate = +t.dataset.t || todayDoy(); S.fm = new Date(2027, 0, S.sdate).getMonth() + 1; S.sfocus = S.sk; return go("season"); }
     if (a === "sfocus") { S.sfocus = ""; return render(); }
+    if (a === "howto") { S.how = !S.how; return render(); }
     if (a === "viewday") { S.tday = +v; saveTrip(); anim = true; render(); const el = document.querySelector(".dh"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (a === "starter") { const st = STARTERS[+v]; const days = st.days.map(o => o.filter(id => MOD[id])).filter(o => o.length).map(o => ({ opts: o, pick: 0 })); if (days.length) { TRIP = { days }; S.tday = 0; saveTrip(); } return render(); }
     if (a === "resetmday") { delete MEDITS[t.dataset.id]; saveMEdits(); return render(); }
