@@ -1,0 +1,32 @@
+import { createRequire } from "node:module";
+const pp = createRequire((process.env.PUPPETEER_BASE || process.cwd()).replace(/[\\/]*$/, "/"))("puppeteer-core");
+const URL0 = process.argv[2] || "https://nihontabi.web.app/?hub=tokyo";
+const CPU = +(process.argv[3] || 4);
+const b = await pp.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/chromium", headless: "new", protocolTimeout: 300000, args: ["--no-sandbox"], defaultViewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } });
+const sl = ms => new Promise(r => setTimeout(r, ms));
+async function run(label, ctx) {
+  const pg = await ctx.newPage(); const cdp = await pg.createCDPSession();
+  await cdp.send("Network.enable"); await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
+  await cdp.send("Performance.enable");
+  let bytes = 0, reqs = 0; const big = [];
+  cdp.on("Network.loadingFinished", e => { bytes += e.encodedDataLength; reqs++; });
+  cdp.on("Network.responseReceived", e => { if (/\.json|\.html|\.js/.test(e.response.url) && e.response.encodedDataLength > 0) { } });
+  await pg.evaluateOnNewDocument(() => { window.__t = { lt: [] }; try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__t.lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch (e) { } try { new PerformanceObserver(l => { for (const e of l.getEntries()) { window.__t[e.name] = Math.round(e.startTime); } }).observe({ type: "paint", buffered: true }); } catch (e) { } try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__t.lcp = Math.round(e.startTime); }).observe({ type: "largest-contentful-paint", buffered: true }); } catch (e) { } });
+  const t0 = Date.now();
+  await pg.goto(URL0, { waitUntil: "domcontentloaded", timeout: 180000 });
+  const tDcl = Date.now() - t0;
+  await pg.waitForFunction(() => { const a = document.querySelector("#app"); return a && a.querySelector(".hero, .pgrp, .card, .pcard") && document.querySelectorAll("#app img, #app .pgrp").length > 0; }, { timeout: 180000 }).catch(() => { });
+  const tReady = Date.now() - t0;
+  await sl(1500);
+  const m = await pg.evaluate(() => ({ t: window.__t, nav: (() => { const n = performance.getEntriesByType("navigation")[0]; return { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd) }; })() }));
+  const perf = await cdp.send("Performance.getMetrics"); const g = n => (perf.metrics.find(x => x.name === n) || {}).value;
+  const heapMB = Math.round((g("JSHeapUsedSize") || 0) / 1048576), scriptS = (g("ScriptDuration") || 0).toFixed(1), taskS = (g("TaskDuration") || 0).toFixed(1);
+  const lt = m.t.lt || []; const ltSum = lt.reduce((a, x) => a + x, 0), ltMax = Math.max(0, ...lt);
+  console.log(`${label.padEnd(22)} DOMContentLoaded ${tDcl} ms | app ready ${tReady} ms | FCP ${m.t["first-contentful-paint"] ?? "-"} | LCP ${m.t.lcp ?? "-"} | long tasks ${lt.length} (sum ${ltSum} ms, max ${ltMax} ms) | script ${scriptS}s task ${taskS}s | heap ${heapMB} MB | transferred ${(bytes / 1024).toFixed(0)} KB in ${reqs} requests`);
+  await pg.close();
+}
+const ctx = await b.createBrowserContext();
+await run("cold (cache empty)", ctx);
+await run("warm (second visit)", ctx);
+await b.close();

@@ -1,0 +1,31 @@
+import { createRequire } from "node:module";
+const pp = createRequire((process.env.PUPPETEER_BASE || process.cwd()).replace(/[\\/]*$/, "/"))("puppeteer-core");
+const URL0 = process.argv[2] || "https://nihontabi.web.app/?hub=tokyo";
+const b = await pp.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/chromium", headless: "new", protocolTimeout: 300000, args: ["--no-sandbox"], defaultViewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } });
+const sl = ms => new Promise(r => setTimeout(r, ms));
+const ctx = await b.createBrowserContext(); const pg = await ctx.newPage(); const cdp = await pg.createCDPSession();
+await cdp.send("Network.enable"); await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start");
+const reqs = new Map();
+cdp.on("Network.requestWillBeSent", e => reqs.set(e.requestId, { url: e.request.url, t0: e.timestamp, type: e.type, init: e.initiator.type }));
+cdp.on("Network.responseReceived", e => { const r = reqs.get(e.requestId); if (r) { r.status = e.response.status; r.mime = e.response.mimeType; } });
+cdp.on("Network.loadingFinished", e => { const r = reqs.get(e.requestId); if (r) { r.t1 = e.timestamp; r.bytes = e.encodedDataLength; } });
+const t0 = Date.now();
+await pg.goto(URL0, { waitUntil: "domcontentloaded", timeout: 180000 });
+await pg.waitForFunction(() => document.querySelector("#app .hero, #app .pgrp"), { timeout: 180000 }).catch(() => { });
+await sl(1500);
+const { profile } = await cdp.send("Profiler.stop");
+// self time per function
+const nodes = new Map(profile.nodes.map(n => [n.id, n])); const self = new Map();
+const dt = profile.timeDeltas; profile.samples.forEach((id, i) => { const n = nodes.get(id), key = (n.callFrame.functionName || "(anon)") + " @" + (n.callFrame.url.split("/").pop() || "").slice(0, 28) + ":" + n.callFrame.lineNumber; self.set(key, (self.get(key) || 0) + (dt[i] || 0)); });
+const top = [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
+console.log("== top self-time functions (ms, CPU x4 throttled)");
+for (const [k, v] of top) console.log(String(Math.round(v / 1000)).padStart(6), k);
+console.log("== requests (cold) sorted by size");
+const list = [...reqs.values()].filter(r => r.bytes).sort((a, b) => b.bytes - a.bytes).slice(0, 14);
+for (const r of list) console.log(String(Math.round(r.bytes / 1024)).padStart(6) + " KB", (((r.t1 - r.t0) * 1000) | 0) + " ms", r.type.padEnd(10), r.url.replace("https://nihontabi.web.app", "").slice(0, 70));
+const hosts = {}; for (const r of reqs.values()) { try { const h = new URL(r.url).host; hosts[h] = (hosts[h] || 0) + (r.bytes || 0); } catch (e) { } }
+console.log("== bytes by host:", Object.entries(hosts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([h, v]) => h + " " + Math.round(v / 1024) + "KB").join(" | "));
+console.log("total time", Date.now() - t0, "ms");
+await b.close();

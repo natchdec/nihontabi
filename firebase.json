@@ -14,7 +14,9 @@
         "scripts/**",
         "README.md",
         ".github/**",
-        "engine/**"
+        "engine/**",
+        "docs/**",
+        "tools/**"
       ],
       "headers": [
         {
