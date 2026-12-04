@@ -1,0 +1,30 @@
+# Nihontabi: work now runs on OCI-ARM01 (2026-12-04)
+
+Reply to the owner in Thai. This file supersedes section 2 of `HANDOFF_2026-12-04.md` (the "OCI cannot push / no browser" notes are obsolete). Rules in section 0 of that file still apply (no secrets in chat, honest test reports, headless Chrome is not a real iPhone, Firebase free plan only).
+
+## Where things are (all outside the repo unless noted)
+- Repo clone: `/var/lib/orca-sdlc/orca/workspaces/nihontabi` (user `orca-sdlc`, push works through `gh` credential helper; `firebase` and `gcloud` are logged in by the owner; scope of the gh token is wider than needed: `repo`, `workflow`, `gist`, `read:org`; never touch `.github/workflows`).
+- Environment dir: `/var/lib/orca-sdlc/nihontabi-browser-env`: `env.sh` (PATH with venv + gcloud, `FONTCONFIG_FILE`, `LD_LIBRARY_PATH`, `CHROME_PATH`), `libs/` and `fonts/` (extracted from .deb files, no root), `venv/` (Python 3.12 + Pillow), `bin/nt-check`, `bin/nt-sweeps`, `bin/nt-deploy`.
+- Always `source /var/lib/orca-sdlc/nihontabi-browser-env/env.sh` first. In the repo run `npm i puppeteer-core playwright --no-save` in ONE command (installing them separately prunes the other). Chrome = Playwright `chromium_headless_shell-1255` (Chrome 159).
+- Pipeline source data (`japan-planner/hubs/`) is expected at `/var/lib/orca-sdlc/nihontabi-data/hubs/` (EMPTY until the owner uploads it from OneDrive). The scripts hard-code `C:/Users/hmath/OneDrive/Claude/japan-planner/...`: the repo root holds a symlink `C:` (hidden through `.git/info/exclude`) pointing at `/var/lib/orca-sdlc/nihontabi-work/C:`, whose `japan-planner/hubs` and `japan-planner/deploy` link to the data dir and to the repo. Run pipeline scripts from the repo root. The pipeline scripts were NOT run on OCI yet.
+
+## Commands
+- `nt-check [hubs]` stamps + `check_car_plans.py` + `smoke --quick` per hub (default tokyo okinawa, ~4 min).
+- `nt-sweeps [hubs,comma]` clip/overflow/narrow sweeps at 390 and 360, chips and dark scans (long, run it in the background).
+- `nt-deploy --yes-deploy` pull --rebase, nt-check, firebase deploy. Without the flag it is a dry run. Only deploy when the owner says so. On a 429: `node tools/mobile_checks/cleanup_local.mjs` (keeps live + newest 2; owner-authorised; DELETE verified to work), then deploy again.
+- Do not edit the repo while a sweep or smoke run is reading it: develop in `git worktree add /var/lib/orca-sdlc/<name> -b <branch> main` and run tools with `NIHON_ROOT=<worktree> PUPPETEER_BASE=<repo clone>`.
+
+## Gotchas found on OCI
+- No fonts and no fontconfig made Chrome hang (old build) or crash the renderer (`SkFontMgr_FontConfigInterface ... Not implemented`). Fonts from .deb files fix it.
+- The `C:` symlink forms a cycle (`C:` -> japan-planner/deploy -> repo root -> `C:`). Firebase's glob followed it and counted 134,018 files, then failed. `nt-deploy` moves the link out during deploy and puts it back. Never run `firebase deploy` by hand without doing that.
+- `--hub=<x>` makes hub x the first hub, and only the first hub runs the self-drive builder step. Sapporo failed there because the test picked the 4 first listed stops (~160 km apart); now it picks the first stop plus its 3 nearest.
+- Gateway browser tools (`browser_*`) and attach-by-consent did not work for this session; use puppeteer on the machine.
+
+## State after this round (main = merge of 4 branches, deployed 2026-12-04 08:14 GMT)
+Deployed and live-checked (headless Chrome, 0 JS errors): price-page tables fit phones (`table.cmp.fit`), one-line "(c) OpenStreetMap contributors" under plan maps, short plan cards on the home page, smoke test fix for Sapporo. NOT checked on a real iPhone. Old Hosting versions were cleaned (kept live + newest 2 per site).
+
+## Open items
+1. Owner: look at the live site on an iPhone (short cards, price tables, how-to button, OSM credit). Known trade-offs: the price bar in the 4th column of the cheapest/median table is squeezed to a thin tick; the "match" badge is hidden with the card cover on phones.
+2. Perf (big, risky, NOT started): split drive plans out of `hub_*.json` (7-14 MB raw per hub), move inline data out of `index.html`, font weight/subset, async hub switch, lazy Firebase SDK. Measure first with `tools/mobile_checks/ab_perf.mjs`; changing the data layout also changes `merge_car_plans.py` and the smoke test.
+3. Owner: upload `japan-planner/hubs/` to `/var/lib/orca-sdlc/nihontabi-data/hubs/` if car plans and photos should be rebuilt on OCI; human items from the old handoff (embassy number, native check of Japanese phrases, driver review, Travelpayouts, ~225 missing photos).
+4. Revoke when no longer needed: `gh auth logout`, `firebase logout`, `gcloud auth revoke` (the token is stored in plain text under the `orca-sdlc` home).
