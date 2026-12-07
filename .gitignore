@@ -1,2 +1,5 @@
 node_modules/
 *.log
+
+# Firebase CLI deploy cache (changes on every deploy; untracked since 2026-12-07)
+.firebase/
