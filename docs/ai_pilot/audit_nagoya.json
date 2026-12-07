@@ -3016,21 +3016,6 @@
 "unknown_modules": []
 },
 {
-"id": "nagoya-g-5767",
-"themes": [
-"photo"
-],
-"nDays": 13,
-"months": [
-"aug"
-],
-"fit": "3/11",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "nagoya-g-5776",
 "themes": [
 "food"
@@ -7492,45 +7477,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "nagoya-g-70029",
-"themes": [
-"sakura"
-],
-"nDays": 10,
-"months": [
-"nov"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"yoshino-v9"
-],
-"unknown_modules": []
-},
-{
-"id": "nagoya-g-70030",
-"themes": [
-"sakura"
-],
-"nDays": 6,
-"months": [
-"nov"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"culture"
-],
-"off_season": [
-"yoshino-v9"
-],
 "unknown_modules": []
 },
 {

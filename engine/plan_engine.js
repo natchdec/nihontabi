@@ -298,6 +298,7 @@
       const s = scoreOf(m, o.month), mins = minsOf(m);
       let why = null;
       if (s <= 1) why = "month";
+      else if (data.only && data.only[id] && data.only[id].indexOf(o.month) < 0) why = "season"; // event/bloom/snow day outside the months it exists (docs/ai_pilot themes_*.json "only")
       else if (m.overnight === true && !o.allowOvernight) why = "overnight";
       else if (mins > o.maxOneWayMin && !(m.overnight === true && o.allowOvernight)) why = "minutes";
       if (why && !must) { rejected.push({ id, why }); return; }
@@ -1059,7 +1060,7 @@
       hubId: a.hubId, MOD, PASSCAT: a.passcat || [], PASSWIN: a.passwin || {}, cover: hub.cover || {}, pos,
       popularity: a.popularity || {}, xpassCover: xpassCoverOf(a.xpass, a.passcat),
       events: (a.hubId === "tokyo" ? (a.events || []) : []).concat(hub.events || []).filter(e => e && MOD[e.city]),
-      pairMin: makePairMin(a.pairs), northOrder: a.hubId === "tokyo" ? (a.northOrder || []) : [],
+      pairMin: makePairMin(a.pairs), northOrder: a.hubId === "tokyo" ? (a.northOrder || []) : [], only: a.only || {},
       planFreq: planFreqOf((hub.plans || []).concat(a.hubId === "tokyo" ? (a.plans || []) : []), hub.starters)
     };
   }
@@ -1078,7 +1079,7 @@
       hubId, MOD, PASSCAT: g.PASSCAT || [], PASSWIN: g.PASSWIN || {}, cover: hub.cover || {}, pos,
       popularity: g.POPULARITY || {}, xpassCover: xpassCoverOf(g.XPASS, g.PASSCAT),
       events: (Array.isArray(g.EVENTS) ? g.EVENTS : (hub.events || [])).filter(e => e && MOD[e.city]),
-      pairMin: typeof g.pairMin === "function" ? g.pairMin : null, northOrder: hubId === "tokyo" ? (g.NORTH_ORDER || []) : [],
+      pairMin: typeof g.pairMin === "function" ? g.pairMin : null, northOrder: hubId === "tokyo" ? (g.NORTH_ORDER || []) : [], only: g.ONLY || {},
       planFreq: planFreqOf((hub.plans || []).concat(hubId === "tokyo" && Array.isArray(g.PLANS) ? g.PLANS : []), hub.starters)
     };
   }

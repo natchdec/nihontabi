@@ -20,26 +20,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-735",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"food",
-"park"
-],
-"off_season": [
-"kamakura-hydrangea-june"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-736",
 "themes": [
 "festival"
@@ -350,21 +330,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-4020",
-"themes": [
-"chill"
-],
-"nDays": 5,
-"months": [
-"apr"
-],
-"fit": "0/3",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-4024",
 "themes": [
 "anime"
@@ -380,47 +345,6 @@
 "park"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-4027",
-"themes": [
-"culture"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"shop",
-"park"
-],
-"off_season": [
-"tokyo-summer-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-4030",
-"themes": [
-"nature"
-],
-"nDays": 9,
-"months": [
-"jun",
-"sep"
-],
-"fit": "0/7",
-"verdict": "hide",
-"better": [
-"shop",
-"park"
-],
-"off_season": [
-"tokyo-summer-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -727,27 +651,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-5709",
-"themes": [
-"culture"
-],
-"nDays": 11,
-"months": [
-"jun",
-"sep"
-],
-"fit": "2/9",
-"verdict": "hide",
-"better": [
-"shop",
-"park"
-],
-"off_season": [
-"tokyo-summer-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-5716",
 "themes": [
 "food"
@@ -761,23 +664,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-5735",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"apr"
-],
-"fit": "4/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kamakura-hydrangea-june"
-],
 "unknown_modules": []
 },
 {
@@ -1122,45 +1008,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-6010",
-"themes": [
-"nature"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"food"
-],
-"off_season": [
-"goshogawara-stove-train"
-],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-6013",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"hachimantai-appi"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-6015",
 "themes": [
 "food",
@@ -1212,27 +1059,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-6021",
-"themes": [
-"foliage",
-"food",
-"nature",
-"sakura",
-"shop"
-],
-"nDays": 6,
-"months": [
-"oct"
-],
-"fit": "3/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakkoda-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -1451,27 +1277,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-6043",
-"themes": [
-"foliage",
-"onsen"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"zao-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -3297,21 +3102,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-20165",
-"themes": [
-"anime"
-],
-"nDays": 5,
-"months": [
-"mar"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-20170",
 "themes": [
 "onsen"
@@ -3864,21 +3654,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-20244",
-"themes": [
-"park"
-],
-"nDays": 5,
-"months": [
-"sep"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-20245",
 "themes": [
 "onsen"
@@ -3904,21 +3679,6 @@
 ],
 "fit": "5/7",
 "verdict": "keep",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-20252",
-"themes": [
-"photo"
-],
-"nDays": 9,
-"months": [
-"sep"
-],
-"fit": "2/7",
-"verdict": "hide",
 "better": [],
 "off_season": [],
 "unknown_modules": []
@@ -4589,26 +4349,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-30710",
-"themes": [
-"culture"
-],
-"nDays": 13,
-"months": [
-"apr"
-],
-"fit": "3/11",
-"verdict": "hide",
-"better": [
-"shop",
-"park"
-],
-"off_season": [
-"tokyo-autumn-ginkgo-gardens"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-30712",
 "themes": [
 "chill"
@@ -4805,26 +4545,6 @@
 "shop"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-30739",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "5/13",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"kamakura-hydrangea-june"
-],
 "unknown_modules": []
 },
 {
@@ -5228,26 +4948,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-30801",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "3/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"tokyo-autumn-ginkgo-gardens"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-30806",
 "themes": [
 "photo"
@@ -5356,26 +5056,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-30819",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"jun"
-],
-"fit": "5/13",
-"verdict": "hide",
-"better": [
-"food",
-"park"
-],
-"off_season": [
-"tokyo-summer-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-30822",
 "themes": [
 "photo"
@@ -5405,21 +5085,6 @@
 "nature",
 "food"
 ],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-30829",
-"themes": [
-"park"
-],
-"nDays": 15,
-"months": [
-"jul"
-],
-"fit": "3/13",
-"verdict": "hide",
-"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -5582,24 +5247,6 @@
 "unknown_modules": []
 },
 {
-"id": "tokyo-g-30854",
-"themes": [
-"foliage",
-"photo"
-],
-"nDays": 15,
-"months": [
-"nov"
-],
-"fit": "8/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"chichibu-shibazakura"
-],
-"unknown_modules": []
-},
-{
 "id": "tokyo-g-30856",
 "themes": [
 "culture",
@@ -5721,66 +5368,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-40004",
-"themes": [
-"food",
-"nature",
-"onsen",
-"shop"
-],
-"nDays": 7,
-"months": [
-"jan"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakuba-happo-summer-highland"
-],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-40005",
-"themes": [
-"food",
-"nature",
-"sakura",
-"shop"
-],
-"nDays": 8,
-"months": [
-"feb"
-],
-"fit": "5/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakuba-happo-summer-highland"
-],
-"unknown_modules": []
-},
-{
-"id": "tokyo-g-40006",
-"themes": [
-"food",
-"nature",
-"sakura",
-"shop"
-],
-"nDays": 4,
-"months": [
-"feb"
-],
-"fit": "1/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakuba-happo-summer-highland"
-],
 "unknown_modules": []
 },
 {

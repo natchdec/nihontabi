@@ -7,7 +7,10 @@ Output : data/plan_fix.json  {"hide": {plan id: reason}, "relabel": {plan id: [t
 Rules  : a day "serves" a theme when the module's AI themes contain it; foliage/sakura/snow only in their months; a module with
          "only" months serves nothing outside them.  keep = >=60% of non-arrival days serve one of the plan's themes;
          relabel = one other theme covers >=60% (or two themes >=75%); hide = neither, or a day uses a module outside its "only" months.
+         data/plan_fix.json "only" = {module id: [months]} for the plan engine (it skips a module outside its months)
 Usage  : python scripts/audit_gen_plans.py            (all hubs that have a theme map)
+         python scripts/audit_gen_plans.py --delete   also REMOVE the "hide" plans from data/hub_<hub>.json (owner decision 2026-12-07:
+                                                      fix or delete, do not keep hidden plans); a record goes to docs/ai_pilot/deleted_plans.json
 Car plans are not touched (they are frozen and reviewed separately)."""
 import itertools, json, os, sys, collections
 
@@ -74,21 +77,49 @@ def audit(hub):
     c = collections.Counter(r["verdict"] for r in rows)
     print(f"{hub}: {len(rows)} gen plans  keep {c['keep']}  relabel {c['relabel']}  hide {c['hide']}"
           f" (off-season {sum(1 for r in rows if r['off_season'])})  unknown modules {len({m for r in rows for m in r['unknown_modules']})}")
-    return hide, relabel
+    return hide, relabel, {k: v["only"].split() for k, v in tm.items() if v.get("only")}
+
+
+def delete_plans(hub, ids, log):
+    path = os.path.join(ROOT, f"data/hub_{hub}.json")
+    raw = open(path, encoding="utf8").read()
+    d = json.loads(raw)
+    enc = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    assert enc(d) == raw, f"{path} does not round-trip; refusing to rewrite it"
+    keep = []
+    for p in d["hub"]["plans"]:
+        if p["id"] in ids and p.get("gen") and not p.get("car"):
+            log.append({"hub": hub, "id": p["id"], "title": p.get("title"), "months": p.get("months"), "reason": ids[p["id"]]})
+        else:
+            keep.append(p)
+    removed = len(d["hub"]["plans"]) - len(keep)
+    d["hub"]["plans"] = keep
+    open(path, "w", encoding="utf8").write(enc(d))
+    return removed
 
 
 def main():
     hubs = sorted(f[7:-5] for f in os.listdir(os.path.join(ROOT, "docs/ai_pilot")) if f.startswith("themes_") and f.endswith(".json"))
     if not hubs:
         sys.exit("no docs/ai_pilot/themes_<hub>.json")
-    out = {"hide": {}, "relabel": {}}
+    out = {"hide": {}, "relabel": {}, "only": {}}
+    log = []
     for h in hubs:
-        hd, rl = audit(h)
-        out["hide"].update(hd)
+        hd, rl, on = audit(h)
         out["relabel"].update(rl)
+        out["only"].update(on)
+        if "--delete" in sys.argv and hd:
+            print(f"  {h}: deleted {delete_plans(h, hd, log)} plans from data/hub_{h}.json")
+        else:
+            out["hide"].update(hd)
+    if log:
+        lp = os.path.join(ROOT, "docs/ai_pilot/deleted_plans.json")
+        old = json.load(open(lp, encoding="utf8")) if os.path.exists(lp) else []
+        with open(lp, "w", encoding="utf8") as f:
+            json.dump(old + log, f, ensure_ascii=False, indent=0)
     with open(os.path.join(ROOT, "data/plan_fix.json"), "w", encoding="utf8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    print("data/plan_fix.json: hide", len(out["hide"]), "relabel", len(out["relabel"]))
+    print("data/plan_fix.json: hide", len(out["hide"]), "relabel", len(out["relabel"]), "season-only modules", len(out["only"]))
 
 
 if __name__ == "__main__":

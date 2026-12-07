@@ -45,27 +45,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-12",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"feb"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri",
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-19",
 "themes": [
 "festival"
@@ -117,41 +96,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-40",
-"themes": [
-"culture"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-42",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"fukushima",
-"sendai-starlight"
-],
 "unknown_modules": []
 },
 {
@@ -208,26 +152,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-82",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-83",
 "themes": [
 "night"
@@ -242,26 +166,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-84",
-"themes": [
-"chill"
-],
-"nDays": 6,
-"months": [
-"jul"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"yamagata-hanagasa"
-],
 "unknown_modules": []
 },
 {
@@ -280,44 +184,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-91",
-"themes": [
-"anime"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "0/5",
-"verdict": "hide",
-"better": [
-"night"
-],
-"off_season": [
-"kitakami",
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-93",
-"themes": [
-"culture"
-],
-"nDays": 9,
-"months": [
-"aug"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kitakami",
-"sendai-starlight"
-],
 "unknown_modules": []
 },
 {
@@ -462,23 +328,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-120",
-"themes": [
-"night"
-],
-"nDays": 9,
-"months": [
-"jan"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-123",
 "themes": [
 "park"
@@ -515,26 +364,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-135",
-"themes": [
-"park"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"photo",
-"park"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-136",
 "themes": [
 "nature"
@@ -547,104 +376,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-143",
-"themes": [
-"anime"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-144",
-"themes": [
-"chill",
-"food",
-"night",
-"shop"
-],
-"nDays": 7,
-"months": [
-"jun"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-145",
-"themes": [
-"nature"
-],
-"nDays": 7,
-"months": [
-"jun"
-],
-"fit": "3/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-149",
-"themes": [
-"onsen"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-150",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"food",
-"park"
-],
-"off_season": [
-"away-zao",
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -664,83 +395,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-159",
-"themes": [
-"festival",
-"food",
-"night",
-"photo"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "3/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight",
-"zao-okama-autumn"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-160",
-"themes": [
-"onsen"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-166",
-"themes": [
-"chill"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "0/5",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-167",
-"themes": [
-"festival"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "0/5",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-170",
 "themes": [
 "park"
@@ -756,26 +410,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-171",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"zao-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -894,81 +528,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-sk-01",
-"themes": [
-"sakura"
-],
-"nDays": 4,
-"months": [
-"apr"
-],
-"fit": "0/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-sk-02",
-"themes": [
-"sakura"
-],
-"nDays": 4,
-"months": [
-"apr"
-],
-"fit": "0/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-sk-11",
-"themes": [
-"sakura"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"sakura",
-"culture"
-],
-"off_season": [
-"aizu-wakamatsu-ouchijuku",
-"kanto-akita"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-sk-12",
-"themes": [
-"culture",
-"food",
-"photo",
-"sakura"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-sk-16",
 "themes": [
 "sakura"
@@ -1039,44 +598,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-skp-06",
-"themes": [
-"nature",
-"photo",
-"sakura"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-skp-11",
-"themes": [
-"nature",
-"photo",
-"sakura"
-],
-"nDays": 7,
-"months": [
-"apr"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-501",
 "themes": [
 "chill"
@@ -1093,26 +614,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-508",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -1155,23 +656,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-521",
-"themes": [
-"anime"
-],
-"nDays": 9,
-"months": [
-"mar"
-],
-"fit": "0/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-523",
 "themes": [
 "onsen"
@@ -1202,26 +686,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-527",
-"themes": [
-"chill"
-],
-"nDays": 8,
-"months": [
-"apr"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -1280,46 +744,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-541",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-548",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-554",
 "themes": [
 "anime"
@@ -1335,26 +759,6 @@
 "chill"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-561",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-starlight"
-],
 "unknown_modules": []
 },
 {
@@ -1385,24 +789,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-579",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"feb",
-"jan"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -1541,44 +927,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-620",
-"themes": [
-"photo"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-628",
-"themes": [
-"photo"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"kitakami",
-"sendai-starlight"
-],
 "unknown_modules": []
 },
 {
@@ -1753,41 +1101,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-698",
-"themes": [
-"shop"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-699",
-"themes": [
-"festival"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao",
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-701",
 "themes": [
 "food"
@@ -1800,44 +1113,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-703",
-"themes": [
-"park"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-706",
-"themes": [
-"anime"
-],
-"nDays": 7,
-"months": [
-"jul"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao",
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -1856,42 +1131,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-709",
-"themes": [
-"nature"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-718",
-"themes": [
-"onsen"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-719",
 "themes": [
 "chill",
@@ -1907,64 +1146,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-720",
-"themes": [
-"chill"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao",
-"kitakami"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-721",
-"themes": [
-"nature"
-],
-"nDays": 9,
-"months": [
-"aug"
-],
-"fit": "3/7",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-728",
-"themes": [
-"chill"
-],
-"nDays": 9,
-"months": [
-"sep"
-],
-"fit": "1/7",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"away-zao"
-],
 "unknown_modules": []
 },
 {
@@ -2044,25 +1225,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-gp-525",
-"themes": [
-"nature"
-],
-"nDays": 6,
-"months": [
-"oct",
-"sep"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-gp-526",
 "themes": [
 "chill",
@@ -2079,28 +1241,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-914",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"apr",
-"may",
-"oct"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -2122,124 +1262,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-975",
-"themes": [
-"chill"
-],
-"nDays": 13,
-"months": [
-"aug"
-],
-"fit": "5/11",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"kitakami"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-979",
-"themes": [
-"night"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "2/10",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"sendai-starlight",
-"yamagata-hanagasa"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-982",
-"themes": [
-"shop"
-],
-"nDays": 11,
-"months": [
-"oct"
-],
-"fit": "5/9",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-989",
-"themes": [
-"photo"
-],
-"nDays": 11,
-"months": [
-"dec"
-],
-"fit": "6/9",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-996",
-"themes": [
-"festival"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "1/10",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-1000",
-"themes": [
-"chill"
-],
-"nDays": 14,
-"months": [
-"jan"
-],
-"fit": "3/12",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-1003",
 "themes": [
 "park"
@@ -2255,64 +1277,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-1031",
-"themes": [
-"night"
-],
-"nDays": 11,
-"months": [
-"jun"
-],
-"fit": "2/9",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri",
-"yamagata-hanagasa"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-1033",
-"themes": [
-"shop"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-1057",
-"themes": [
-"shop"
-],
-"nDays": 11,
-"months": [
-"sep"
-],
-"fit": "5/9",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -2369,26 +1333,6 @@
 "park"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-4023",
-"themes": [
-"photo"
-],
-"nDays": 8,
-"months": [
-"apr"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -2756,26 +1700,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-4119",
-"themes": [
-"onsen"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-4122",
 "themes": [
 "culture"
@@ -2926,26 +1850,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-4149",
-"themes": [
-"shop"
-],
-"nDays": 9,
-"months": [
-"nov"
-],
-"fit": "4/7",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-4152",
 "themes": [
 "chill"
@@ -2992,22 +1896,6 @@
 "shop",
 "chill"
 ],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-4162",
-"themes": [
-"anime"
-],
-"nDays": 5,
-"months": [
-"feb",
-"jan"
-],
-"fit": "0/3",
-"verdict": "hide",
-"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -3150,46 +2038,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-4217",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-4222",
-"themes": [
-"nature"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-4223",
 "themes": [
 "culture"
@@ -3220,25 +2068,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-4228",
-"themes": [
-"onsen"
-],
-"nDays": 5,
-"months": [
-"sep"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [
-"food"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-4231",
 "themes": [
 "shop"
@@ -3251,26 +2080,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-4232",
-"themes": [
-"onsen"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "2/5",
-"verdict": "hide",
-"better": [
-"food",
-"onsen"
-],
-"off_season": [
-"zao-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -3301,83 +2110,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-4260",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"dec"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5728",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"aug"
-],
-"fit": "0/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"fukushima"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5737",
-"themes": [
-"night"
-],
-"nDays": 11,
-"months": [
-"dec"
-],
-"fit": "3/9",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5755",
-"themes": [
-"park"
-],
-"nDays": 11,
-"months": [
-"apr"
-],
-"fit": "1/9",
-"verdict": "hide",
-"better": [
-"sakura",
-"culture"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -3487,23 +2219,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-5803",
-"themes": [
-"culture"
-],
-"nDays": 13,
-"months": [
-"jan"
-],
-"fit": "7/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-5808",
 "themes": [
 "snow"
@@ -3558,66 +2273,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-5844",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"photo",
-"night"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5849",
-"themes": [
-"onsen"
-],
-"nDays": 14,
-"months": [
-"jul"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5850",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"jul"
-],
-"fit": "2/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-5852",
 "themes": [
 "park"
@@ -3651,63 +2306,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-5858",
-"themes": [
-"festival"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "2/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5859",
-"themes": [
-"nature"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5866",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"sep"
-],
-"fit": "2/11",
-"verdict": "hide",
-"better": [
-"photo",
-"night"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-5879",
 "themes": [
 "culture"
@@ -3720,46 +2318,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-5885",
-"themes": [
-"festival"
-],
-"nDays": 14,
-"months": [
-"dec"
-],
-"fit": "1/12",
-"verdict": "hide",
-"better": [
-"chill",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6003",
-"themes": [
-"chill",
-"food",
-"night",
-"shop"
-],
-"nDays": 5,
-"months": [
-"oct"
-],
-"fit": "2/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-sakura"
-],
 "unknown_modules": []
 },
 {
@@ -3778,25 +2336,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6005",
-"themes": [
-"festival"
-],
-"nDays": 7,
-"months": [
-"apr"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"kanto-akita"
-],
 "unknown_modules": []
 },
 {
@@ -3833,23 +2372,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6008",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-sakura"
-],
 "unknown_modules": []
 },
 {
@@ -3974,23 +2496,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6026",
-"themes": [
-"culture"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-sakura"
-],
 "unknown_modules": []
 },
 {
@@ -4136,26 +2641,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-6039",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-6040",
 "themes": [
 "chill",
@@ -4186,26 +2671,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6043",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"nature",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -4245,46 +2710,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-6046",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"may"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"nature",
-"photo"
-],
-"off_season": [
-"yokote-masuda"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6048",
-"themes": [
-"culture",
-"food",
-"park",
-"shop"
-],
-"nDays": 5,
-"months": [
-"apr"
-],
-"fit": "2/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"yokote-masuda"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-6050",
 "themes": [
 "festival"
@@ -4297,25 +2722,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-6051",
-"themes": [
-"festival"
-],
-"nDays": 5,
-"months": [
-"apr"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"hirosaki-neputa"
-],
 "unknown_modules": []
 },
 {
@@ -4367,47 +2773,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-gp-9004",
-"themes": [
-"culture",
-"food",
-"photo",
-"snow"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9006",
-"themes": [
-"culture",
-"food",
-"photo",
-"snow"
-],
-"nDays": 12,
-"months": [
-"apr"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-gp-9010",
 "themes": [
 "food",
@@ -4423,129 +2788,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9011",
-"themes": [
-"chill",
-"food",
-"photo",
-"shop"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9013",
-"themes": [
-"culture",
-"food",
-"nature",
-"photo"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "7/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku",
-"sendai-aoba-matsuri",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9014",
-"themes": [
-"culture",
-"food",
-"photo",
-"shop"
-],
-"nDays": 12,
-"months": [
-"nov"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9015",
-"themes": [
-"culture",
-"food",
-"photo",
-"shop"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9016",
-"themes": [
-"food",
-"night",
-"photo",
-"shop"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "8/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-gp-9017",
-"themes": [
-"chill",
-"food",
-"photo",
-"shop"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"zao-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -4653,21 +2895,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20032",
-"themes": [
-"onsen"
-],
-"nDays": 9,
-"months": [
-"may"
-],
-"fit": "1/7",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20035",
 "themes": [
 "park"
@@ -4737,24 +2964,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20046",
-"themes": [
-"food"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"fukushima",
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20047",
 "themes": [
 "anime"
@@ -4787,21 +2996,6 @@
 "shop",
 "photo"
 ],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20054",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"sep"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -4839,26 +3033,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20063",
-"themes": [
-"photo"
-],
-"nDays": 8,
-"months": [
-"nov"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20068",
 "themes": [
 "chill"
@@ -4874,26 +3048,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20069",
-"themes": [
-"night"
-],
-"nDays": 9,
-"months": [
-"dec"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -5172,26 +3326,6 @@
 "park"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20118",
-"themes": [
-"shop"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [
-"culture",
-"night"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -5476,21 +3610,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20178",
-"themes": [
-"night"
-],
-"nDays": 9,
-"months": [
-"feb"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20181",
 "themes": [
 "anime"
@@ -5505,36 +3624,6 @@
 "shop",
 "snow"
 ],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20182",
-"themes": [
-"chill"
-],
-"nDays": 5,
-"months": [
-"mar"
-],
-"fit": "0/3",
-"verdict": "hide",
-"better": [],
-"off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20186",
-"themes": [
-"chill"
-],
-"nDays": 9,
-"months": [
-"mar"
-],
-"fit": "1/7",
-"verdict": "hide",
-"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -5556,26 +3645,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20197",
-"themes": [
-"sakura"
-],
-"nDays": 6,
-"months": [
-"may"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"higashine-fruit-onsen"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20200",
 "themes": [
 "food"
@@ -5591,26 +3660,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20204",
-"themes": [
-"sakura"
-],
-"nDays": 10,
-"months": [
-"may"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"higashine-fruit-onsen"
-],
 "unknown_modules": []
 },
 {
@@ -5702,23 +3751,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20221",
-"themes": [
-"food"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20222",
 "themes": [
 "park"
@@ -5752,26 +3784,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20224",
-"themes": [
-"photo"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"photo",
-"night"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20226",
 "themes": [
 "culture"
@@ -5787,46 +3799,6 @@
 "onsen"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20227",
-"themes": [
-"photo"
-],
-"nDays": 7,
-"months": [
-"aug"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"chill",
-"night"
-],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20232",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"shop",
-"onsen"
-],
-"off_season": [
-"zao-juhyo"
-],
 "unknown_modules": []
 },
 {
@@ -5881,40 +3853,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20240",
-"themes": [
-"nature"
-],
-"nDays": 9,
-"months": [
-"sep"
-],
-"fit": "3/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20241",
-"themes": [
-"culture"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"aizu-wakamatsu-ouchijuku"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-20246",
 "themes": [
 "anime"
@@ -5931,59 +3869,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20247",
-"themes": [
-"onsen"
-],
-"nDays": 6,
-"months": [
-"oct"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"higashine-fruit-onsen",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20250",
-"themes": [
-"onsen"
-],
-"nDays": 8,
-"months": [
-"oct"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"higashine-fruit-onsen",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-20252",
-"themes": [
-"shop"
-],
-"nDays": 9,
-"months": [
-"oct"
-],
-"fit": "5/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -6075,91 +3960,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-20269",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"dec"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30703",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"feb",
-"jan",
-"nov"
-],
-"fit": "0/11",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri",
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30706",
-"themes": [
-"anime"
-],
-"nDays": 11,
-"months": [
-"mar",
-"nov",
-"oct"
-],
-"fit": "0/9",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30710",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"mar",
-"nov"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"fukushima",
-"sendai-aoba-matsuri",
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30712",
 "themes": [
 "anime"
@@ -6177,143 +3977,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30716",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"jul",
-"may",
-"oct",
-"sep"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"fukushima"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30718",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30720",
-"themes": [
-"anime"
-],
-"nDays": 14,
-"months": [
-"jun"
-],
-"fit": "0/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30723",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30729",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"aug"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"fukushima"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30731",
-"themes": [
-"night"
-],
-"nDays": 13,
-"months": [
-"dec"
-],
-"fit": "3/11",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30732",
-"themes": [
-"festival"
-],
-"nDays": 15,
-"months": [
-"dec"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -6386,26 +4049,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30744",
-"themes": [
-"culture",
-"food",
-"photo",
-"shop"
-],
-"nDays": 12,
-"months": [
-"mar"
-],
-"fit": "8/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30746",
 "themes": [
 "photo"
@@ -6424,43 +4067,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30750",
-"themes": [
-"park"
-],
-"nDays": 13,
-"months": [
-"apr"
-],
-"fit": "2/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30752",
-"themes": [
-"sakura"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "2/13",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30754",
 "themes": [
 "food"
@@ -6473,103 +4079,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30756",
-"themes": [
-"shop"
-],
-"nDays": 14,
-"months": [
-"may"
-],
-"fit": "5/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30759",
-"themes": [
-"photo"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30762",
-"themes": [
-"festival"
-],
-"nDays": 15,
-"months": [
-"jun"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"chill",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30764",
-"themes": [
-"culture"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "7/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30766",
-"themes": [
-"park"
-],
-"nDays": 14,
-"months": [
-"jul"
-],
-"fit": "1/12",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -6609,140 +4118,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30779",
-"themes": [
-"photo"
-],
-"nDays": 13,
-"months": [
-"oct"
-],
-"fit": "8/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30781",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30783",
-"themes": [
-"shop"
-],
-"nDays": 12,
-"months": [
-"nov"
-],
-"fit": "6/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30785",
-"themes": [
-"park"
-],
-"nDays": 14,
-"months": [
-"nov"
-],
-"fit": "0/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30787",
-"themes": [
-"night"
-],
-"nDays": 11,
-"months": [
-"dec"
-],
-"fit": "3/9",
-"verdict": "hide",
-"better": [
-"culture",
-"night"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30789",
-"themes": [
-"snow"
-],
-"nDays": 13,
-"months": [
-"dec"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [
-"culture",
-"night"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30791",
-"themes": [
-"snow"
-],
-"nDays": 15,
-"months": [
-"dec"
-],
-"fit": "3/13",
-"verdict": "hide",
-"better": [
-"culture",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30794",
 "themes": [
 "nature"
@@ -6758,23 +4133,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30795",
-"themes": [
-"onsen"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "6/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -6811,26 +4169,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30801",
-"themes": [
-"snow"
-],
-"nDays": 15,
-"months": [
-"jan"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -6906,46 +4244,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30810",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"feb"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30811",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"feb"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30812",
 "themes": [
 "culture"
@@ -6961,69 +4259,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30815",
-"themes": [
-"anime"
-],
-"nDays": 14,
-"months": [
-"mar",
-"oct"
-],
-"fit": "2/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30818",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"apr",
-"nov",
-"oct"
-],
-"fit": "2/10",
-"verdict": "hide",
-"better": [
-"photo",
-"park"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30820",
-"themes": [
-"anime"
-],
-"nDays": 14,
-"months": [
-"apr"
-],
-"fit": "2/12",
-"verdict": "hide",
-"better": [
-"culture",
-"night"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -7045,26 +4280,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30825",
-"themes": [
-"nature"
-],
-"nDays": 12,
-"months": [
-"may"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"higashine-fruit-onsen"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30828",
 "themes": [
 "anime"
@@ -7083,26 +4298,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30829",
-"themes": [
-"onsen"
-],
-"nDays": 14,
-"months": [
-"may"
-],
-"fit": "3/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"higashine-fruit-onsen"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30831",
 "themes": [
 "food"
@@ -7118,80 +4313,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30832",
-"themes": [
-"shop"
-],
-"nDays": 11,
-"months": [
-"jun"
-],
-"fit": "4/9",
-"verdict": "hide",
-"better": [
-"food",
-"chill"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30835",
-"themes": [
-"food"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "5/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30838",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"jun"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30839",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"jun"
-],
-"fit": "5/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
 "unknown_modules": []
 },
 {
@@ -7244,43 +4365,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-30843",
-"themes": [
-"chill"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30847",
-"themes": [
-"culture"
-],
-"nDays": 14,
-"months": [
-"jul"
-],
-"fit": "8/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-30852",
 "themes": [
 "nature"
@@ -7329,197 +4413,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30860",
-"themes": [
-"chill"
-],
-"nDays": 11,
-"months": [
-"sep"
-],
-"fit": "1/9",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30863",
-"themes": [
-"nature"
-],
-"nDays": 13,
-"months": [
-"sep"
-],
-"fit": "5/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30866",
-"themes": [
-"nature"
-],
-"nDays": 15,
-"months": [
-"sep"
-],
-"fit": "5/13",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"sendai-aoba-matsuri",
-"zao-juhyo"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30867",
-"themes": [
-"chill"
-],
-"nDays": 15,
-"months": [
-"sep"
-],
-"fit": "3/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"away-zao",
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30875",
-"themes": [
-"festival"
-],
-"nDays": 14,
-"months": [
-"nov"
-],
-"fit": "0/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-starlight"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30876",
-"themes": [
-"shop"
-],
-"nDays": 14,
-"months": [
-"nov"
-],
-"fit": "5/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30880",
-"themes": [
-"park"
-],
-"nDays": 12,
-"months": [
-"dec"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30881",
-"themes": [
-"food"
-],
-"nDays": 13,
-"months": [
-"dec"
-],
-"fit": "4/11",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30884",
-"themes": [
-"park"
-],
-"nDays": 14,
-"months": [
-"dec"
-],
-"fit": "0/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-30886",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"dec"
-],
-"fit": "5/13",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 },
 {
@@ -7862,26 +4755,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-40019",
-"themes": [
-"culture",
-"food",
-"photo",
-"shop"
-],
-"nDays": 10,
-"months": [
-"may"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hijiori-snow-onsen"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-40020",
 "themes": [
 "chill",
@@ -8017,67 +4890,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-60001",
-"themes": [
-"chill",
-"festival",
-"food",
-"shop"
-],
-"nDays": 7,
-"months": [
-"oct"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"akita-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-60002",
-"themes": [
-"festival",
-"foliage"
-],
-"nDays": 8,
-"months": [
-"oct"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"akita-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-60003",
-"themes": [
-"culture",
-"festival",
-"food",
-"park"
-],
-"nDays": 5,
-"months": [
-"may"
-],
-"fit": "2/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"akita-v8"
-],
 "unknown_modules": []
 },
 {
@@ -8867,25 +5679,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-g-60049",
-"themes": [
-"park"
-],
-"nDays": 7,
-"months": [
-"apr"
-],
-"fit": "0/5",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"hirosaki-neputa"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-g-60050",
 "themes": [
 "food",
@@ -9021,23 +5814,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-g-60058",
-"themes": [
-"culture"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-sakura"
-],
 "unknown_modules": []
 },
 {
@@ -9323,64 +6099,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-mj-12",
-"themes": [
-"culture",
-"food",
-"park",
-"photo"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-neputa"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-mj-13",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
-"id": "sendai-mj-14",
-"themes": [
-"culture",
-"food",
-"park",
-"photo"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "8/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-neputa",
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-mj-15",
 "themes": [
 "foliage"
@@ -9613,26 +6331,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-mj-28",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "2/10",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-mj-29",
 "themes": [
 "chill",
@@ -9849,26 +6547,6 @@
 "unknown_modules": []
 },
 {
-"id": "sendai-mj-41",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"nov"
-],
-"fit": "2/10",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"sendai-aoba-matsuri"
-],
-"unknown_modules": []
-},
-{
 "id": "sendai-mj-42",
 "themes": [
 "foliage"
@@ -9991,26 +6669,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sendai-mj-49",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"dec"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"onsen",
-"photo"
-],
-"off_season": [
-"sendai-tanabata"
-],
 "unknown_modules": []
 }
 ]

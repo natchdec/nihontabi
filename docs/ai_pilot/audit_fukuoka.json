@@ -55,66 +55,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-04",
-"themes": [
-"culture"
-],
-"nDays": 6,
-"months": [
-"jan"
-],
-"fit": "2/4",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-08",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-11",
-"themes": [
-"chill"
-],
-"nDays": 7,
-"months": [
-"feb"
-],
-"fit": "2/5",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-18",
 "themes": [
 "night"
@@ -188,64 +128,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-31",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-33",
-"themes": [
-"food"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-36",
-"themes": [
-"nature"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "1/6",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-39",
 "themes": [
 "culture"
@@ -258,43 +140,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-44",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"nature",
-"photo"
-],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-48",
-"themes": [
-"culture"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "3/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -384,25 +229,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-85",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"chill"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-89",
 "themes": [
 "festival"
@@ -432,23 +258,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-98",
-"themes": [
-"chill"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"uminonakamichi"
-],
 "unknown_modules": []
 },
 {
@@ -665,62 +474,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-154",
-"themes": [
-"park"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-156",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"nature"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-157",
-"themes": [
-"food"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-168",
 "themes": [
 "festival"
@@ -736,26 +489,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-174",
-"themes": [
-"park"
-],
-"nDays": 6,
-"months": [
-"sep"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"uminonakamichi"
-],
 "unknown_modules": []
 },
 {
@@ -922,64 +655,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-946",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"chill"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"takeo-ureshino-autumn",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-997",
-"themes": [
-"food"
-],
-"nDays": 11,
-"months": [
-"jun"
-],
-"fit": "2/9",
-"verdict": "hide",
-"better": [
-"nature"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-1012",
-"themes": [
-"nature"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "8/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-1017",
 "themes": [
 "photo"
@@ -992,42 +667,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2003",
-"themes": [
-"anime"
-],
-"nDays": 5,
-"months": [
-"jan"
-],
-"fit": "0/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2004",
-"themes": [
-"chill"
-],
-"nDays": 6,
-"months": [
-"jan"
-],
-"fit": "2/4",
-"verdict": "hide",
-"better": [
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -1049,44 +688,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-2037",
-"themes": [
-"nature"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2043",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"dec"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-2045",
 "themes": [
 "nature"
@@ -1104,23 +705,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-2046",
-"themes": [
-"shop"
-],
-"nDays": 4,
-"months": [
-"jan"
-],
-"fit": "1/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-2048",
 "themes": [
 "chill"
@@ -1134,26 +718,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2050",
-"themes": [
-"shop"
-],
-"nDays": 9,
-"months": [
-"jan"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -1260,42 +824,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-2073",
-"themes": [
-"food"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2077",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-2079",
 "themes": [
 "chill"
@@ -1327,26 +855,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2088",
-"themes": [
-"night"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "1/6",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -1545,41 +1053,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-2150",
-"themes": [
-"food"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-2152",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-2158",
 "themes": [
 "culture"
@@ -1731,70 +1204,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-3712",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"aug",
-"jul"
-],
-"fit": "0/11",
-"verdict": "hide",
-"better": [
-"food",
-"culture"
-],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-3718",
-"themes": [
-"culture"
-],
-"nDays": 13,
-"months": [
-"dec",
-"jan"
-],
-"fit": "6/11",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-3720",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"feb",
-"jan"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-3731",
 "themes": [
 "anime"
@@ -1813,24 +1222,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-3736",
-"themes": [
-"night"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-3739",
 "themes": [
 "chill"
@@ -1843,26 +1234,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-3759",
-"themes": [
-"nature"
-],
-"nDays": 13,
-"months": [
-"dec"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -1965,43 +1336,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-4009",
-"themes": [
-"night"
-],
-"nDays": 7,
-"months": [
-"feb"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4021",
-"themes": [
-"chill"
-],
-"nDays": 4,
-"months": [
-"jun"
-],
-"fit": "1/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-4028",
 "themes": [
 "culture"
@@ -2014,63 +1348,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4029",
-"themes": [
-"anime"
-],
-"nDays": 4,
-"months": [
-"aug"
-],
-"fit": "0/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4036",
-"themes": [
-"night"
-],
-"nDays": 7,
-"months": [
-"sep"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4037",
-"themes": [
-"chill"
-],
-"nDays": 8,
-"months": [
-"sep"
-],
-"fit": "3/6",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"uminonakamichi"
-],
 "unknown_modules": []
 },
 {
@@ -2125,26 +1402,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4054",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -2216,25 +1473,6 @@
 "chill"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4074",
-"themes": [
-"onsen"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [
-"culture"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -2446,23 +1684,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-4145",
-"themes": [
-"nature"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-4165",
 "themes": [
 "onsen"
@@ -2478,26 +1699,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-4167",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"aug"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -2603,110 +1804,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-5711",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"apr",
-"mar",
-"may",
-"nov",
-"oct",
-"sep"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5717",
-"themes": [
-"food"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "3/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko",
-"saga-light-fantasy",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5724",
-"themes": [
-"night"
-],
-"nDays": 11,
-"months": [
-"sep"
-],
-"fit": "1/9",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5726",
-"themes": [
-"anime"
-],
-"nDays": 11,
-"months": [
-"oct"
-],
-"fit": "0/9",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"saga-light-fantasy"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5733",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"feb",
-"jan"
-],
-"fit": "7/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-5739",
 "themes": [
 "photo"
@@ -2740,23 +1837,6 @@
 "food"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5765",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"aug"
-],
-"fit": "6/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -2811,40 +1891,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-5794",
-"themes": [
-"culture"
-],
-"nDays": 13,
-"months": [
-"jan"
-],
-"fit": "4/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5797",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"jan"
-],
-"fit": "8/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-5815",
 "themes": [
 "nature"
@@ -2893,26 +1939,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5847",
-"themes": [
-"food"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"chill",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -3340,26 +2366,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-gp-9006",
-"themes": [
-"culture",
-"food",
-"night",
-"photo"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"saga-light-fantasy"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-gp-9007",
 "themes": [
 "culture",
@@ -3779,104 +2785,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-20004",
-"themes": [
-"shop"
-],
-"nDays": 6,
-"months": [
-"dec",
-"jan"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20006",
-"themes": [
-"culture"
-],
-"nDays": 8,
-"months": [
-"jan"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20008",
-"themes": [
-"chill"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "3/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20011",
-"themes": [
-"nature"
-],
-"nDays": 7,
-"months": [
-"feb"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20014",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"feb"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-20017",
 "themes": [
 "anime"
@@ -3895,27 +2803,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-20019",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"mar",
-"may"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-20022",
 "themes": [
 "culture"
@@ -3928,26 +2815,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20024",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -3983,60 +2850,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20032",
-"themes": [
-"anime"
-],
-"nDays": 5,
-"months": [
-"jun"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20034",
-"themes": [
-"anime"
-],
-"nDays": 7,
-"months": [
-"jun"
-],
-"fit": "1/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20036",
-"themes": [
-"shop"
-],
-"nDays": 9,
-"months": [
-"jun"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -4112,26 +2925,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-20050",
-"themes": [
-"anime"
-],
-"nDays": 9,
-"months": [
-"aug"
-],
-"fit": "1/7",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-20053",
 "themes": [
 "anime"
@@ -4147,40 +2940,6 @@
 "festival"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20057",
-"themes": [
-"anime"
-],
-"nDays": 9,
-"months": [
-"sep"
-],
-"fit": "1/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20059",
-"themes": [
-"food"
-],
-"nDays": 6,
-"months": [
-"oct"
-],
-"fit": "3/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"saga-light-fantasy"
-],
 "unknown_modules": []
 },
 {
@@ -4200,26 +2959,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20065",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"nov"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -4255,26 +2994,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-20072",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"dec"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-20075",
 "themes": [
 "food"
@@ -4287,26 +3006,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20076",
-"themes": [
-"night"
-],
-"nDays": 6,
-"months": [
-"jan"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -4449,57 +3148,6 @@
 "food"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20102",
-"themes": [
-"park"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20104",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "1/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20106",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -4652,26 +3300,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-20136",
-"themes": [
-"festival"
-],
-"nDays": 6,
-"months": [
-"dec"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"shop",
-"night"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-20138",
 "themes": [
 "photo"
@@ -4723,26 +3351,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20151",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"shop",
-"night"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -4893,91 +3501,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20186",
-"themes": [
-"nature"
-],
-"nDays": 6,
-"months": [
-"jun"
-],
-"fit": "3/4",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20189",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "1/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20190",
-"themes": [
-"culture"
-],
-"nDays": 8,
-"months": [
-"jun"
-],
-"fit": "2/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20193",
-"themes": [
-"park"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-20194",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -5384,293 +3907,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-30702",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "1/10",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30705",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"dec",
-"jan"
-],
-"fit": "2/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30707",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"feb"
-],
-"fit": "1/10",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30709",
-"themes": [
-"anime"
-],
-"nDays": 14,
-"months": [
-"feb"
-],
-"fit": "1/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30712",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"apr",
-"mar",
-"may"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30717",
-"themes": [
-"anime"
-],
-"nDays": 11,
-"months": [
-"jun"
-],
-"fit": "1/9",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30721",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"aug",
-"jun"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30725",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"jul"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30726",
-"themes": [
-"anime"
-],
-"nDays": 11,
-"months": [
-"aug"
-],
-"fit": "1/9",
-"verdict": "hide",
-"better": [
-"food",
-"chill"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"uminonakamichi"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30728",
-"themes": [
-"chill"
-],
-"nDays": 11,
-"months": [
-"oct",
-"sep"
-],
-"fit": "5/9",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30730",
-"themes": [
-"night"
-],
-"nDays": 13,
-"months": [
-"oct",
-"sep"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30735",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"dec"
-],
-"fit": "1/10",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30737",
-"themes": [
-"chill"
-],
-"nDays": 14,
-"months": [
-"dec"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30740",
-"themes": [
-"festival"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"food"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-30742",
 "themes": [
 "chill"
@@ -5683,26 +3919,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30743",
-"themes": [
-"park"
-],
-"nDays": 15,
-"months": [
-"jan"
-],
-"fit": "1/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -5841,41 +4057,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-30764",
-"themes": [
-"chill"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "8/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30765",
-"themes": [
-"shop"
-],
-"nDays": 14,
-"months": [
-"jun"
-],
-"fit": "3/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-30769",
 "themes": [
 "anime"
@@ -5891,26 +4072,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30774",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"aug"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [
-"food",
-"culture"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -5947,43 +4108,6 @@
 "chill"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30782",
-"themes": [
-"night"
-],
-"nDays": 13,
-"months": [
-"oct"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [
-"culture",
-"chill"
-],
-"off_season": [
-"saga-light-fantasy"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30784",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "8/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"saga-light-fantasy"
-],
 "unknown_modules": []
 },
 {
@@ -6035,43 +4159,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-30792",
-"themes": [
-"photo"
-],
-"nDays": 13,
-"months": [
-"dec"
-],
-"fit": "4/11",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30794",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"dec"
-],
-"fit": "10/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-30797",
 "themes": [
 "night"
@@ -6087,26 +4174,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30802",
-"themes": [
-"festival"
-],
-"nDays": 14,
-"months": [
-"jan"
-],
-"fit": "0/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -6143,27 +4210,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30810",
-"themes": [
-"night"
-],
-"nDays": 14,
-"months": [
-"feb"
-],
-"fit": "2/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
 "unknown_modules": []
 },
 {
@@ -6265,121 +4311,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30828",
-"themes": [
-"sakura"
-],
-"nDays": 15,
-"months": [
-"may"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"itoshima-beach-summer"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30829",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"may"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30832",
-"themes": [
-"festival"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"nature"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30833",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "4/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30834",
-"themes": [
-"night"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "1/11",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hakata-gion-yamakasa",
-"kokura-gion-daiko"
-],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30837",
-"themes": [
-"anime"
-],
-"nDays": 14,
-"months": [
-"jun"
-],
-"fit": "1/12",
-"verdict": "hide",
-"better": [
-"shop",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {
@@ -6491,26 +4422,6 @@
 "unknown_modules": []
 },
 {
-"id": "fukuoka-g-30861",
-"themes": [
-"night"
-],
-"nDays": 14,
-"months": [
-"sep"
-],
-"fit": "3/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
-"unknown_modules": []
-},
-{
 "id": "fukuoka-g-30862",
 "themes": [
 "festival"
@@ -6578,27 +4489,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-30870",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "3/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hakata-gion-yamakasa",
-"saga-light-fantasy"
-],
 "unknown_modules": []
 },
 {
@@ -6690,26 +4580,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "fukuoka-g-5826",
-"themes": [
-"culture"
-],
-"nDays": 11,
-"months": [
-"jun"
-],
-"fit": "4/9",
-"verdict": "hide",
-"better": [
-"nature",
-"culture"
-],
-"off_season": [
-"hakata-gion-yamakasa"
-],
 "unknown_modules": []
 },
 {

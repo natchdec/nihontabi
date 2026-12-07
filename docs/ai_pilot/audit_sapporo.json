@@ -49,23 +49,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-14",
-"themes": [
-"shop"
-],
-"nDays": 9,
-"months": [
-"mar"
-],
-"fit": "6/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-17",
 "themes": [
 "shop"
@@ -125,26 +108,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-36",
-"themes": [
-"nature"
-],
-"nDays": 9,
-"months": [
-"sep"
-],
-"fit": "2/7",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-teine"
-],
 "unknown_modules": []
 },
 {
@@ -257,43 +220,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-58",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-63",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"mar"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-64",
 "themes": [
 "chill"
@@ -307,25 +233,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-66",
-"themes": [
-"festival"
-],
-"nDays": 6,
-"months": [
-"apr"
-],
-"fit": "0/4",
-"verdict": "hide",
-"better": [
-"culture"
-],
-"off_season": [
-"sapporo-yosakoi-lilac"
-],
 "unknown_modules": []
 },
 {
@@ -443,43 +350,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-120",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-biei-summer"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-121",
-"themes": [
-"food"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-biei-summer"
-],
 "unknown_modules": []
 },
 {
@@ -639,50 +509,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-1020",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"aug",
-"jul",
-"jun",
-"sep"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-sakura-hokkaido-shrine"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-1030",
-"themes": [
-"onsen"
-],
-"nDays": 15,
-"months": [
-"sep"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-biei-summer",
-"sapporo-summer-beer-moiwa"
-],
 "unknown_modules": []
 },
 {
@@ -1041,23 +867,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-2090",
-"themes": [
-"culture"
-],
-"nDays": 7,
-"months": [
-"jun"
-],
-"fit": "2/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-2098",
 "themes": [
 "festival"
@@ -1183,23 +992,6 @@
 "shop"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-2128",
-"themes": [
-"onsen"
-],
-"nDays": 9,
-"months": [
-"jan"
-],
-"fit": "5/7",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
 "unknown_modules": []
 },
 {
@@ -1400,23 +1192,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-3748",
-"themes": [
-"culture"
-],
-"nDays": 15,
-"months": [
-"may"
-],
-"fit": "9/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
 "unknown_modules": []
 },
 {
@@ -1710,40 +1485,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-4090",
-"themes": [
-"shop"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-4097",
-"themes": [
-"food"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-4107",
 "themes": [
 "onsen"
@@ -1931,27 +1672,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-5710",
-"themes": [
-"anime"
-],
-"nDays": 11,
-"months": [
-"mar"
-],
-"fit": "0/9",
-"verdict": "hide",
-"better": [
-"shop",
-"culture"
-],
-"off_season": [
-"sapporo-odori-snowfest",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-5723",
 "themes": [
 "nature"
@@ -2006,46 +1726,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-5751",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"jan"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"sapporo-christmas-illumination",
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5759",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"mar"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake",
-"sapporo-odori-snowfest",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-5760",
 "themes": [
 "shop"
@@ -2058,43 +1738,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5768",
-"themes": [
-"night"
-],
-"nDays": 14,
-"months": [
-"may"
-],
-"fit": "4/12",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5771",
-"themes": [
-"food"
-],
-"nDays": 14,
-"months": [
-"jun"
-],
-"fit": "8/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
 "unknown_modules": []
 },
 {
@@ -2113,27 +1756,6 @@
 "food"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5784",
-"themes": [
-"onsen"
-],
-"nDays": 14,
-"months": [
-"sep"
-],
-"fit": "3/12",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"asahikawa-winter-festival-sake",
-"sapporo-summer-beer-moiwa"
-],
 "unknown_modules": []
 },
 {
@@ -2202,23 +1824,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-5810",
-"themes": [
-"nature"
-],
-"nDays": 15,
-"months": [
-"mar"
-],
-"fit": "8/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-5814",
 "themes": [
 "park"
@@ -2255,81 +1860,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-5826",
-"themes": [
-"culture"
-],
-"nDays": 13,
-"months": [
-"jun"
-],
-"fit": "5/11",
-"verdict": "hide",
-"better": [
-"culture",
-"night"
-],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5842",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "8/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-biei-summer",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5844",
-"themes": [
-"onsen"
-],
-"nDays": 13,
-"months": [
-"sep"
-],
-"fit": "6/11",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5849",
-"themes": [
-"food"
-],
-"nDays": 11,
-"months": [
-"oct"
-],
-"fit": "8/9",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-5853",
 "themes": [
 "foliage",
@@ -2343,27 +1873,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-5856",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "6/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-wine-cheese-ningle-winter",
-"sapporo-christmas-illumination"
-],
 "unknown_modules": []
 },
 {
@@ -2436,26 +1945,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-6005",
-"themes": [
-"nature"
-],
-"nDays": 6,
-"months": [
-"aug"
-],
-"fit": "2/4",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"daisetsuzan-asahidake-foliage"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-6006",
 "themes": [
 "food",
@@ -2507,23 +1996,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-6012",
-"themes": [
-"nature"
-],
-"nDays": 7,
-"months": [
-"may"
-],
-"fit": "3/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"shakotan-kamui"
-],
 "unknown_modules": []
 },
 {
@@ -2683,25 +2155,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-6039",
-"themes": [
-"snow"
-],
-"nDays": 7,
-"months": [
-"apr"
-],
-"fit": "0/5",
-"verdict": "hide",
-"better": [
-"food"
-],
-"off_season": [
-"shikaribetsu-nukabira-taushubetsu-overnight"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-6042",
 "themes": [
 "food",
@@ -2774,46 +2227,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-gp-9001",
-"themes": [
-"food",
-"nature",
-"night",
-"snow"
-],
-"nDays": 12,
-"months": [
-"jul"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-gp-9002",
-"themes": [
-"food",
-"nature",
-"photo",
-"snow"
-],
-"nDays": 8,
-"months": [
-"jul"
-],
-"fit": "5/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-gp-9003",
 "themes": [
 "food",
@@ -2883,26 +2296,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-gp-9014",
-"themes": [
-"food",
-"night",
-"photo",
-"snow"
-],
-"nDays": 12,
-"months": [
-"mar"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
 "unknown_modules": []
 },
 {
@@ -3301,26 +2694,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-20092",
-"themes": [
-"culture"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "4/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-20097",
 "themes": [
 "photo"
@@ -3531,26 +2904,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-20137",
-"themes": [
-"anime"
-],
-"nDays": 10,
-"months": [
-"mar"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-20138",
 "themes": [
 "food"
@@ -3648,64 +3001,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-20165",
-"themes": [
-"chill"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "1/8",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-20169",
-"themes": [
-"anime"
-],
-"nDays": 8,
-"months": [
-"sep"
-],
-"fit": "0/6",
-"verdict": "hide",
-"better": [
-"food",
-"culture"
-],
-"off_season": [
-"furano-biei-summer"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-20171",
-"themes": [
-"food"
-],
-"nDays": 10,
-"months": [
-"sep"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-biei-summer",
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-20172",
 "themes": [
 "onsen"
@@ -3733,23 +3028,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-20177",
-"themes": [
-"night"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
 "unknown_modules": []
 },
 {
@@ -3882,26 +3160,6 @@
 "shop"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-gp-20020",
-"themes": [
-"culture"
-],
-"nDays": 6,
-"months": [
-"jan"
-],
-"fit": "1/4",
-"verdict": "hide",
-"better": [
-"shop",
-"snow"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
 "unknown_modules": []
 },
 {
@@ -4056,26 +3314,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30712",
-"themes": [
-"chill"
-],
-"nDays": 13,
-"months": [
-"mar"
-],
-"fit": "3/11",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30715",
 "themes": [
 "chill"
@@ -4106,26 +3344,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30719",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
 "unknown_modules": []
 },
 {
@@ -4243,47 +3461,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30734",
-"themes": [
-"nature"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa",
-"sapporo-teine"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30735",
-"themes": [
-"anime"
-],
-"nDays": 13,
-"months": [
-"sep"
-],
-"fit": "0/11",
-"verdict": "hide",
-"better": [
-"food",
-"culture"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30738",
 "themes": [
 "anime"
@@ -4338,26 +3515,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30749",
-"themes": [
-"anime"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"shop",
-"onsen"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30753",
 "themes": [
 "anime"
@@ -4376,66 +3533,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30755",
-"themes": [
-"shop"
-],
-"nDays": 14,
-"months": [
-"feb"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"sapporo-christmas-illumination"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30758",
-"themes": [
-"photo"
-],
-"nDays": 12,
-"months": [
-"mar"
-],
-"fit": "4/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30761",
-"themes": [
-"onsen"
-],
-"nDays": 15,
-"months": [
-"mar"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30764",
 "themes": [
 "shop"
@@ -4448,119 +3545,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30766",
-"themes": [
-"shop"
-],
-"nDays": 15,
-"months": [
-"apr"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [
-"shop",
-"chill"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30772",
-"themes": [
-"shop"
-],
-"nDays": 12,
-"months": [
-"jun"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30776",
-"themes": [
-"food"
-],
-"nDays": 12,
-"months": [
-"aug",
-"jul"
-],
-"fit": "8/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30778",
-"themes": [
-"food"
-],
-"nDays": 14,
-"months": [
-"jul"
-],
-"fit": "10/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30780",
-"themes": [
-"nature"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "6/12",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30783",
-"themes": [
-"shop"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "6/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"asahikawa-winter-festival-sake",
-"sapporo-summer-beer-moiwa"
-],
 "unknown_modules": []
 },
 {
@@ -4669,67 +3653,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30802",
-"themes": [
-"chill"
-],
-"nDays": 12,
-"months": [
-"jan"
-],
-"fit": "2/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30806",
-"themes": [
-"photo"
-],
-"nDays": 14,
-"months": [
-"jan"
-],
-"fit": "5/12",
-"verdict": "hide",
-"better": [
-"nature",
-"shop"
-],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30811",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"mar"
-],
-"fit": "7/13",
-"verdict": "hide",
-"better": [
-"nature",
-"night"
-],
-"off_season": [
-"sapporo-odori-snowfest",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30813",
 "themes": [
 "nature"
@@ -4778,26 +3701,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30822",
-"themes": [
-"nature"
-],
-"nDays": 15,
-"months": [
-"may"
-],
-"fit": "6/13",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"hokuryu-sunflower-takikawa"
-],
 "unknown_modules": []
 },
 {
@@ -4867,144 +3770,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30836",
-"themes": [
-"festival"
-],
-"nDays": 14,
-"months": [
-"jul"
-],
-"fit": "2/12",
-"verdict": "hide",
-"better": [
-"nature",
-"night"
-],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30839",
-"themes": [
-"food",
-"nature",
-"night",
-"snow"
-],
-"nDays": 12,
-"months": [
-"aug"
-],
-"fit": "9/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30841",
-"themes": [
-"chill",
-"food",
-"night",
-"snow"
-],
-"nDays": 14,
-"months": [
-"aug"
-],
-"fit": "8/12",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30846",
-"themes": [
-"chill"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "3/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-wine-cheese-ningle-winter",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30850",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"sep"
-],
-"fit": "6/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"furano-wine-cheese-ningle-winter",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30851",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"sep"
-],
-"fit": "10/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-biei-summer",
-"furano-wine-cheese-ningle-winter",
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30855",
-"themes": [
-"night"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "6/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30857",
 "themes": [
 "food"
@@ -5017,43 +3782,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30860",
-"themes": [
-"food"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "10/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-30861",
-"themes": [
-"anime"
-],
-"nDays": 15,
-"months": [
-"oct"
-],
-"fit": "0/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-sakura-hokkaido-shrine"
-],
 "unknown_modules": []
 },
 {
@@ -5111,23 +3839,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-30869",
-"themes": [
-"night"
-],
-"nDays": 15,
-"months": [
-"nov"
-],
-"fit": "9/13",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-30871",
 "themes": [
 "night"
@@ -5179,27 +3890,6 @@
 "photo"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-969",
-"themes": [
-"photo"
-],
-"nDays": 15,
-"months": [
-"aug",
-"jun"
-],
-"fit": "4/13",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"asahikawa-winter-festival-sake"
-],
 "unknown_modules": []
 },
 {
@@ -5302,26 +3992,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-40001",
-"themes": [
-"chill",
-"food",
-"night",
-"snow"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
 "unknown_modules": []
 },
 {
@@ -5831,23 +4501,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-40031",
-"themes": [
-"nature"
-],
-"nDays": 10,
-"months": [
-"jan"
-],
-"fit": "6/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-odori-snowfest"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-40032",
 "themes": [
 "food",
@@ -5884,46 +4537,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-60001",
-"themes": [
-"snow"
-],
-"nDays": 10,
-"months": [
-"jun"
-],
-"fit": "0/8",
-"verdict": "hide",
-"better": [
-"nature",
-"night"
-],
-"off_season": [
-"abashiri-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60002",
-"themes": [
-"food",
-"night",
-"shop",
-"snow"
-],
-"nDays": 7,
-"months": [
-"may"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"abashiri-v8"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-60003",
 "themes": [
 "festival",
@@ -5939,26 +4552,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60004",
-"themes": [
-"festival"
-],
-"nDays": 10,
-"months": [
-"apr"
-],
-"fit": "2/8",
-"verdict": "hide",
-"better": [
-"food",
-"photo"
-],
-"off_season": [
-"aomori-v8"
-],
 "unknown_modules": []
 },
 {
@@ -5980,45 +4573,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-60006",
-"themes": [
-"festival"
-],
-"nDays": 5,
-"months": [
-"apr"
-],
-"fit": "1/3",
-"verdict": "hide",
-"better": [
-"sakura"
-],
-"off_season": [
-"aomori-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60007",
-"themes": [
-"food",
-"night",
-"photo",
-"snow"
-],
-"nDays": 10,
-"months": [
-"feb"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"goshogawara-v8"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-60008",
 "themes": [
 "food",
@@ -6034,26 +4588,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60009",
-"themes": [
-"festival",
-"food",
-"night",
-"snow"
-],
-"nDays": 5,
-"months": [
-"feb"
-],
-"fit": "2/3",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"goshogawara-v8"
-],
 "unknown_modules": []
 },
 {
@@ -6156,66 +4690,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-g-60016",
-"themes": [
-"festival",
-"food",
-"night",
-"snow"
-],
-"nDays": 8,
-"months": [
-"aug"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60017",
-"themes": [
-"food",
-"night",
-"park",
-"shop"
-],
-"nDays": 4,
-"months": [
-"aug"
-],
-"fit": "1/2",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-v8"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60018",
-"themes": [
-"food",
-"night",
-"photo",
-"snow"
-],
-"nDays": 7,
-"months": [
-"feb"
-],
-"fit": "4/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"hirosaki-v8"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-g-60019",
 "themes": [
 "food",
@@ -6315,26 +4789,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-60025",
-"themes": [
-"food",
-"nature",
-"night",
-"snow"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
 "unknown_modules": []
 },
 {
@@ -6470,26 +4924,6 @@
 "culture"
 ],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-g-70004",
-"themes": [
-"food",
-"nature",
-"night",
-"snow"
-],
-"nDays": 10,
-"months": [
-"jul"
-],
-"fit": "7/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"furano-wine-cheese-ningle-winter"
-],
 "unknown_modules": []
 },
 {
@@ -7159,26 +5593,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-mj-13",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"sep"
-],
-"fit": "0/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-summer-beer-moiwa"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-mj-14",
 "themes": [
 "foliage"
@@ -7254,23 +5668,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-mj-19",
-"themes": [
-"foliage"
-],
-"nDays": 7,
-"months": [
-"oct"
-],
-"fit": "3/5",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-teine"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-mj-20",
 "themes": [
 "foliage"
@@ -7283,23 +5680,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-mj-21",
-"themes": [
-"foliage"
-],
-"nDays": 8,
-"months": [
-"oct"
-],
-"fit": "4/6",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-teine"
-],
 "unknown_modules": []
 },
 {
@@ -7321,23 +5701,6 @@
 "unknown_modules": []
 },
 {
-"id": "sapporo-mj-23",
-"themes": [
-"foliage"
-],
-"nDays": 10,
-"months": [
-"oct"
-],
-"fit": "5/8",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-teine"
-],
-"unknown_modules": []
-},
-{
 "id": "sapporo-mj-24",
 "themes": [
 "foliage"
@@ -7350,43 +5713,6 @@
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": []
-},
-{
-"id": "sapporo-mj-25",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "7/10",
-"verdict": "hide",
-"better": [],
-"off_season": [
-"sapporo-teine"
-],
-"unknown_modules": []
-},
-{
-"id": "sapporo-mj-26",
-"themes": [
-"foliage"
-],
-"nDays": 12,
-"months": [
-"oct"
-],
-"fit": "5/10",
-"verdict": "hide",
-"better": [
-"nature",
-"food"
-],
-"off_season": [
-"sapporo-teine"
-],
 "unknown_modules": []
 },
 {

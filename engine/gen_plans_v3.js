@@ -12,7 +12,7 @@ const PAIRS = JSON.parse(html.match(/const PAIRS = (\{[\s\S]*?\});/)[1]);
 const NORTH_ORDER = JSON.parse(html.match(/const NORTH_ORDER = (\[[^\]]*\]);/)[1]);
 const popularity = Object.assign({}, readJ("popularity.json"), fs.existsSync(path.join(DATA, "popularity_v3.json")) ? readJ("popularity_v3.json") : {});
 const hubJson = readJ("hub_" + hub + ".json");
-const data = PE.fromHubFiles({ hubId: hub, hubJson, modules: readJ("modules.json"), passcat: PASSCAT, passwin: PASSWIN, xpass: readJ("xpass.json"), popularity, pairs: PAIRS, northOrder: NORTH_ORDER, plans: readJ("plans.json"), events: readJ("events.json") });
+const data = PE.fromHubFiles({ hubId: hub, hubJson, modules: readJ("modules.json"), passcat: PASSCAT, passwin: PASSWIN, xpass: readJ("xpass.json"), popularity, pairs: PAIRS, northOrder: NORTH_ORDER, plans: readJ("plans.json"), events: readJ("events.json"), only: fs.existsSync(path.join(DATA, "plan_fix.json")) ? (readJ("plan_fix.json").only || {}) : {} });
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MN = { jan: "ม.ค.", feb: "ก.พ.", mar: "มี.ค.", apr: "เม.ย.", may: "พ.ค.", jun: "มิ.ย.", jul: "ก.ค.", aug: "ส.ค.", sep: "ก.ย.", oct: "ต.ค.", nov: "พ.ย.", dec: "ธ.ค." };
 const TH = { sakura: "ซากุระ", shop: "ช้อปปิ้ง", food: "สายกิน", nature: "ธรรมชาติ", onsen: "ออนเซ็น", snow: "หิมะ & ฤดูหนาว", photo: "ถ่ายรูป/วิวสวย", festival: "เทศกาล/อีเวนต์", culture: "ประวัติศาสตร์/วัฒนธรรม", night: "ไนต์ไลฟ์/ซาเก", anime: "อนิเมะ/ป๊อปคัลเจอร์", park: "สวนสนุก", chill: "ชิลๆ เดินน้อย" };
