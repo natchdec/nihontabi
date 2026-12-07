@@ -2877,6 +2877,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   let RMAP = null;
   // ---------- theme: auto (follows the system) / light / dark; maps follow the same choice
   let LANG = (() => { try { return localStorage.getItem("jp:lang") === "en" ? "en" : "th"; } catch (e) { return "th"; } })();
+  document.documentElement.lang = LANG;
   const tx = (th, en) => LANG === "en" ? en : th;
   setTimeout(() => { if (LANG === "en") i18nLoad(); }, 0);
   setTimeout(() => { if (LANG !== "en") return; let tm = 0; try { new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { try { i18nShell(); } catch (e) { } try { i18nApply(document.body); } catch (e) { } }, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) { } }, 0);

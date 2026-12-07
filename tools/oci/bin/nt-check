@@ -7,5 +7,5 @@ HUBS_TO_RUN="${*:-tokyo okinawa}"
 echo "== stamps"; node scripts/stamp_data.mjs --check
 echo "== car plans"; python scripts/check_car_plans.py | tail -2
 for h in $HUBS_TO_RUN; do echo "== smoke --quick --hub=$h"; node scripts/smoke_test.mjs --quick --hub="$h" 2>&1 | tail -4; done
-pkill -f chrome-headless-shell -u "$(id -un)" 2>/dev/null || true
+pkill -x chrome-headless -u "$(id -un)" 2>/dev/null || true
 echo "nt-check finished (read the output above: any FAIL line means it did NOT pass)"
