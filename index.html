@@ -2261,7 +2261,8 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   const dayTr = (p, d, i) => { const e = LANG === "en" && p && p.en && p.en.days; return (e && e[i] && e[i].transit) || d.transit; };
   const planTitle = p => { if (aiOk(p)) return p._ai.title; const t = String(pen(p, "title") || ""); if (LANG === "en" && p && p.en && p.en.title) return t; let n = 0; try { n = planDays(p).length; } catch (e) { } if (!n) return t; let done = false;
     let out = t.replace(/(\d{1,2})(\s*วัน)(?!\s*แรก)/g, (m, a, b, off) => { if (done || p.car) return m; if (/(pass|พาส|ticket|ตั๋ว)\s*$/i.test(t.slice(Math.max(0, off - 14), off))) return m; done = true; return n + b; });
-    if (!S.mall && MTH[S.month]) out = out.replace(PT_MON, "(" + MTH[S.month] + ")"); out = out.replace(/\s*[·|]\s*[^·|:]*(?:Pass|พาส)[^·|]*$/i, ""); return out; };
+    if (!done && !p.car) out = out.replace(/\b(\d{1,2})(-day\b|\s+[Dd]ays?\b)/, (m, a, b) => { done = true; return n + b; }); // English titles ("8 days", "8-day")
+    if (!S.mall && MTH[S.month] && (!p.months || !p.months.length || p.months.includes(S.month))) out = out.replace(PT_MON, "(" + MTH[S.month] + ")"); out = out.replace(/\s*[·|]\s*[^·|:]*(?:Pass|พาส)[^·|]*$/i, ""); return out; }; // month relabel only for a month the plan is made for (else the title names a month its tagline/costs were not computed for)
   const PT_MON = (() => { const M = String.raw`(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)`; return new RegExp(String.raw`\(\s*` + M + String.raw`(?:\s*[/–,\-]\s*` + M + String.raw`)*\s*\)`); })();
 
   const ADAPT = {};
