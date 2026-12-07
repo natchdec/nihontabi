@@ -1,0 +1,354 @@
+{
+"aizu-wakamatsu-ouchijuku": {
+"only": "",
+"themes": "culture nature photo snow foliage"
+},
+"akihabara-nihonbashi": {
+"only": "",
+"themes": "anime shop food night"
+},
+"akita-city": {
+"only": "",
+"themes": "culture food snow"
+},
+"aomori-city": {
+"only": "",
+"themes": "food nature"
+},
+"ashikaga-sano-utsunomiya": {
+"only": "",
+"themes": "night photo shop food"
+},
+"atami-izu": {
+"only": "",
+"themes": "onsen food nature chill"
+},
+"bunkyo-suidobashi": {
+"only": "",
+"themes": "nature culture park foliage chill"
+},
+"chichibu": {
+"only": "",
+"themes": "nature onsen snow photo"
+},
+"chichibu-shibazakura": {
+"only": "apr may",
+"themes": "nature photo festival"
+},
+"fuji-5th-station-summer": {
+"only": "jul aug sep",
+"themes": "nature photo"
+},
+"fuji-q-highland": {
+"only": "",
+"themes": "park"
+},
+"fukuroda-falls-daigo-okukuji": {
+"only": "",
+"themes": "nature photo chill snow"
+},
+"fussa-ome-sake": {
+"only": "",
+"themes": "food culture chill"
+},
+"gala-yuzawa": {
+"only": "dec jan feb mar apr",
+"themes": "snow nature onsen"
+},
+"ghibli-park-nagoya": {
+"only": "",
+"themes": "anime park"
+},
+"ginza-tsukiji-toyosu": {
+"only": "",
+"themes": "food shop"
+},
+"goshogawara-stove-train": {
+"only": "dec jan feb mar",
+"themes": "snow culture photo"
+},
+"gyoda-lotus-sakitama": {
+"only": "",
+"themes": "nature photo culture"
+},
+"hachimantai-appi": {
+"only": "dec jan feb mar apr",
+"themes": "snow onsen nature"
+},
+"hachinohe": {
+"only": "feb",
+"themes": "festival food culture"
+},
+"hakkoda-juhyo": {
+"only": "jan feb mar",
+"themes": "snow nature onsen photo"
+},
+"hakone": {
+"only": "",
+"themes": "onsen nature photo foliage chill"
+},
+"hakuba-happo-summer-highland": {
+"only": "jun jul aug sep oct",
+"themes": "nature photo chill"
+},
+"hirosaki": {
+"only": "",
+"themes": "culture sakura snow festival food"
+},
+"hitachi-seaside-park": {
+"only": "",
+"themes": "nature photo"
+},
+"ichinoseki-geibikei": {
+"only": "",
+"themes": "nature chill culture foliage"
+},
+"izu-oshima": {
+"only": "",
+"themes": "nature photo chill"
+},
+"kakunodate-tazawako": {
+"only": "",
+"themes": "culture sakura nature foliage photo"
+},
+"kamakura-enoshima": {
+"only": "",
+"themes": "culture nature food photo"
+},
+"kamakura-hydrangea-june": {
+"only": "jun",
+"themes": "culture nature photo"
+},
+"kamikochi-highland": {
+"only": "",
+"themes": "nature photo"
+},
+"karuizawa": {
+"only": "",
+"themes": "shop nature food chill foliage"
+},
+"kawagoe": {
+"only": "",
+"themes": "culture food shop"
+},
+"kawaguchiko": {
+"only": "",
+"themes": "nature photo onsen sakura foliage"
+},
+"kinugawa-ikaho": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"kitakata": {
+"only": "",
+"themes": "food culture"
+},
+"kiyosato-yatsugatake-highland": {
+"only": "",
+"themes": "nature chill food"
+},
+"kiyosumi-monzen-nakacho": {
+"only": "",
+"themes": "chill food culture"
+},
+"kofu-shosenkyo-fuefuki-peach-grape": {
+"only": "",
+"themes": "nature food photo"
+},
+"kusatsu": {
+"only": "",
+"themes": "onsen snow"
+},
+"marunouchi-yurakucho": {
+"only": "",
+"themes": "food night shop"
+},
+"matsumoto-castle": {
+"only": "",
+"themes": "culture photo sakura"
+},
+"minakami-tanigawa": {
+"only": "",
+"themes": "nature onsen snow foliage"
+},
+"misaki-jogashima": {
+"only": "",
+"themes": "food nature chill"
+},
+"mitaka-ghibli-inokashira": {
+"only": "",
+"themes": "anime nature chill"
+},
+"mito-kairakuen": {
+"only": "feb mar",
+"themes": "nature festival culture"
+},
+"morioka-hiraizumi": {
+"only": "",
+"themes": "culture food snow"
+},
+"mt-mitake-gorge": {
+"only": "",
+"themes": "nature chill culture foliage"
+},
+"nagano-zenkoji-obuse": {
+"only": "",
+"themes": "culture food"
+},
+"nagatoro-hodosan": {
+"only": "",
+"themes": "nature culture"
+},
+"nakano-ogikubo": {
+"only": "",
+"themes": "anime shop food"
+},
+"narita-san": {
+"only": "",
+"themes": "culture food"
+},
+"naruko-onsen": {
+"only": "",
+"themes": "onsen culture foliage"
+},
+"niijima-habushiura-beach": {
+"only": "",
+"themes": "nature chill"
+},
+"nikko": {
+"only": "",
+"themes": "culture nature onsen foliage"
+},
+"nyuto-onsen": {
+"only": "",
+"themes": "onsen snow nature"
+},
+"odaiba-bay-night": {
+"only": "",
+"themes": "night photo shop chill"
+},
+"odawara-yugawara": {
+"only": "",
+"themes": "culture onsen food"
+},
+"oga-peninsula": {
+"only": "",
+"themes": "culture nature festival"
+},
+"oku-nikko-yumoto": {
+"only": "",
+"themes": "nature onsen foliage"
+},
+"oze-national-park": {
+"only": "",
+"themes": "nature photo"
+},
+"sanrio-puroland": {
+"only": "",
+"themes": "anime park anime"
+},
+"satte-gongendo-seasonal": {
+"only": "",
+"themes": "sakura nature photo festival"
+},
+"sendai-matsushima": {
+"only": "",
+"themes": "nature food culture"
+},
+"shibuya-harajuku": {
+"only": "",
+"themes": "shop food night culture"
+},
+"shimoda-hydrangea-beach": {
+"only": "",
+"themes": "nature festival chill"
+},
+"shinjuku-night": {
+"only": "",
+"themes": "night food shop"
+},
+"shiobara-onsen-gorge": {
+"only": "",
+"themes": "onsen nature chill foliage"
+},
+"shiroishi-zao-fox": {
+"only": "",
+"themes": "culture nature photo"
+},
+"shizuoka-kunozan-nihondaira-strawberry": {
+"only": "",
+"themes": "nature food photo culture"
+},
+"shopping-ikebukuro-kichijoji": {
+"only": "",
+"themes": "shop food anime"
+},
+"takao-okutama": {
+"only": "",
+"themes": "nature onsen foliage"
+},
+"tateyama-kurobe-alpine": {
+"only": "",
+"themes": "nature snow photo"
+},
+"tokyo-autumn-ginkgo-gardens": {
+"only": "nov dec",
+"themes": "foliage nature photo culture"
+},
+"tokyo-city-rides": {
+"only": "",
+"themes": "park"
+},
+"tokyo-disneyland": {
+"only": "",
+"themes": "park anime"
+},
+"tokyo-disneysea": {
+"only": "",
+"themes": "park photo anime"
+},
+"tokyo-sakura-spring": {
+"only": "mar apr",
+"themes": "sakura nature photo"
+},
+"tokyo-summer-fireworks": {
+"only": "jul aug",
+"themes": "festival night photo"
+},
+"tokyo-summer-matsuri": {
+"only": "jul aug",
+"themes": "festival night food culture"
+},
+"tono": {
+"only": "",
+"themes": "culture nature"
+},
+"tsuruoka-haguro": {
+"only": "",
+"themes": "culture nature snow"
+},
+"ueno-asakusa": {
+"only": "",
+"themes": "culture food shop"
+},
+"yamagata-yamadera-ginzan": {
+"only": "",
+"themes": "culture onsen snow photo"
+},
+"yanaka-nezu": {
+"only": "",
+"themes": "culture chill food"
+},
+"yokohama": {
+"only": "",
+"themes": "food shop night"
+},
+"yomiuriland": {
+"only": "",
+"themes": "park night"
+},
+"zao-juhyo": {
+"only": "dec jan feb mar",
+"themes": "snow onsen nature"
+}
+}

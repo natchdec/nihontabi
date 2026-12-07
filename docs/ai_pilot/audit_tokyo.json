@@ -4,83 +4,95 @@
 "themes": [
 "night"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "feb",
 "jan",
 "may"
 ],
-"verdict": "relabel",
 "fit": "3/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-735",
 "themes": [
 "night"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "hide",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [
+"kamakura-hydrangea-june"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-736",
 "themes": [
 "festival"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-741",
 "themes": [
 "nature"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "jul",
 "jun"
 ],
-"verdict": "relabel",
 "fit": "3/9",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-746",
 "themes": [
 "anime"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "4/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-759",
@@ -88,16 +100,18 @@
 "foliage",
 "photo"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "4/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-763",
@@ -105,16 +119,18 @@
 "foliage",
 "night"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "7/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-768",
@@ -122,143 +138,161 @@
 "foliage",
 "snow"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-769",
 "themes": [
 "chill"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "1/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-793",
 "themes": [
 "anime"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-794",
 "themes": [
 "night"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "2/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-816",
 "themes": [
 "nature"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "6/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-819",
 "themes": [
 "onsen"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "5/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-826",
 "themes": [
 "shop"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "aug",
 "sep"
 ],
-"verdict": "keep",
 "fit": "6/9",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-829",
 "themes": [
 "anime"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-838",
 "themes": [
 "festival"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-856",
@@ -266,630 +300,717 @@
 "foliage",
 "park"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "7/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4015",
 "themes": [
 "anime"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "relabel",
 "better": [
 "shop",
 "sakura"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4017",
 "themes": [
 "festival"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "0/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4020",
 "themes": [
 "chill"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "apr"
 ],
-"verdict": "drop",
 "fit": "0/3",
-"better": []
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4024",
 "themes": [
 "anime"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "2/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4027",
 "themes": [
 "culture"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
-"fit": "1/4",
+"fit": "0/4",
+"verdict": "hide",
 "better": [
-"park",
-"night"
-]
+"shop",
+"park"
+],
+"off_season": [
+"tokyo-summer-matsuri"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4030",
 "themes": [
 "nature"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "jun",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/7",
+"verdict": "hide",
 "better": [
-"food",
+"shop",
 "park"
-]
+],
+"off_season": [
+"tokyo-summer-matsuri"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4032",
 "themes": [
 "culture"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "aug",
 "jul"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4034",
 "themes": [
 "anime"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "1/3",
+"verdict": "relabel",
 "better": [
 "park",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4036",
 "themes": [
 "culture"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "2/5",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4042",
 "themes": [
 "culture"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4101",
 "themes": [
 "food"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4111",
 "themes": [
 "park"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "1/7",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4186",
 "themes": [
 "culture"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "1/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4190",
 "themes": [
 "food"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "2/8",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4219",
 "themes": [
 "onsen"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "3/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4224",
 "themes": [
 "festival"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4228",
 "themes": [
 "onsen"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4235",
 "themes": [
 "park"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4242",
 "themes": [
 "onsen"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4243",
 "themes": [
 "anime"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4248",
 "themes": [
 "festival"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/8",
+"verdict": "relabel",
 "better": [
 "food",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-4257",
 "themes": [
 "onsen"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "4/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-4007",
 "themes": [
 "nature"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-4018",
 "themes": [
 "nature"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5709",
 "themes": [
 "culture"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "jun",
 "sep"
 ],
-"verdict": "relabel",
-"fit": "3/9",
+"fit": "2/9",
+"verdict": "hide",
 "better": [
-"food",
+"shop",
 "park"
-]
+],
+"off_season": [
+"tokyo-summer-matsuri"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5716",
 "themes": [
 "food"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "aug",
 "sep"
 ],
-"verdict": "keep",
 "fit": "12/13",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5735",
 "themes": [
 "anime"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "4/11",
-"better": [
-"nature",
-"shop"
-]
+"verdict": "hide",
+"better": [],
+"off_season": [
+"kamakura-hydrangea-june"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5738",
 "themes": [
 "chill"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "mar",
 "may"
 ],
-"verdict": "relabel",
 "fit": "2/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5757",
 "themes": [
 "night"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "5/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5790",
 "themes": [
 "culture"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "6/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5792",
 "themes": [
 "park"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "3/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5810",
 "themes": [
 "photo"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5813",
 "themes": [
 "chill"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "5/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5818",
 "themes": [
 "nature"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "5/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5819",
 "themes": [
 "chill"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "3/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5824",
 "themes": [
 "photo"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "6/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5825",
 "themes": [
 "anime"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5827",
 "themes": [
 "chill"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "5/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5835",
 "themes": [
 "culture"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "9/13",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5836",
 "themes": [
 "onsen"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-5841",
@@ -897,16 +1018,18 @@
 "chill",
 "foliage"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "6/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6003",
@@ -916,13 +1039,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6004",
@@ -932,13 +1057,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6006",
@@ -948,13 +1075,15 @@
 "nature",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6007",
@@ -964,13 +1093,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jan"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6009",
@@ -980,45 +1111,54 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6010",
 "themes": [
 "nature"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "hide",
 "better": [
-"shop",
-"culture"
-]
+"food"
+],
+"off_season": [
+"goshogawara-stove-train"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6013",
 "themes": [
 "nature"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
-"fit": "4/8",
+"fit": "3/8",
+"verdict": "hide",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [
+"hachimantai-appi"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6015",
@@ -1028,13 +1168,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6017",
@@ -1044,13 +1186,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6020",
@@ -1060,13 +1204,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6021",
@@ -1077,13 +1223,17 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "keep",
-"fit": "4/4",
-"better": []
+"fit": "3/4",
+"verdict": "hide",
+"better": [],
+"off_season": [
+"hakkoda-juhyo"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6023",
@@ -1093,13 +1243,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6025",
@@ -1110,13 +1262,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6029",
@@ -1127,13 +1281,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6031",
@@ -1143,13 +1299,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6032",
@@ -1159,13 +1317,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6034",
@@ -1173,13 +1333,15 @@
 "foliage",
 "onsen"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6036",
@@ -1189,32 +1351,36 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "snow"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6037",
 "themes": [
 "sakura"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6038",
@@ -1224,29 +1390,33 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6039",
 "themes": [
 "sakura"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6040",
@@ -1254,13 +1424,15 @@
 "foliage",
 "onsen"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "5/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6041",
@@ -1271,13 +1443,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6043",
@@ -1285,26 +1459,35 @@
 "foliage",
 "onsen"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "keep",
-"fit": "5/8",
-"better": []
+"fit": "4/8",
+"verdict": "hide",
+"better": [
+"nature",
+"food"
+],
+"off_season": [
+"zao-juhyo"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6048",
 "themes": [
 "nature"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6049",
@@ -1315,13 +1498,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6050",
@@ -1332,13 +1517,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6051",
@@ -1348,13 +1535,15 @@
 "nature",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6052",
@@ -1364,26 +1553,30 @@
 "park",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6055",
 "themes": [
 "nature"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6056",
@@ -1393,13 +1586,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6057",
@@ -1409,13 +1604,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6058",
@@ -1425,16 +1622,18 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "snow"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6061",
@@ -1444,13 +1643,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6063",
@@ -1458,13 +1659,15 @@
 "foliage",
 "park"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6064",
@@ -1474,39 +1677,45 @@
 "sakura",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6065",
 "themes": [
 "park"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6067",
 "themes": [
 "nature"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "6/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6070",
@@ -1516,13 +1725,15 @@
 "photo",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6072",
@@ -1532,13 +1743,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6076",
@@ -1548,13 +1761,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6078",
@@ -1564,42 +1779,48 @@
 "park",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6079",
 "themes": [
 "nature"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6080",
 "themes": [
 "nature"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6081",
@@ -1609,13 +1830,15 @@
 "photo",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9004",
@@ -1626,13 +1849,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9008",
@@ -1643,13 +1868,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "10/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9010",
@@ -1659,13 +1886,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "9/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9012",
@@ -1676,13 +1905,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9013",
@@ -1693,13 +1924,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9014",
@@ -1709,13 +1942,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "10/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9015",
@@ -1725,13 +1960,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9018",
@@ -1742,13 +1979,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9024",
@@ -1759,13 +1998,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9025",
@@ -1776,13 +2017,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9026",
@@ -1793,13 +2036,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9027",
@@ -1810,13 +2055,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "9/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9029",
@@ -1826,13 +2073,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9030",
@@ -1843,13 +2092,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "9/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9031",
@@ -1859,13 +2110,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9032",
@@ -1876,13 +2129,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9033",
@@ -1892,13 +2147,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "8/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9034",
@@ -1908,13 +2165,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "6/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9035",
@@ -1925,13 +2184,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9036",
@@ -1942,13 +2203,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9039",
@@ -1958,13 +2221,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-9040",
@@ -1975,20 +2240,22 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20001",
 "themes": [
 "anime"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "apr",
 "feb",
@@ -2000,16 +2267,18 @@
 "oct",
 "sep"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20003",
 "themes": [
 "anime"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "dec",
 "feb",
@@ -2019,38 +2288,42 @@
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "1/3",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20007",
 "themes": [
 "anime"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "dec",
 "jan",
 "may",
 "oct"
 ],
-"verdict": "relabel",
 "fit": "2/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20009",
 "themes": [
 "chill"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "aug",
 "dec",
@@ -2062,119 +2335,135 @@
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20011",
 "themes": [
 "festival"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "feb",
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20016",
 "themes": [
 "culture"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "sakura"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20019",
 "themes": [
 "culture"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20029",
 "themes": [
 "anime"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "2/5",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20031",
 "themes": [
 "festival"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "2/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20034",
 "themes": [
 "anime"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "0/3",
+"verdict": "relabel",
 "better": [
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20037",
 "themes": [
 "food"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20040",
@@ -2182,255 +2471,289 @@
 "festival",
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "1/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20044",
 "themes": [
 "festival"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20051",
 "themes": [
 "festival"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20054",
 "themes": [
 "festival"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "culture"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20056",
 "themes": [
 "festival"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20058",
 "themes": [
 "night"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20060",
 "themes": [
 "anime"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "3/8",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20061",
 "themes": [
 "photo"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "apr",
 "dec",
 "jun",
 "mar"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20064",
 "themes": [
 "culture"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20066",
 "themes": [
 "snow"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "0/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "culture"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20068",
 "themes": [
 "onsen"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "3/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20069",
 "themes": [
 "festival"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20072",
 "themes": [
 "anime"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20074",
 "themes": [
 "anime"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "apr"
 ],
-"verdict": "keep",
 "fit": "4/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20077",
 "themes": [
 "anime"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "may",
 "nov"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20081",
 "themes": [
 "night"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20083",
 "themes": [
 "food"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "aug",
 "may"
 ],
-"verdict": "keep",
 "fit": "6/7",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20086",
@@ -2438,192 +2761,218 @@
 "foliage",
 "nature"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "dec",
 "jun",
 "mar",
 "nov"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20087",
 "themes": [
 "photo"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20090",
 "themes": [
 "night"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20093",
 "themes": [
 "shop"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "aug",
 "jul"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20096",
 "themes": [
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20097",
 "themes": [
 "chill"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20098",
 "themes": [
 "onsen"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "1/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20099",
 "themes": [
 "shop"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "5/7",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20101",
 "themes": [
 "chill"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20103",
 "themes": [
 "culture"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20104",
 "themes": [
 "nature"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20111",
 "themes": [
 "night"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "4/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20113",
 "themes": [
 "culture"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "mar",
 "may",
 "oct"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20116",
@@ -2631,29 +2980,33 @@
 "foliage",
 "photo"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20120",
 "themes": [
 "onsen"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20122",
@@ -2661,13 +3014,15 @@
 "foliage",
 "park"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20123",
@@ -2678,13 +3033,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20125",
@@ -2692,16 +3049,18 @@
 "foliage",
 "park"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "2/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20129",
@@ -2709,13 +3068,15 @@
 "anime",
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20130",
@@ -2723,16 +3084,18 @@
 "chill",
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "1/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20133",
@@ -2740,116 +3103,130 @@
 "foliage",
 "night"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "4/7",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20136",
 "themes": [
 "anime"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20137",
 "themes": [
 "festival"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20141",
 "themes": [
 "anime"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20144",
 "themes": [
 "anime"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "2/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20148",
 "themes": [
 "anime"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "3/8",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20153",
 "themes": [
 "chill"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "feb",
 "nov",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "1/3",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20155",
@@ -2857,610 +3234,694 @@
 "foliage",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "dec",
 "feb"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20159",
 "themes": [
 "chill"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "1/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20161",
 "themes": [
 "shop"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "4/7",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20164",
 "themes": [
 "photo"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20165",
 "themes": [
 "anime"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "mar"
 ],
-"verdict": "drop",
 "fit": "1/3",
-"better": []
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20170",
 "themes": [
 "onsen"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20171",
 "themes": [
 "anime"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20174",
 "themes": [
 "anime"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20175",
 "themes": [
 "culture"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "food",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20176",
 "themes": [
 "festival"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "1/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "sakura"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20177",
 "themes": [
 "chill"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20180",
 "themes": [
 "chill"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "1/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20185",
 "themes": [
 "festival"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20186",
 "themes": [
 "park"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20189",
 "themes": [
 "sakura"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20192",
 "themes": [
 "night"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20193",
 "themes": [
 "anime"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20194",
 "themes": [
 "festival"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20198",
 "themes": [
 "festival"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20199",
 "themes": [
 "festival"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20200",
 "themes": [
 "culture"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20204",
 "themes": [
 "anime"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20205",
 "themes": [
 "onsen"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20206",
 "themes": [
 "photo"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20211",
 "themes": [
 "nature"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "5/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20212",
 "themes": [
 "anime"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20215",
 "themes": [
 "nature"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20217",
 "themes": [
 "park"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "1/3",
+"verdict": "relabel",
 "better": [
 "photo",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20220",
 "themes": [
 "chill"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "2/5",
+"verdict": "relabel",
 "better": [
 "nature",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20221",
 "themes": [
 "photo"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20222",
 "themes": [
 "nature"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "4/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20230",
 "themes": [
 "onsen"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20231",
 "themes": [
 "chill"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20233",
 "themes": [
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20235",
 "themes": [
 "chill"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20239",
 "themes": [
 "anime"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "1/7",
+"verdict": "relabel",
 "better": [
 "nature",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20241",
 "themes": [
 "food"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "5/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20242",
 "themes": [
 "park"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "1/1",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20244",
 "themes": [
 "park"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "sep"
 ],
-"verdict": "drop",
 "fit": "1/3",
-"better": []
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20245",
 "themes": [
 "onsen"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20251",
 "themes": [
 "culture"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "5/7",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20252",
 "themes": [
 "photo"
 ],
-"nDays": "9d",
+"nDays": 9,
 "months": [
 "sep"
 ],
-"verdict": "drop",
 "fit": "2/7",
-"better": []
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20255",
@@ -3468,13 +3929,15 @@
 "culture",
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20257",
@@ -3482,16 +3945,18 @@
 "chill",
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "1/5",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20260",
@@ -3499,16 +3964,18 @@
 "foliage",
 "park"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "3/8",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20263",
@@ -3516,13 +3983,15 @@
 "foliage",
 "park"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20270",
@@ -3530,13 +3999,15 @@
 "anime",
 "foliage"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "5/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20271",
@@ -3544,13 +4015,15 @@
 "foliage",
 "photo"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20273",
@@ -3558,13 +4031,15 @@
 "foliage",
 "park"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20282",
@@ -3572,13 +4047,15 @@
 "foliage",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-20283",
@@ -3586,13 +4063,15 @@
 "anime",
 "foliage"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "5/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20004",
@@ -3600,26 +4079,30 @@
 "culture",
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20009",
 "themes": [
 "food"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20013",
@@ -3627,26 +4110,30 @@
 "foliage",
 "food"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20014",
 "themes": [
 "food"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20019",
@@ -3654,47 +4141,53 @@
 "culture",
 "foliage"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20022",
 "themes": [
 "food"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "2/6",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20025",
 "themes": [
 "food"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "1/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20026",
@@ -3702,51 +4195,57 @@
 "foliage",
 "food"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20027",
 "themes": [
 "food"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20028",
 "themes": [
 "food"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "aug",
 "dec",
 "may"
 ],
-"verdict": "keep",
 "fit": "4/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20031",
 "themes": [
 "food"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "aug",
 "feb",
@@ -3754,33 +4253,37 @@
 "jul",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "culture"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20034",
 "themes": [
 "food"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jun",
 "mar",
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20036",
 "themes": [
 "culture"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "aug",
 "dec",
@@ -3788,29 +4291,33 @@
 "may",
 "sep"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20037",
 "themes": [
 "culture"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20038",
 "themes": [
 "food"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "dec",
 "jan",
@@ -3818,9 +4325,11 @@
 "nov",
 "sep"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20039",
@@ -3828,37 +4337,41 @@
 "foliage",
 "food"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20040",
 "themes": [
 "nature"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "aug",
 "jun"
 ],
-"verdict": "relabel",
 "fit": "2/6",
+"verdict": "relabel",
 "better": [
 "culture",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20041",
 "themes": [
 "culture"
 ],
-"nDays": "3d",
+"nDays": 3,
 "months": [
 "apr",
 "aug",
@@ -3873,58 +4386,66 @@
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/1",
+"verdict": "relabel",
 "better": [
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20042",
 "themes": [
 "food"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "apr",
 "dec",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "1/3",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20047",
 "themes": [
 "food"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20048",
 "themes": [
 "nature"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20050",
@@ -3934,13 +4455,15 @@
 "park",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jun"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20058",
@@ -3950,36 +4473,40 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "mar"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20059",
 "themes": [
 "food"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "dec",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-gp-20060",
 "themes": [
 "culture"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "aug",
 "dec",
@@ -3991,19 +4518,21 @@
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "onsen"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30703",
 "themes": [
 "culture"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "feb",
 "jan",
@@ -4014,105 +4543,121 @@
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "3/11",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30706",
 "themes": [
 "culture"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "2/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30708",
 "themes": [
 "festival"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "0/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30710",
 "themes": [
 "culture"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
-"fit": "4/11",
+"fit": "3/11",
+"verdict": "hide",
 "better": [
 "shop",
-"photo"
-]
+"park"
+],
+"off_season": [
+"tokyo-autumn-ginkgo-gardens"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30712",
 "themes": [
 "chill"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "0/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30715",
 "themes": [
 "food"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "11/13",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30716",
 "themes": [
 "culture"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "4/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "night"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30720",
@@ -4120,18 +4665,20 @@
 "culture",
 "foliage"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "dec",
 "nov",
 "oct"
 ],
-"verdict": "relabel",
 "fit": "3/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30722",
@@ -4139,13 +4686,15 @@
 "foliage",
 "night"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/11",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30723",
@@ -4153,48 +4702,54 @@
 "culture",
 "foliage"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "5/13",
+"verdict": "relabel",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30727",
 "themes": [
 "onsen"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "3/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30730",
 "themes": [
 "anime"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30732",
@@ -4202,81 +4757,93 @@
 "anime",
 "foliage"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "mar",
 "nov"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "food",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30734",
 "themes": [
 "nature"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "5/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30736",
 "themes": [
 "night"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "3/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30739",
 "themes": [
 "shop"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "5/13",
+"verdict": "hide",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [
+"kamakura-hydrangea-june"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30746",
 "themes": [
 "nature"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "4/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30748",
@@ -4284,33 +4851,37 @@
 "foliage",
 "onsen"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jun",
 "oct"
 ],
-"verdict": "relabel",
 "fit": "2/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30752",
 "themes": [
 "nature"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "4/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30754",
@@ -4318,43 +4889,49 @@
 "culture",
 "foliage"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "aug",
 "oct"
 ],
-"verdict": "keep",
 "fit": "7/9",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30756",
 "themes": [
 "night"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "6/11",
+"verdict": "relabel",
 "better": [
 "shop",
 "culture"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30758",
 "themes": [
 "shop"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "8/13",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30761",
@@ -4362,33 +4939,37 @@
 "anime",
 "foliage"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "6/11",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30763",
 "themes": [
 "anime"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30765",
@@ -4396,16 +4977,18 @@
 "foliage",
 "night"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "5/9",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30767",
@@ -4413,16 +4996,18 @@
 "foliage",
 "photo"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "6/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30770",
@@ -4430,455 +5015,517 @@
 "foliage",
 "snow"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "3/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30773",
 "themes": [
 "anime"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "feb",
 "jan"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30774",
 "themes": [
 "culture"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30777",
 "themes": [
 "culture"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "6/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30778",
 "themes": [
 "chill"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jan"
 ],
-"verdict": "relabel",
 "fit": "2/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30783",
 "themes": [
 "shop"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "6/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30786",
 "themes": [
 "culture"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "feb"
 ],
-"verdict": "relabel",
 "fit": "7/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30789",
 "themes": [
 "culture"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "food",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30794",
 "themes": [
 "chill"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "mar"
 ],
-"verdict": "relabel",
 "fit": "3/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30795",
 "themes": [
 "anime"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "4/9",
+"verdict": "relabel",
 "better": [
 "shop",
 "anime"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30798",
 "themes": [
 "anime"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "4/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30799",
 "themes": [
 "festival"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "2/11",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30801",
 "themes": [
 "night"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "apr"
 ],
-"verdict": "relabel",
 "fit": "3/13",
+"verdict": "hide",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [
+"tokyo-autumn-ginkgo-gardens"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30806",
 "themes": [
 "photo"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "5/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30807",
 "themes": [
 "anime"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "4/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30810",
 "themes": [
 "sakura"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "0/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30811",
 "themes": [
 "culture"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "may"
 ],
-"verdict": "relabel",
 "fit": "6/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30815",
 "themes": [
 "chill"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "3/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30816",
 "themes": [
 "onsen"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
 "fit": "4/11",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30819",
 "themes": [
 "night"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jun"
 ],
-"verdict": "relabel",
-"fit": "6/13",
+"fit": "5/13",
+"verdict": "hide",
 "better": [
 "food",
 "park"
-]
+],
+"off_season": [
+"tokyo-summer-matsuri"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30822",
 "themes": [
 "photo"
 ],
-"nDays": "11d",
+"nDays": 11,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "6/9",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30828",
 "themes": [
 "chill"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "jul"
 ],
-"verdict": "relabel",
 "fit": "4/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30829",
 "themes": [
 "park"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "jul"
 ],
-"verdict": "drop",
 "fit": "3/13",
-"better": []
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30832",
 "themes": [
 "festival"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/10",
+"verdict": "relabel",
 "better": [
 "food",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30833",
 "themes": [
 "nature"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "6/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30834",
 "themes": [
 "shop"
 ],
-"nDays": "13d",
+"nDays": 13,
 "months": [
 "aug",
 "oct",
 "sep"
 ],
-"verdict": "keep",
 "fit": "8/11",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30837",
 "themes": [
 "festival"
 ],
-"nDays": "14d",
+"nDays": 14,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "2/12",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30838",
 "themes": [
 "nature"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "7/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30839",
 "themes": [
 "chill"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "aug"
 ],
-"verdict": "relabel",
 "fit": "5/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30844",
@@ -4886,13 +5533,15 @@
 "foliage",
 "photo"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "6/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30845",
@@ -4900,16 +5549,18 @@
 "chill",
 "foliage"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "4/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30853",
@@ -4917,16 +5568,18 @@
 "festival",
 "foliage"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "nov"
 ],
-"verdict": "relabel",
 "fit": "4/13",
+"verdict": "relabel",
 "better": [
 "nature",
 "food"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30854",
@@ -4934,13 +5587,17 @@
 "foliage",
 "photo"
 ],
-"nDays": "15d",
+"nDays": 15,
 "months": [
 "nov"
 ],
-"verdict": "keep",
-"fit": "9/13",
-"better": []
+"fit": "8/13",
+"verdict": "hide",
+"better": [],
+"off_season": [
+"chichibu-shibazakura"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30856",
@@ -4948,16 +5605,18 @@
 "culture",
 "foliage"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "dec"
 ],
-"verdict": "relabel",
 "fit": "5/10",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-30857",
@@ -4965,26 +5624,30 @@
 "foliage",
 "night"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6074",
 "themes": [
 "nature"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-6077",
@@ -4994,13 +5657,15 @@
 "photo",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40001",
@@ -5008,16 +5673,18 @@
 "foliage",
 "nature"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40002",
@@ -5027,13 +5694,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40003",
@@ -5044,13 +5713,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40004",
@@ -5060,13 +5731,17 @@
 "onsen",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jan"
 ],
-"verdict": "keep",
-"fit": "5/5",
-"better": []
+"fit": "4/5",
+"verdict": "hide",
+"better": [],
+"off_season": [
+"hakuba-happo-summer-highland"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40005",
@@ -5076,13 +5751,17 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "feb"
 ],
-"verdict": "keep",
-"fit": "6/6",
-"better": []
+"fit": "5/6",
+"verdict": "hide",
+"better": [],
+"off_season": [
+"hakuba-happo-summer-highland"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40006",
@@ -5092,13 +5771,17 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "feb"
 ],
-"verdict": "keep",
-"fit": "2/2",
-"better": []
+"fit": "1/2",
+"verdict": "hide",
+"better": [],
+"off_season": [
+"hakuba-happo-summer-highland"
+],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40007",
@@ -5108,26 +5791,30 @@
 "nature",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40008",
 "themes": [
 "nature"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "aug"
 ],
-"verdict": "keep",
 "fit": "6/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40009",
@@ -5137,13 +5824,15 @@
 "photo",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40010",
@@ -5153,13 +5842,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40011",
@@ -5169,13 +5860,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40012",
@@ -5186,13 +5879,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40013",
@@ -5202,26 +5897,30 @@
 "onsen",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40014",
 "themes": [
 "nature"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-40015",
@@ -5231,13 +5930,15 @@
 "nature",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50001",
@@ -5247,13 +5948,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50002",
@@ -5263,13 +5966,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "feb"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50003",
@@ -5280,13 +5985,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50004",
@@ -5297,13 +6004,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50005",
@@ -5314,13 +6023,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50006",
@@ -5330,13 +6041,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50007",
@@ -5347,13 +6060,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50008",
@@ -5364,13 +6079,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50009",
@@ -5381,13 +6098,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50010",
@@ -5398,13 +6117,15 @@
 "sakura",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50011",
@@ -5414,13 +6135,15 @@
 "photo",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50012",
@@ -5430,13 +6153,15 @@
 "park",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "5/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50013",
@@ -5446,13 +6171,15 @@
 "nature",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "jul"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50014",
@@ -5462,13 +6189,15 @@
 "onsen",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-g-50015",
@@ -5478,63 +6207,71 @@
 "photo",
 "shop"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "may"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-01",
 "themes": [
 "foliage"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/2",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-02",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/3",
+"verdict": "relabel",
 "better": [
 "shop",
 "photo"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-03",
 "themes": [
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/4",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-04",
@@ -5544,45 +6281,51 @@
 "nature",
 "shop"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-05",
 "themes": [
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/5",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-06",
 "themes": [
 "foliage"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-07",
@@ -5592,13 +6335,15 @@
 "nature",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-08",
@@ -5608,46 +6353,52 @@
 "nature",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-09",
 "themes": [
 "foliage"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "sep"
 ],
-"verdict": "relabel",
 "fit": "0/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-10",
 "themes": [
 "foliage"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct",
 "sep"
 ],
-"verdict": "relabel",
 "fit": "5/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-11",
@@ -5657,118 +6408,134 @@
 "nature",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "sep"
 ],
-"verdict": "keep",
 "fit": "8/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-12",
 "themes": [
 "foliage"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "1/2",
+"verdict": "relabel",
 "better": [
 "nature"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-13",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-14",
 "themes": [
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "2/4",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-15",
 "themes": [
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "1/4",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-16",
 "themes": [
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "3/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-17",
 "themes": [
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "2/5",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-18",
 "themes": [
 "foliage"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "3/6",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-19",
@@ -5778,29 +6545,33 @@
 "nature",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "6/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-20",
 "themes": [
 "foliage"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-21",
@@ -5810,13 +6581,15 @@
 "nature",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "8/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-22",
@@ -5826,204 +6599,234 @@
 "nature",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "oct"
 ],
-"verdict": "keep",
 "fit": "9/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-23",
 "themes": [
 "foliage"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "dec",
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-24",
 "themes": [
 "foliage"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-25",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-26",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-27",
 "themes": [
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-28",
 "themes": [
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-29",
 "themes": [
 "foliage"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "nov"
 ],
-"verdict": "keep",
 "fit": "4/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-30",
 "themes": [
 "foliage"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec",
 "nov"
 ],
-"verdict": "relabel",
 "fit": "4/8",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-31",
 "themes": [
 "foliage"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "dec",
 "nov"
 ],
-"verdict": "relabel",
 "fit": "5/10",
+"verdict": "relabel",
 "better": [
 "nature",
 "shop"
-]
+],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-32",
 "themes": [
 "foliage"
 ],
-"nDays": "4d",
+"nDays": 4,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "2/2",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-33",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "3/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-34",
 "themes": [
 "foliage"
 ],
-"nDays": "5d",
+"nDays": 5,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "2/3",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-35",
 "themes": [
 "foliage"
 ],
-"nDays": "6d",
+"nDays": 6,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "3/4",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-36",
 "themes": [
 "foliage"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-37",
@@ -6033,26 +6836,30 @@
 "nature",
 "shop"
 ],
-"nDays": "7d",
+"nDays": 7,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "4/5",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-38",
 "themes": [
 "foliage"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "4/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-39",
@@ -6062,13 +6869,15 @@
 "nature",
 "shop"
 ],
-"nDays": "8d",
+"nDays": 8,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "5/6",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-40",
@@ -6078,13 +6887,15 @@
 "nature",
 "shop"
 ],
-"nDays": "10d",
+"nDays": 10,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "7/8",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 },
 {
 "id": "tokyo-mj-41",
@@ -6094,12 +6905,14 @@
 "nature",
 "shop"
 ],
-"nDays": "12d",
+"nDays": 12,
 "months": [
 "dec"
 ],
-"verdict": "keep",
 "fit": "9/10",
-"better": []
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

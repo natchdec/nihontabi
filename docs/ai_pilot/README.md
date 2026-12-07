@@ -18,3 +18,10 @@ Owner asked whether AI should revise the script-generated ("gen") plans. Pilot s
 1. Script rule (cheap, deterministic): for niche themes cap the plan length to what the matching modules can fill, or drop/relabel plans below 60% fit; remove the 4 out-of-season plans or make those modules month-gated.
 2. If the 20 AI texts read better on the preview: generate texts for the remaining kept plans hub by hub, same constraints.
 3. Do not regenerate car plans (frozen); any change to plans visitors see goes through preview + owner's go.
+
+## Rollout of 2026-12-07 (owner: "do all the recommendations"), branch ai-plan-text-pilot, preview only
+- Theme maps for all 7 hubs: `themes_<hub>.json` ({module: {themes, only}}). Tokyo by Claude Opus; the other 6 hubs by Claude Sonnet (each module judged by hand from its title, no keyword classifier), spot-checked by Opus. "only" = the months a module's headline exists (festival, bloom, snow); a plan that uses the module outside them is hidden.
+- `scripts/audit_gen_plans.py` -> `data/plan_fix.json` (hide 457, relabel 1301 of 3,097 gen plans) and `audit_<hub>.json`. Car plans untouched. Hidden mostly for events/seasons in the wrong month, e.g. Sendai Aoba Matsuri (May) or Tanabata (Aug) in February plans whose own note says 2/5 "no big festival"; Fukuoka Hakata Gion Yamakasa / Kokura Gion (July) in other months.
+- index.html: `p.hideAI` removes a plan from the lists (planVisible; adapted copies keep the flag); relabel changes `p.themes` and the Thai/English theme prefix of the title.
+- Coverage after hiding (plans per month, all lengths): every hub keeps >= 21 per month and >= 13 lengths; thinnest is Fukuoka June (58 -> 21; 5-7 day list 11 -> 4).
+- AI texts: `data/plan_text.json` now covers all 190 Tokyo "keep" plans (20 by Opus, 170 by 3 Sonnet agents, rules in the task file), checked by `scripts/check_plan_text.py` (numbers only from the template, day count first, AI disclosure, no month name for multi-month plans): 190 pass. Opus read a sample of 8 against their days. Other hubs: not done yet.

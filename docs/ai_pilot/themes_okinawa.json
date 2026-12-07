@@ -1,0 +1,206 @@
+{
+"american-village-chatan": {
+"only": "",
+"themes": "shop food night photo"
+},
+"bios-no-oka-uruma": {
+"only": "",
+"themes": "nature chill"
+},
+"bise-fukugi-motobu": {
+"only": "",
+"themes": "photo nature chill"
+},
+"cape-hedo-sunrise": {
+"only": "",
+"themes": "nature photo"
+},
+"cape-kyan-sunset": {
+"only": "",
+"themes": "nature photo"
+},
+"cape-manzamo-onna": {
+"only": "",
+"themes": "nature photo"
+},
+"chinen-seifa-utaki": {
+"only": "",
+"themes": "culture nature photo"
+},
+"churaumi-motobu": {
+"only": "",
+"themes": "nature chill"
+},
+"dmm-kariyushi-aquarium": {
+"only": "",
+"themes": "nature shop"
+},
+"eisa-summer-naha": {
+"only": "jul aug sep",
+"themes": "festival culture night"
+},
+"ginowan-mihama-sunset": {
+"only": "",
+"themes": "photo chill"
+},
+"goya-champuru-lunch": {
+"only": "",
+"themes": "food culture"
+},
+"hatoma-island": {
+"only": "",
+"themes": "nature chill"
+},
+"heiwa-dori-cafes-naha": {
+"only": "",
+"themes": "food chill shop"
+},
+"helios-brewery-nago": {
+"only": "",
+"themes": "food shop"
+},
+"hiji-falls-kunigami": {
+"only": "",
+"themes": "nature photo"
+},
+"ie-island": {
+"only": "",
+"themes": "nature chill photo"
+},
+"iheya-island": {
+"only": "",
+"themes": "nature chill"
+},
+"ikema-island": {
+"only": "",
+"themes": "nature photo chill"
+},
+"iriomote-yubu": {
+"only": "",
+"themes": "nature photo chill"
+},
+"ishigaki-manta-snorkel": {
+"only": "apr may jun jul aug sep oct",
+"themes": "nature"
+},
+"ishigaki-taketomi": {
+"only": "",
+"themes": "nature culture photo chill"
+},
+"ishigaki-yaima-village-nagura": {
+"only": "",
+"themes": "culture"
+},
+"kaichu-road-henza-uruma": {
+"only": "",
+"themes": "nature photo chill"
+},
+"kerama-zamami-tokashiki": {
+"only": "",
+"themes": "nature photo chill"
+},
+"kohama-island": {
+"only": "",
+"themes": "nature chill"
+},
+"kouri-yagaji-sesoko": {
+"only": "",
+"themes": "nature photo chill"
+},
+"mangrove-canoe-nature-activities": {
+"only": "",
+"themes": "nature chill"
+},
+"minna-island-motobu": {
+"only": "",
+"themes": "nature chill"
+},
+"miyako-island": {
+"only": "",
+"themes": "nature photo chill"
+},
+"nago-pineapple-orion": {
+"only": "",
+"themes": "food shop chill"
+},
+"naha-haarii-dragon-boat": {
+"only": "may",
+"themes": "festival culture"
+},
+"naha-kokusai-makishi": {
+"only": "",
+"themes": "food shop culture"
+},
+"naha-main-place-shopping": {
+"only": "",
+"themes": "shop food"
+},
+"naha-naminoue-senaga": {
+"only": "",
+"themes": "chill photo culture"
+},
+"naha-night-izakaya": {
+"only": "",
+"themes": "night food culture"
+},
+"nakagusuku-katsuren-gusuku": {
+"only": "",
+"themes": "culture photo"
+},
+"nakijin-nago-sakura": {
+"only": "jan feb",
+"themes": "sakura culture photo"
+},
+"okinawa-world-gyokusendo": {
+"only": "",
+"themes": "culture nature park"
+},
+"rainy-day-indoor-okinawa": {
+"only": "",
+"themes": "culture shop food"
+},
+"ryukyu-glass-village": {
+"only": "",
+"themes": "culture shop"
+},
+"ryukyu-mura-onna": {
+"only": "",
+"themes": "culture park"
+},
+"shuri-castle-area": {
+"only": "",
+"themes": "culture photo"
+},
+"southern-peace-himeyuri": {
+"only": "",
+"themes": "culture"
+},
+"stargazing-kunigami-village": {
+"only": "",
+"themes": "night nature"
+},
+"tomigusuku-navy-tunnel-outlet": {
+"only": "",
+"themes": "culture shop"
+},
+"tsuboya-sakaemachi-nostalgic-naha": {
+"only": "",
+"themes": "culture food shop chill"
+},
+"whale-watching-naha": {
+"only": "jan feb mar",
+"themes": "nature"
+},
+"yomitan-zanpa-pottery": {
+"only": "",
+"themes": "culture shop photo"
+},
+"yonehara-beach-ishigaki": {
+"only": "",
+"themes": "nature chill"
+},
+"zanpa-cape-sunset": {
+"only": "",
+"themes": "nature photo"
+}
+}

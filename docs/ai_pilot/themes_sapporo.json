@@ -1,0 +1,402 @@
+{
+"abashiri-drift-ice-overnight": {
+"only": "jan feb mar",
+"themes": "snow nature photo"
+},
+"abashiri-v8": {
+"only": "jan feb mar",
+"themes": "snow culture nature"
+},
+"akan-mashu-kussharo-teshikaga-overnight": {
+"only": "",
+"themes": "nature onsen culture chill"
+},
+"akkeshi-oyster-distillery-overnight": {
+"only": "",
+"themes": "food nature chill"
+},
+"aomori-v8": {
+"only": "aug",
+"themes": "festival food culture"
+},
+"asahikawa-winter-festival-sake": {
+"only": "feb",
+"themes": "festival snow food culture"
+},
+"asahikawa-zoo-ramen": {
+"only": "",
+"themes": "nature food chill"
+},
+"biratori-nibutani-ainu-v9": {
+"only": "",
+"themes": "culture nature"
+},
+"chitose-outlet-airport-onsen": {
+"only": "",
+"themes": "shop onsen food"
+},
+"chitose-salmon-aquarium-kirin": {
+"only": "",
+"themes": "nature food culture chill"
+},
+"daisetsuzan-asahidake-foliage": {
+"only": "sep oct",
+"themes": "foliage nature photo"
+},
+"date-bear-park-noboribetsu": {
+"only": "",
+"themes": "culture nature chill"
+},
+"eniwa-beer-factory-outlet": {
+"only": "",
+"themes": "food shop chill"
+},
+"erimo-misaki-seals-overnight": {
+"only": "",
+"themes": "nature photo chill"
+},
+"furano-biei-summer": {
+"only": "jun jul aug",
+"themes": "nature photo"
+},
+"furano-biei-winter": {
+"only": "dec jan feb mar",
+"themes": "snow photo nature onsen night"
+},
+"furano-wine-cheese-ningle-winter": {
+"only": "dec jan feb mar",
+"themes": "food night chill"
+},
+"goshogawara-v8": {
+"only": "aug",
+"themes": "festival culture snow"
+},
+"haboro-teuri-puffins-v9": {
+"only": "may jun jul aug",
+"themes": "nature photo"
+},
+"hachimantai-v8": {
+"only": "apr may",
+"themes": "nature snow onsen photo"
+},
+"hachinohe-v8": {
+"only": "",
+"themes": "food nature photo"
+},
+"hakodate": {
+"only": "",
+"themes": "night food culture photo"
+},
+"hakodate-esan-jomon-v9": {
+"only": "",
+"themes": "culture nature onsen"
+},
+"hirosaki-v8": {
+"only": "apr",
+"themes": "sakura culture festival photo"
+},
+"hokuryu-sunflower-takikawa": {
+"only": "jul aug",
+"themes": "nature photo"
+},
+"ikeda-wine-castle-tokachigawa-onsen": {
+"only": "",
+"themes": "onsen food chill"
+},
+"ishikari-hamamasu": {
+"only": "",
+"themes": "nature food chill"
+},
+"iwanai-kamoenai-v9": {
+"only": "",
+"themes": "nature photo chill"
+},
+"jozankei-onsen": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"kiroro-akaigawa": {
+"only": "",
+"themes": "snow nature foliage"
+},
+"kitahiroshima-escon-field": {
+"only": "",
+"themes": "chill culture"
+},
+"kitami-onneyu-onsen-overnight": {
+"only": "",
+"themes": "onsen food snow chill"
+},
+"kuriyama-sake-onsen": {
+"only": "",
+"themes": "food culture shop chill"
+},
+"kushiro-sl-washo-overnight": {
+"only": "jan feb mar",
+"themes": "culture food photo snow"
+},
+"kushiro-v8": {
+"only": "",
+"themes": "food nature photo"
+},
+"kyogoku-fukidashi-yotei": {
+"only": "",
+"themes": "nature photo chill"
+},
+"lake-shikotsu-ice": {
+"only": "jan feb",
+"themes": "snow festival photo onsen night"
+},
+"lake-toya": {
+"only": "",
+"themes": "onsen nature photo night"
+},
+"makomanai-hill-of-buddha": {
+"only": "",
+"themes": "culture photo chill snow"
+},
+"marukoma-onsen-shikotsu-nov": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"mashike-kunimare-rumoi-coast": {
+"only": "",
+"themes": "food culture chill"
+},
+"matsumae-sakura-overnight": {
+"only": "apr may",
+"themes": "sakura culture park"
+},
+"mikasa-bibai-railway-v9": {
+"only": "",
+"themes": "culture food"
+},
+"mombetsu-garinko-icebreaker-overnight": {
+"only": "jan feb mar",
+"themes": "snow nature photo"
+},
+"morioka-v8": {
+"only": "",
+"themes": "food festival culture sakura"
+},
+"muroran-chikyu-misaki": {
+"only": "",
+"themes": "nature photo night food"
+},
+"nemuro-nosappu-furen-overnight": {
+"only": "",
+"themes": "nature photo"
+},
+"niseko-onsen-kutchan-offseason": {
+"only": "",
+"themes": "onsen food chill nature"
+},
+"niseko-winter-ski": {
+"only": "dec jan feb mar",
+"themes": "snow onsen nature"
+},
+"noboribetsu-jigokudani": {
+"only": "",
+"themes": "onsen nature photo"
+},
+"nopporo-historic-village": {
+"only": "",
+"themes": "culture nature chill"
+},
+"obihiro": {
+"only": "",
+"themes": "food shop chill"
+},
+"obihiro-banei-horse-racing": {
+"only": "",
+"themes": "culture food night"
+},
+"onuma-komagatake-park": {
+"only": "",
+"themes": "nature chill photo"
+},
+"oshamambe-yakumo-v9": {
+"only": "",
+"themes": "food culture chill"
+},
+"otaru": {
+"only": "",
+"themes": "culture food shop photo night"
+},
+"otaru-asarigawa-tenguyama": {
+"only": "",
+"themes": "onsen night nature photo"
+},
+"rausu-utoro-drift-ice-overnight": {
+"only": "feb mar",
+"themes": "snow nature photo"
+},
+"rishiri-rebun-overnight": {
+"only": "jun jul aug",
+"themes": "nature photo food"
+},
+"rusutsu-resort": {
+"only": "",
+"themes": "snow park nature"
+},
+"sapporo-art-park-v9": {
+"only": "",
+"themes": "culture park chill"
+},
+"sapporo-autumn-fest-hokudai": {
+"only": "sep oct nov",
+"themes": "foliage festival food photo"
+},
+"sapporo-christmas-illumination": {
+"only": "nov dec",
+"themes": "night festival shop food"
+},
+"sapporo-ekimae-indoor-day": {
+"only": "",
+"themes": "shop food night"
+},
+"sapporo-food-beer-moerenuma": {
+"only": "",
+"themes": "food shop night"
+},
+"sapporo-hiraoka-plum-kiyota": {
+"only": "apr may",
+"themes": "nature photo chill"
+},
+"sapporo-hitsujigaoka-dome": {
+"only": "",
+"themes": "photo chill nature"
+},
+"sapporo-jogai-ichiba-seafood": {
+"only": "",
+"themes": "food shop"
+},
+"sapporo-kokusai-ski-day": {
+"only": "dec jan feb mar",
+"themes": "snow nature"
+},
+"sapporo-maruyama-zoo-okurayama": {
+"only": "",
+"themes": "nature chill photo"
+},
+"sapporo-nakajima-park-hoheikan": {
+"only": "",
+"themes": "sakura foliage culture chill"
+},
+"sapporo-nijo-susukino-night": {
+"only": "",
+"themes": "food shop night"
+},
+"sapporo-odori-snowfest": {
+"only": "feb",
+"themes": "snow festival night photo"
+},
+"sapporo-sakura-hokkaido-shrine": {
+"only": "apr may",
+"themes": "sakura culture photo chill"
+},
+"sapporo-summer-beer-moiwa": {
+"only": "jun jul aug",
+"themes": "festival night food"
+},
+"sapporo-teine": {
+"only": "dec jan feb mar",
+"themes": "snow nature photo"
+},
+"sapporo-yosakoi-lilac": {
+"only": "may jun",
+"themes": "festival culture chill"
+},
+"shakotan-kamui": {
+"only": "jun jul aug",
+"themes": "nature photo food"
+},
+"shikabe-geyser-mori-overnight": {
+"only": "",
+"themes": "onsen nature food chill"
+},
+"shikaribetsu-nukabira-taushubetsu-overnight": {
+"only": "jan feb mar",
+"themes": "snow onsen photo nature"
+},
+"shikotsu-tarumae-summer": {
+"only": "jun jul aug sep oct",
+"themes": "nature photo foliage"
+},
+"shiraoi": {
+"only": "",
+"themes": "culture nature"
+},
+"shiretoko-v8": {
+"only": "may jun jul aug sep oct",
+"themes": "nature photo"
+},
+"shiroi-koibito-park": {
+"only": "",
+"themes": "shop food photo night"
+},
+"shizunai-nikappu-sakura-horses": {
+"only": "apr may",
+"themes": "sakura nature photo"
+},
+"sounkyo-gorge": {
+"only": "",
+"themes": "nature snow photo foliage"
+},
+"sunagawa-sorachi-sweets": {
+"only": "",
+"themes": "food shop chill"
+},
+"takino-suzuran-hillside": {
+"only": "",
+"themes": "nature foliage park chill"
+},
+"takinoue-shibazakura-v9": {
+"only": "may jun",
+"themes": "nature photo"
+},
+"tenninkyo-higashikawa-v9": {
+"only": "",
+"themes": "onsen foliage nature shop"
+},
+"tokachi-millennium-forest-v9": {
+"only": "",
+"themes": "nature chill photo"
+},
+"tokachidake-fukiage-onsen": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"tomamu": {
+"only": "",
+"themes": "nature snow photo"
+},
+"toya-fireworks-summer": {
+"only": "apr may jun jul aug sep oct",
+"themes": "festival night nature"
+},
+"toyohira-hoheikyo-onsen-curry": {
+"only": "",
+"themes": "onsen food chill"
+},
+"tsurui-cranes-kushiro-marsh-overnight": {
+"only": "dec jan feb mar",
+"themes": "nature photo snow"
+},
+"utonai-lake-tomakomai": {
+"only": "oct nov mar apr",
+"themes": "nature chill photo"
+},
+"wakkanai-v8": {
+"only": "",
+"themes": "nature photo food"
+},
+"yoichi-nikka": {
+"only": "",
+"themes": "culture food chill"
+},
+"yubari-shuparo-melon-lake": {
+"only": "",
+"themes": "foliage nature food culture"
+}
+}

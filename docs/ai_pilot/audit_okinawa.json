@@ -1,0 +1,4788 @@
+[
+{
+"id": "okinawa-g-09",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"apr",
+"aug",
+"dec",
+"feb",
+"jul",
+"jun",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-10",
+"themes": [
+"chill"
+],
+"nDays": 4,
+"months": [
+"feb"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-13",
+"themes": [
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr",
+"dec",
+"jul",
+"nov",
+"oct"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-23",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"jun"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60",
+"themes": [
+"photo"
+],
+"nDays": 5,
+"months": [
+"apr",
+"feb",
+"jul",
+"mar"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-61",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"feb"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-63",
+"themes": [
+"chill"
+],
+"nDays": 4,
+"months": [
+"apr",
+"dec",
+"jan",
+"jul",
+"mar",
+"may",
+"oct"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-64",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-67",
+"themes": [
+"park"
+],
+"nDays": 10,
+"months": [
+"mar"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-68",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"apr",
+"feb",
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-71",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"apr",
+"mar"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-72",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"jun",
+"may"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-75",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-80",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"jun"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-81",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-82",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-85",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-91",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-93",
+"themes": [
+"shop"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-96",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"feb",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-97",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"sep"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-101",
+"themes": [
+"shop"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-102",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-103",
+"themes": [
+"chill"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-107",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"dec",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-108",
+"themes": [
+"photo"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-109",
+"themes": [
+"food"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-111",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"feb",
+"nov"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-112",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"nov"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-113",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"dec",
+"nov"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-114",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"dec",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-115",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"dec"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-118",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"dec",
+"feb",
+"jan",
+"mar"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-119",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-120",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"photo",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-121",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"feb",
+"jan"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-122",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"feb",
+"jan"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-123",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-124",
+"themes": [
+"park"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-125",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"apr",
+"feb"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-126",
+"themes": [
+"night"
+],
+"nDays": 3,
+"months": [
+"feb"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-127",
+"themes": [
+"photo"
+],
+"nDays": 4,
+"months": [
+"feb"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-128",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"apr",
+"feb"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-129",
+"themes": [
+"night"
+],
+"nDays": 5,
+"months": [
+"feb"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-131",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"feb"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-132",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"feb"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-133",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"dec",
+"feb"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-134",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"jul",
+"mar"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-135",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"mar"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-136",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"apr",
+"mar"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-137",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"mar",
+"oct"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-139",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-140",
+"themes": [
+"food"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-141",
+"themes": [
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-142",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"apr",
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-143",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-144",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"apr",
+"may"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-145",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-146",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"apr",
+"may"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-149",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"may"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-151",
+"themes": [
+"chill"
+],
+"nDays": 4,
+"months": [
+"may"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"festival"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-152",
+"themes": [
+"photo"
+],
+"nDays": 5,
+"months": [
+"may"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-154",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-157",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"aug",
+"may"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-160",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-161",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-162",
+"themes": [
+"food"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-163",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-164",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-165",
+"themes": [
+"photo"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-166",
+"themes": [
+"night"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "1/6",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-167",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-168",
+"themes": [
+"food"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-169",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-170",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-171",
+"themes": [
+"nature"
+],
+"nDays": 4,
+"months": [
+"jul"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-172",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-173",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"aug",
+"jul"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-174",
+"themes": [
+"culture"
+],
+"nDays": 9,
+"months": [
+"jul"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-175",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-176",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-177",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-179",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-180",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-181",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-184",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-185",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-186",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-187",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-188",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"oct"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-189",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-191",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"dec",
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-192",
+"themes": [
+"photo"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-193",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-194",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-195",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-196",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-197",
+"themes": [
+"photo"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-198",
+"themes": [
+"chill",
+"culture",
+"food",
+"nature"
+],
+"nDays": 9,
+"months": [
+"nov"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-200",
+"themes": [
+"photo"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-201",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"dec"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-202",
+"themes": [
+"night"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-203",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-204",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-206",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"dec"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"photo",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-207",
+"themes": [
+"culture"
+],
+"nDays": 9,
+"months": [
+"dec"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-744",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-750",
+"themes": [
+"nature"
+],
+"nDays": 13,
+"months": [
+"may"
+],
+"fit": "5/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-752",
+"themes": [
+"culture"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "7/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-753",
+"themes": [
+"culture"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-754",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-755",
+"themes": [
+"culture"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "7/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-756",
+"themes": [
+"photo"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-760",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"aug",
+"jul"
+],
+"fit": "4/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-761",
+"themes": [
+"chill"
+],
+"nDays": 15,
+"months": [
+"jul",
+"nov"
+],
+"fit": "4/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-762",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "1/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-767",
+"themes": [
+"shop"
+],
+"nDays": 13,
+"months": [
+"oct"
+],
+"fit": "3/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-768",
+"themes": [
+"shop"
+],
+"nDays": 14,
+"months": [
+"oct"
+],
+"fit": "4/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-769",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-770",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"dec",
+"mar",
+"nov"
+],
+"fit": "2/9",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-771",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "2/9",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-772",
+"themes": [
+"night"
+],
+"nDays": 12,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-773",
+"themes": [
+"night"
+],
+"nDays": 13,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "1/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-774",
+"themes": [
+"nature"
+],
+"nDays": 14,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "5/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-776",
+"themes": [
+"chill"
+],
+"nDays": 11,
+"months": [
+"apr",
+"jul",
+"mar",
+"may",
+"nov",
+"oct"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-777",
+"themes": [
+"nature"
+],
+"nDays": 12,
+"months": [
+"apr",
+"mar",
+"may"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-778",
+"themes": [
+"night"
+],
+"nDays": 12,
+"months": [
+"mar",
+"oct"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-779",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"apr",
+"jul",
+"mar",
+"may",
+"nov",
+"oct"
+],
+"fit": "4/11",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-780",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"jul",
+"mar",
+"may",
+"oct"
+],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-782",
+"themes": [
+"shop"
+],
+"nDays": 11,
+"months": [
+"apr",
+"nov"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-783",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"apr",
+"jul",
+"may",
+"nov"
+],
+"fit": "4/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-784",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"apr",
+"may",
+"nov",
+"oct"
+],
+"fit": "5/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-785",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"apr",
+"may"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-787",
+"themes": [
+"nature"
+],
+"nDays": 13,
+"months": [
+"may"
+],
+"fit": "6/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-788",
+"themes": [
+"park"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "0/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-789",
+"themes": [
+"shop"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-790",
+"themes": [
+"park"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "0/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-791",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "5/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-792",
+"themes": [
+"park"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "0/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-793",
+"themes": [
+"shop"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "6/11",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-794",
+"themes": [
+"nature"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-795",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "9/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-796",
+"themes": [
+"chill"
+],
+"nDays": 13,
+"months": [
+"jul",
+"oct"
+],
+"fit": "6/11",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-798",
+"themes": [
+"nature"
+],
+"nDays": 11,
+"months": [
+"aug"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-802",
+"themes": [
+"chill"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "7/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-803",
+"themes": [
+"chill"
+],
+"nDays": 11,
+"months": [
+"sep"
+],
+"fit": "5/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-804",
+"themes": [
+"nature"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-805",
+"themes": [
+"night"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "3/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-806",
+"themes": [
+"night"
+],
+"nDays": 14,
+"months": [
+"sep"
+],
+"fit": "3/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-808",
+"themes": [
+"park"
+],
+"nDays": 12,
+"months": [
+"nov",
+"oct"
+],
+"fit": "0/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-811",
+"themes": [
+"shop"
+],
+"nDays": 14,
+"months": [
+"dec"
+],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60003",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60004",
+"themes": [
+"chill",
+"culture",
+"food",
+"night"
+],
+"nDays": 4,
+"months": [
+"may"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60005",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60006",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"may"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60007",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"may"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60008",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60009",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60011",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60012",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60013",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60014",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60015",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60017",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60018",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60019",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"may"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60022",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60023",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60026",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60027",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"jul"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60028",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60029",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60031",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60032",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60033",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"may"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60034",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60035",
+"themes": [
+"chill",
+"culture",
+"food",
+"nature"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60036",
+"themes": [
+"chill",
+"culture",
+"food",
+"night"
+],
+"nDays": 4,
+"months": [
+"may"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60037",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60038",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60040",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"feb"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60041",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 8,
+"months": [
+"feb"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60044",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60045",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-60046",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30009",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"apr",
+"aug",
+"dec",
+"feb",
+"jul",
+"jun",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30016",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"dec",
+"may",
+"nov"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30045",
+"themes": [
+"night"
+],
+"nDays": 7,
+"months": [
+"dec",
+"jan",
+"mar",
+"nov",
+"oct"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30053",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"apr",
+"jul",
+"mar",
+"nov",
+"oct"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30055",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"jun",
+"may"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30056",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"may"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30058",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30062",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"aug",
+"dec",
+"jun",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30064",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"jun"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30066",
+"themes": [
+"park"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30067",
+"themes": [
+"food"
+],
+"nDays": 5,
+"months": [
+"aug",
+"jul",
+"mar",
+"oct"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30068",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"jul",
+"mar",
+"oct"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30070",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"jul",
+"oct"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30071",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"dec",
+"jul",
+"nov"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30072",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"aug",
+"dec",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30073",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"aug",
+"dec"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30074",
+"themes": [
+"photo"
+],
+"nDays": 5,
+"months": [
+"aug",
+"sep"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30078",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"feb",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30082",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30083",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30084",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30085",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30086",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"apr",
+"jan",
+"jul",
+"mar"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"photo",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30087",
+"themes": [
+"shop"
+],
+"nDays": 9,
+"months": [
+"apr",
+"feb",
+"jan"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30088",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"apr",
+"feb"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30089",
+"themes": [
+"night"
+],
+"nDays": 3,
+"months": [
+"feb"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30091",
+"themes": [
+"shop"
+],
+"nDays": 7,
+"months": [
+"feb"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30092",
+"themes": [
+"shop"
+],
+"nDays": 3,
+"months": [
+"apr"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30094",
+"themes": [
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30096",
+"themes": [
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30097",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30098",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30100",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"may"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30102",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"may"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30105",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30106",
+"themes": [
+"night"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30107",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30109",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30110",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jul",
+"sep"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30111",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30112",
+"themes": [
+"park"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "0/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30113",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30114",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30117",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30738",
+"themes": [
+"shop"
+],
+"nDays": 14,
+"months": [
+"dec",
+"feb",
+"jan",
+"nov"
+],
+"fit": "5/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30748",
+"themes": [
+"chill"
+],
+"nDays": 11,
+"months": [
+"aug"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30752",
+"themes": [
+"chill"
+],
+"nDays": 15,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "4/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30754",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"may"
+],
+"fit": "1/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30755",
+"themes": [
+"chill"
+],
+"nDays": 15,
+"months": [
+"jul",
+"oct"
+],
+"fit": "7/13",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-30758",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50001",
+"themes": [
+"nature"
+],
+"nDays": 3,
+"months": [
+"feb",
+"jan",
+"mar"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50002",
+"themes": [
+"nature"
+],
+"nDays": 4,
+"months": [
+"feb",
+"jan"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50012",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"apr",
+"may"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50018",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50031",
+"themes": [
+"chill"
+],
+"nDays": 5,
+"months": [
+"aug",
+"sep"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50032",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50037",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50050",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50052",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"apr",
+"feb",
+"jan"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50056",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"feb"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50057",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"feb",
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50060",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"apr",
+"may"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"photo",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50061",
+"themes": [
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr",
+"aug",
+"jul",
+"mar",
+"oct"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50063",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"jun",
+"may"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50065",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50069",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"aug",
+"dec",
+"jun",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50071",
+"themes": [
+"night"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50072",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50075",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"aug",
+"dec",
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50076",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"aug",
+"dec",
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50080",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"feb",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50082",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50083",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"dec",
+"feb",
+"nov"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50084",
+"themes": [
+"chill"
+],
+"nDays": 5,
+"months": [
+"apr",
+"dec",
+"feb",
+"jan",
+"mar",
+"nov"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50085",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50086",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"dec"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50087",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"apr",
+"feb"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50088",
+"themes": [
+"night"
+],
+"nDays": 3,
+"months": [
+"feb"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50089",
+"themes": [
+"night"
+],
+"nDays": 4,
+"months": [
+"feb"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50092",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"apr",
+"feb",
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"culture",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50093",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"dec",
+"feb",
+"mar",
+"oct"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50094",
+"themes": [
+"shop"
+],
+"nDays": 3,
+"months": [
+"apr"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50097",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50099",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"may"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50101",
+"themes": [
+"nature"
+],
+"nDays": 4,
+"months": [
+"jul",
+"may"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50106",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50107",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50108",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50109",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50110",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "okinawa-g-50111",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+}
+]

@@ -1,0 +1,426 @@
+{
+"aizu-wakamatsu-ouchijuku": {
+"only": "dec jan feb mar",
+"themes": "culture snow photo"
+},
+"akayu-nanyo-ramen-onsen": {
+"only": "",
+"themes": "onsen food culture"
+},
+"akita-v8": {
+"only": "aug",
+"themes": "culture festival photo"
+},
+"akiu-onsen": {
+"only": "",
+"themes": "nature onsen foliage photo"
+},
+"aomori-v8": {
+"only": "aug",
+"themes": "festival food culture shop"
+},
+"appi-kogen-snow": {
+"only": "dec jan feb mar",
+"themes": "snow onsen nature"
+},
+"ashikaga-sano": {
+"only": "apr may oct nov dec jan feb",
+"themes": "nature photo night"
+},
+"atami-v8": {
+"only": "",
+"themes": "onsen sakura chill nature"
+},
+"away-gala-yuzawa": {
+"only": "dec jan feb mar",
+"themes": "snow nature"
+},
+"away-ichinoseki": {
+"only": "",
+"themes": "nature culture photo"
+},
+"away-kamakura": {
+"only": "",
+"themes": "culture chill photo"
+},
+"away-kawagoe": {
+"only": "",
+"themes": "culture food shop photo"
+},
+"away-kusatsu": {
+"only": "",
+"themes": "onsen chill"
+},
+"away-mitaka": {
+"only": "",
+"themes": "anime chill park"
+},
+"away-utsunomiya": {
+"only": "",
+"themes": "food"
+},
+"away-yokohama": {
+"only": "",
+"themes": "food shop night photo"
+},
+"away-zao": {
+"only": "dec jan feb mar",
+"themes": "snow nature onsen"
+},
+"boso-v8": {
+"only": "",
+"themes": "nature photo culture"
+},
+"fukushima": {
+"only": "apr",
+"themes": "sakura food onsen nature"
+},
+"funaoka-sakura": {
+"only": "apr",
+"themes": "sakura photo nature"
+},
+"ginzan-onsen": {
+"only": "",
+"themes": "onsen photo culture snow"
+},
+"goshogawara-v8": {
+"only": "dec jan feb mar",
+"themes": "culture snow festival"
+},
+"hachimantai": {
+"only": "may jun jul aug sep oct",
+"themes": "nature photo"
+},
+"hachinohe-v8": {
+"only": "",
+"themes": "food shop nature"
+},
+"hakkoda-aomori": {
+"only": "dec jan feb mar",
+"themes": "snow onsen nature photo"
+},
+"hakodate": {
+"only": "",
+"themes": "night photo food culture"
+},
+"hanamaki-onsen-rose": {
+"only": "",
+"themes": "onsen nature photo"
+},
+"higashine-fruit-onsen": {
+"only": "jun jul aug sep",
+"themes": "food onsen nature"
+},
+"hijiori-snow-onsen": {
+"only": "dec jan feb mar",
+"themes": "onsen snow chill"
+},
+"hiraizumi-geibikei": {
+"only": "",
+"themes": "culture snow photo"
+},
+"hirosaki-neputa": {
+"only": "aug",
+"themes": "festival night culture"
+},
+"hirosaki-sakura": {
+"only": "apr may",
+"themes": "sakura night photo festival"
+},
+"hirosaki-v8": {
+"only": "",
+"themes": "culture photo chill"
+},
+"iizaka-onsen": {
+"only": "",
+"themes": "onsen culture chill"
+},
+"inawashiro-tenjinhama": {
+"only": "",
+"themes": "nature photo chill"
+},
+"ishinomaki-tashirojima": {
+"only": "",
+"themes": "anime chill nature photo"
+},
+"ito-v8": {
+"only": "",
+"themes": "onsen nature sakura chill"
+},
+"iwaki-hawaiians-aquamarine": {
+"only": "",
+"themes": "park onsen chill"
+},
+"izunuma-uchinuma": {
+"only": "",
+"themes": "nature photo chill"
+},
+"jodogahama-miyako": {
+"only": "",
+"themes": "nature photo food chill"
+},
+"kakunodate": {
+"only": "",
+"themes": "culture snow photo food"
+},
+"kaminoyama-onsen": {
+"only": "",
+"themes": "onsen culture food chill"
+},
+"kamo-aquarium-yunohama": {
+"only": "",
+"themes": "onsen chill nature"
+},
+"kanto-akita": {
+"only": "aug",
+"themes": "festival night"
+},
+"karuizawa": {
+"only": "",
+"themes": "foliage nature chill shop"
+},
+"kesennuma-oshima": {
+"only": "",
+"themes": "food shop nature photo"
+},
+"kinkasan": {
+"only": "",
+"themes": "nature culture photo"
+},
+"kinugawa": {
+"only": "",
+"themes": "onsen nature park chill"
+},
+"kitakami": {
+"only": "apr",
+"themes": "sakura photo park"
+},
+"kitakata": {
+"only": "",
+"themes": "food culture"
+},
+"koiwai-farm": {
+"only": "",
+"themes": "nature chill food photo"
+},
+"matsumoto-v8": {
+"only": "",
+"themes": "culture photo shop"
+},
+"matsushima-shiogama": {
+"only": "",
+"themes": "nature photo food culture"
+},
+"minakami-v8": {
+"only": "",
+"themes": "nature onsen foliage chill"
+},
+"minami-sanriku": {
+"only": "",
+"themes": "food shop chill onsen"
+},
+"mito-v8": {
+"only": "",
+"themes": "nature culture photo"
+},
+"morioka": {
+"only": "",
+"themes": "food culture"
+},
+"nagano": {
+"only": "",
+"themes": "culture nature"
+},
+"narita-v8": {
+"only": "",
+"themes": "culture food shop"
+},
+"naruko-onsen": {
+"only": "",
+"themes": "onsen chill shop"
+},
+"nasu-v8": {
+"only": "",
+"themes": "onsen nature food chill"
+},
+"natori-yuriage": {
+"only": "",
+"themes": "food shop culture"
+},
+"nebuta-aomori": {
+"only": "aug",
+"themes": "festival night photo"
+},
+"niigata-v8": {
+"only": "",
+"themes": "food night culture shop"
+},
+"nikko": {
+"only": "",
+"themes": "culture photo nature"
+},
+"nyuto": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"obanazawa-onsen": {
+"only": "",
+"themes": "onsen food culture chill"
+},
+"odawara-v8": {
+"only": "",
+"themes": "culture food shop"
+},
+"oga-v8": {
+"only": "",
+"themes": "culture nature photo"
+},
+"oku-matsushima-nobiru": {
+"only": "",
+"themes": "nature photo chill"
+},
+"oku-nikko": {
+"only": "",
+"themes": "nature foliage photo"
+},
+"onagawa-oyster-seapal": {
+"only": "",
+"themes": "food shop onsen culture"
+},
+"osorezan-shimokita": {
+"only": "may jun jul aug sep oct",
+"themes": "culture nature photo"
+},
+"sakunami-nikka": {
+"only": "",
+"themes": "onsen food nature chill"
+},
+"sendai-aoba-matsuri": {
+"only": "may",
+"themes": "festival nature photo"
+},
+"sendai-aoba-zuihoden": {
+"only": "",
+"themes": "culture photo"
+},
+"sendai-food-night": {
+"only": "",
+"themes": "food night shop"
+},
+"sendai-izumi-outlet": {
+"only": "",
+"themes": "shop"
+},
+"sendai-osaki-hachimangu": {
+"only": "",
+"themes": "culture festival photo"
+},
+"sendai-rakuten-park": {
+"only": "apr may jun jul aug sep oct",
+"themes": "night park"
+},
+"sendai-starlight": {
+"only": "dec",
+"themes": "night photo festival"
+},
+"sendai-tanabata": {
+"only": "aug",
+"themes": "festival shop night"
+},
+"sendai-umino-mori-aquarium": {
+"only": "",
+"themes": "chill photo"
+},
+"shirakami-juniko": {
+"only": "",
+"themes": "nature photo"
+},
+"shiroishi-zao-fox": {
+"only": "",
+"themes": "nature chill culture"
+},
+"showa-kinen-v8": {
+"only": "apr oct nov",
+"themes": "nature photo foliage"
+},
+"soma-nomaoi": {
+"only": "may jul",
+"themes": "festival culture photo"
+},
+"takao-v8": {
+"only": "",
+"themes": "nature culture photo"
+},
+"takasaki-v8": {
+"only": "",
+"themes": "culture shop"
+},
+"takayama-v8": {
+"only": "",
+"themes": "culture food shop photo"
+},
+"takayu-onsen": {
+"only": "",
+"themes": "onsen nature chill"
+},
+"tazawa": {
+"only": "",
+"themes": "nature photo chill"
+},
+"tendo-onsen-shogi": {
+"only": "",
+"themes": "onsen culture sakura chill"
+},
+"togatta-onsen": {
+"only": "",
+"themes": "onsen shop culture chill"
+},
+"tokyo": {
+"only": "",
+"themes": "shop food culture anime photo"
+},
+"tono-v8": {
+"only": "",
+"themes": "culture chill nature"
+},
+"towada-oirase": {
+"only": "oct nov",
+"themes": "foliage nature photo"
+},
+"tsuchiyu-onsen-snow": {
+"only": "",
+"themes": "onsen chill shop nature"
+},
+"tsunagi-onsen-yukidoro": {
+"only": "dec jan feb mar",
+"themes": "onsen snow chill photo"
+},
+"tsuruoka": {
+"only": "",
+"themes": "culture nature"
+},
+"urabandai-goshikinuma": {
+"only": "",
+"themes": "nature photo chill"
+},
+"yamadera-yamagata": {
+"only": "",
+"themes": "culture photo food"
+},
+"yamagata-hanagasa": {
+"only": "aug",
+"themes": "festival night"
+},
+"yokote-masuda": {
+"only": "feb",
+"themes": "snow festival culture food"
+},
+"zao-juhyo": {
+"only": "dec jan feb mar",
+"themes": "snow onsen nature photo"
+},
+"zao-okama-autumn": {
+"only": "sep oct nov",
+"themes": "foliage nature photo"
+}
+}

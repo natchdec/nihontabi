@@ -1,0 +1,8732 @@
+[
+{
+"id": "nagoya-g-07",
+"themes": [
+"anime"
+],
+"nDays": 10,
+"months": [
+"dec",
+"feb",
+"jan",
+"nov"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-09",
+"themes": [
+"park"
+],
+"nDays": 4,
+"months": [
+"feb",
+"nov"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-18",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-23",
+"themes": [
+"nature"
+],
+"nDays": 3,
+"months": [
+"may"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-24",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"may",
+"nov",
+"oct"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-26",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-29",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"may"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-31",
+"themes": [
+"anime"
+],
+"nDays": 4,
+"months": [
+"aug",
+"jul",
+"jun",
+"sep"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-32",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jun",
+"sep"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-35",
+"themes": [
+"anime"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-39",
+"themes": [
+"anime"
+],
+"nDays": 9,
+"months": [
+"jul"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-41",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-45",
+"themes": [
+"anime"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "0/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-46",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"sep"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-48",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-52",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-54",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"dec",
+"feb",
+"jan",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-57",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-58",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"jan"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-66",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"feb"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-75",
+"themes": [
+"chill"
+],
+"nDays": 3,
+"months": [
+"apr",
+"feb",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-78",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-82",
+"themes": [
+"anime"
+],
+"nDays": 3,
+"months": [
+"dec",
+"jun"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-83",
+"themes": [
+"food"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-85",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-87",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"dec",
+"jan",
+"jul"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-88",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-92",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-93",
+"themes": [
+"anime"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "0/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-100",
+"themes": [
+"onsen"
+],
+"nDays": 3,
+"months": [
+"jun",
+"oct"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-105",
+"themes": [
+"festival"
+],
+"nDays": 6,
+"months": [
+"feb",
+"mar",
+"nov"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-107",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-109",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-113",
+"themes": [
+"photo"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-114",
+"themes": [
+"nature"
+],
+"nDays": 3,
+"months": [
+"feb",
+"jan"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-121",
+"themes": [
+"anime"
+],
+"nDays": 9,
+"months": [
+"feb",
+"jan"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-138",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-139",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-141",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-146",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "0/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-148",
+"themes": [
+"festival"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-02",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"apr",
+"feb",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-07",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr",
+"feb",
+"jan",
+"jun",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-17",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-18",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"feb",
+"mar",
+"may",
+"nov"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-19",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"mar",
+"oct",
+"sep"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-21",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"jul",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-25",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-39",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-40",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"feb",
+"jan",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-01",
+"themes": [
+"sakura"
+],
+"nDays": 4,
+"months": [
+"apr",
+"mar"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-02",
+"themes": [
+"sakura"
+],
+"nDays": 4,
+"months": [
+"apr",
+"mar"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-05",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-06",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-09",
+"themes": [
+"sakura"
+],
+"nDays": 8,
+"months": [
+"mar"
+],
+"fit": "0/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-15",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-sk-20",
+"themes": [
+"sakura"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "0/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-503",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"feb",
+"jan"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-510",
+"themes": [
+"park"
+],
+"nDays": 3,
+"months": [
+"aug",
+"jul",
+"jun",
+"mar",
+"sep"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-517",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"apr",
+"aug"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-520",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-523",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"apr"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-528",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-536",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-540",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-545",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-547",
+"themes": [
+"park"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "1/6",
+"verdict": "relabel",
+"better": [
+"park",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-550",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"food",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-552",
+"themes": [
+"photo"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-554",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-559",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-561",
+"themes": [
+"shop"
+],
+"nDays": 3,
+"months": [
+"nov"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-567",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-585",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"feb"
+],
+"fit": "0/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-586",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"feb"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-602",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"mar",
+"may"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-605",
+"themes": [
+"festival"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-609",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-620",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"aug"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-626",
+"themes": [
+"photo"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-631",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-633",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-635",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-638",
+"themes": [
+"onsen"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"onsen"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-651",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-663",
+"themes": [
+"park"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-673",
+"themes": [
+"snow"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-674",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"mar"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-681",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-683",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-684",
+"themes": [
+"photo"
+],
+"nDays": 10,
+"months": [
+"may",
+"oct"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-690",
+"themes": [
+"food"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-699",
+"themes": [
+"food"
+],
+"nDays": 3,
+"months": [
+"aug",
+"jul"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-702",
+"themes": [
+"food"
+],
+"nDays": 6,
+"months": [
+"aug",
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-712",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-713",
+"themes": [
+"festival"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-719",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-720",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-728",
+"themes": [
+"festival"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-736",
+"themes": [
+"onsen"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"onsen",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-510",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-513",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"apr",
+"aug",
+"dec",
+"feb",
+"jan",
+"jul",
+"jun",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-517",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"dec"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-520",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-530",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-547",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"feb",
+"mar",
+"may",
+"nov"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-908",
+"themes": [
+"night"
+],
+"nDays": 13,
+"months": [
+"apr",
+"mar",
+"oct"
+],
+"fit": "4/11",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-919",
+"themes": [
+"anime"
+],
+"nDays": 14,
+"months": [
+"jul",
+"jun",
+"sep"
+],
+"fit": "1/12",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-955",
+"themes": [
+"photo"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "4/9",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-989",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"dec"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-1002",
+"themes": [
+"nature"
+],
+"nDays": 12,
+"months": [
+"feb"
+],
+"fit": "5/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-1013",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"mar"
+],
+"fit": "6/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-1029",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "5/9",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-1046",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "7/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4006",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"aug",
+"feb",
+"jul",
+"jun",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4009",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"feb",
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4013",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4020",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4023",
+"themes": [
+"anime"
+],
+"nDays": 3,
+"months": [
+"may",
+"oct"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4042",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4053",
+"themes": [
+"culture"
+],
+"nDays": 3,
+"months": [
+"dec"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4057",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4062",
+"themes": [
+"onsen"
+],
+"nDays": 6,
+"months": [
+"feb",
+"jan"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"snow"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4064",
+"themes": [
+"park"
+],
+"nDays": 8,
+"months": [
+"jan"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4070",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"feb"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4086",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4087",
+"themes": [
+"onsen"
+],
+"nDays": 3,
+"months": [
+"aug",
+"dec",
+"jul",
+"may",
+"sep"
+],
+"fit": "1/1",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4094",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4096",
+"themes": [
+"food"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4098",
+"themes": [
+"night"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4099",
+"themes": [
+"park"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4104",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4109",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"onsen",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4110",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4111",
+"themes": [
+"chill"
+],
+"nDays": 3,
+"months": [
+"aug",
+"feb",
+"jul",
+"oct",
+"sep"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"snow"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4113",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4117",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4120",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"apr",
+"dec",
+"feb",
+"may",
+"nov",
+"oct"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4122",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4132",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4134",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4138",
+"themes": [
+"chill"
+],
+"nDays": 3,
+"months": [
+"dec",
+"jan"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4141",
+"themes": [
+"anime"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4142",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4146",
+"themes": [
+"photo"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4151",
+"themes": [
+"culture"
+],
+"nDays": 9,
+"months": [
+"feb"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4157",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"mar"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4167",
+"themes": [
+"onsen"
+],
+"nDays": 4,
+"months": [
+"jul",
+"jun",
+"may"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4171",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4172",
+"themes": [
+"onsen"
+],
+"nDays": 8,
+"months": [
+"may"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4174",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"may"
+],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4178",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4182",
+"themes": [
+"chill"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4184",
+"themes": [
+"onsen"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4191",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4203",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"sep"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4205",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4207",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4209",
+"themes": [
+"culture"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4211",
+"themes": [
+"photo"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4215",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"nov",
+"oct"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4216",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4219",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4223",
+"themes": [
+"snow"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-4227",
+"themes": [
+"park"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-4001",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"apr",
+"aug",
+"dec",
+"feb",
+"jan",
+"jul",
+"jun",
+"mar",
+"may",
+"nov",
+"oct",
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-4020",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-4030",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-4039",
+"themes": [
+"food"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-4040",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5704",
+"themes": [
+"night"
+],
+"nDays": 14,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "4/12",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5755",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"may",
+"oct"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5760",
+"themes": [
+"photo"
+],
+"nDays": 11,
+"months": [
+"jul"
+],
+"fit": "5/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5767",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "3/11",
+"verdict": "hide",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5776",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"oct"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5781",
+"themes": [
+"nature"
+],
+"nDays": 13,
+"months": [
+"nov"
+],
+"fit": "6/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5801",
+"themes": [
+"park"
+],
+"nDays": 13,
+"months": [
+"apr",
+"dec",
+"feb"
+],
+"fit": "2/11",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5814",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"apr"
+],
+"fit": "6/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5817",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"may"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5818",
+"themes": [
+"onsen"
+],
+"nDays": 13,
+"months": [
+"may",
+"nov"
+],
+"fit": "3/11",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5820",
+"themes": [
+"shop"
+],
+"nDays": 14,
+"months": [
+"may",
+"oct"
+],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5823",
+"themes": [
+"photo"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5824",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "8/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5829",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5831",
+"themes": [
+"chill"
+],
+"nDays": 11,
+"months": [
+"jul"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5832",
+"themes": [
+"food"
+],
+"nDays": 11,
+"months": [
+"jul"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5844",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-5859",
+"themes": [
+"nature"
+],
+"nDays": 13,
+"months": [
+"dec"
+],
+"fit": "5/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6001",
+"themes": [
+"snow"
+],
+"nDays": 8,
+"months": [
+"feb"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"food",
+"snow"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6003",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6005",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6006",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6008",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6009",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 6,
+"months": [
+"may"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6010",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6011",
+"themes": [
+"culture",
+"food",
+"park",
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6013",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6016",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6018",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6019",
+"themes": [
+"onsen"
+],
+"nDays": 5,
+"months": [
+"jan"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6022",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"dec"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6023",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6025",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6027",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"food",
+"onsen"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6028",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6029",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jul"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6031",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6035",
+"themes": [
+"onsen"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6036",
+"themes": [
+"onsen"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6503",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"jan"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6504",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6505",
+"themes": [
+"culture",
+"food",
+"nature",
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6507",
+"themes": [
+"festival",
+"food",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"dec"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9001",
+"themes": [
+"chill",
+"culture",
+"nature",
+"photo"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9002",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9003",
+"themes": [
+"chill",
+"culture",
+"food",
+"night"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9004",
+"themes": [
+"chill",
+"culture",
+"food",
+"night"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9006",
+"themes": [
+"chill",
+"culture",
+"food",
+"nature"
+],
+"nDays": 12,
+"months": [
+"jul"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9009",
+"themes": [
+"culture",
+"food",
+"park",
+"photo"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9010",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9011",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9012",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9013",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9014",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9015",
+"themes": [
+"culture",
+"food",
+"nature",
+"shop"
+],
+"nDays": 10,
+"months": [
+"mar"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9016",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9018",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9019",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9020",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"apr"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9021",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"mar"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9025",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-9029",
+"themes": [
+"culture",
+"food",
+"night",
+"photo"
+],
+"nDays": 12,
+"months": [
+"dec"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20006",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"dec",
+"jan"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20011",
+"themes": [
+"sakura"
+],
+"nDays": 4,
+"months": [
+"apr",
+"mar",
+"nov"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20013",
+"themes": [
+"festival"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20015",
+"themes": [
+"night"
+],
+"nDays": 8,
+"months": [
+"mar"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20017",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"mar"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20020",
+"themes": [
+"night"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20022",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"apr",
+"may",
+"oct"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20028",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"jun",
+"may"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20030",
+"themes": [
+"anime"
+],
+"nDays": 5,
+"months": [
+"jun",
+"oct"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20031",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "1/4",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20036",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20040",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"aug",
+"jul"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20041",
+"themes": [
+"anime"
+],
+"nDays": 3,
+"months": [
+"aug"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20043",
+"themes": [
+"anime"
+],
+"nDays": 5,
+"months": [
+"aug"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20046",
+"themes": [
+"culture"
+],
+"nDays": 4,
+"months": [
+"oct",
+"sep"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20047",
+"themes": [
+"anime"
+],
+"nDays": 5,
+"months": [
+"sep"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20049",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20050",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20051",
+"themes": [
+"anime"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "0/8",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20055",
+"themes": [
+"anime"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"food",
+"park"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20058",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20061",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20070",
+"themes": [
+"food"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20077",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"feb"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20087",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"mar",
+"nov"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20091",
+"themes": [
+"chill"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "0/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20093",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20101",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20102",
+"themes": [
+"onsen"
+],
+"nDays": 3,
+"months": [
+"jun"
+],
+"fit": "0/1",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20104",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"jun"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20105",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20107",
+"themes": [
+"anime"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "1/6",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20112",
+"themes": [
+"nature"
+],
+"nDays": 5,
+"months": [
+"aug",
+"jul"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20114",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20116",
+"themes": [
+"chill"
+],
+"nDays": 9,
+"months": [
+"jul"
+],
+"fit": "2/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20129",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20130",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20132",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20135",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20137",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20142",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20145",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20147",
+"themes": [
+"anime"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "1/6",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20149",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20152",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"jan"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20155",
+"themes": [
+"onsen"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "3/7",
+"verdict": "relabel",
+"better": [
+"food",
+"onsen"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20159",
+"themes": [
+"snow"
+],
+"nDays": 5,
+"months": [
+"feb"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"snow"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20175",
+"themes": [
+"park"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20179",
+"themes": [
+"park"
+],
+"nDays": 7,
+"months": [
+"may",
+"nov",
+"oct"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20184",
+"themes": [
+"anime"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20185",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20188",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20189",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20192",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20195",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20196",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20198",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20203",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20206",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20208",
+"themes": [
+"festival"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20209",
+"themes": [
+"night"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20211",
+"themes": [
+"food"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20212",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20215",
+"themes": [
+"festival"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "1/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20223",
+"themes": [
+"shop"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20224",
+"themes": [
+"photo"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20231",
+"themes": [
+"park"
+],
+"nDays": 9,
+"months": [
+"oct"
+],
+"fit": "1/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20238",
+"themes": [
+"park"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20242",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20245",
+"themes": [
+"culture"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-20246",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-20007",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"aug",
+"nov",
+"sep"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-20008",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"dec",
+"mar",
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-20033",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"apr",
+"feb",
+"oct"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-20046",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-gp-20049",
+"themes": [
+"food"
+],
+"nDays": 5,
+"months": [
+"jan"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30702",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"dec",
+"feb",
+"jan"
+],
+"fit": "4/10",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30709",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"apr",
+"mar",
+"nov",
+"oct"
+],
+"fit": "4/13",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30710",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"apr",
+"oct"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30712",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"may"
+],
+"fit": "4/9",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30715",
+"themes": [
+"night"
+],
+"nDays": 14,
+"months": [
+"may"
+],
+"fit": "4/12",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30718",
+"themes": [
+"anime"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "1/10",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30722",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"aug",
+"jul"
+],
+"fit": "4/10",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30725",
+"themes": [
+"anime"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "0/12",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30727",
+"themes": [
+"anime"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "0/10",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30731",
+"themes": [
+"anime"
+],
+"nDays": 13,
+"months": [
+"nov"
+],
+"fit": "0/11",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30737",
+"themes": [
+"culture"
+],
+"nDays": 14,
+"months": [
+"jan"
+],
+"fit": "9/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30740",
+"themes": [
+"night"
+],
+"nDays": 12,
+"months": [
+"feb"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30742",
+"themes": [
+"night"
+],
+"nDays": 14,
+"months": [
+"feb"
+],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30745",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "4/10",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30747",
+"themes": [
+"sakura"
+],
+"nDays": 14,
+"months": [
+"mar"
+],
+"fit": "0/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30750",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"apr"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30752",
+"themes": [
+"sakura"
+],
+"nDays": 14,
+"months": [
+"apr"
+],
+"fit": "0/12",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30756",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"may"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30758",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"may"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30759",
+"themes": [
+"park"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "2/9",
+"verdict": "relabel",
+"better": [
+"shop",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30761",
+"themes": [
+"park"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "2/11",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30763",
+"themes": [
+"onsen"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "3/13",
+"verdict": "relabel",
+"better": [
+"shop",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30764",
+"themes": [
+"nature"
+],
+"nDays": 11,
+"months": [
+"jul"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30766",
+"themes": [
+"nature"
+],
+"nDays": 13,
+"months": [
+"jul"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30768",
+"themes": [
+"photo"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30769",
+"themes": [
+"photo"
+],
+"nDays": 11,
+"months": [
+"aug"
+],
+"fit": "3/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30771",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30773",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "6/13",
+"verdict": "relabel",
+"better": [
+"food",
+"chill"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30776",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "8/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30778",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30780",
+"themes": [
+"culture"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30783",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"mar",
+"oct"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30784",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"nov",
+"oct"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30786",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"apr",
+"mar",
+"nov"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30789",
+"themes": [
+"food"
+],
+"nDays": 11,
+"months": [
+"dec"
+],
+"fit": "8/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30792",
+"themes": [
+"food"
+],
+"nDays": 14,
+"months": [
+"dec"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30793",
+"themes": [
+"park"
+],
+"nDays": 15,
+"months": [
+"dec"
+],
+"fit": "2/13",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30794",
+"themes": [
+"food"
+],
+"nDays": 11,
+"months": [
+"jan"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30795",
+"themes": [
+"nature"
+],
+"nDays": 11,
+"months": [
+"jan"
+],
+"fit": "5/9",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30799",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 13,
+"months": [
+"jan"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30801",
+"themes": [
+"park"
+],
+"nDays": 14,
+"months": [
+"jan"
+],
+"fit": "2/12",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30803",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"jan"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30809",
+"themes": [
+"culture"
+],
+"nDays": 14,
+"months": [
+"feb"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30812",
+"themes": [
+"park"
+],
+"nDays": 15,
+"months": [
+"feb"
+],
+"fit": "2/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30814",
+"themes": [
+"night"
+],
+"nDays": 11,
+"months": [
+"mar"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30818",
+"themes": [
+"festival"
+],
+"nDays": 14,
+"months": [
+"mar",
+"nov"
+],
+"fit": "0/12",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30823",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"apr",
+"nov"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30826",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"may"
+],
+"fit": "5/10",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30835",
+"themes": [
+"onsen"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30840",
+"themes": [
+"food"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "9/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30841",
+"themes": [
+"photo"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "5/13",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30844",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"jul"
+],
+"fit": "5/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"night"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30848",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "9/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30849",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30852",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "3/11",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30859",
+"themes": [
+"night"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "5/11",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30860",
+"themes": [
+"park"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "2/11",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30863",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30864",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "6/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30866",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30869",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"oct"
+],
+"fit": "6/11",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30873",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30878",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"nov"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30882",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"dec"
+],
+"fit": "5/10",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-30887",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"dec"
+],
+"fit": "7/13",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-6501",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40001",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40002",
+"themes": [
+"culture",
+"food",
+"park",
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40003",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40004",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40005",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40006",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40007",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40008",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40009",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40010",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40011",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40012",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40013",
+"themes": [
+"foliage",
+"onsen"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40014",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40015",
+"themes": [
+"culture",
+"food",
+"night",
+"photo"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40016",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40017",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jul"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40018",
+"themes": [
+"onsen"
+],
+"nDays": 5,
+"months": [
+"jan"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40019",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jan"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-40020",
+"themes": [
+"onsen"
+],
+"nDays": 8,
+"months": [
+"jan"
+],
+"fit": "3/6",
+"verdict": "relabel",
+"better": [
+"food",
+"onsen"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60001",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60002",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60003",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60004",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60005",
+"themes": [
+"culture",
+"food",
+"park",
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60006",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60007",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60008",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60009",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60010",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60011",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-60012",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70001",
+"themes": [
+"food",
+"night",
+"park",
+"shop"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70002",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70003",
+"themes": [
+"onsen"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70004",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70005",
+"themes": [
+"culture"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70006",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70007",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70008",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70009",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70010",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70011",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70012",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"mar"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70013",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"apr"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70014",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70015",
+"themes": [
+"culture",
+"food",
+"park",
+"photo"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70016",
+"themes": [
+"culture",
+"food",
+"park",
+"shop"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70017",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70018",
+"themes": [
+"culture",
+"food",
+"night",
+"photo"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70019",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70020",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"mar"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70021",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70022",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70023",
+"themes": [
+"culture",
+"food",
+"park",
+"shop"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70024",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70025",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70026",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70027",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"mar"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70028",
+"themes": [
+"food",
+"night",
+"sakura",
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70029",
+"themes": [
+"sakura"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "0/8",
+"verdict": "hide",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [
+"yoshino-v9"
+],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-70030",
+"themes": [
+"sakura"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "0/4",
+"verdict": "hide",
+"better": [
+"culture"
+],
+"off_season": [
+"yoshino-v9"
+],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80001",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80002",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80003",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"aug"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80004",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80005",
+"themes": [
+"food",
+"night",
+"park",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jul"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80006",
+"themes": [
+"food",
+"night",
+"park",
+"shop"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80007",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80008",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80009",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80010",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80011",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "4/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80012",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80013",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80014",
+"themes": [
+"food",
+"night",
+"park",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jul"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80015",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80016",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80017",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-g-80018",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"aug"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-01",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"sep"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-02",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"sep"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-03",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"sep"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-04",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"sep"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-05",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-06",
+"themes": [
+"food",
+"nature",
+"photo",
+"shop"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-07",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-08",
+"themes": [
+"food",
+"nature",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-09",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "0/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-10",
+"themes": [
+"food",
+"nature",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-11",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "0/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-12",
+"themes": [
+"chill",
+"food",
+"night",
+"photo"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-13",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "0/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-14",
+"themes": [
+"chill",
+"food",
+"night",
+"photo"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-15",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"oct"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-16",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"oct"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-17",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-18",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-19",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-20",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-21",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-22",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-23",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-24",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-25",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"nature"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-26",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-27",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-28",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-29",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-30",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "1/2",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-31",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-32",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"nov"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-33",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-34",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-35",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-36",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "2/5",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-37",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-38",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"nov"
+],
+"fit": "2/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-39",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-40",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"nov"
+],
+"fit": "2/8",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-41",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-42",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "2/10",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-43",
+"themes": [
+"foliage"
+],
+"nDays": 4,
+"months": [
+"dec"
+],
+"fit": "0/2",
+"verdict": "relabel",
+"better": [
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-44",
+"themes": [
+"foliage"
+],
+"nDays": 5,
+"months": [
+"dec"
+],
+"fit": "0/3",
+"verdict": "relabel",
+"better": [
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-45",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"dec"
+],
+"fit": "0/4",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-46",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"dec"
+],
+"fit": "0/5",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-47",
+"themes": [
+"foliage"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "0/6",
+"verdict": "relabel",
+"better": [
+"nature",
+"food"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-48",
+"themes": [
+"foliage"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "0/8",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-49",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "nagoya-mj-50",
+"themes": [
+"foliage"
+],
+"nDays": 12,
+"months": [
+"dec"
+],
+"fit": "0/10",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+}
+]
