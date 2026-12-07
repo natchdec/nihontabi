@@ -3730,6 +3730,43 @@ ${apSteps()}</div></section>
   // readiness bar (idea from NixeTales): share of the existing pre-trip checklist that is ticked
   const readyCard = () => { S.chkl = S.chkl || {}; const all = CHK.flatMap(g => g.items), done = all.filter(x => S.chkl[x[0]]).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
     return `<section class="glass" style="padding:12px 16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${E(tx("ความพร้อม", "Readiness"))} ${pct}%</b><span class="sub">${done}/${all.length} · ${E(tx("เช็กลิสต์ก่อนไปญี่ปุ่น", "pre-trip checklist"))}</span></div><div style="height:7px;border-radius:4px;background:var(--tile-edge);margin:8px 0 10px"><div style="height:100%;width:${pct}%;border-radius:4px;background:var(--shu)"></div></div><button class="btn sm" data-act="ttab" data-v="prep">${E(tx("เปิดเช็กลิสต์", "Open the checklist"))}</button></section>`; };
+  // ---------- "Near me now": one tap asks the browser for the position ONCE (no watch), sorts today's stops (else all trip stops) that have GPS by straight-line distance. The position is never stored or sent: only the computed rows live in memory.
+  let NEAR = null;
+  const nearStops = () => { const tp = tripPlan(), seen = new Set(), all = []; let k = -1;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(S.tstart || "")) { const n = new Date(); k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(S.tstart + "T00:00:00")) / 864e5); }
+    const pick = days => { const out = []; let total = 0; days.forEach(d => (d.stops || []).forEach(s => { const c = pg(s.gps); if (!c) { total++; return; } const key = c.join(",") + "|" + s.name; if (seen.has(key)) return; seen.add(key); out.push({ name: s.name, c }); })); return { out, total }; };
+    if (k >= 0 && k < tp.days.length) { const t = pick([tp.days[k]]); if (t.out.length) return { scope: "today", list: t.out, total: t.total }; seen.clear(); }
+    const a = pick(tp.days); return { scope: "all", list: a.out, total: a.total, todayMissing: k >= 0 && k < tp.days.length }; };
+  const fmtNear = m => m < 1000 ? tx(Math.max(10, Math.round(m / 10) * 10) + " ม.", Math.max(10, Math.round(m / 10) * 10) + " m") : tx((m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)) + " กม.", (m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)) + " km");
+  const nearCard = () => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(S.tstart || "")) { const n = new Date(), k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(S.tstart + "T00:00:00")) / 864e5); if (k < -1 || k > tripPlan().days.length) return ""; }
+    const busy = NEAR && NEAR.st === "busy";
+    const msg = { denied: tx("ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เปิดสิทธิ์ตำแหน่งของเว็บนี้ในเบราว์เซอร์แล้วลองใหม่", "Location permission was denied. Allow location for this site in your browser and try again."),
+      timeout: tx("หาตำแหน่งไม่ทันใน 10 วินาที ลองใหม่ในที่โล่ง", "Could not get a position within 10 seconds. Try again outdoors."),
+      err: tx("หาตำแหน่งไม่ได้ในตอนนี้", "Could not get your position right now."),
+      insecure: tx("เบราว์เซอร์ไม่ให้ใช้ตำแหน่งในหน้านี้ (ต้องเปิดผ่าน https)", "The browser blocks location on this page (it must be opened over https)."),
+      unsupported: tx("อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการหาตำแหน่ง", "This device or browser does not support location."),
+      nogps: tx("จุดในทริปนี้ยังไม่มีพิกัด GPS จึงเรียงตามระยะไม่ได้ (บางที่เช่นโอกินาวะมีพิกัดไม่ครบ)", "None of the stops in this trip have GPS coordinates, so they cannot be sorted by distance (some areas such as Okinawa lack coordinates).") };
+    let body = "";
+    if (NEAR && NEAR.st === "busy") body = `<p class="sub" role="status" style="margin:8px 0 0">${E(tx("กำลังหาตำแหน่ง…", "Finding your position…"))}</p>`;
+    else if (NEAR && msg[NEAR.st]) body = `<p class="mc-note warnt" role="alert" style="margin:8px 0 0">${ic("warn", "sm")} ${E(msg[NEAR.st])}</p>`;
+    else if (NEAR && NEAR.st === "ok") {
+      const head = NEAR.scope === "today" ? tx("จุดของวันนี้ เรียงจากใกล้ไปไกล", "Today's stops, nearest first") : (NEAR.todayMissing ? tx("วันนี้ไม่มีจุดที่มีพิกัด แสดงทุกจุดในทริปแทน", "Today has no stops with GPS, showing all trip stops instead") : tx("ทุกจุดในทริป เรียงจากใกล้ไปไกล (ยังไม่ได้ตั้งวันเริ่มทริปหรือวันนี้อยู่นอกทริป)", "All trip stops, nearest first (no start date set, or today is outside the trip)"));
+      body = `<p class="sub" style="margin:8px 0 0"><b>${E(head)}</b></p><ol class="near-l" style="list-style:none;margin:6px 0 0;padding:0">${NEAR.rows.map(r => `<li style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.25))"><span style="min-width:0"><b>${E(r.name)}</b><br><span class="sub">${E(fmtNear(r.m))}</span></span><a class="btn sm" style="flex:none;white-space:nowrap" href="${esc("https://www.google.com/maps/dir/?api=1&destination=" + r.c[0] + "," + r.c[1] + "&travelmode=" + (r.m > 3000 ? "transit" : "walking"))}" target="_blank" rel="noopener">${ic("map", "sm")}${E(r.m > 3000 ? tx("เส้นทาง", "Directions") : tx("เดินไป", "Walk there"))}</a></li>`).join("")}</ol>`
+        + `<p class="sub" style="margin:8px 0 0">${E(NEAR.more > 0 ? tx(`แสดง ${NEAR.rows.length} จุดที่ใกล้สุด · อีก ${NEAR.more} จุดอยู่ไกลกว่า`, `Showing the nearest ${NEAR.rows.length} · ${NEAR.more} more are farther away`) : tx("ระยะเป็นเส้นตรง ไม่ใช่ระยะเดินจริง", "Distances are straight-line, not walking distance"))}${NEAR.noGps > 0 ? E(" · " + tx(`${NEAR.noGps} จุดไม่มีพิกัดจึงไม่แสดง`, `${NEAR.noGps} stops without GPS are not shown`)) : ""}</p>`;
+    }
+    return sec(`${ic("map", "sm")} ${tx("ใกล้ฉันตอนนี้", "Near me now")}`, "", `<div class="actions"><button class="btn pri" data-act="nearme" ${busy ? "disabled" : ""}>${E(NEAR && NEAR.st === "ok" ? tx("อัปเดตตำแหน่งอีกครั้ง", "Refresh my position") : tx("หาจุดใกล้ฉัน", "Find stops near me"))}</button></div>${body}<p class="sub" style="margin:8px 0 0">${E(tx("ตำแหน่งใช้ในเครื่องนี้เท่านั้น ไม่ได้ส่งไปที่ไหน", "Your location is used on this device only and is not sent anywhere"))}</p>`, 0);
+  };
+  const nearAsk = () => {
+    if (!navigator.geolocation) { NEAR = { st: "unsupported" }; return render(); }
+    if (window.isSecureContext === false) { NEAR = { st: "insecure" }; return render(); }
+    const g = nearStops(); if (!g.list.length) { NEAR = { st: "nogps" }; return render(); }
+    NEAR = { st: "busy" }; const bt = document.querySelector('[data-act="nearme"]'); if (bt) { bt.disabled = true; bt.textContent = tx("กำลังหาตำแหน่ง…", "Finding your position…"); } // no full render here: two quick renders abort the map while it loads
+    navigator.geolocation.getCurrentPosition(pos => {
+      const me = [pos.coords.latitude, pos.coords.longitude], rows = g.list.map(x => ({ name: x.name, c: x.c, m: hav(me, x.c) * 1000 })).sort((a, b) => a.m - b.m);
+      NEAR = { st: "ok", scope: g.scope, todayMissing: g.todayMissing, rows: rows.slice(0, 15), more: Math.max(0, rows.length - 15), noGps: g.total }; render();
+    }, e => { NEAR = { st: e && e.code === 1 ? "denied" : e && e.code === 3 ? "timeout" : "err" }; render(); }, { timeout: 10000, maximumAge: 300000 });
+  };
   function vTrip() {
     const n = TRIP.days.length;
     const days = TRIP.days.map((d, i) => {
@@ -3755,7 +3792,7 @@ ${apSteps()}</div></section>
         const strip = `<div class="stripw"><button type="button" class="sn l" data-act="stripgo" data-v="-1" aria-label="ก่อนหน้า">‹</button><button type="button" class="sn r" data-act="stripgo" data-v="1" aria-label="ถัดไป">›</button><div class="strip rv" style="--i:3" role="tablist" aria-label="ดูแผนรายวัน">${TRIP.days.map((d, i) => `<button class="dchip" aria-current="${i === S.tday}" data-act="viewday" data-v="${i}"><b>D${i + 1}</b><span>${E(pickOf(d).title)}</span>${passBadge2(modDay(pickOf(d)))}</button>`).join("")}</div></div>`;
         if (tb === "money") return bar + tripBudget() + spendCard() + ticketRecCard(td.map(x => ({ id: x.mid }))) + mixCard(td.map(x => x.mid)) + sec(`${ic("ticket", "sm")} วันไหนใช้ Pass / วันไหนไม่ต้องใช้`, "", `<p style="margin:0">${passSummary(td)}</p>`, 4) + passCard() + budgetCard();
         if (tb === "prep") return bar + packCard() + prepCard() + tripWarnsCard() + tripSourcesCard() + fold("ส่งออกและแชร์", "ปฏิทิน · Google Maps · ส่งเพื่อน", tripExport() + mapsCard() + icsCard("icstrip")) + checklistCard();
-        return bar + readyCard() + todayCard() + editSec + (infoTrip(td) || overviewCard(td)) + strip + hubCard(td.map(x => Object.assign({}, x, { mod: x.mid })), "") + tripDayDetail(); })();
+        return bar + readyCard() + todayCard() + nearCard() + editSec + (infoTrip(td) || overviewCard(td)) + strip + hubCard(td.map(x => Object.assign({}, x, { mod: x.mid })), "") + tripDayDetail(); })();
   }
 
   const tripTools = () => [{ name: "set_trip_day", description: "เปลี่ยนเมือง/ตัวเลือกของหนึ่งวันในทริปของฉัน (planId mytrip) mode=replace แทนที่ตัวเลือกที่เลือกอยู่ด้วย moduleId, addOption เพิ่มเป็นตัวเลือกให้แยกกลุ่ม, remove เอา moduleId ออกจากวัน, newDay (dayN=0) เพิ่มเป็นวันใหม่ moduleId ต้องเป็น id จากรายการเมืองในแอปเท่านั้น",
@@ -4867,6 +4904,7 @@ ${apSteps()}</div></section>
       S.tday = Math.min(S.tday, TRIP.days.length - 1); saveTrip(); return render(); }
     if (a === "rmday") { if (TRIP.days.length > 1) { TRIP.days.splice(+v, 1); S.tday = Math.min(S.tday, TRIP.days.length - 1); saveTrip(); } return render(); }
     if (a === "mvday") { const i = +v, j = i + (+t.dataset.d); if (TRIP.days[j]) { [TRIP.days[i], TRIP.days[j]] = [TRIP.days[j], TRIP.days[i]]; S.tday = j; saveTrip(); } return render(); }
+    if (a === "nearme") return nearAsk();
     if (a === "todaygo") { S.tday = +v; S.ttab = "days"; saveTrip(); anim = true; render(); const el = document.querySelector(".dh"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (a === "spendadd") { const y = Math.round(+(document.getElementById("spY") || {}).value); if (!(y > 0) || y > 100000000) return; const L = Array.isArray(S.spend) ? S.spend : []; const d = new Date(); L.push({ id: d.getTime().toString(36) + Math.random().toString(36).slice(2, 5), d: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), y, c: (document.getElementById("spC") || {}).value || "oth", n: String((document.getElementById("spN") || {}).value || "").slice(0, 60) }); S.spend = L.slice(-300); return render(); }
     if (a === "spenddel") { S.spend = (Array.isArray(S.spend) ? S.spend : []).filter(x => x.id !== v); return render(); }
