@@ -2248,9 +2248,9 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     .map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s);
   const cur = () => { let p = PLANS.find(x => x.id === S.planId); if (p && p.gen && (p._orig || p).nDays) { adaptGen(p); p = PLANS.find(x => x.id === S.planId); } return p; };
   const nd = p => (p._orig || p).nDays;
-  const pen = (p, k) => (LANG === "en" && p && p.en && p.en[k]) || (p && p[k]);
+  const aiOk = p => !!(p && p._ai && !p._orig && (S.mall || !S.month || (p.months || []).includes(S.month))); const pen = (p, k) => (aiOk(p) && p._ai[k]) || (LANG === "en" && p && p.en && p.en[k]) || (p && p[k]);
   const dayTr = (p, d, i) => { const e = LANG === "en" && p && p.en && p.en.days; return (e && e[i] && e[i].transit) || d.transit; };
-  const planTitle = p => { const t = String(pen(p, "title") || ""); if (LANG === "en" && p && p.en && p.en.title) return t; let n = 0; try { n = planDays(p).length; } catch (e) { } if (!n) return t; let done = false;
+  const planTitle = p => { if (aiOk(p)) return p._ai.title; const t = String(pen(p, "title") || ""); if (LANG === "en" && p && p.en && p.en.title) return t; let n = 0; try { n = planDays(p).length; } catch (e) { } if (!n) return t; let done = false;
     let out = t.replace(/(\d{1,2})(\s*วัน)(?!\s*แรก)/g, (m, a, b, off) => { if (done || p.car) return m; if (/(pass|พาส|ticket|ตั๋ว)\s*$/i.test(t.slice(Math.max(0, off - 14), off))) return m; done = true; return n + b; });
     if (!S.mall && MTH[S.month]) out = out.replace(PT_MON, "(" + MTH[S.month] + ")"); out = out.replace(/\s*[·|]\s*[^·|:]*(?:Pass|พาส)[^·|]*$/i, ""); return out; };
   const PT_MON = (() => { const M = String.raw`(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)`; return new RegExp(String.raw`\(\s*` + M + String.raw`(?:\s*[/–,\-]\s*` + M + String.raw`)*\s*\)`); })();
@@ -2269,7 +2269,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
       const tier = planCat(base) === "h:city" ? 45 : planCat(base) === "h:near" ? 100 : 150, xp = (base.xpass || []).filter(x => PASSWIN[x]);
       const tryGen = must => { try { const r = PlanEngine.generate({ hub: HB.id, month: mo, days: len, themes: [], mustInclude: must, passStrategy: len > 7 ? "auto" : xp.length ? "select" : "none", passes: len > 7 ? [] : xp, maxPasses: len > 7 ? Math.min(3, Math.ceil(len / 5)) : xp.length, pace: "normal", maxOneWayMin: tier }, apData()); return r && r.ok ? r : null; } catch (e) { return null; } };
       const r = tryGen(ids.slice(0, Math.max(1, len - 2))) || tryGen([]);
-      if (r) { np = apToPlan(r); np.id = base.id; np.mode = base.mode; np.gen = true; np.auto = false; np.hub = base.hub; np.months = base.months; np.themes = base.themes; np._orig = base; np.title = (base._tpl ? base._tpl.title : base.title).replace(/\d+ วัน/, len + " วัน").replace(/( · [^·]*(pass|พาส)[^·]*)+$/i, "") + (r.passes.length ? " · " + r.passes.map(x => x.name).join(" + ") : ""); np.warnings = [`ปรับจากแผน ${base.nDays} วันเป็น ${len} วันอัตโนมัติ (เติมหรือตัดวันตามเดือน ${MTH[mo]} และ Pass เดิม)`].concat(np.warnings || []); }
+      if (r) { np = apToPlan(r); np.id = base.id; np.mode = base.mode; np.gen = true; np.auto = false; np.hub = base.hub; np.months = base.months; np.themes = base.themes; np._orig = base; np.title = base.title.replace(/\d+ วัน/, len + " วัน").replace(/( · [^·]*(pass|พาส)[^·]*)+$/i, "") + (r.passes.length ? " · " + r.passes.map(x => x.name).join(" + ") : ""); np.warnings = [`ปรับจากแผน ${base.nDays} วันเป็น ${len} วันอัตโนมัติ (เติมหรือตัดวันตามเดือน ${MTH[mo]} และ Pass เดิม)`].concat(np.warnings || []); }
       ADAPT[key] = np;
     }
     if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
@@ -2880,7 +2880,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   let LANG = (() => { try { return localStorage.getItem("jp:lang") === "en" ? "en" : "th"; } catch (e) { return "th"; } })();
   document.documentElement.lang = LANG;
   // AI-written plan texts (pilot): data/plan_text.json = {planId: {th: {title, tagline, who}, en: {...}}}; overrides the generated template text only, never the days
-  try { const PT = JSON.parse(__xhr("data/plan_text.json")); PLANS.forEach(p => { const o = PT[p.id]; if (!o) return; const t = o[LANG] || o.th || {}; p._tpl = { title: p.title, tagline: p.tagline, who: p.who }; ["title", "tagline", "who"].forEach(k => { if (typeof t[k] === "string" && t[k]) p[k] = t[k]; }); }); } catch (e) { } // a plan re-built to another length (adaptGen) goes back to the template text in p._tpl: the AI text describes the original days only
+  try { const PT = JSON.parse(__xhr("data/plan_text.json")); PLANS.forEach(p => { const o = PT[p.id]; const t = o && (o[LANG] || o.th); if (t && t.title) p._ai = t; }); } catch (e) { } // shown only while aiOk(p): same month and length as the generated plan, because the AI text names that month and those days
   const tx = (th, en) => LANG === "en" ? en : th;
   setTimeout(() => { if (LANG === "en") i18nLoad(); }, 0);
   setTimeout(() => { if (LANG !== "en") return; let tm = 0; try { new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { try { i18nShell(); } catch (e) { } try { i18nApply(document.body); } catch (e) { } }, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) { } }, 0);

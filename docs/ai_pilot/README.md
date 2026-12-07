@@ -11,8 +11,8 @@ Owner asked whether AI should revise the script-generated ("gen") plans. Pilot s
 
 ## Part 2: AI-written titles/taglines for 20 kept plans (needs owner review on preview)
 - `data/plan_text.json` = {planId: {th: {title, tagline, who}, en: {...}}}, loaded by index.html after PLANS; only title/tagline/who change. Every number (days, pass days, yen, savings, month score) is copied from the existing template text; no new facts. Each "who" line says the plan is auto-built and the text written by AI.
-- When a visitor picks a different length, adaptGen rebuilds the plan and the page goes back to the template title (`p._tpl`), because the AI text describes the original days only.
-- Observed, not changed: in English mode an adapted plan's title still shows the original day count (pre-existing behaviour, not checked on live).
+- The site shows every gen plan in whatever month and length the visitor selects (planTitle swaps the "(month)" and day count; adaptGen rebuilds the days for another length). The AI text names one month and the original days, so it is shown only while `aiOk(p)`: the selected month is one of the plan's months (or "all months") and the plan is not rebuilt to another length. Otherwise the page shows the template text as before. Gate implemented in `pen()` and `planTitle()`; tested TH/EN for match, other month and other length.
+- Observed, not changed (pre-existing on live): when viewed in another month the template title shows the selected month but the template tagline still names the plan's own month (e.g. title "(ก.พ.)", tagline "เดือนก.ย."); in English an adapted plan's title can keep the original day count.
 
 ## Suggested next steps (owner decides)
 1. Script rule (cheap, deterministic): for niche themes cap the plan length to what the matching modules can fill, or drop/relabel plans below 60% fit; remove the 4 out-of-season plans or make those modules month-gated.
