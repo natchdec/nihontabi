@@ -22,7 +22,7 @@ def licl(l_):
     return f'<a href="{E(LIC_URL[l_])}" rel="license noopener">{E(l_)}</a>' if l_ in LIC_URL else E(l_)
 rows = []
 for p, (a, l) in seen.items():
-    name = urllib.parse.unquote(p.rsplit("/", 1)[-1]).replace("File:", "").replace("_", " ")
+    name = urllib.parse.unquote(p.rstrip("/").rsplit("/", 1)[-1]).replace("File:", "").replace("_", " ")
     rows.append((name.lower(), name, a or "ไม่ระบุชื่อ (ดูหน้าต้นทาง)", l, p))
 rows.sort()
 body = "".join(f'<tr><td><a href="{E(p)}" rel="nofollow noopener">{E(n[:90])}</a></td><td>{E(a[:70])}</td><td>{licl(l)}</td></tr>' for _, n, a, l, p in rows)
