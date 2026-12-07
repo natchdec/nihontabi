@@ -3683,8 +3683,8 @@ ${apSteps()}</div></section>
   const wxHtml = k => {
     const d = WX.d, i = d ? d.time.indexOf(wxDate(k)) : -1; if (i < 0) return "";
     const c = d.weather_code[i], hi = d.temperature_2m_max[i], lo = d.temperature_2m_min[i], p = d.precipitation_probability_max[i]; if (![c, hi, lo].every(Number.isFinite)) return "";
-    const w = wxCode(c);
-    return `${esc(HB.short)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>`;
+    const w = wxCode(c), wet = (Number.isFinite(p) && p >= 60) || c >= 51; let hasB = false; try { const td = tripPlan().days[k]; hasB = !!(td && td.planB); } catch (e) { }
+    return `${esc(HB.short)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
   };
   const wxPaint = () => document.querySelectorAll("[data-wx]").forEach(el => { el.innerHTML = wxHtml(+el.dataset.wx); });
   const wxOk = d => d && ["time", "weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max"].every(f => Array.isArray(d[f]) && d[f].length === d.time.length);
@@ -3717,7 +3717,7 @@ ${apSteps()}</div></section>
         </dl>
         <div class="notes">
           <div class="note n1"><span>ห้ามพลาด</span><p>${E(d.must)}</p></div>
-          <div class="note"><span>ฝนตก/ปิด</span><p>${E(d.planB)}</p></div>
+          <div class="note" id="tripPlanB"><span>ฝนตก/ปิด</span><p>${E(d.planB)}</p></div>
           <div class="note"><span>ตามเดือน</span><p>${E(d.season)}</p></div>
           ${timingNote(d, false)}
           ${farSuggest(d, MOD[d.mid]) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d, MOD[d.mid]))}</p></div>` : ""}
@@ -4951,6 +4951,7 @@ ${apSteps()}</div></section>
       ready.then(() => { if (LANG === "en") { try { i18nApply(root); } catch (e) { } } window.addEventListener("afterprint", done); t.textContent = label; try { window.print(); } catch (e) { done(); } setTimeout(() => { if (document.getElementById("printRoot")) { /* some browsers never fire afterprint */ } }, 0); });
       return; }
     if (a === "shareplan") { const p = cur(), url = location.origin + "/?hub=" + HB.id + "&plan=" + encodeURIComponent(p.id); if (navigator.share) { navigator.share({ title: p.title, text: p.title + " · Nihontabi", url }).catch(() => { }); } else { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { t.textContent = "คัดลอกลิงก์แล้ว ✓"; setTimeout(() => { t.textContent = "แชร์ลิงก์แพลนนี้"; }, 2500); }).catch(() => { prompt("คัดลอกลิงก์นี้", url); }); } return; }
+    if (a === "wxplanb") { const n = document.getElementById("tripPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (a === "useplan") { importPlan(t.dataset.id); return go("trip"); }
     if (a === "chk") { S.chk = S.chk || {}; S.chk[v] = !S.chk[v]; save(); return render(); }
     if (a === "copyplan") { const p = cur(), days = applyPassOpt(p, planDays(p)), tx = ["✈ " + planTitle(p), pen(p, "tagline"), (LANG === "en" ? `${days.length} days · base ${HB.short} · transport per person ~${yen(p.transportBudget?.adultJPY)}` : `${days.length} วัน · ฐาน ${HB.short} · ค่าเดินทาง/คน ~${yen(p.transportBudget?.adultJPY)}`), ""];
