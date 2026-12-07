@@ -278,6 +278,7 @@ main{padding-top:20px}
 
 .dh{padding:22px;display:grid;gap:14px}
 .dh h2{font-size:22px;line-height:1.28}
+.dh .wx{margin:4px 0 0}.dh .wx:empty{display:none}.dh .wx a{color:inherit;opacity:.65;font-size:11px;margin-left:4px}
 .dh .label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dnum{font:600 11px/1 var(--f-mono);padding:5px 8px;border-radius:8px;background:var(--shu);color:#fff;letter-spacing:.04em}
 .notes{display:grid;gap:8px}
@@ -3676,11 +3677,39 @@ ${apSteps()}</div></section>
     return out.join("\n");
   }
 
+  // ---------- weather per trip day: Open-Meteo (free, no key, CC BY 4.0). Shown only when S.tstart puts the day inside the 16-day forecast; one request per base city per page view, last result cached in localStorage (works offline); silent on any failure
+  const WX = { d: null, asked: false };
+  const wxDate = k => { const t = S.tstart; if (!/^\d{4}-\d{2}-\d{2}$/.test(t || "")) return ""; const dt = new Date(t + "T00:00:00Z"); return isNaN(dt) ? "" : new Date(dt.getTime() + k * 864e5).toISOString().slice(0, 10); };
+  const wxCode = c => c === 0 ? ["☀️", "แจ่มใส", "Clear"] : c <= 2 ? ["🌤️", "มีเมฆบางส่วน", "Partly cloudy"] : c === 3 ? ["☁️", "เมฆมาก", "Overcast"] : c <= 48 ? ["🌫️", "หมอก", "Fog"] : c <= 57 ? ["🌦️", "ฝนปรอย", "Drizzle"] : c <= 67 ? ["🌧️", "ฝนตก", "Rain"] : c <= 77 || c === 85 || c === 86 ? ["🌨️", "หิมะ", "Snow"] : c <= 82 ? ["🌦️", "ฝนซู่", "Showers"] : ["⛈️", "พายุฝนฟ้าคะนอง", "Thunderstorm"];
+  const wxHtml = k => {
+    const d = WX.d, i = d ? d.time.indexOf(wxDate(k)) : -1; if (i < 0) return "";
+    const c = d.weather_code[i], hi = d.temperature_2m_max[i], lo = d.temperature_2m_min[i], p = d.precipitation_probability_max[i]; if (![c, hi, lo].every(Number.isFinite)) return "";
+    const w = wxCode(c), wet = (Number.isFinite(p) && p >= 60) || c >= 51; let hasB = false; try { const td = tripPlan().days[k]; hasB = !!(td && td.planB); } catch (e) { }
+    return `${esc(HB.short)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
+  };
+  const wxPaint = () => document.querySelectorAll("[data-wx]").forEach(el => { el.innerHTML = wxHtml(+el.dataset.wx); });
+  const wxOk = d => d && ["time", "weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max"].every(f => Array.isArray(d[f]) && d[f].length === d.time.length);
+  const wxLoad = async () => {
+    try {
+      const t0 = wxDate(0); if (!t0 || !Array.isArray(HB.coord)) return;
+      const day = 864e5, now = Date.now(), a = new Date(t0 + "T00:00:00Z").getTime() - now, z = a + (TRIP.days.length) * day;
+      if (a > 16 * day || z < -day) return; // trip entirely outside the forecast window
+      let c = null; try { c = JSON.parse(localStorage.getItem("jp:wx:" + HB.id)); } catch (e) { }
+      if (c && wxOk(c.d)) { WX.d = c.d; wxPaint(); if (now - c.t < 36e5) return; }
+      if (WX.asked) return; WX.asked = true;
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 5000);
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${HB.coord[0].toFixed(2)}&longitude=${HB.coord[1].toFixed(2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`, { signal: ac.signal }).finally(() => clearTimeout(to));
+      const d = r.ok ? (await r.json()).daily : null; if (!wxOk(d)) return;
+      WX.d = d; try { localStorage.setItem("jp:wx:" + HB.id, JSON.stringify({ t: Date.now(), d })); } catch (e) { } wxPaint();
+    } catch (e) { /* offline / blocked / timeout: no weather UI */ }
+  };
+
   function tripDayDetail() {
     const tp = tripPlan(), d = tp.days[S.tday];
     return `<header class="dh glass rv" style="--i:4">
         <div class="label"><span class="dnum">DAY ${S.tday + 1}</span>${E(d.area)}${d.aiEdited ? ` · <span class="tag shu">แก้ด้วย AI</span> <button class="btn sm" data-act="resetmday" data-id="${esc(d.mid)}">คืนค่าเดิม</button>` : ""}</div>
         <h2>${E(d.title)}</h2>
+        <p class="sub wx" data-wx="${S.tday}">${wxHtml(S.tday)}</p>
         <dl class="facts">
           <div class="wide"><dt>การเดินทาง</dt><dd>${E(d.transit)}</dd></div>
           <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
@@ -3689,7 +3718,7 @@ ${apSteps()}</div></section>
         </dl>
         <div class="notes">
           <div class="note n1"><span>ห้ามพลาด</span><p>${E(d.must)}</p></div>
-          <div class="note"><span>ฝนตก/ปิด</span><p>${E(d.planB)}</p></div>
+          <div class="note" id="tripPlanB"><span>ฝนตก/ปิด</span><p>${E(d.planB)}</p></div>
           <div class="note"><span>ตามเดือน</span><p>${E(d.season)}</p></div>
           ${timingNote(d, false)}
           ${farSuggest(d, MOD[d.mid]) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d, MOD[d.mid]))}</p></div>` : ""}
@@ -4788,7 +4817,7 @@ ${apSteps()}</div></section>
   document.addEventListener("change", e => { if (e.target && e.target.id === "lq") { S.lq = e.target.value; render(); } if (e.target && e.target.id === "impPlan" && e.target.value) importPlan(e.target.value); });
   const igSync = (e, on) => { const el = e.target.closest && e.target.closest("[data-ig]"); if (!el) return; const wrap = el.closest(".igwrap"); if (!wrap) return; if (on && innerWidth > 760) wrap.querySelectorAll(".ign.on,.igpin.on").forEach(x => { if (x !== el) x.classList.remove("on"); }); const ids = el.dataset.ig.split(","); wrap.querySelectorAll(".ign,.igpin[data-ig]").forEach(x => { if (x === el) return; const m = x.dataset.ig.split(",").some(i => ids.includes(i)); x.classList.toggle("hl", on && m); }); };
   document.addEventListener("change", e => { const el = e.target; if (!el || !el.matches) return; if (el.matches("[data-tgthr]")) S.tgthr = Math.round(+el.value) || 0; else if (el.matches("[data-tgmonth]")) S.tgm = el.value; else if (el.matches("[data-tgdirect]")) S.tgd = el.checked; });
-  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-mg]")) { const c = document.querySelector(`#app .chips[data-mg="${el.dataset.mg}"]`), b = c && c.querySelectorAll(":scope > button[data-act]")[+el.value]; if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mt]")) { const v = el.value, act = document.querySelector("#app .actions.mpx2"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (el.dataset.mt === "add") press(`button[data-act="addday"][data-id="${v === "arr" ? "arrival" : "departure"}"]`); else { if (v === "copy") { press('button[data-act="copytrip"]'); miniToast(tx("คัดลอกสรุปแล้ว ส่งให้เพื่อนได้เลย", "Summary copied")); } else if (v === "code") press('button[data-act="shrtoggle"]'); else if (v === "imp") press('button[data-act="imptoggle"]'); else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); } el.value = ""; return; } if (el && el.matches && el.matches("select[data-mfm]")) { const b = [...document.querySelectorAll('#app [data-act="fmon"]')].find(x => x.dataset.v === el.value); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mpc]")) { const v = el.value, i = v.indexOf("|"), a2 = v.slice(0, i), v2 = v.slice(i + 1), b = [...document.querySelectorAll('#app .kmapcard [data-act]')].find(x => x.dataset.act === a2 && (x.dataset.v || "") === v2); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mp]")) { const k = el.dataset.mp, v = el.value, act = document.querySelector("#app header.ph .actions"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (k === "len") press(`button[data-act="len"][data-v="${v}"]`); else { if (v === "share") { press('button[data-act="shareplan"]'); miniToast(tx("แชร์ลิงก์แพลนนี้", "Share link")); } else if (v === "copy") { press('button[data-act="copyplan"]'); miniToast(tx("คัดลอกสรุปแล้ว วางใน LINE ได้เลย", "Summary copied")); } else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); el.value = ""; } return; } if (el && el.matches && el.matches("select[data-mk]")) { const k = el.dataset.mk, a = el.dataset.ma, v = el.value; if (k === "lt") { fireAct("ltall"); if (v) fireAct("lt", v); } else if (a === "apset") { if (k === "over") { if (v !== el.dataset.mcur) fireAct("apset", "over:1"); } else fireAct("apset", k + ":" + v); } else fireAct(a, v); return; } if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); });
+  document.addEventListener("change", e => { const el = e.target; if (el && el.matches && el.matches("select[data-mg]")) { const c = document.querySelector(`#app .chips[data-mg="${el.dataset.mg}"]`), b = c && c.querySelectorAll(":scope > button[data-act]")[+el.value]; if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mt]")) { const v = el.value, act = document.querySelector("#app .actions.mpx2"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (el.dataset.mt === "add") press(`button[data-act="addday"][data-id="${v === "arr" ? "arrival" : "departure"}"]`); else { if (v === "copy") { press('button[data-act="copytrip"]'); miniToast(tx("คัดลอกสรุปแล้ว ส่งให้เพื่อนได้เลย", "Summary copied")); } else if (v === "code") press('button[data-act="shrtoggle"]'); else if (v === "imp") press('button[data-act="imptoggle"]'); else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); } el.value = ""; return; } if (el && el.matches && el.matches("select[data-mfm]")) { const b = [...document.querySelectorAll('#app [data-act="fmon"]')].find(x => x.dataset.v === el.value); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mpc]")) { const v = el.value, i = v.indexOf("|"), a2 = v.slice(0, i), v2 = v.slice(i + 1), b = [...document.querySelectorAll('#app .kmapcard [data-act]')].find(x => x.dataset.act === a2 && (x.dataset.v || "") === v2); if (b) b.click(); return; } if (el && el.matches && el.matches("select[data-mp]")) { const k = el.dataset.mp, v = el.value, act = document.querySelector("#app header.ph .actions"); if (!act || !v) return; const press = sel => { const b = act.querySelector(sel); if (b) b.click(); }; if (k === "len") press(`button[data-act="len"][data-v="${v}"]`); else { if (v === "share") { press('button[data-act="shareplan"]'); miniToast(tx("แชร์ลิงก์แพลนนี้", "Share link")); } else if (v === "copy") { press('button[data-act="copyplan"]'); miniToast(tx("คัดลอกสรุปแล้ว วางใน LINE ได้เลย", "Summary copied")); } else if (v === "ps") press('button[data-act="printpage"][data-v="short"]'); else if (v === "pf") press('button[data-act="printpage"][data-v="full"]'); el.value = ""; } return; } if (el && el.matches && el.matches("select[data-mk]")) { const k = el.dataset.mk, a = el.dataset.ma, v = el.value; if (k === "lt") { fireAct("ltall"); if (v) fireAct("lt", v); } else if (a === "apset") { if (k === "over") { if (v !== el.dataset.mcur) fireAct("apset", "over:1"); } else fireAct("apset", k + ":" + v); } else fireAct(a, v); return; } if (el && el.matches && el.matches("select[data-msel]")) { const fire = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); }, k = el.dataset.msel, v = el.value; if (k === "month") { if (v === "all") { if (!S.mall) fire("mall"); } else fire("month", v); } else if (k === "theme") { fire("themeall"); if (v) fire("themes", v); } else if (k === "len") fire("len", v); return; } if (el && el.matches && el.matches("[data-spcap]")) { S.spcap = Math.min(1e9, Math.max(0, Math.round(+el.value) || 0)); if (!Number.isFinite(S.spcap)) S.spcap = 0; render(); return; } if (!el || !el.matches || !el.matches("[data-tstart]")) return; S.tstart = el.value || ""; render(); wxLoad(); });
   document.addEventListener("input", e => { const el = e.target; if (!el || !el.matches || !el.matches("[data-sslider]")) return; S.sdate = +el.value; const l = document.getElementById("seaDateL"); if (l) l.textContent = doyLab(S.sdate); const t = document.getElementById("seaTbl"); if (t) t.innerHTML = seaTable(); try { if (SMAP && SMAP.ready) SMAP.map.getSource("st").setData(seaFeatures(S.sk, S.sdate)); } catch (x) { } });
   document.addEventListener("mouseover", e => igSync(e, true)); document.addEventListener("mouseout", e => igSync(e, false));
   document.addEventListener("click", e => {
@@ -4948,6 +4977,7 @@ ${apSteps()}</div></section>
       if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) { if (msg) msg.textContent = tx("ติดตั้งเป็นแอปอยู่แล้ว ✓","Already installed as an app ✓"); return; }
       if (ev) { ev.prompt(); window.__ntInstall = null; return; }
       if (msg) msg.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent) ? tx("บน iPhone: แตะปุ่มแชร์ (ไอคอนสี่เหลี่ยมมีลูกศรขึ้น) ใน Safari แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\"", "On iPhone: tap the Share button (the square with an up arrow) in Safari, then choose \"Add to Home Screen\".") : tx("เปิดเมนูของเบราว์เซอร์ แล้วเลือก \"ติดตั้งแอป\" หรือ \"เพิ่มไปยังหน้าจอหลัก\"", "Open the browser menu, then choose \"Install app\" or \"Add to Home screen\"."); return; }
+    if (a === "wxplanb") { const n = document.getElementById("tripPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (a === "useplan") { importPlan(t.dataset.id); return go("trip"); }
     if (a === "chk") { S.chk = S.chk || {}; S.chk[v] = !S.chk[v]; save(); return render(); }
     if (a === "copyplan") { const p = cur(), days = applyPassOpt(p, planDays(p)), tx = ["✈ " + planTitle(p), pen(p, "tagline"), (LANG === "en" ? `${days.length} days · base ${HB.short} · transport per person ~${yen(p.transportBudget?.adultJPY)}` : `${days.length} วัน · ฐาน ${HB.short} · ค่าเดินทาง/คน ~${yen(p.transportBudget?.adultJPY)}`), ""];
@@ -5143,7 +5173,7 @@ ${apSteps()}</div></section>
   document.addEventListener("scroll", () => { if (tip) tip.hidden = true; }, true);
   if (S.tab === "plan" && !cur()) S.tab = "pick";
   try { const tq = new URLSearchParams(location.search).get("trip"); if (tq && /^[A-Za-z0-9_-]{8,6000}$/.test(tq)) { const r = importTrip("JPT1." + tq); if (r.ok) S.tab = "trip"; history.replaceState(null, "", location.pathname + "?hub=" + HB.id); } } catch (e) { }
-  draw();
+  draw(); wxLoad();
   let __t25 = 0; const __slow = (() => { try { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$|3g/.test(c.effectiveType || ""))); } catch (e) { return false; } })();
   if (!__slow) setTimeout(async () => { for (const h of [__B].concat(__HUBS.filter(x => x !== __B))) { if (h !== __B) { if (!__t25) { await new Promise(r => setTimeout(r, 25000)); __t25 = 1; } while (document.hidden) await new Promise(r => setTimeout(r, 3000)); } const had = HUBDATA[h] && HUBDATA[h]._stub; await __loadHub(h); if (had && S.tab === "pick") draw(); } }, 600);
   /* free-hosting bandwidth: other hubs are fetched in the background only after 25s on the page */
