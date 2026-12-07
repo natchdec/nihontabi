@@ -6581,5 +6581,458 @@
 ],
 "off_season": [],
 "unknown_modules": []
+},
+{
+"id": "osaka-r-001",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-002",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-003",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-004",
+"themes": [
+"photo"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-005",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 9,
+"months": [
+"jul"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-006",
+"themes": [
+"photo"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-007",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 11,
+"months": [
+"jul"
+],
+"fit": "8/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-008",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-009",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-010",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"feb"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-011",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 13,
+"months": [
+"jul"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-012",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-013",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-014",
+"themes": [
+"nature"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-015",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-016",
+"themes": [
+"photo"
+],
+"nDays": 9,
+"months": [
+"dec"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-017",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-018",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 4,
+"months": [
+"nov"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-019",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-020",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-021",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-022",
+"themes": [
+"food",
+"night",
+"park",
+"shop"
+],
+"nDays": 4,
+"months": [
+"oct"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-023",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-024",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-025",
+"themes": [
+"foliage"
+],
+"nDays": 6,
+"months": [
+"nov"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-026",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"nov"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "osaka-r-027",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"dec"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

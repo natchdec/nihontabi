@@ -8674,5 +8674,23 @@
 ],
 "off_season": [],
 "unknown_modules": []
+},
+{
+"id": "nagoya-r-001",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

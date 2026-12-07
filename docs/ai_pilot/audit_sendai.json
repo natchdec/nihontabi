@@ -6670,5 +6670,1663 @@
 ],
 "off_season": [],
 "unknown_modules": []
+},
+{
+"id": "sendai-r-001",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"feb"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-002",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-003",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-004",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-005",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jul"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-006",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-007",
+"themes": [
+"culture"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-008",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-009",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-010",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-011",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-012",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-013",
+"themes": [
+"onsen"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-014",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-015",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-016",
+"themes": [
+"onsen"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-017",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-018",
+"themes": [
+"festival"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "1/5",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-019",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-020",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 4,
+"months": [
+"apr"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-021",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-022",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"feb",
+"jan"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-023",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"mar"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-024",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"apr"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-025",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-026",
+"themes": [
+"photo"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-027",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-028",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jul"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-029",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-030",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-031",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-032",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-033",
+"themes": [
+"chill"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-034",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"apr",
+"nov",
+"sep"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-035",
+"themes": [
+"shop"
+],
+"nDays": 11,
+"months": [
+"oct"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-036",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 11,
+"months": [
+"dec"
+],
+"fit": "8/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-037",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 14,
+"months": [
+"dec",
+"jan"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-038",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "8/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-039",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "8/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-040",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 11,
+"months": [
+"apr",
+"nov",
+"sep"
+],
+"fit": "8/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-041",
+"themes": [
+"onsen"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-042",
+"themes": [
+"shop"
+],
+"nDays": 9,
+"months": [
+"nov",
+"oct"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-043",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-044",
+"themes": [
+"nature"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-045",
+"themes": [
+"onsen"
+],
+"nDays": 5,
+"months": [
+"sep"
+],
+"fit": "1/3",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-046",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-047",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-048",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 13,
+"months": [
+"aug"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-049",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"jan"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-050",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"jul"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-051",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-052",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-053",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-054",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 13,
+"months": [
+"apr",
+"nov",
+"sep"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-055",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 5,
+"months": [
+"oct"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-056",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-057",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"oct"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-058",
+"themes": [
+"festival"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "3/8",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-059",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-060",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"jul"
+],
+"fit": "8/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-061",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"may"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-062",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-063",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-064",
+"themes": [
+"night"
+],
+"nDays": 9,
+"months": [
+"dec"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-065",
+"themes": [
+"shop"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-066",
+"themes": [
+"chill"
+],
+"nDays": 5,
+"months": [
+"mar"
+],
+"fit": "2/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-067",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"mar"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-068",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-069",
+"themes": [
+"photo"
+],
+"nDays": 7,
+"months": [
+"aug"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-070",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-071",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-072",
+"themes": [
+"onsen"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "2/4",
+"verdict": "relabel",
+"better": [
+"nature",
+"shop"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-073",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-074",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"nov"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-075",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-076",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-077",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-078",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-079",
+"themes": [
+"culture",
+"food",
+"night",
+"photo"
+],
+"nDays": 13,
+"months": [
+"dec"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-080",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"dec"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-081",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-082",
+"themes": [
+"sakura"
+],
+"nDays": 15,
+"months": [
+"apr"
+],
+"fit": "1/13",
+"verdict": "relabel",
+"better": [
+"shop",
+"culture"
+],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-083",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 15,
+"months": [
+"jun"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-084",
+"themes": [
+"photo"
+],
+"nDays": 13,
+"months": [
+"oct"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-085",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"nov"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-086",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"nov"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-087",
+"themes": [
+"culture",
+"food",
+"nature",
+"photo"
+],
+"nDays": 15,
+"months": [
+"feb",
+"jan"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-088",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"feb"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-089",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"apr",
+"oct"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-090",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-091",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"jul"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-092",
+"themes": [
+"culture"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-093",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-094",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-095",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"dec"
+],
+"fit": "8/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-096",
+"themes": [
+"food"
+],
+"nDays": 13,
+"months": [
+"dec"
+],
+"fit": "10/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-097",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"dec"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sendai-r-098",
+"themes": [
+"culture",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

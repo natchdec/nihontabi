@@ -5911,5 +5911,891 @@
 ],
 "off_season": [],
 "unknown_modules": []
+},
+{
+"id": "sapporo-r-001",
+"themes": [
+"shop"
+],
+"nDays": 9,
+"months": [
+"mar"
+],
+"fit": "6/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-002",
+"themes": [
+"nature"
+],
+"nDays": 9,
+"months": [
+"sep"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-003",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-004",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "6/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-005",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"sep"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-006",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-007",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"sep"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-008",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-009",
+"themes": [
+"onsen"
+],
+"nDays": 9,
+"months": [
+"jan"
+],
+"fit": "5/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-010",
+"themes": [
+"culture"
+],
+"nDays": 15,
+"months": [
+"may"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-011",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 11,
+"months": [
+"mar"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-012",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"mar"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-013",
+"themes": [
+"night"
+],
+"nDays": 14,
+"months": [
+"may"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-014",
+"themes": [
+"food"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-015",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"sep"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-016",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"mar"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-017",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-018",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-019",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-020",
+"themes": [
+"food"
+],
+"nDays": 11,
+"months": [
+"oct"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-021",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"oct",
+"sep"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-022",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"aug"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-023",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-024",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"apr"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-025",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 12,
+"months": [
+"jul"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-026",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-027",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-028",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"jul"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-029",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-030",
+"themes": [
+"chill"
+],
+"nDays": 13,
+"months": [
+"mar"
+],
+"fit": "8/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-031",
+"themes": [
+"shop"
+],
+"nDays": 15,
+"months": [
+"apr"
+],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-032",
+"themes": [
+"nature"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-033",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 13,
+"months": [
+"sep"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-034",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 12,
+"months": [
+"jan"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-035",
+"themes": [
+"food",
+"nature",
+"night",
+"photo"
+],
+"nDays": 14,
+"months": [
+"feb"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-036",
+"themes": [
+"photo"
+],
+"nDays": 12,
+"months": [
+"mar"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-037",
+"themes": [
+"shop"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-038",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"aug"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-039",
+"themes": [
+"food"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-040",
+"themes": [
+"nature"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "9/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-041",
+"themes": [
+"photo"
+],
+"nDays": 14,
+"months": [
+"jan"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-042",
+"themes": [
+"night"
+],
+"nDays": 15,
+"months": [
+"mar"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-043",
+"themes": [
+"nature"
+],
+"nDays": 15,
+"months": [
+"may"
+],
+"fit": "9/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-044",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"jul"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-045",
+"themes": [
+"chill"
+],
+"nDays": 12,
+"months": [
+"sep"
+],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-046",
+"themes": [
+"night"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-047",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-048",
+"themes": [
+"photo"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "10/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-049",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"may"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-050",
+"themes": [
+"culture",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"apr"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-051",
+"themes": [
+"food",
+"night",
+"shop",
+"snow"
+],
+"nDays": 4,
+"months": [
+"aug"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-052",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"feb"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-053",
+"themes": [
+"foliage"
+],
+"nDays": 7,
+"months": [
+"oct"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-054",
+"themes": [
+"food",
+"night",
+"photo",
+"shop"
+],
+"nDays": 8,
+"months": [
+"oct"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "sapporo-r-055",
+"themes": [
+"food",
+"nature",
+"night",
+"shop"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

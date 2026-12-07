@@ -6928,5 +6928,1351 @@
 ],
 "off_season": [],
 "unknown_modules": []
+},
+{
+"id": "fukuoka-r-001",
+"themes": [
+"culture"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-002",
+"themes": [
+"shop"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-003",
+"themes": [
+"chill"
+],
+"nDays": 7,
+"months": [
+"feb"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-004",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-005",
+"themes": [
+"food"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-006",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 8,
+"months": [
+"jul"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-007",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 8,
+"months": [
+"aug"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-008",
+"themes": [
+"culture"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "4/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-009",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "5/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-010",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-011",
+"themes": [
+"park"
+],
+"nDays": 6,
+"months": [
+"sep"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-012",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-013",
+"themes": [
+"food"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-014",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-015",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jan"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-016",
+"themes": [
+"chill"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-017",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-018",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 8,
+"months": [
+"dec"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-019",
+"themes": [
+"shop"
+],
+"nDays": 4,
+"months": [
+"jan"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-020",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"jan",
+"sep"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-021",
+"themes": [
+"food"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-022",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-023",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-024",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 13,
+"months": [
+"jul"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-025",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"dec"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-026",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 15,
+"months": [
+"feb"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-027",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-028",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 13,
+"months": [
+"dec"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-029",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 7,
+"months": [
+"feb"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-030",
+"themes": [
+"chill"
+],
+"nDays": 4,
+"months": [
+"jun"
+],
+"fit": "2/2",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-031",
+"themes": [
+"night"
+],
+"nDays": 7,
+"months": [
+"sep"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-032",
+"themes": [
+"chill"
+],
+"nDays": 8,
+"months": [
+"sep"
+],
+"fit": "6/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-033",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-034",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 10,
+"months": [
+"aug"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-035",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 15,
+"months": [
+"nov"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-036",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 13,
+"months": [
+"jun"
+],
+"fit": "9/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-037",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 11,
+"months": [
+"sep"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-038",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 11,
+"months": [
+"oct"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-039",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"feb"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-040",
+"themes": [
+"food"
+],
+"nDays": 12,
+"months": [
+"aug"
+],
+"fit": "7/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-041",
+"themes": [
+"culture"
+],
+"nDays": 13,
+"months": [
+"jan",
+"oct"
+],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-042",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"jan"
+],
+"fit": "11/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-043",
+"themes": [
+"food"
+],
+"nDays": 14,
+"months": [
+"aug"
+],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-044",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"oct"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-045",
+"themes": [
+"shop"
+],
+"nDays": 6,
+"months": [
+"jan"
+],
+"fit": "3/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-046",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"jan"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-047",
+"themes": [
+"chill"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-048",
+"themes": [
+"nature"
+],
+"nDays": 7,
+"months": [
+"feb"
+],
+"fit": "3/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-049",
+"themes": [
+"chill",
+"food",
+"night",
+"photo"
+],
+"nDays": 10,
+"months": [
+"may"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-050",
+"themes": [
+"night"
+],
+"nDays": 10,
+"months": [
+"apr"
+],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-051",
+"themes": [
+"chill",
+"food",
+"night",
+"shop"
+],
+"nDays": 5,
+"months": [
+"jun"
+],
+"fit": "3/3",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-052",
+"themes": [
+"chill",
+"food",
+"nature",
+"shop"
+],
+"nDays": 7,
+"months": [
+"jun"
+],
+"fit": "5/5",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-053",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 9,
+"months": [
+"jun"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-054",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 9,
+"months": [
+"aug"
+],
+"fit": "7/7",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-055",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 6,
+"months": [
+"oct"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-056",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 10,
+"months": [
+"dec"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-057",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 10,
+"months": [
+"jan"
+],
+"fit": "8/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-058",
+"themes": [
+"nature"
+],
+"nDays": 6,
+"months": [
+"jun"
+],
+"fit": "4/4",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-059",
+"themes": [
+"culture"
+],
+"nDays": 8,
+"months": [
+"jun"
+],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-060",
+"themes": [
+"nature"
+],
+"nDays": 10,
+"months": [
+"jun"
+],
+"fit": "7/8",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-061",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"dec",
+"jan"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-062",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 15,
+"months": [
+"dec",
+"oct"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-063",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 14,
+"months": [
+"feb",
+"jan"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-064",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"apr"
+],
+"fit": "10/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-065",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-066",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 15,
+"months": [
+"aug"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-067",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 15,
+"months": [
+"jul"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-068",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 11,
+"months": [
+"aug"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-069",
+"themes": [
+"chill"
+],
+"nDays": 11,
+"months": [
+"oct"
+],
+"fit": "9/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-070",
+"themes": [
+"chill"
+],
+"nDays": 14,
+"months": [
+"dec"
+],
+"fit": "10/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-071",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 15,
+"months": [
+"jan"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-072",
+"themes": [
+"chill",
+"food",
+"nature",
+"photo"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-073",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 13,
+"months": [
+"oct"
+],
+"fit": "11/11",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-074",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"oct"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-075",
+"themes": [
+"food"
+],
+"nDays": 15,
+"months": [
+"dec"
+],
+"fit": "12/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-076",
+"themes": [
+"culture",
+"food",
+"night",
+"photo"
+],
+"nDays": 15,
+"months": [
+"may"
+],
+"fit": "13/13",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-077",
+"themes": [
+"chill",
+"food",
+"photo",
+"shop"
+],
+"nDays": 12,
+"months": [
+"jun"
+],
+"fit": "9/10",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-078",
+"themes": [
+"chill",
+"culture",
+"food",
+"shop"
+],
+"nDays": 14,
+"months": [
+"jun"
+],
+"fit": "11/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-079",
+"themes": [
+"chill",
+"culture",
+"food",
+"photo"
+],
+"nDays": 14,
+"months": [
+"sep"
+],
+"fit": "12/12",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
+},
+{
+"id": "fukuoka-r-080",
+"themes": [
+"culture"
+],
+"nDays": 11,
+"months": [
+"jun"
+],
+"fit": "7/9",
+"verdict": "keep",
+"better": [],
+"off_season": [],
+"unknown_modules": []
 }
 ]

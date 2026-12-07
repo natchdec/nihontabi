@@ -99,10 +99,31 @@ def delete_plans(hub, ids, log):
     return removed
 
 
+def add_replacements(hub):
+    """append docs/ai_pilot/replacements_<hub>.json (from engine/regen_replacements.js) to data/hub_<hub>.json, skipping ids already present"""
+    rp = os.path.join(ROOT, f"docs/ai_pilot/replacements_{hub}.json")
+    if not os.path.exists(rp):
+        return 0
+    new = json.load(open(rp, encoding="utf8"))
+    path = os.path.join(ROOT, f"data/hub_{hub}.json")
+    raw = open(path, encoding="utf8").read()
+    d = json.loads(raw)
+    enc = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    assert enc(d) == raw, f"{path} does not round-trip; refusing to rewrite it"
+    have = {p["id"] for p in d["hub"]["plans"]}
+    add = [p for p in new if p["id"] not in have]
+    d["hub"]["plans"].extend(add)
+    open(path, "w", encoding="utf8").write(enc(d))
+    return len(add)
+
+
 def main():
     hubs = sorted(f[7:-5] for f in os.listdir(os.path.join(ROOT, "docs/ai_pilot")) if f.startswith("themes_") and f.endswith(".json"))
     if not hubs:
         sys.exit("no docs/ai_pilot/themes_<hub>.json")
+    if "--add-replacements" in sys.argv:
+        for h in hubs:
+            print(f"  {h}: added {add_replacements(h)} replacement plans to data/hub_{h}.json")
     out = {"hide": {}, "relabel": {}, "only": {}, "themes": {}}
     log = []
     for h in hubs:
