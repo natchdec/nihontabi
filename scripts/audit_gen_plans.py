@@ -8,6 +8,7 @@ Rules  : a day "serves" a theme when the module's AI themes contain it; foliage/
          "only" months serves nothing outside them.  keep = >=60% of non-arrival days serve one of the plan's themes;
          relabel = one other theme covers >=60% (or two themes >=75%); hide = neither, or a day uses a module outside its "only" months.
          data/plan_fix.json "only" = {module id: [months]} for the plan engine (it skips a module outside its months)
+         data/plan_fix.json "themes" = {module id: [themes]} = the AI theme map, used by the engine to match the visitor's themes
 Usage  : python scripts/audit_gen_plans.py            (all hubs that have a theme map)
          python scripts/audit_gen_plans.py --delete   also REMOVE the "hide" plans from data/hub_<hub>.json (owner decision 2026-12-07:
                                                       fix or delete, do not keep hidden plans); a record goes to docs/ai_pilot/deleted_plans.json
@@ -77,7 +78,7 @@ def audit(hub):
     c = collections.Counter(r["verdict"] for r in rows)
     print(f"{hub}: {len(rows)} gen plans  keep {c['keep']}  relabel {c['relabel']}  hide {c['hide']}"
           f" (off-season {sum(1 for r in rows if r['off_season'])})  unknown modules {len({m for r in rows for m in r['unknown_modules']})}")
-    return hide, relabel, {k: v["only"].split() for k, v in tm.items() if v.get("only")}
+    return hide, relabel, {k: v["only"].split() for k, v in tm.items() if v.get("only")}, {k: v["themes"].split() for k, v in tm.items()}
 
 
 def delete_plans(hub, ids, log):
@@ -102,12 +103,13 @@ def main():
     hubs = sorted(f[7:-5] for f in os.listdir(os.path.join(ROOT, "docs/ai_pilot")) if f.startswith("themes_") and f.endswith(".json"))
     if not hubs:
         sys.exit("no docs/ai_pilot/themes_<hub>.json")
-    out = {"hide": {}, "relabel": {}, "only": {}}
+    out = {"hide": {}, "relabel": {}, "only": {}, "themes": {}}
     log = []
     for h in hubs:
-        hd, rl, on = audit(h)
+        hd, rl, on, tt = audit(h)
         out["relabel"].update(rl)
         out["only"].update(on)
+        out["themes"].update(tt)
         if "--delete" in sys.argv and hd:
             print(f"  {h}: deleted {delete_plans(h, hd, log)} plans from data/hub_{h}.json")
         else:

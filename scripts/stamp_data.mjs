@@ -20,7 +20,23 @@ for (const r of rel) map[r] = crypto.createHash("md5").update(fs.readFileSync(pa
 const json = JSON.stringify(map);
 
 const idx = path.join(ROOT, "index.html");
-const html = fs.readFileSync(idx, "utf8");
+let html = fs.readFileSync(idx, "utf8");
+// index.html embeds a copy of engine/plan_engine.js (engine/ is not deployed). Keep the copy identical to the file:
+// --check fails when they differ, a normal run copies the file in. (The 2026-12-07 engine fix first reached only the file.)
+{
+  const key = "  function buildCandidates(data, P, o) {", i = html.indexOf(key);
+  if (i < 0) { console.error("embedded PlanEngine not found in index.html"); process.exit(2); }
+  const s = html.lastIndexOf("<script>", i) + "<script>".length, e = html.indexOf("</script>", i), block = html.slice(s, e);
+  const norm = x => x.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10)).replace(/^\n+|\n+$/g, "");
+  const eng = norm(fs.readFileSync(path.join(ROOT, "engine/plan_engine.js"), "utf8"));
+  if (norm(block) !== eng) {
+    if (process.argv.includes("--check")) { console.error("index.html embedded PlanEngine differs from engine/plan_engine.js: run  node scripts/stamp_data.mjs"); process.exit(1); }
+    const crlf = block.includes(String.fromCharCode(13, 10)), lead = block.match(/^[\r\n]*/)[0], tail = block.match(/[\r\n]*$/)[0];
+    html = html.slice(0, s) + lead + (crlf ? eng.split(String.fromCharCode(10)).join(String.fromCharCode(13, 10)) : eng) + tail + html.slice(e);
+    fs.writeFileSync(idx, html);
+    console.log("embedded PlanEngine updated from engine/plan_engine.js");
+  }
+}
 const re = /\/\*DV\*\/[\s\S]*?\/\*DVEND\*\//;
 if (!re.test(html)) { console.error("stamp markers /*DV*/.../*DVEND*/ not found in index.html"); process.exit(2); }
 const next = html.replace(re, () => "/*DV*/" + json + "/*DVEND*/");

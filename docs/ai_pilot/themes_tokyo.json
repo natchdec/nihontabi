@@ -23,6 +23,10 @@
 "only": "",
 "themes": "onsen food nature chill"
 },
+"boso-kamogawa": {
+"only": "",
+"themes": "nature food photo"
+},
 "bunkyo-suidobashi": {
 "only": "",
 "themes": "nature culture park foliage chill"
@@ -46,6 +50,10 @@
 "fukuroda-falls-daigo-okukuji": {
 "only": "",
 "themes": "nature photo chill snow"
+},
+"fukushima-iizaka": {
+"only": "",
+"themes": "onsen culture food"
 },
 "fussa-ome-sake": {
 "only": "",
@@ -106,6 +114,10 @@
 "izu-oshima": {
 "only": "",
 "themes": "nature photo chill"
+},
+"izu-shuzenji-ito": {
+"only": "",
+"themes": "nature onsen food"
 },
 "kakunodate-tazawako": {
 "only": "",
@@ -211,6 +223,14 @@
 "only": "",
 "themes": "onsen culture foliage"
 },
+"nasu": {
+"only": "",
+"themes": "onsen nature food"
+},
+"niigata-city": {
+"only": "",
+"themes": "food culture"
+},
 "niijima-habushiura-beach": {
 "only": "",
 "themes": "nature chill"
@@ -283,6 +303,10 @@
 "only": "",
 "themes": "shop food anime"
 },
+"tachikawa-showa-kinen": {
+"only": "",
+"themes": "nature chill photo"
+},
 "takao-okutama": {
 "only": "",
 "themes": "nature onsen foliage"
@@ -319,6 +343,10 @@
 "only": "jul aug",
 "themes": "festival night food culture"
 },
+"tokyo-yokohama-winter-illumination": {
+"only": "nov dec jan feb",
+"themes": "night photo"
+},
 "tono": {
 "only": "",
 "themes": "culture nature"
@@ -346,6 +374,10 @@
 "yomiuriland": {
 "only": "",
 "themes": "park night"
+},
+"yonezawa": {
+"only": "",
+"themes": "culture food"
 },
 "zao-juhyo": {
 "only": "dec jan feb mar",

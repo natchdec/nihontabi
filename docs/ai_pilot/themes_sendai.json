@@ -415,6 +415,10 @@
 "only": "feb",
 "themes": "snow festival culture food"
 },
+"yonezawa": {
+"only": "",
+"themes": "culture food"
+},
 "zao-juhyo": {
 "only": "dec jan feb mar",
 "themes": "snow onsen nature photo"

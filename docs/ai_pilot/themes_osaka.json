@@ -15,6 +15,10 @@
 "only": "",
 "themes": "nature photo chill"
 },
+"awaji-island-flower-fields": {
+"only": "",
+"themes": "nature photo chill"
+},
 "awaji-naruto-uzushio": {
 "only": "",
 "themes": "nature photo food"
@@ -30,6 +34,10 @@
 "away-kansai-airport": {
 "only": "",
 "themes": "shop"
+},
+"away-tokyo": {
+"only": "",
+"themes": "shop food culture night"
 },
 "away-tsuruga": {
 "only": "",

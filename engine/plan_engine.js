@@ -31,7 +31,7 @@
   };
   const LONG_MIN = 120;                       // a day trip with >= 120 min one-way is a "long" day
   const MONTH_FIT = { 5: 1.25, 4: 1.0, 3: 0.7, 2: 0.4 };
-  const THEME_FIT = [0.7, 1.0, 1.25, 1.4];    // by number of matched user themes (0..3+)
+  const THEME_FIT = [0.4, 1.0, 1.25, 1.4];  // 0.7 -> 0.4 (2026-12-07): with a theme chosen, off-theme days must lose to on-theme ones unless the month makes them clearly better    // by number of matched user themes (0..3+)
   const DEFAULT_YEN_PER_POINT = 5000;         // 1 quality point is worth ~¥5,000 of transport
   const MAX_AUTO_WINDOW = 21;                 // ignore IC cards / 28-day products in auto mode
   const PASS_USE_BONUS = 1.0;                 // selection-only bonus (x fare) for covered trips inside a window
@@ -273,13 +273,13 @@
   }
   function themeMatch(data, P, m, mo, themes) {
     if (!themes.length) return [];
-    const has = P.themes[m.id] || [], note = noteOf(m, mo);
+    const ai = data.aiThemes && data.aiThemes[m.id], has = ai || P.themes[m.id] || [], note = noteOf(m, mo); // AI theme map (docs/ai_pilot) when present: the data tags are incomplete
     const ev = (data.events || []).filter(e => e.city === m.id && (e.months || []).includes(mo));
     return themes.filter(t => {
       if (t === "sakura") return RX_SAKURA.test(note) || (has.includes("sakura") && ["mar", "apr", "may"].includes(mo) && !/ไม่มี|หมด|ผ่าน/.test(note));
       if (t === "snow") return has.includes("snow") && (["dec", "jan", "feb", "mar"].includes(mo) || RX_SNOW.test(note));
       if (t === "foliage") return has.includes("foliage") && ["sep", "oct", "nov", "dec"].includes(mo);
-      if (t === "festival") return ev.length > 0 || (has.includes("festival") && RX_FEST.test(note));
+      if (t === "festival") return ev.length > 0 || (has.includes("festival") && (ai ? !(data.only && data.only[m.id]) || data.only[m.id].indexOf(mo) >= 0 : RX_FEST.test(note)));
       return has.includes(t);
     });
   }
@@ -903,18 +903,26 @@
     } else if (o.strategy === "select") passes.forEach(p => passNotes.push(p.name + " " + p.days + " วัน (วันที่ " + p.startDay + "–" + p.endDay + "): " + p.arithmetic));
     else passNotes.push("ไม่ใช้พาส: จ่ายตามจริงด้วย IC card / ตั๋วเดี่ยว");
 
+    // ---- theme fit: say how many days really serve the chosen theme(s) instead of filling quietly with other days
+    let themeFit = null;
+    if (o.themes.length && dd.length) {
+      const hit = dd.filter(d => MOD[d.mod] && themeMatch(data, P, MOD[d.mod], o.month, o.themes).length).length;
+      const avail = Object.keys(MOD).filter(id => { const m = MOD[id]; return m && (m.kind === "daytrip" || m.kind === "city") && scoreOf(m, o.month) >= 2 && !(data.only && data.only[id] && data.only[id].indexOf(o.month) < 0) && themeMatch(data, P, m, o.month, o.themes).length; }).length;
+      themeFit = { hit, days: dd.length, available: avail };
+      if (hit / dd.length < 0.6) warnings.unshift("ตรงธีม" + o.themes.map(t => THEME_TH[t]).join(", ") + " " + hit + " จาก " + dd.length + " วัน: เดือน" + MONTH_TH[o.month] + " มีที่เที่ยวตรงธีมนี้ราว " + avail + " แห่ง วันที่เหลือระบบเติมด้วยที่เที่ยวยอดนิยม" + (avail + 2 < N ? " ถ้าอยากได้ทริปที่ตรงธีมเกือบทุกวัน ลองลดเหลือราว " + Math.max(3, avail + 2) + " วัน หรือเพิ่มธีมอื่น" : " ลองเพิ่มธีมอื่นเพื่อให้วันที่เหลือตรงความชอบมากขึ้น"));
+    }
     const scoreList = dd.map(d => scoreOf(MOD[d.mod], o.month));
     const meanScore = scoreList.length ? round(scoreList.reduce((a, b) => a + b, 0) / scoreList.length, 2) : 0;
     const nTrip = dd.filter(d => d.kind === "daytrip").length, nCity = dd.filter(d => d.kind === "city").length;
     const summary = "แผน " + N + " วัน ฐาน" + (HUB_TH[o.hub] || o.hub) + " เดือน" + MONTH_TH[o.month] + " จังหวะ" + PACE[o.pace].label + ": " +
       "เดย์ทริป " + nTrip + " วัน วันในเมือง " + nCity + " วัน" + (o.arrival ? " + วันมาถึง" : "") + (o.departure ? " + วันกลับ" : "") +
-      (o.themes.length ? " · ธีม " + o.themes.map(t => THEME_TH[t]).join(", ") : "") +
+      (o.themes.length ? " · ธีม " + o.themes.map(t => THEME_TH[t]).join(", ") : "") +  // theme fit is in result.themeFit and, when low, in the first warning (keeps the summary matching the English templates)
       " · " + (passes.length ? "ใช้ " + passes.map(p => p.name + " (วันที่ " + p.startDay + "–" + p.endDay + ")").join(" + ") : "ไม่ใช้พาส") +
       " · ค่าเดินทางประมาณ " + yen(withPasses) + " ต่อคน (ตั๋วเดี่ยวทั้งหมด " + yen(payPerRide) + (cost.saving > 0 ? " ประหยัด " + yen(cost.saving) : cost.saving < 0 ? " แพงกว่าตั๋วเดี่ยว " + yen(-cost.saving) : "") + ")" +
       " · คะแนนเดือนเฉลี่ย " + meanScore + "/5";
     return {
       ok: true, version: VERSION, hub: o.hub, month: o.month, totalDays: N, options: publicOpts(o),
-      days, passes, cost, warnings: [...new Set(warnings)], passNotes, summary,
+      days, passes, cost, warnings: [...new Set(warnings)], passNotes, summary, themeFit,
       stats: { meanMonthScore: meanScore, minMonthScore: scoreList.length ? Math.min.apply(null, scoreList) : 0, daytrips: nTrip, cityDays: nCity, objective: round(ev.J, 3) }
     };
   }
@@ -1060,7 +1068,7 @@
       hubId: a.hubId, MOD, PASSCAT: a.passcat || [], PASSWIN: a.passwin || {}, cover: hub.cover || {}, pos,
       popularity: a.popularity || {}, xpassCover: xpassCoverOf(a.xpass, a.passcat),
       events: (a.hubId === "tokyo" ? (a.events || []) : []).concat(hub.events || []).filter(e => e && MOD[e.city]),
-      pairMin: makePairMin(a.pairs), northOrder: a.hubId === "tokyo" ? (a.northOrder || []) : [], only: a.only || {},
+      pairMin: makePairMin(a.pairs), northOrder: a.hubId === "tokyo" ? (a.northOrder || []) : [], only: a.only || {}, aiThemes: a.aiThemes || null,
       planFreq: planFreqOf((hub.plans || []).concat(a.hubId === "tokyo" ? (a.plans || []) : []), hub.starters)
     };
   }
@@ -1079,7 +1087,7 @@
       hubId, MOD, PASSCAT: g.PASSCAT || [], PASSWIN: g.PASSWIN || {}, cover: hub.cover || {}, pos,
       popularity: g.POPULARITY || {}, xpassCover: xpassCoverOf(g.XPASS, g.PASSCAT),
       events: (Array.isArray(g.EVENTS) ? g.EVENTS : (hub.events || [])).filter(e => e && MOD[e.city]),
-      pairMin: typeof g.pairMin === "function" ? g.pairMin : null, northOrder: hubId === "tokyo" ? (g.NORTH_ORDER || []) : [], only: g.ONLY || {},
+      pairMin: typeof g.pairMin === "function" ? g.pairMin : null, northOrder: hubId === "tokyo" ? (g.NORTH_ORDER || []) : [], only: g.ONLY || {}, aiThemes: g.AITHEMES || null,
       planFreq: planFreqOf((hub.plans || []).concat(hubId === "tokyo" && Array.isArray(g.PLANS) ? g.PLANS : []), hub.starters)
     };
   }

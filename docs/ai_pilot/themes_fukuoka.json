@@ -131,6 +131,10 @@
 "only": "",
 "themes": "culture photo food nature"
 },
+"hita-ukai-gion": {
+"only": "may jun jul aug sep oct",
+"themes": "culture chill night"
+},
 "hitoyoshi-v8": {
 "only": "",
 "themes": "culture onsen chill"
@@ -170,6 +174,10 @@
 "kagoshima": {
 "only": "",
 "themes": "culture food nature"
+},
+"karatsu-kunchi": {
+"only": "nov",
+"themes": "festival culture"
 },
 "karatsu-yobuko": {
 "only": "",

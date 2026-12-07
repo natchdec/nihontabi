@@ -27,6 +27,14 @@
 "only": "",
 "themes": "nature food chill"
 },
+"away-sendai": {
+"only": "",
+"themes": "food culture"
+},
+"away-tokyo": {
+"only": "",
+"themes": "shop food culture night"
+},
 "biratori-nibutani-ainu-v9": {
 "only": "",
 "themes": "culture nature"
@@ -190,6 +198,10 @@
 "niseko-onsen-kutchan-offseason": {
 "only": "",
 "themes": "onsen food chill nature"
+},
+"niseko-summer-rafting": {
+"only": "jun jul aug sep",
+"themes": "nature"
 },
 "niseko-winter-ski": {
 "only": "dec jan feb mar",

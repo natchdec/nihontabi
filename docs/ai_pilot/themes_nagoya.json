@@ -19,6 +19,14 @@
 "only": "",
 "themes": "culture food shop photo"
 },
+"away-kumano": {
+"only": "",
+"themes": "culture nature"
+},
+"away-toyama": {
+"only": "",
+"themes": "food nature"
+},
 "away-tsuruga": {
 "only": "",
 "themes": "chill food nature"
