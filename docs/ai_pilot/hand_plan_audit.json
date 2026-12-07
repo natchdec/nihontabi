@@ -1,0 +1,170 @@
+{
+ "tokyo": [
+  {
+   "id": "tokyo-season-oze-fuji-green-mountains",
+   "title": "เขียวชอุ่มหน้าร้อน มิ.ย.–ก.ย.: โอเซะ (พัก 1 คืน) + ฟูจิสถานีที่ 5 + ผ่",
+   "themes": [
+    "chill",
+    "festival",
+    "nature",
+    "photo"
+   ],
+   "issue": "theme fit 50%"
+  },
+  {
+   "id": "tokyo-v2-summer-10d",
+   "title": "หนีร้อนโทโฮคุ + อาจิไซคามาคุระ + คารุอิซาวะ/คุซัตสึ 10 วัน (ฤดูร้อนต้น",
+   "months": [
+    "jul",
+    "jun"
+   ],
+   "issue": "off-season: hachimantai-appi"
+  },
+  {
+   "id": "zone-greater-tokyo-nikko-kinugawa",
+   "title": "Greater Tokyo Pass: Nikko + Kinugawa ออนเซ็น ฝั่ง Tobu",
+   "themes": [
+    "chill",
+    "nature",
+    "onsen",
+    "photo",
+    "snow"
+   ],
+   "issue": "theme fit 0%"
+  }
+ ],
+ "osaka": [
+  {
+   "id": "osaka-v2-autumn-10d",
+   "title": "ใบไม้แดงคันไซ-Kanazawa 10 วัน (ฤดูใบไม้ร่วง): Kanazawa ค้างคืน · Himej",
+   "months": [
+    "nov",
+    "oct"
+   ],
+   "issue": "off-season: kyoto-kibune-kurama-kawadoko"
+  },
+  {
+   "id": "osaka-v2-autumn-6d",
+   "title": "ใบไม้แดง Kyoto-Biwako 6 วัน (ฤดูใบไม้ร่วง): Tofuku-ji · Kibune-Kurama ",
+   "months": [
+    "nov",
+    "oct"
+   ],
+   "issue": "off-season: kyoto-kibune-kurama-kawadoko, otsu-biwako-fireworks-ishiyama"
+  }
+ ],
+ "nagoya": [],
+ "sendai": [
+  {
+   "id": "sendai-rainy-season-onsen-green",
+   "title": "หน้าฝนต้นฤดูร้อน 5 วัน: Yamadera เขียวสด + ออนเซ็น Naruko + Zao Okama",
+   "months": [
+    "jul",
+    "jun"
+   ],
+   "issue": "off-season: zao-okama-autumn"
+  },
+  {
+   "id": "sendai-v2-autumn-10d",
+   "title": "ใบไม้แดงโทโฮคุ 10 วัน (ฤดูใบไม้ร่วง): Naruko/Matsushima/Okama แล้วพาส ",
+   "months": [
+    "oct"
+   ],
+   "issue": "off-season: aizu-wakamatsu-ouchijuku"
+  },
+  {
+   "id": "sendai-v2-autumn-8d",
+   "title": "ใบไม้แดงโทโฮคุ 8 วัน (ฤดูใบไม้ร่วง): Zao Okama แล้วพาส Tohoku 6 วัน D3",
+   "months": [
+    "oct"
+   ],
+   "issue": "off-season: aizu-wakamatsu-ouchijuku"
+  },
+  {
+   "id": "sendai-v2-spring-10d",
+   "title": "ซากุระเหนือ 10 วัน (ฤดูใบไม้ผลิ): เมือง/Matsushima/Shiroishi แล้วพาส T",
+   "months": [
+    "apr",
+    "may"
+   ],
+   "issue": "off-season: aizu-wakamatsu-ouchijuku"
+  },
+  {
+   "id": "sendai-v2-summer-10d",
+   "title": "โทโฮคุสีเขียว 10 วัน (ฤดูร้อน): เซนได + Zao Okama แล้วพาส Tohoku 6 วัน",
+   "months": [
+    "aug",
+    "jul",
+    "jun"
+   ],
+   "issue": "off-season: aizu-wakamatsu-ouchijuku, towada-oirase, zao-okama-autumn"
+  },
+  {
+   "id": "sendai-v2-summer-4d",
+   "title": "เซนไดฤดูร้อนสบาย ๆ 4 วัน (ฤดูร้อน): เมือง Aoba + Matsushima (ไม่ซื้อพา",
+   "themes": [
+    "chill",
+    "food",
+    "nature",
+    "park"
+   ],
+   "issue": "theme fit 50%"
+  }
+ ],
+ "fukuoka": [
+  {
+   "id": "spring-kuju-nokonoshima-yanagawa",
+   "title": "ปลายเมษายน–พฤษภาคม 5 วัน: Nokonoshima ดอกไม้ + Kuju Hana Park + Yanaga",
+   "months": [
+    "apr",
+    "may"
+   ],
+   "issue": "off-season: kuju-hana-park"
+  },
+  {
+   "id": "fukuoka-v2-spring-10d",
+   "title": "คิวชูเหนือ 10 วัน (ฤดูใบไม้ผลิ): JR Northern 5 วัน (D2–D6) + SUNQ 2 วั",
+   "months": [
+    "apr",
+    "may"
+   ],
+   "issue": "off-season: kuju-hana-park"
+  },
+  {
+   "id": "fukuoka-v2-spring-8d",
+   "title": "เมืองท่า + ที่ราบสูง 8 วัน (ฤดูใบไม้ผลิ): JR Northern 3 วัน (D2–D4) + ",
+   "months": [
+    "apr",
+    "may"
+   ],
+   "issue": "off-season: kuju-hana-park"
+  }
+ ],
+ "sapporo": [
+  {
+   "id": "sapporo-v2-autumn-8d",
+   "title": "ซัปโปโร 8 วัน (ฤดูใบไม้ร่วง): Noboribetsu Area Pass D1–D4 + Furano Are",
+   "months": [
+    "nov"
+   ],
+   "issue": "off-season: furano-biei-winter"
+  },
+  {
+   "id": "sapporo-v2-spring-10d",
+   "title": "ซัปโปโรและฮาโกดาเตะ 10 วัน (ฤดูใบไม้ผลิ): Noboribetsu Area Pass D1–D4 ",
+   "months": [
+    "apr"
+   ],
+   "issue": "off-season: furano-biei-winter"
+  },
+  {
+   "id": "sapporo-v2-spring-8d",
+   "title": "ซัปโปโร 8 วัน (ฤดูใบไม้ผลิ): Noboribetsu Area Pass D1–D4 + Furano Area",
+   "months": [
+    "apr"
+   ],
+   "issue": "off-season: furano-biei-winter"
+  }
+ ],
+ "okinawa": []
+}
