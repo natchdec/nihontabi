@@ -6,3 +6,4 @@ export PYTHONIOENCODING=utf-8
 # repo needs:  npm i puppeteer-core playwright --no-save   (ONE command: installing them separately prunes the other)
 export PATH=/var/lib/orca-sdlc/gcloud-install/google-cloud-sdk/bin:$PATH   # gcloud for tools/mobile_checks/cleanup_local.mjs (owner runs: gcloud auth login --no-launch-browser)
 export PATH=/var/lib/orca-sdlc/nihontabi-browser-env/venv/bin:$PATH   # python with Pillow
+export PATH=/var/lib/orca-sdlc/nihontabi-browser-env/bin:$PATH   # nt-* helper commands
