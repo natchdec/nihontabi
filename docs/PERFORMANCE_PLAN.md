@@ -1,0 +1,17 @@
+# Performance: measurements and the next big step (2026-12-08)
+
+## Measured (headless Chrome 159 on OCI, 390x844; "4x" = CPU throttled 4x)
+- index.html: 1,486 KB raw / 409 KB gzip; the inline app script is 669 KB, inline JSON blocks ~460 KB (photos 132, passcat 98, passth 69, dmaps 64, events 54, xpass 46), inline PlanEngine 87 KB, CSS 85 KB.
+- Hub data (data/hub_<hub>.json): 7.6-12.3 MB raw / 0.7-1.4 MB gzip; generated-plan day details are 55-65 %, car plans 1.2-2.3 MB. JSON.parse of a hub file takes ~25 ms unthrottled, so parsing the data is not the bottleneck.
+- Start page (Tokyo), no throttle: ~850 DOM nodes, layout ~160 ms, style ~120 ms, total main-thread tasks ~1.4 s. At 4x: LCP ~4.0-4.9 s.
+- Maps were the biggest single cost: done on 2026-12-08 (maps start only near the screen): plan page long tasks ~7.3 s -> ~4.0 s at 4x. The city start page shows its map at once, so it did not change there.
+
+## What is left and why it was not done yet
+The remaining main-thread time is mostly parsing/compiling the 1.5 MB HTML with the 669 KB inline script. An external, versioned `js/app.js` would let browsers keep both the file and the compiled code (V8 code cache) between visits; inline scripts get neither.
+It was not done because ~20 tools read code or constants from index.html directly: scripts/build_pages.py (run daily by the price bot), build_pages2.py, en_hash.py, stamp_data.mjs, smoke_test.mjs, engine/gen_*.js and regen_replacements.js (PASSWIN, PAIRS, NORTH_ORDER live inside the app script), tools/mobile_checks/*, make_okinawa_maps.py, split_atlas.py, to_webp.py.
+
+## Suggested way to do it (as its own project)
+1. Keep index.html as the single source the tools read; add a build step (run by stamp_data.mjs, i.e. also by the bot) that copies the app script into js/app.<hash>.js and writes a deploy copy of index.html with `<script src>` into a `public/` folder; point firebase.json "public" at it.
+2. Add /js/** to the service worker's cached paths (offline) and give it an immutable cache header.
+3. Then, optionally, load generated-plan day details per hub only when a plan is opened (the listing would need plan summaries without days; planVisible/planMaxMin/cost lines use days today).
+4. Measure on a real mid-range Android and an iPhone before and after; headless numbers include software map rendering.
