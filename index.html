@@ -3695,18 +3695,18 @@ ${apSteps()}</div></section>
   const WX = { d: null, asked: false };
   const wxDate = k => { const t = S.tstart; if (!/^\d{4}-\d{2}-\d{2}$/.test(t || "")) return ""; const dt = new Date(t + "T00:00:00Z"); return isNaN(dt) ? "" : new Date(dt.getTime() + k * 864e5).toISOString().slice(0, 10); };
   const wxCode = c => c === 0 ? ["☀️", "แจ่มใส", "Clear"] : c <= 2 ? ["🌤️", "มีเมฆบางส่วน", "Partly cloudy"] : c === 3 ? ["☁️", "เมฆมาก", "Overcast"] : c <= 48 ? ["🌫️", "หมอก", "Fog"] : c <= 57 ? ["🌦️", "ฝนปรอย", "Drizzle"] : c <= 67 ? ["🌧️", "ฝนตก", "Rain"] : c <= 77 || c === 85 || c === 86 ? ["🌨️", "หิมะ", "Snow"] : c <= 82 ? ["🌦️", "ฝนซู่", "Showers"] : ["⛈️", "พายุฝนฟ้าคะนอง", "Thunderstorm"];
-  const wxHtml = k => {
+  const wxHtml = (k, inPlan) => {
     const d = WX.d, i = d ? d.time.indexOf(wxDate(k)) : -1; if (i < 0) return "";
     const c = d.weather_code[i], hi = d.temperature_2m_max[i], lo = d.temperature_2m_min[i], p = d.precipitation_probability_max[i]; if (![c, hi, lo].every(Number.isFinite)) return "";
-    const w = wxCode(c), wet = (Number.isFinite(p) && p >= 60) || c >= 51; let hasB = false; try { const td = tripPlan().days[k]; hasB = !!(td && td.planB); } catch (e) { }
-    return `${esc(HB.short)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
+    const w = wxCode(c), wet = (Number.isFinite(p) && p >= 60) || c >= 51; let hasB = false; try { const td = (inPlan ? cur() : tripPlan()).days[k]; hasB = !!(td && td.planB); } catch (e) { }
+    return `${esc(HB.short)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" data-v="${inPlan ? "plan" : "trip"}" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
   };
-  const wxPaint = () => document.querySelectorAll("[data-wx]").forEach(el => { el.innerHTML = wxHtml(+el.dataset.wx); });
+  const wxPaint = () => document.querySelectorAll("[data-wx]").forEach(el => { el.innerHTML = wxHtml(+el.dataset.wx, el.dataset.wxp === "1"); });
   const wxOk = d => d && ["time", "weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max"].every(f => Array.isArray(d[f]) && d[f].length === d.time.length);
   const wxLoad = async () => {
     try {
       const t0 = wxDate(0); if (!t0 || !Array.isArray(HB.coord)) return;
-      const day = 864e5, now = Date.now(), a = new Date(t0 + "T00:00:00Z").getTime() - now, z = a + (TRIP.days.length) * day;
+      const day = 864e5, now = Date.now(), a = new Date(t0 + "T00:00:00Z").getTime() - now, z = a + Math.max(1, (TRIP && TRIP.days || []).length, (() => { try { const c = cur(); return c && c.days ? c.days.length : 0; } catch (e) { return 0; } })()) * day; // trip or plan length
       if (a > 16 * day || z < -day) return; // trip entirely outside the forecast window
       let c = null; try { c = JSON.parse(localStorage.getItem("jp:wx:" + HB.id)); } catch (e) { }
       if (c && wxOk(c.d)) { WX.d = c.d; wxPaint(); if (now - c.t < 36e5) return; }
@@ -4665,7 +4665,7 @@ ${apSteps()}</div></section>
       <div class="stripw"><button type="button" class="sn l" data-act="stripgo" data-v="-1" aria-label="ก่อนหน้า">‹</button><button type="button" class="sn r" data-act="stripgo" data-v="1" aria-label="ถัดไป">›</button><div class="strip rv" style="--i:1" role="tablist" aria-label="เลือกวัน">${dayChips}</div></div>
       <header class="dh glass rv" style="--i:2">
         <div class="label"><span class="dnum">DAY ${S.day + 1}</span>${E(d.area)}${d.optional ? ` · <span class="tag warn">ตัดได้ถ้าไป 5 วัน</span>` : ""}${d.aiEdited ? ` · <span class="tag shu">${d.userEdited ? "ปรับเอง" : "แก้ด้วย AI"}</span> <button class="btn sm" data-act="resetday" data-v="${esc(d.n)}">คืนค่าเดิม</button>` : ""}</div>
-        <h2>${E(d.title)}</h2>
+        <h2>${E(d.title)}</h2><p class="sub wx" data-wx="${S.day}" data-wxp="1">${wxHtml(S.day, true)}</p>
         <dl class="facts">
           <div class="wide"><dt>การเดินทาง</dt><dd>${E(dayTr(p, d, S.day))}</dd></div>
           <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
@@ -4674,7 +4674,7 @@ ${apSteps()}</div></section>
         </dl>
         <div class="notes">
           <div class="note n1"><span>ห้ามพลาด</span><p>${E(d.must)}</p></div>
-          <div class="note"><span>ฝนตก</span><p>${E(d.planB)}</p></div>
+          <div class="note" id="planPlanB"><span>ฝนตก</span><p>${E(d.planB)}</p></div>
           <div class="note"><span>ตามฤดู</span>${(() => { const t = daySeasonLine(d), short = t.length > 230 ? t.slice(0, t.lastIndexOf(" ", 230) > 120 ? t.lastIndexOf(" ", 230) : 230) + "…" : t; return `${short ? `<p>${E(short)}</p>` : ""}${t.length > 230 ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ดูทั้งหมด</summary><p>${E(t)}</p></details>` : ""}`; })()}${d.whyFull ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ทำไมระบบเลือกวันนี้</summary><p>${E(d.whyFull)}</p></details>` : ""}</div>
           ${timingNote(d, !d.extra)}
           ${!p.car && farSuggest(d) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d))}</p></div>` : ""}
@@ -5046,7 +5046,7 @@ ${apSteps()}</div></section>
       if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) { if (msg) msg.textContent = tx("ติดตั้งเป็นแอปอยู่แล้ว ✓","Already installed as an app ✓"); return; }
       if (ev) { ev.prompt(); window.__ntInstall = null; return; }
       if (msg) msg.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent) ? tx("บน iPhone: แตะปุ่มแชร์ (ไอคอนสี่เหลี่ยมมีลูกศรขึ้น) ใน Safari แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\"", "On iPhone: tap the Share button (the square with an up arrow) in Safari, then choose \"Add to Home Screen\".") : tx("เปิดเมนูของเบราว์เซอร์ แล้วเลือก \"ติดตั้งแอป\" หรือ \"เพิ่มไปยังหน้าจอหลัก\"", "Open the browser menu, then choose \"Install app\" or \"Add to Home screen\"."); return; }
-    if (a === "wxplanb") { const n = document.getElementById("tripPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (a === "wxplanb") { const n = document.getElementById(v === "plan" ? "planPlanB" : "tripPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (a === "useplan") { importPlan(t.dataset.id); return go("trip"); }
     if (a === "chk") { S.chk = S.chk || {}; S.chk[v] = !S.chk[v]; save(); return render(); }
     if (a === "copyplan") { const p = cur(), days = applyPassOpt(p, planDays(p)), tx = ["✈ " + planTitle(p), pen(p, "tagline"), (LANG === "en" ? `${days.length} days · base ${HB.short} · transport per person ~${yen(p.transportBudget?.adultJPY)}` : `${days.length} วัน · ฐาน ${HB.short} · ค่าเดินทาง/คน ~${yen(p.transportBudget?.adultJPY)}`), ""];
