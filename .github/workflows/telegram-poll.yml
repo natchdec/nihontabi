@@ -16,5 +16,5 @@ jobs:
       - name: Poll Telegram bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SA: ${{ secrets.TELEGRAM_POLL_SA }}   # own service account: Firestore only (role Cloud Datastore User), not the deploy key
         run: node scripts/telegram_alerts.mjs --poll-only
