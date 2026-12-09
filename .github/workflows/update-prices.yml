@@ -69,7 +69,7 @@ jobs:
         if: env.TARGET == 'live'
         run: |
           git config user.name "price-bot"; git config user.email "price-bot@users.noreply.github.com"
-          git add index.html data/px_summary.json data/px_history.json data/px_months.json data/seasons.json data/season_stations.json data/fx.json guide sitemap.xml llms.txt && { [ ! -f data/hotel_prices.json ] || git add data/hotel_prices.json; } && (git diff --cached --quiet || git commit -m "update prices $(date -u +%F)") && git push
+          git add index.html index.web.html js data/px_summary.json data/px_history.json data/px_months.json data/seasons.json data/season_stations.json data/fx.json guide sitemap.xml llms.txt && { [ ! -f data/hotel_prices.json ] || git add data/hotel_prices.json; } && (git diff --cached --quiet || git commit -m "update prices $(date -u +%F)") && git push
       - name: Remove old hosting versions before deploying
         if: env.TARGET == 'live'
         continue-on-error: true

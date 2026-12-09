@@ -16,12 +16,12 @@ const mk = indexFile => {
   });
   return new Promise(r => srv.listen(0, "127.0.0.1", () => r({ srv, base: `http://127.0.0.1:${srv.address().port}` })));
 };
-const A = await mk(SCR + "index_old.html"), B = await mk(ROOT + "/index.html");
+const A = await mk(SCR + "index_old.html"), B = await mk(process.env.NEW_INDEX || (ROOT + "/index.html"));
 const pp = createRequire((process.env.PUPPETEER_BASE || process.cwd()).replace(/[\\/]*$/, "/"))("puppeteer-core");
 const b = await pp.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/chromium", headless: "new", protocolTimeout: 300000, args: ["--no-sandbox"], defaultViewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } });
 const sl = ms => new Promise(r => setTimeout(r, ms));
 async function once(base, hub) {
-  const ctx = await b.createBrowserContext(); const pg = await ctx.newPage(); const cdp = await pg.createCDPSession();
+  const ctx = await b.createBrowserContext(); if (process.env.WARM) { const w = await ctx.newPage(); await w.goto(`${base}/?hub=${hub}`, { waitUntil: "load", timeout: 240000 }).catch(() => { }); await sl(4000); await w.close(); await sl(1500); } /* WARM=1: measure a repeat visit (HTTP + code cache filled) */ const pg = await ctx.newPage(); const cdp = await pg.createCDPSession();
   await cdp.send("Network.enable"); await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 }); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await pg.evaluateOnNewDocument(() => { window.__t = { lt: [] }; try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__t.lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch (e) { } try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__t[e.name] = Math.round(e.startTime); }).observe({ type: "paint", buffered: true }); } catch (e) { } });
   const t0 = Date.now();

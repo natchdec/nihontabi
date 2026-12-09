@@ -15,3 +15,10 @@ It was not done because ~20 tools read code or constants from index.html directl
 2. Add /js/** to the service worker's cached paths (offline) and give it an immutable cache header.
 3. Then, optionally, load generated-plan day details per hub only when a plan is opened (the listing would need plan summaries without days; planVisible/planMaxMin/cost lines use days today).
 4. Measure on a real mid-range Android and an iPhone before and after; headless numbers include software map rendering.
+
+## Done 2026-12-09 (branch perf-external-js, not deployed yet): step 1 + 2
+- `scripts/build_web.mjs` (run by `stamp_data.mjs`, and `--check` verifies it, so nt-check/nt-preview/nt-deploy/smoke/the bot all cover it) generates `index.web.html` (746 KB instead of 1.5 MB) and `js/app.<hash>.js` (PlanEngine copy + app script, 776 KB). `index.html` stays the single source every tool reads; the two generated files are committed.
+- `firebase.json`: `index.html` is in `ignore`, `/` and `/index.html` are rewritten to `/index.web.html`; `/js/**` is immutable for a year; `sw.js` caches `/js/` too. The smoke server maps `/` to `index.web.html` the same way. The price-bot workflow also `git add`s `index.web.html js`.
+- Checked: smoke tokyo + okinawa pass; Firebase hosting emulator with `index.html` removed from the deploy set serves the generated page on `/`, `/index.html` and `/?hub=..`, and the js file with the immutable header. NOT checked: the real deploy (ignore + rewrite on production) and any real phone.
+- Measured with `tools/mobile_checks/ab_perf.mjs` (headless Chrome, 4x CPU, 1.6 Mbit, Tokyo, 4 runs each, medians): first visit ready 13.9 s -> 13.8 s, long tasks 5.5 s -> 5.3 s (small); repeat visit (`WARM=1`) ready 5.9 s -> 5.0 s (-16 %).
+- Not done: step 3 (per-hub plan day details loaded on demand).

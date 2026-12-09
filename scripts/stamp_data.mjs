@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STAMPED = /^(hub_[a-z]+|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers|plan_text|plan_fix)\.json$/;
@@ -37,10 +38,13 @@ let html = fs.readFileSync(idx, "utf8");
     console.log("embedded PlanEngine updated from engine/plan_engine.js");
   }
 }
+// the deploy copy (index.web.html + js/app.<hash>.js) is generated from index.html; same --check / write modes
+const web = () => { try { process.stdout.write(execFileSync(process.execPath, [path.join(ROOT, "scripts/build_web.mjs"), ...process.argv.slice(2)], { encoding: "utf8" })); } catch (e) { process.stdout.write(e.stdout || ""); process.stderr.write(e.stderr || ""); process.exit(e.status || 1); } };
 const re = /\/\*DV\*\/[\s\S]*?\/\*DVEND\*\//;
 if (!re.test(html)) { console.error("stamp markers /*DV*/.../*DVEND*/ not found in index.html"); process.exit(2); }
 const next = html.replace(re, () => "/*DV*/" + json + "/*DVEND*/");
-if (next === html) { console.log("stamps up to date (" + rel.length + " files)"); process.exit(0); }
+if (next === html) { console.log("stamps up to date (" + rel.length + " files)"); web(); process.exit(0); }
 if (process.argv.includes("--check")) { console.error("index.html data stamps are OUT OF DATE: run  node scripts/stamp_data.mjs"); process.exit(1); }
 fs.writeFileSync(idx, next);
 console.log("stamps rewritten (" + rel.length + " files)");
+web();

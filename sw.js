@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(dataFetch(r, e));
     return;
   }
-  if (/^\/(data|img|og|icons)\//.test(u.pathname)) {
+  if (/^\/(data|img|og|icons|js)\//.test(u.pathname)) {
     e.respondWith(caches.open(V).then(async ca => {
       const hit = await ca.match(r);
       const net = fetch(r).then(res => { if (res.ok) { ca.put(r, res.clone()).then(() => trim(ca)); } return res; }).catch(() => hit);

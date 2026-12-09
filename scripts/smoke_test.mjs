@@ -45,7 +45,7 @@ console.log(`  checked ${photoRefs} photo references`);
 // ---------- 2. browser walk ----------
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain", ".css": "text/css", ".ico": "image/x-icon" };
 const server = http.createServer((req, res) => {
-  let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
+  let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; if (p === "/index.html") p = "/index.web.html"; // like firebase.json: visitors get the generated deploy copy
   if (process.env.SMOKE_BREAK && new RegExp(process.env.SMOKE_BREAK).test(p)) { res.writeHead(404); res.end("simulated"); return; } // self-test hook: pretend matching files are missing
   let f = path.join(ROOT, p); if (p === "/data/car_rules.json" && !fs.existsSync(f) && process.env.SMOKE_CAR_RULES) f = process.env.SMOKE_CAR_RULES; // temporary rules file while data/car_rules.json has not been generated yet
   if (!f.startsWith(ROOT) && f !== process.env.SMOKE_CAR_RULES || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end("not found"); return; }
