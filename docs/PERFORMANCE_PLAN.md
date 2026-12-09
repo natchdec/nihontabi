@@ -22,3 +22,8 @@ It was not done because ~20 tools read code or constants from index.html directl
 - Checked: smoke tokyo + okinawa pass; Firebase hosting emulator with `index.html` removed from the deploy set serves the generated page on `/`, `/index.html` and `/?hub=..`, and the js file with the immutable header. NOT checked: the real deploy (ignore + rewrite on production) and any real phone.
 - Measured with `tools/mobile_checks/ab_perf.mjs` (headless Chrome, 4x CPU, 1.6 Mbit, Tokyo, 4 runs each, medians): first visit ready 13.9 s -> 13.8 s, long tasks 5.5 s -> 5.3 s (small); repeat visit (`WARM=1`) ready 5.9 s -> 5.0 s (-16 %).
 - Not done: step 3 (per-hub plan day details loaded on demand).
+
+## Step 3 (per-hub plan day details on demand) measured on 2026-12-09 and NOT done
+- Real cold load of the live site (headless Chrome, Firebase serves brotli): Tokyo ~2.5 MB over 57 requests; hub_tokyo.json is only 238 KB of that (Okinawa 275 KB). Biggest other items: plans.json 229 KB, maplibre (unpkg) 207 KB, plan_text.json 181 KB, app.js 177 KB, gtag 164 KB, modules.json 155 KB, firestore 109 KB, images 0.5-1 MB.
+- Day fields that could move out of the hub file: `season` (~40 % of the raw file) is display-only; `transit`/`passUsed` are also read by listing/pass/cost code. Even moving season+transit only cuts hub gzip 864 -> 339 KB (Tokyo), i.e. ~100-300 KB brotli on the first visit, while ~30 code paths read p.days synchronously (data is loaded with sync XHR). Gain is small, risk is high: not worth it now.
+- Cheaper candidates if more speed is wanted: load plan_text.json / firestore / gtag later (after first render), self-host or defer maplibre until a map is near the screen (it already starts lazily), smaller photos. Each needs its own measurement.
