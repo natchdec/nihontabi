@@ -29,7 +29,7 @@ self.addEventListener("fetch", e => {
   if (/^\/(data|img|og|icons|js)\//.test(u.pathname)) {
     e.respondWith(caches.open(V).then(async ca => {
       const hit = await ca.match(r);
-      const net = fetch(r).then(res => { if (res.ok) { ca.put(r, res.clone()).then(() => trim(ca)); } return res; }).catch(() => hit);
+      const net = fetch(r).then(res => { if (res.ok) { ca.put(r, res.clone()).then(() => trim(ca)); if (u.pathname.startsWith("/js/app.")) ca.keys().then(ks => ks.forEach(k => { const p = new URL(k.url).pathname; if (p.startsWith("/js/app.") && p !== u.pathname) ca.delete(k); })); } return res; }).catch(() => hit); // js/app.<hash>.js: keep only the current build
       return hit || net;
     }));
   }

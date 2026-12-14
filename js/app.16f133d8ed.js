@@ -3284,7 +3284,7 @@ ${apSteps()}</div></section>
       ["visa", "คนไทยเข้าญี่ปุ่นแบบฟรีวีซ่าอยู่ได้ไม่เกิน 15 วัน (ตั๋วขากลับและที่พักต้องแสดงได้)", "Thai passport holders: visa-free stays up to 15 days (keep return ticket and accommodation proof)", ["https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html", "MOFA Japan"]],
       ["vjw", "ลงทะเบียน Visit Japan Web (ตม. และศุลกากร) ล่วงหน้าบนเว็บทางการ", "Register on Visit Japan Web (immigration & customs) in advance", ["https://services.digital.go.jp/en/visit-japan-web/", "Visit Japan Web"]],
       ["ins", "ซื้อประกันการเดินทางที่คุ้มครองการรักษาพยาบาลในต่างประเทศ", "Buy travel insurance with overseas medical cover", null],
-      ["idp", "ถ้าจะขับรถเที่ยว (แผนขับรถ) ต้องเตรียมใบขับขี่ไทยพร้อมใบขับขี่สากล (IDP) ตรวจเงื่อนไขล่าสุดกับกรมการขนส่งทางบกและแหล่งทางการของญี่ปุ่นก่อนเดินทาง", "If you plan to drive (self-drive plans): bring your Thai licence and an International Driving Permit (IDP); check the current rules with the Department of Land Transport and official Japanese sources before you go", null],
+      ["idp", "ถ้าจะขับรถเที่ยว (แผนขับรถ) ต้องเตรียมใบขับขี่ไทยพร้อมใบขับขี่สากล (IDP) ตรวจเงื่อนไขล่าสุดกับกรมการขนส่งทางบกและแหล่งทางการของญี่ปุ่นก่อนเดินทาง (ไม่ขับรถ ติ๊กผ่านได้)", "If you plan to drive (self-drive plans): bring your Thai licence and an International Driving Permit (IDP); check the current rules with the Department of Land Transport and official Japanese sources before you go (not driving? just tick it)", null],
       ["copy", "ถ่ายสำเนาพาสปอร์ต ตั๋ว และที่พัก เก็บไว้ในมือถือและกระดาษ", "Keep copies of passport, tickets and bookings (phone + paper)", null]] },
     { g: ["จองล่วงหน้า", "Bookings"], items: [
       ["flt", "จองตั๋วเครื่องบิน (ดูเดือนที่ถูกสุดที่หน้า ราคา)", "Book flights (see the cheapest months on the Prices tab)", null],
@@ -4289,22 +4289,27 @@ ${apSteps()}</div></section>
       const lines = (s, size, w, max, wt) => { g.font = (wt || "") + size + "px " + FF; const out = []; let ln = ""; for (const ch of Array.from(String(s || ""))) { const t2 = ln + ch; if (g.measureText(t2).width > w && ln) { const sp = ln.lastIndexOf(" "); if (sp > 0 && ch !== " ") { out.push(ln.slice(0, sp)); ln = ln.slice(sp + 1) + ch; } else { out.push(ln); ln = ch; } } else ln = t2; } if (ln) out.push(ln); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/.{1}$/, "…"); } return out; };
       const one = (s, size, w) => lines(s, size, w, 1)[0] || "";
       const cs = getComputedStyle(document.documentElement), acc = (cs.getPropertyValue("--accent") || "").trim() || "#b3261e";
-      g.fillStyle = "#fffaf5"; g.fillRect(0, 0, W, H); g.fillStyle = acc; g.fillRect(0, 0, W, 14);
+      const TL = lines(trip ? tx("ทริปของฉัน", "My trip") : planTitle(p), 50, W - PAD * 2, 2, "bold "); c.height = H - (2 - TL.length) * 64; const HH = c.height; // one-line title: no empty band
+      g.fillStyle = "#fffaf5"; g.fillRect(0, 0, W, HH); g.fillStyle = acc; g.fillRect(0, 0, W, 14);
       g.fillStyle = "#222"; g.textBaseline = "alphabetic"; let y = 96; g.font = "bold 50px " + FF;
-      lines(trip ? tx("ทริปของฉัน", "My trip") : planTitle(p), 50, W - PAD * 2, 2, "bold ").forEach(l => { g.font = "bold 50px " + FF; g.fillText(l, PAD, y); y += 64; });
+      TL.forEach(l => { g.font = "bold 50px " + FF; g.fillText(l, PAD, y); y += 64; });
       g.font = "30px " + FF; g.fillStyle = "#555";
       const sub = [days.length + tx(" วัน", " days"), tx("ฐาน ", "base ") + HB.short]; if (p.transportBudget && Number.isFinite(p.transportBudget.adultJPY)) sub.push(tx("ค่าเดินทาง/คน ~", "transport/person ~") + yen(p.transportBudget.adultJPY));
       g.fillText(one(sub.join(" · "), 30, W - PAD * 2), PAD, y); y += 40;
       g.fillStyle = "#ddd"; g.fillRect(PAD, y, W - PAD * 2, 2); y += 44;
       rows.forEach((d, i) => { g.fillStyle = acc; g.beginPath(); g.arc(PAD + 26, y - 10, 26, 0, Math.PI * 2); g.fill(); g.fillStyle = "#fff"; g.font = "bold 26px " + FF; g.textAlign = "center"; g.fillText(String(i + 1), PAD + 26, y - 1); g.textAlign = "left"; g.fillStyle = "#222"; g.font = "30px " + FF; g.fillText(one(d.title || "", 30, W - PAD * 2 - 80), PAD + 76, y); y += 84; });
       if (days.length > rows.length) { g.fillStyle = "#777"; g.font = "28px " + FF; g.fillText(tx("… และอีก " + (days.length - rows.length) + " วัน", "… and " + (days.length - rows.length) + " more days"), PAD + 76, y); y += 56; }
-      g.fillStyle = "#ddd"; g.fillRect(PAD, H - 150, W - PAD * 2, 2);
-      g.fillStyle = "#222"; g.font = "bold 34px " + FF; g.fillText("nihontabi.web.app", PAD, H - 96);
-      g.fillStyle = "#777"; g.font = "24px " + FF; g.fillText(one(tx("แผนตัวอย่างและตัวเลขเป็นค่าประมาณ ตรวจซ้ำกับแหล่งทางการก่อนเดินทาง", "Sample plan; figures are estimates. Check official sources before you travel."), 24, W - PAD * 2), PAD, H - 54);
-      const label = t.textContent; c.toBlob(blob => { if (!blob) { t.textContent = tx("สร้างรูปไม่ได้", "Could not make the image"); setTimeout(() => { t.textContent = label; }, 2500); return; }
-        const file = new File([blob], "nihontabi-" + (trip ? "trip" : String(p.id || "plan").replace(/[^a-z0-9-]/gi, "").slice(0, 40)) + ".png", { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: trip ? "Nihontabi" : planTitle(p) }).catch(() => { }); return; }
-        const u = URL.createObjectURL(blob), lk = document.createElement("a"); lk.href = u; lk.download = file.name; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); t.textContent = tx("บันทึกรูปแล้ว ✓", "Image saved ✓"); setTimeout(() => { t.textContent = label; }, 2500); }, "image/png"); return; }
+      g.fillStyle = "#ddd"; g.fillRect(PAD, HH - 150, W - PAD * 2, 2);
+      g.fillStyle = "#222"; g.font = "bold 34px " + FF; g.fillText("nihontabi.web.app", PAD, HH - 96);
+      g.fillStyle = "#777"; g.font = "24px " + FF; g.fillText(one(tx("แผนตัวอย่างและตัวเลขเป็นค่าประมาณ ตรวจซ้ำกับแหล่งทางการก่อนเดินทาง", "Sample plan; figures are estimates. Check official sources before you travel."), 24, W - PAD * 2), PAD, HH - 54);
+      // built synchronously (toDataURL, not toBlob) so navigator.share runs inside the tap: Safari refuses share() after an async gap
+      const label = t.textContent, say = s => { t.textContent = s; setTimeout(() => { t.textContent = label; }, 2500); };
+      let blob = null; try { const b64 = c.toDataURL("image/png").split(",")[1], bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); blob = new Blob([u8], { type: "image/png" }); } catch (e) { }
+      if (!blob) { say(tx("สร้างรูปไม่ได้", "Could not make the image")); return; }
+      const file = new File([blob], "nihontabi-" + (trip ? "trip" : String(p.id || "plan").replace(/[^a-z0-9-]/gi, "").slice(0, 40)) + ".png", { type: "image/png" });
+      const save = () => { const u = URL.createObjectURL(blob), lk = document.createElement("a"); lk.href = u; lk.download = file.name; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); say(tx("บันทึกรูปแล้ว ✓", "Image saved ✓")); };
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: trip ? "Nihontabi" : planTitle(p) }).catch(e => { if (!e || e.name !== "AbortError") save(); }); return; }
+      save(); return; }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
     if (a === "pxw") { S.pxw = v; return render(); }
     if (a === "pxall") { S.pxall = !S.pxall; return render(); }
