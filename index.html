@@ -4050,7 +4050,7 @@ ${apSteps()}</div></section>
     return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xe("Nihontabi · " + HB.short)}</name>${pm.join("")}</Document></kml>`; };
   const tripLink = () => location.origin + "/?hub=" + HB.id + "&trip=" + tripCode().slice(5);
   const tripExport = () => sec(`${ic("route", "sm")} ${tx("แชร์ทริปและส่งออกหมุด", "Share this trip & export pins")}`, "", `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">${tx("ส่งลิงก์ให้เพื่อนเปิดทริปเดียวกัน (ใช้ได้กับฐานที่พักเดียวกัน) หรือดาวน์โหลดหมุดทุกจุดไปนำเข้า Google My Maps เพื่อดูบนแผนที่ระหว่างเที่ยว ส่วนปฏิทินอยู่ในปุ่ม “เพิ่มลงปฏิทิน” ด้านล่าง", "Send a link so friends open the same trip (same base city), or download every stop as pins to import into Google My Maps. The calendar file is in the “Add to calendar” button below.")}</p>
-      <div class="actions"><button class="btn pri" data-act="triplink">${tx("คัดลอกลิงก์แชร์ทริป", "Copy share link")}</button><button class="btn" data-act="tripkml">${tx("ไฟล์หมุด (.kml) สำหรับ Google My Maps", "Pins file (.kml) for Google My Maps")}</button></div>`, 1);
+      <div class="actions"><button class="btn pri" data-act="triplink">${tx("คัดลอกลิงก์แชร์ทริป", "Copy share link")}</button><button class="btn" data-act="tripkml">${tx("ไฟล์หมุด (.kml) สำหรับ Google My Maps", "Pins file (.kml) for Google My Maps")}</button><button class="btn" data-act="shareimg">${tx("แชร์เป็นรูป", "Share as image")}</button></div>`, 1);
   // ---------- pre-trip checklist for Thai travellers (ticks are saved on this device)
   const CHK = [
     { g: ["เอกสาร", "Documents"], items: [
@@ -4058,6 +4058,7 @@ ${apSteps()}</div></section>
       ["visa", "คนไทยเข้าญี่ปุ่นแบบฟรีวีซ่าอยู่ได้ไม่เกิน 15 วัน (ตั๋วขากลับและที่พักต้องแสดงได้)", "Thai passport holders: visa-free stays up to 15 days (keep return ticket and accommodation proof)", ["https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html", "MOFA Japan"]],
       ["vjw", "ลงทะเบียน Visit Japan Web (ตม. และศุลกากร) ล่วงหน้าบนเว็บทางการ", "Register on Visit Japan Web (immigration & customs) in advance", ["https://services.digital.go.jp/en/visit-japan-web/", "Visit Japan Web"]],
       ["ins", "ซื้อประกันการเดินทางที่คุ้มครองการรักษาพยาบาลในต่างประเทศ", "Buy travel insurance with overseas medical cover", null],
+      ["idp", "ถ้าจะขับรถเที่ยว (แผนขับรถ) ต้องเตรียมใบขับขี่ไทยพร้อมใบขับขี่สากล (IDP) ตรวจเงื่อนไขล่าสุดกับกรมการขนส่งทางบกและแหล่งทางการของญี่ปุ่นก่อนเดินทาง", "If you plan to drive (self-drive plans): bring your Thai licence and an International Driving Permit (IDP); check the current rules with the Department of Land Transport and official Japanese sources before you go", null],
       ["copy", "ถ่ายสำเนาพาสปอร์ต ตั๋ว และที่พัก เก็บไว้ในมือถือและกระดาษ", "Keep copies of passport, tickets and bookings (phone + paper)", null]] },
     { g: ["จองล่วงหน้า", "Bookings"], items: [
       ["flt", "จองตั๋วเครื่องบิน (ดูเดือนที่ถูกสุดที่หน้า ราคา)", "Book flights (see the cheapest months on the Prices tab)", null],
@@ -4656,7 +4657,7 @@ ${apSteps()}</div></section>
           <div class="wide"><dt>ฤดูที่ดีที่สุด</dt><dd>${E(pen(p, "bestSeason"))}</dd></div>
           ${p.april ? `<div class="wide"><dt>${esc("เดือนเมษายน " + starStr(p.april.stars))}</dt><dd><b>${E(p.april.verdict)}</b><br>${E(p.april.bloom)}<br><span class="sub">${E(p.april.tips)}</span></dd></div>` : ""}
         </dl>
-        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
+        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="shareimg">${tx("แชร์เป็นรูป", "Share as image")}</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
       </div></header>
       ${ptabBar}
       ${pt === "days" ? `
@@ -5056,6 +5057,28 @@ ${apSteps()}</div></section>
       const txt = tx.join("\n"), done = ok => { t.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้ ลองเลือกข้อความด้านล่าง";
         if (!ok) { let ta = document.getElementById("copyTa"); if (!ta) { ta = document.createElement("textarea"); ta.id = "copyTa"; ta.className = "inp"; ta.readOnly = true; ta.rows = 8; t.closest(".actions").after(ta); } ta.value = txt; ta.focus(); ta.select(); } };
       try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); } return; }
+    if (a === "shareimg") { // summary card as a PNG (canvas, drawn on this device, nothing uploaded): native share sheet with the file when the browser allows it, otherwise a download
+      const trip = S.tab === "trip", p = trip ? tripPlan() : cur(), days = (trip ? p.days : applyPassOpt(p, planDays(p))) || [], rows = days.slice(0, 12), W = 1080, PAD = 64, H = 330 + rows.length * 84 + (days.length > rows.length ? 56 : 0) + 170, FF = '"Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif';
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+      const lines = (s, size, w, max, wt) => { g.font = (wt || "") + size + "px " + FF; const out = []; let ln = ""; for (const ch of Array.from(String(s || ""))) { const t2 = ln + ch; if (g.measureText(t2).width > w && ln) { const sp = ln.lastIndexOf(" "); if (sp > 0 && ch !== " ") { out.push(ln.slice(0, sp)); ln = ln.slice(sp + 1) + ch; } else { out.push(ln); ln = ch; } } else ln = t2; } if (ln) out.push(ln); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/.{1}$/, "…"); } return out; };
+      const one = (s, size, w) => lines(s, size, w, 1)[0] || "";
+      const cs = getComputedStyle(document.documentElement), acc = (cs.getPropertyValue("--accent") || "").trim() || "#b3261e";
+      g.fillStyle = "#fffaf5"; g.fillRect(0, 0, W, H); g.fillStyle = acc; g.fillRect(0, 0, W, 14);
+      g.fillStyle = "#222"; g.textBaseline = "alphabetic"; let y = 96; g.font = "bold 50px " + FF;
+      lines(trip ? tx("ทริปของฉัน", "My trip") : planTitle(p), 50, W - PAD * 2, 2, "bold ").forEach(l => { g.font = "bold 50px " + FF; g.fillText(l, PAD, y); y += 64; });
+      g.font = "30px " + FF; g.fillStyle = "#555";
+      const sub = [days.length + tx(" วัน", " days"), tx("ฐาน ", "base ") + HB.short]; if (p.transportBudget && Number.isFinite(p.transportBudget.adultJPY)) sub.push(tx("ค่าเดินทาง/คน ~", "transport/person ~") + yen(p.transportBudget.adultJPY));
+      g.fillText(one(sub.join(" · "), 30, W - PAD * 2), PAD, y); y += 40;
+      g.fillStyle = "#ddd"; g.fillRect(PAD, y, W - PAD * 2, 2); y += 44;
+      rows.forEach((d, i) => { g.fillStyle = acc; g.beginPath(); g.arc(PAD + 26, y - 10, 26, 0, Math.PI * 2); g.fill(); g.fillStyle = "#fff"; g.font = "bold 26px " + FF; g.textAlign = "center"; g.fillText(String(i + 1), PAD + 26, y - 1); g.textAlign = "left"; g.fillStyle = "#222"; g.font = "30px " + FF; g.fillText(one(d.title || "", 30, W - PAD * 2 - 80), PAD + 76, y); y += 84; });
+      if (days.length > rows.length) { g.fillStyle = "#777"; g.font = "28px " + FF; g.fillText(tx("… และอีก " + (days.length - rows.length) + " วัน", "… and " + (days.length - rows.length) + " more days"), PAD + 76, y); y += 56; }
+      g.fillStyle = "#ddd"; g.fillRect(PAD, H - 150, W - PAD * 2, 2);
+      g.fillStyle = "#222"; g.font = "bold 34px " + FF; g.fillText("nihontabi.web.app", PAD, H - 96);
+      g.fillStyle = "#777"; g.font = "24px " + FF; g.fillText(one(tx("แผนตัวอย่างและตัวเลขเป็นค่าประมาณ ตรวจซ้ำกับแหล่งทางการก่อนเดินทาง", "Sample plan; figures are estimates. Check official sources before you travel."), 24, W - PAD * 2), PAD, H - 54);
+      const label = t.textContent; c.toBlob(blob => { if (!blob) { t.textContent = tx("สร้างรูปไม่ได้", "Could not make the image"); setTimeout(() => { t.textContent = label; }, 2500); return; }
+        const file = new File([blob], "nihontabi-" + (trip ? "trip" : String(p.id || "plan").replace(/[^a-z0-9-]/gi, "").slice(0, 40)) + ".png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: trip ? "Nihontabi" : planTitle(p) }).catch(() => { }); return; }
+        const u = URL.createObjectURL(blob), lk = document.createElement("a"); lk.href = u; lk.download = file.name; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); t.textContent = tx("บันทึกรูปแล้ว ✓", "Image saved ✓"); setTimeout(() => { t.textContent = label; }, 2500); }, "image/png"); return; }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
     if (a === "pxw") { S.pxw = v; return render(); }
     if (a === "pxall") { S.pxall = !S.pxall; return render(); }
