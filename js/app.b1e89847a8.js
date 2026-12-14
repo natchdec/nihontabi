@@ -1188,7 +1188,7 @@
   // The drop-downs only press the original buttons, so the planner logic is untouched; wide screens keep the chips.
   const fireAct = (a, v) => { const x = document.createElement("button"); x.dataset.act = a; if (v != null) x.dataset.v = v; document.body.appendChild(x); x.click(); x.remove(); };
   const mobLib = () => {
-    const pick = document.querySelector("#app .pick"); if (!pick || pick.classList.contains("mfx")) return;
+    const pick = document.querySelector("#app .pick:not(.apnew)"); if (!pick || pick.classList.contains("mfx") || !pick.querySelector("button[data-act]")) return; // the build-your-own settings row already uses drop-downs
     const LBL = { month: tx("เดือนที่ไป", "Month"), lt: tx("แนวที่ชอบ", "Style"), mode: tx("วิธีเดินทาง", "Travel"), len: tx("จำนวนวัน", "Days"), strat: tx("Pass", "Pass"), maxP: tx("Pass สูงสุด", "Max passes"), pace: tx("จังหวะ", "Pace"), maxMin: tx("เดินทางไกลสุด", "Longest leg"), over: tx("เมืองไกลที่ต้องค้าง", "Far overnight towns") };
     const by = {}, order = [];
     pick.querySelectorAll("button[data-act]").forEach(b => {
@@ -2839,7 +2839,6 @@
   }
   function vLib() {
     let list = MODS.filter(m => m.kind === "daytrip" || m.kind === "city");
-    if (S.lt.length) list = list.filter(m => S.lt.some(t => mThemes(m).includes(t)));
     if (AP.strat === "select" && AP.passes.length) list = list.filter(m => m.kind === "city" || AP.passes.some(pid => passCovers(pid, m.id)));
     if (AP.strat === "none") list = list.filter(m => m.kind === "city" || (m.kind !== "arrival" && m.kind !== "departure" && !apAnyPass(m.id)));
     const q = S.lq.trim().toLowerCase();
@@ -2873,19 +2872,24 @@
     const groups = HASCM ? citySec + natSec : groupsOld;
     const topC = list.filter(m => m.kind === "daytrip" || m.kind === "city").slice().sort((a, b) => cityScore(b) - cityScore(a)).slice(0, 5);
     const top3Cities = !S.dpMode && topC.length ? `<section class="pgrp rv" style="--i:2"><div class="listhead"><h2>น่าไปที่สุด 5 เมือง</h2><span>${topBasis()}</span></div><div class="cards">${topC.map(m => modCard(m, 3)).join("")}</div></section>` : "";
+    const apSel = (id, label, opts, cur) => `<label class="msel"><span>${E(label)}</span><select data-msel="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
+    const apChip = (act, v, label, on) => `<button class="chip" aria-pressed="${on}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
     const selChips = S.sel.map(id => `<button class="chip" aria-pressed="true" data-act="selrm" data-id="${esc(id)}" data-ph="city:${esc(id)}">${E(shortT(MOD[id]))} ×</button>`).join("");
     const dchips = [5, 6, 7, 8].map(n => `<button class="chip" aria-pressed="${S.planDays === n}" data-act="plandays" data-v="${n}">${n} วัน</button>`).join("");
     const selbar = S.sel.length ? `<section class="glass selbar rv" style="--i:2"><div class="sec-h"><h2>เลือกไว้ ${S.sel.length} เมือง</h2><span class="aside">ให้ระบบจัดเป็นวันๆ ตามเมืองที่ไปด้วยกันได้</span></div>
         <div class="chips" style="margin-top:10px">${selChips}</div>
-        <div class="actions"><button class="btn pri" data-act="apgo">จัดแพลนให้</button><button class="btn" data-act="selclear">ล้างที่เลือก</button></div>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}</section>` : "";
+        <div class="actions"><button class="btn pri" data-act="apgo">${tx("จัดแพลนจาก " + S.sel.length + " เมืองที่เลือก", "Build a plan from " + S.sel.length + " picks")}</button><button class="btn" data-act="selclear">ล้างที่เลือก</button></div>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}</section>` : "";
     const placeHtml = places.length ? sec("สถานที่ที่พบ", "แตะเพื่อเลือกเมืองและปักหมุดสถานที่นี้", `<div class="chips" style="margin-top:10px">${places.map(p => `<button class="chip" aria-pressed="${(S.want[p.m.id] || []).includes(p.s.name)}" data-act="wantstop" data-id="${esc(p.m.id)}" data-name="${esc(p.s.name)}" data-ph="${esc(p.s.name)}">${E(p.s.name)} · ${E(shortT(p.m))}</button>`).join("")}</div>`, 2) : "";
     return dpBanner() + `<div class="hero glass rv${S.how ? " how-on" : ""}" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">旅</span><span class="eyebrow">Build your own</span>
       <h1><span class="jp">行きたい所を選ぶ</span>เลือกเมืองหรือสถานที่ แล้วให้ระบบจัดวันให้</h1>${howBtn()}
       <p>เลือกเมืองหรือสถานที่ที่อยากไป ระบบจะจัดเป็นแผนรายวันให้ โดยดูว่าเมืองไหนไปด้วยกันได้ในวันเดียว และเรียงเมืองที่ใช้ pass ตัวเดียวกันให้ติดกัน</p></div></div>
-      <section class="glass rv" style="--i:1"><div class="pick">
-        <div class="step"><span class="label"><i>1</i>เดือนที่ไป</span><div class="chips">${mchips}</div></div>
-        <div class="step"><span class="label"><i>2</i>แนวที่ชอบ</span><div class="chips">${tchips}</div></div>
-${apSteps()}</div></section>
+      <section class="glass rv" style="--i:1"><div class="pick apnew">
+        <div class="mfilter apf">${apSel("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]), S.month)}${apSel("theme", tx("แนวที่ชอบ", "Style"), [["", tx("ทุกแนว", "All styles")]].concat(THEMES.filter(([v]) => themeOkNow(v))), (S.themes || [])[0] || "")}${apSel("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}</div>
+        ${(CAR_HUBS[HB.id] || []).length ? `<div class="chips" style="margin-top:10px">${apChip("apset", "mode:pt", tx("ขนส่งสาธารณะ / Pass", "Public transport / passes"), !AP.drive)}${apChip("apset", "mode:car", "🚗 " + tx("ขับรถเช่า", "Rental car"), AP.drive)}</div>` : ""}
+        <p class="sub" style="margin:8px 0 0">${tx("ใช้ค่าเดียวกับหน้าแพลนสำเร็จรูป", "Same settings as the ready-made plans")}${AP.drive && (S.len || 6) < 4 ? " · " + tx("แผนขับรถเริ่มที่ 4 วัน", "self-drive plans start at 4 days") : ""}</p>
+        <button class="btn sm" data-act="apadv" aria-expanded="${!!AP.adv}" style="margin-top:10px">${AP.adv ? "▲ " : "▼ "}${tx(AP.drive ? "ตั้งค่าเพิ่มเติม (สนามบินรับ-คืนรถ)" : "ตั้งค่าเพิ่มเติม (Pass · จังหวะ · ระยะเดินทาง)", AP.drive ? "More settings (car pick-up)" : "More settings (passes, pace, distance)")}</button>
+        ${AP.adv ? `<div style="margin-top:10px">${apSteps(true)}</div>` : ""}</div></section>
+      ${S.sel.length ? "" : `<section class="glass rv" style="--i:2"><div class="sec-h"><h2>${tx("เลือกที่อยากไป", "Pick where you want to go")}</h2></div><p class="sub" style="margin:6px 0 0">${tx("แตะเมืองบนแผนที่หรือในรายการด้านล่าง แล้วกดจัดแพลน ระบบจะจัดเป็นรายวันให้ ถ้ายังไม่รู้จะไปไหน ดูแพลนสำเร็จรูปก่อนได้", "Tap cities on the map or in the list below, then build: the planner turns them into days. Not sure where to go? Start from a ready-made plan.")}</p><div class="actions"><button class="btn" data-act="tab" data-tab="pick">${tx("ดูแพลนสำเร็จรูป", "See ready-made plans")}</button><button class="btn" data-act="apgo">${tx("จัดให้เลยโดยไม่เลือกเมือง", "Build without picking")}</button></div>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}</section>`}
       ${selbar}<section class="glass rv" style="--i:2"><div class="pick"><div class="step"><span class="label">ค้นหาเมืองหรือสถานที่</span><input class="inp" id="lq" type="search" value="${esc(S.lq)}" placeholder="เช่น Zenkoji, Toshogu, Hakkoda, ซูชิ"></div></div></section>
       ${placeHtml}
       ${(() => { const mapOk = HASCM, cv = mapOk ? (S.cview || "map") : "list";
@@ -3571,7 +3575,7 @@ ${apSteps()}</div></section>
       xpass: r.passes.map(p => p.id), transportBudget: { adultJPY: Math.round(r.cost.withPasses), note: `ตั๋วเดี่ยวทั้งหมด ${y(r.cost.payPerRide)} → ใช้พาสแล้ว ${y(r.cost.withPasses)} (ประหยัด ${y(r.cost.saving)}) ราคาเดินทางต่อวันเป็นค่าประมาณจากข้อมูลโมดูล (ควรเช็คอีกครั้ง)` },
       bestSeason: `${mn}: คะแนนเดือนเฉลี่ย ${r.stats && r.stats.meanMonthScore ? r.stats.meanMonthScore.toFixed(2) : "-"}/5`, warnings: (r.warnings || []).slice(), sources: [], themes, months: [r.month], nDays: r.totalDays, days };
   };
-  const apSteps = () => {
+  const apSteps = adv => { // adv: only the advanced settings (passes, pace, distance / car pick-up), shown folded on the build-your-own page
     const chip = (act, v, label, on) => `<button class="chip" aria-pressed="${on}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
     const strat = [["auto", "ให้ระบบเลือก Pass ที่คุ้มสุด"], ["select", "เลือก Pass เอง"], ["none", "ไม่ใช้ Pass (ตั๋วเดี่ยว)"]].map(([v, l]) => chip("apset", "strat:" + v, l, AP.strat === v)).join("");
     let selHtml = "";
@@ -3584,9 +3588,12 @@ ${apSteps()}</div></section>
     const nsel = S.sel.filter(id => MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure").length;
     const modeStep = `<div class="step"><span class="label"><i>3</i>${tx("วิธีเดินทาง", "How you travel")}</span><div class="chips">${chip("apset", "mode:pt", tx("ขนส่งสาธารณะ / Pass", "Public transport / passes"), !AP.drive)}${(CAR_HUBS[HB.id] || []).length ? chip("apset", "mode:car", "🚗 " + tx("ขับรถเช่า", "Rental car"), AP.drive) : ""}</div></div>`;
     if (AP.drive) { const cs = CAR_HUBS[HB.id] || [], cura = cs.includes(AP.apt) ? AP.apt : cs[0], ns = S.sel.filter(id => MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure").length;
+      if (adv) return cs.length > 1 ? `<div class="step"><span class="label">${tx("รับ-คืนรถที่", "Pick up / return at")}</span><div class="chips">${cs.map(c => chip("apset", "apt:" + c, E(tx(CAR_APT[c][2], CAR_APT[c][1])), cura === c)).join("")}</div></div><div class="step"><span class="label">${tx("คืนรถที่", "Return the car at")}</span><div class="chips">${chip("apset", "apt2:", tx("สนามบินเดิม (ไม่มีค่าคืนต่างสาขา)", "Same airport (no one-way fee)"), !(AP.apt2 && AP.apt2 !== cura))}${cs.filter(c => c !== cura).map(c => chip("apset", "apt2:" + c, E(tx(CAR_APT[c][2], CAR_APT[c][1])) + " · " + tx("มีค่าคืนต่างสถานที่", "one-way fee"), AP.apt2 === c)).join("")}</div></div>` : `<p class="sub" style="margin:0">${tx("แผนขับรถไม่มีตั้งค่าเพิ่มเติม", "No extra settings for self-drive plans")}</p>`;
       return modeStep + `<div class="step"><span class="label"><i>4</i>${tx("จำนวนวันทั้งทริป (วันที่ 1 รับรถ วันสุดท้ายคืนรถ)", "Trip length (pick up the car on day 1, return it on the last day)")}</span><div class="chips">${lenCtl()}</div>${(S.len || 6) < 4 ? `<p class="sub" style="margin:6px 0 0">${tx("แผนขับรถเริ่มที่ 4 วัน ระบบจะจัดเป็น 4 วัน", "Self-drive plans start at 4 days: the builder will use 4 days")}</p>` : ""}</div>${cs.length > 1 ? `<div class="step"><span class="label"><i>5</i>${tx("รับ-คืนรถที่", "Pick up / return at")}</span><div class="chips">${cs.map(c => chip("apset", "apt:" + c, E(tx(CAR_APT[c][2], CAR_APT[c][1])), cura === c)).join("")}</div></div><div class="step"><span class="label"><i>6</i>${tx("คืนรถที่", "Return the car at")}</span><div class="chips">${chip("apset", "apt2:", tx("สนามบินเดิม (ไม่มีค่าคืนต่างสาขา)", "Same airport (no one-way fee)"), !(AP.apt2 && AP.apt2 !== cura))}${cs.filter(c => c !== cura).map(c => chip("apset", "apt2:" + c, E(tx(CAR_APT[c][2], CAR_APT[c][1])) + " · " + tx("มีค่าคืนต่างสถานที่", "one-way fee"), AP.apt2 === c)).join("")}</div></div>` : ""}
         <div class="actions"><button class="btn pri" data-act="apgo">${tx("จัดแพลนขับรถอัตโนมัติ", "Build a self-drive plan")}</button></div>
         <p class="sub" style="margin:8px 0 0">${tx("ระบบเลือกจุดที่ขับถึงได้ตามเดือน แนวที่ชอบ และจำนวนวัน" + (ns ? " และใส่ " + ns + " จุดที่เลือกไว้ให้ (จุดที่ไม่เหมาะกับการขับเองจะถูกข้าม)" : " ถ้าเลือกจุดไว้ด้านล่างจะถูกใส่ในแผนให้"), "Picks drivable places for the month, your interests and the trip length" + (ns ? ", and includes your " + ns + " picked places (places unsuitable for driving are skipped)" : "; places you pick below are included")) + " · " + tx("เวลาขับระหว่างจุดเป็นค่าประมาณ", "drive times between stops are estimates")}</p>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}`; }
+    if (adv) return `<div class="step"><span class="label">Pass</span><div class="chips">${strat}</div>${selHtml}${maxP}<p class="sub" style="margin:8px 0 0">${passNote}</p></div>
+        <div class="step"><span class="label">${tx("จังหวะการเที่ยว และเดินทางไกลสุดต่อเที่ยว", "Pace and longest one-way trip")}</span><div class="chips">${pace}</div><div class="chips" style="margin-top:8px">${mm}${chip("apset", "over:" + (AP.over ? 0 : 1), "รวมเมืองไกลที่ต้องค้างคืน", AP.over)}</div></div>`;
     return modeStep + `<div class="step"><span class="label"><i>4</i>จำนวนวันทั้งทริป (รวมวันมาถึงและวันกลับ)</span><div class="chips">${lenCtl()}</div></div>
         <div class="step"><span class="label"><i>5</i>Pass</span><div class="chips">${strat}</div>${selHtml}${maxP}<p class="sub" style="margin:8px 0 0">${passNote}</p></div>
         <div class="step"><span class="label"><i>6</i>จังหวะการเที่ยว และเดินทางไกลสุดต่อเที่ยว</span><div class="chips">${pace}</div><div class="chips" style="margin-top:8px">${mm}${chip("apset", "over:" + (AP.over ? 0 : 1), "รวมเมืองไกลที่ต้องค้างคืน", AP.over)}</div></div>
@@ -4338,6 +4345,7 @@ ${apSteps()}</div></section>
       save(); return; }
     if (a === "fav") { const id = t.dataset.id, p = PLANS.find(x => x.id === id); if (!p) return; S.fav = (S.fav || []).filter(f => f && f.h && f.id); const i = S.fav.findIndex(f => f.h === HB.id && f.id === id); if (i >= 0) S.fav.splice(i, 1); else S.fav.unshift({ h: HB.id, id, t: String(planTitle(p)).slice(0, 80) }); S.fav = S.fav.slice(0, 30); save(); return render(); }
     if (a === "favgo") { const k = String(v || ""), j = k.indexOf(":"), hb = k.slice(0, j), id = k.slice(j + 1); if (!hb || !id) return; if (hb === HB.id) { if (!PLANS.some(x => x.id === id)) return; S.planId = id; S.day = 0; return go("plan"); } if (HUBCFG[hb]) return switchBase(hb, "plan", { planId: id, day: 0 }); return; }
+    if (a === "apadv") { AP.adv = !AP.adv; return render(); }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
     if (a === "pxw") { S.pxw = v; return render(); }
     if (a === "pxall") { S.pxall = !S.pxall; return render(); }
