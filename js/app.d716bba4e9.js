@@ -1994,6 +1994,9 @@
   }
   const THEME_MON = { sakura: ["mar", "apr", "may"], foliage: ["sep", "oct", "nov", "dec"], snow: ["dec", "jan", "feb", "mar"] };
   const themeOkNow = t => S.mall || !THEME_MON[t] || THEME_MON[t].includes(S.month);
+  const THX = { open: false }; // multi-style picker: one button that shows the chosen styles, tap to open a tick list (build-your-own page, and the phone filter row on the plans page)
+  const themeBtn = () => { const on = (S.themes || []).filter(t => TH[t]); return `<div class="msel"><span>${E(tx("แนวที่ชอบ (หลายแนวได้)", "Style (pick several)"))}</span><button class="msel-btn" data-act="thx" aria-expanded="${THX.open}">${E(on.length ? on.map(t => TH[t]).join(" + ") : tx("ทุกแนว", "All styles"))}</button></div>`; };
+  const themePanel = () => THX.open ? `<div class="thx-pan"><div class="chips"><button class="chip" aria-pressed="${!S.themes.length}" data-act="themeall">${E(tx("ทุกแนว", "All styles"))}</button>${THEMES.filter(([v]) => themeOkNow(v)).map(([v, l]) => `<button class="chip" aria-pressed="${S.themes.includes(v)}" data-act="themes" data-v="${esc(v)}">${E(l)}</button>`).join("")}</div><div class="actions" style="margin-top:8px"><button class="btn sm pri" data-act="thx">${E(tx("เสร็จ", "Done"))}</button></div></div>` : "";
   // saved plans (♥): {h: base city, id, t: title when saved} in S.fav, kept in jp:state (this device; synced when signed in). A plan of another base opens after switching base.
   const isFav = id => (S.fav || []).some(f => f && f.h === HB.id && f.id === id);
   const favStrip = () => { const F = (S.fav || []).filter(f => f && f.h && f.id && (f.h !== HB.id || PLANS.some(x => x.id === f.id))); if (!F.length) return "";
@@ -2005,7 +2008,7 @@
     const chips = (arr, key, multi) => arr.map(([v, l]) => { const on = multi ? S[key].includes(v) : S[key] === v;
       return `<button class="chip" aria-pressed="${on}" data-act="${key}" data-v="${esc(v)}">${esc(l)}</button>`; }).join("");
     const selBox = (id, label, opts, cur) => `<label class="msel"><span>${E(label)}</span><select data-msel="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
-    const mfilter = `<div class="mfilter">${selBox("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]).concat([["all", tx("ทุกเดือน", "All months")]]), S.mall ? "all" : S.month)}${selBox("theme", tx("แนวที่ชอบ", "Style"), [["", tx("ทุกแนว", "All styles")]].concat(THEMES.filter(([v]) => themeOkNow(v)).map(([v, l]) => [v, l])), (S.themes || [])[0] || "")}${selBox("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}</div>`;
+    const mfilter = `<div class="mfilter">${selBox("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]).concat([["all", tx("ทุกเดือน", "All months")]]), S.mall ? "all" : S.month)}${themeBtn()}${selBox("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}${THX.open ? `<div style="grid-column:1/-1">${themePanel()}</div>` : ""}</div>`;
     const LIM = 5;
     let lenFBv; const lenFB = () => { if (lenFBv === undefined) { const L = S.len || 6; lenFBv = L > 10 && PLANS.filter(p => nd(p) && Math.abs(nd(p) - L) <= 1 && planVisible(p)).length < 4; } return lenFBv; };
     const lenOk = p => !nd(p) || Math.abs(nd(p) - (S.len || 6)) <= 1 || (p.gen && (S.len || 6) > 10 && nd(p) >= 7 && nd(p) >= (S.len || 6) - 4 && lenFB());
@@ -2885,7 +2888,7 @@
       <h1><span class="jp">行きたい所を選ぶ</span>เลือกเมืองหรือสถานที่ แล้วให้ระบบจัดวันให้</h1>${howBtn()}
       <p>เลือกเมืองหรือสถานที่ที่อยากไป ระบบจะจัดเป็นแผนรายวันให้ โดยดูว่าเมืองไหนไปด้วยกันได้ในวันเดียว และเรียงเมืองที่ใช้ pass ตัวเดียวกันให้ติดกัน</p></div></div>
       <section class="glass rv" style="--i:1"><div class="pick apnew">
-        <div class="mfilter apf">${apSel("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]), S.month)}${apSel("theme", tx("แนวที่ชอบ", "Style"), [["", tx("ทุกแนว", "All styles")]].concat(THEMES.filter(([v]) => themeOkNow(v))), (S.themes || [])[0] || "")}${apSel("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}</div>
+        <div class="mfilter apf">${apSel("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]), S.month)}${themeBtn()}${apSel("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}</div>${themePanel()}
         ${(CAR_HUBS[HB.id] || []).length ? `<div class="chips" style="margin-top:10px">${apChip("apset", "mode:pt", tx("ขนส่งสาธารณะ / Pass", "Public transport / passes"), !AP.drive)}${apChip("apset", "mode:car", "🚗 " + tx("ขับรถเช่า", "Rental car"), AP.drive)}</div>` : ""}
         <p class="sub" style="margin:8px 0 0">${tx("ใช้ค่าเดียวกับหน้าแพลนสำเร็จรูป", "Same settings as the ready-made plans")}${AP.drive && (S.len || 6) < 4 ? " · " + tx("แผนขับรถเริ่มที่ 4 วัน", "self-drive plans start at 4 days") : ""}</p>
         <button class="btn sm" data-act="apadv" aria-expanded="${!!AP.adv}" style="margin-top:10px">${AP.adv ? "▲ " : "▼ "}${tx(AP.drive ? "ตั้งค่าเพิ่มเติม (สนามบินรับ-คืนรถ)" : "ตั้งค่าเพิ่มเติม (Pass · จังหวะ · ระยะเดินทาง)", AP.drive ? "More settings (car pick-up)" : "More settings (passes, pace, distance)")}</button>
@@ -4346,6 +4349,7 @@
       save(); return; }
     if (a === "fav") { const id = t.dataset.id, p = PLANS.find(x => x.id === id); if (!p) return; S.fav = (S.fav || []).filter(f => f && f.h && f.id); const i = S.fav.findIndex(f => f.h === HB.id && f.id === id); if (i >= 0) S.fav.splice(i, 1); else S.fav.unshift({ h: HB.id, id, t: String(planTitle(p)).slice(0, 80) }); S.fav = S.fav.slice(0, 30); save(); return render(); }
     if (a === "favgo") { const k = String(v || ""), j = k.indexOf(":"), hb = k.slice(0, j), id = k.slice(j + 1); if (!hb || !id) return; if (hb === HB.id) { if (!PLANS.some(x => x.id === id)) return; S.planId = id; S.day = 0; return go("plan"); } if (HUBCFG[hb]) return switchBase(hb, "plan", { planId: id, day: 0 }); return; }
+    if (a === "thx") { THX.open = !THX.open; return render(); }
     if (a === "apadv") { AP.adv = !AP.adv; return render(); }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
     if (a === "pxw") { S.pxw = v; return render(); }
