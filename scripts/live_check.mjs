@@ -31,6 +31,9 @@ async function once() {
     if (!j.ok) bad.push(js + ": HTTP " + j.status);
     else if (!/javascript/.test(j.headers.get("content-type") || "")) bad.push(js + ": content-type " + j.headers.get("content-type"));
     else if (len < 300000) bad.push(js + ": only " + len + " bytes");
+    const v = await fetch(BASE + "/version.json?live_check=" + Date.now()); // open tabs reload when this names a newer build: it must match the page
+    const vj = v.ok ? await v.json().catch(() => null) : null;
+    if (!vj || "/js/" + vj.app !== js) bad.push("version.json: " + (v.ok ? JSON.stringify(vj) : "HTTP " + v.status) + " does not match " + js);
   }
   const dv = /\/\*DV\*\/(\{[^]*?\})\/\*DVEND\*\//.exec(html);
   if (!dv) bad.push("page: data stamps /*DV*/ missing");

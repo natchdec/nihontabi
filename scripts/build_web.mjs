@@ -27,13 +27,14 @@ const hash = crypto.createHash("md5").update(code.split("\r\n").join("\n")).dige
 const name = `app.${hash}.js`;
 const web = html.slice(0, blocks[0][0]) + `<script src="/js/${name}" charset="utf-8"></script>` + html.slice(blocks[1][1]);
 
-const jsDir = path.join(ROOT, "js"), wf = path.join(ROOT, "index.web.html");
+const jsDir = path.join(ROOT, "js"), wf = path.join(ROOT, "index.web.html"), vf = path.join(ROOT, "version.json"), ver = JSON.stringify({ app: name }) + "\n"; // version.json: the page compares its own build with this to reload a stale tab
 const olds = fs.existsSync(jsDir) ? fs.readdirSync(jsDir).filter(f => /^app\.[0-9a-f]{10}\.js$/.test(f)) : [];
-const same = fs.existsSync(wf) && fs.readFileSync(wf, "utf8") === web && fs.existsSync(path.join(jsDir, name)) && fs.readFileSync(path.join(jsDir, name), "utf8") === code && olds.length === 1;
+const same = fs.existsSync(wf) && fs.readFileSync(wf, "utf8") === web && fs.existsSync(path.join(jsDir, name)) && fs.readFileSync(path.join(jsDir, name), "utf8") === code && olds.length === 1 && fs.existsSync(vf) && fs.readFileSync(vf, "utf8") === ver;
 if (same) { console.log("index.web.html and js/" + name + " up to date"); process.exit(0); }
 if (CHECK) { console.error("index.web.html / js/app.*.js are OUT OF DATE: run  node scripts/stamp_data.mjs"); process.exit(1); }
 fs.mkdirSync(jsDir, { recursive: true });
 fs.writeFileSync(path.join(jsDir, name), code);
 for (const f of olds) if (f !== name) fs.unlinkSync(path.join(jsDir, f));
 fs.writeFileSync(wf, web);
+fs.writeFileSync(vf, ver);
 console.log("wrote index.web.html and js/" + name + " (" + Math.round(code.length / 1024) + " KB script moved out of the page)");
