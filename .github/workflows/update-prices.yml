@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SA: ${{ secrets.TELEGRAM_POLL_SA }}   # Firestore-only service account; the deploy key is not needed for alerts
         run: node scripts/telegram_alerts.mjs
       - name: Fetch hotel prices (monthly, needs SERPAPI_KEY; skipped when the secret is missing)
         continue-on-error: true
