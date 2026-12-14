@@ -2254,7 +2254,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   const SEAS_TH = { sakura: ["mar", "apr", "may"], snow: ["nov", "dec", "jan", "feb", "mar", "apr"] };
   const themesEff = p => S.mall ? (p.themes || []) : (p.themes || []).filter(t => !SEAS_TH[t] || SEAS_TH[t].includes(S.month));
   const score = p => { const th = themesEff(p); return S.themes.reduce((n, t) => n + (t === "foliage" && !["sep", "oct", "nov", "dec"].includes(S.month) ? 0 : th.includes(t) ? (th[0] === t ? 2 : 1) : 0), 0); };
-  const visible = () => PLANS.filter(p => (S.mode === "all" || p.mode === S.mode) && (!nd(p) || Math.abs(nd(p) - (S.len || 6)) <= 1 || (p.gen && (S.len || 6) > 10 && nd(p) >= 7)))
+  const visible = () => PLANS.filter(p => (S.mode === "all" || p.mode === S.mode) && (!nd(p) || (p.gen ? Math.abs(nd(p) - (S.len || 6)) <= 1 : nd(p) === (S.len || 6)) || (p.gen && (S.len || 6) > 10 && nd(p) >= 7)))
     .map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s);
   const cur = () => { let p = PLANS.find(x => x.id === S.planId); if (p && p.gen && (p._orig || p).nDays) { adaptGen(p); p = PLANS.find(x => x.id === S.planId); } return p; };
   const nd = p => (p._orig || p).nDays;
@@ -2263,6 +2263,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
   const planTitle = p => { if (aiOk(p)) return p._ai.title; const t = String(pen(p, "title") || ""); if (LANG === "en" && p && p.en && p.en.title) return t; let n = 0; try { n = planDays(p).length; } catch (e) { } if (!n) return t; let done = false;
     let out = t.replace(/(\d{1,2})(\s*วัน)(?!\s*แรก)/g, (m, a, b, off) => { if (done || p.car) return m; if (/(pass|พาส|ticket|ตั๋ว)\s*$/i.test(t.slice(Math.max(0, off - 14), off))) return m; done = true; return n + b; });
     if (!done && !p.car) out = out.replace(/\b(\d{1,2})(-day\b|\s+[Dd]ays?\b)/, (m, a, b) => { done = true; return n + b; }); // English titles ("8 days", "8-day")
+    if (!done && !p.car && LANG !== "en") { const ci = out.search(/[:：]/), head = ci > 0 ? out.slice(0, ci) : out; out = ci > 0 && /[\u0E00-\u0E7F]/.test(head) && !/pass|¥|ตั๋ว|พาส/i.test(head) ? head + " " + n + " วัน" + out.slice(ci) : n + " วัน — " + out; done = true; } // not " · ": the pass-suffix cleanup below cuts from a " · " before a pass name // a Thai title without a day count gets one, so every card names the length it opens at
     if (!S.mall && MTH[S.month] && (!p.months || !p.months.length || p.months.includes(S.month))) out = out.replace(PT_MON, "(" + MTH[S.month] + ")"); out = out.replace(/\s*[·|]\s*[^·|:]*(?:Pass|พาส)[^·|]*$/i, ""); return out; }; // month relabel only for a month the plan is made for (else the title names a month its tagline/costs were not computed for)
   const PT_MON = (() => { const M = String.raw`(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)`; return new RegExp(String.raw`\(\s*` + M + String.raw`(?:\s*[/–,\-]\s*` + M + String.raw`)*\s*\)`); })();
 
@@ -2327,7 +2328,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     if (!PHR) return {};
     const AK = [S.month, S.mall ? 1 : 0, S.len || 6, PLANS.length].join("|");
     if (PIC_ALLOC[AK]) return PIC_ALLOC[AK];
-    const picVis = p => (S.mall || !p.months || p.months.includes(S.month)) && (!nd(p) || Math.abs(nd(p) - (S.len || 6)) <= 1 || (p.gen && (S.len || 6) > 10 && nd(p) >= 7));
+    const picVis = p => (S.mall || !p.months || p.months.includes(S.month)) && (!nd(p) || (p.gen ? Math.abs(nd(p) - (S.len || 6)) <= 1 : nd(p) === (S.len || 6)) || (p.gen && (S.len || 6) > 10 && nd(p) >= 7));
     const info = PLANS.filter(picVis).map(p => ({ p, c: picCands(p) })), usedI = new Set(), usedP = new Set(), res = {}, reuse = {};
     const fr = {}; info.forEach(x => new Set(x.c.map(y => y.pl)).forEach(f => { fr[f] = (fr[f] || 0) + 1; }));
     info.sort((a, b) => new Set(a.c.map(y => y.pl)).size - new Set(b.c.map(y => y.pl)).size);
@@ -2786,7 +2787,7 @@ var E=window.__enDict("emb");if(E){["photos","pmon","events","dishes","xpass","p
     const mfilter = `<div class="mfilter">${selBox("month", tx("เดือนที่ไป", "Month"), MONTHS.map(([v, l]) => [v, l]).concat([["all", tx("ทุกเดือน", "All months")]]), S.mall ? "all" : S.month)}${themeBtn()}${selBox("len", tx("จำนวนวัน", "Days"), Array.from({ length: LEN_MAX - LEN_MIN + 1 }, (_, i) => [LEN_MIN + i, (LEN_MIN + i) + " " + tx("วัน", "days")]), S.len || 6)}${THX.open ? `<div style="grid-column:1/-1">${themePanel()}</div>` : ""}</div>`;
     const LIM = 5;
     let lenFBv; const lenFB = () => { if (lenFBv === undefined) { const L = S.len || 6; lenFBv = L > 10 && PLANS.filter(p => nd(p) && Math.abs(nd(p) - L) <= 1 && planVisible(p)).length < 4; } return lenFBv; };
-    const lenOk = p => !nd(p) || Math.abs(nd(p) - (S.len || 6)) <= 1 || (p.gen && (S.len || 6) > 10 && nd(p) >= 7 && nd(p) >= (S.len || 6) - 4 && lenFB());
+    const lenOk = p => !nd(p) || (p.gen ? Math.abs(nd(p) - (S.len || 6)) <= 1 : nd(p) === (S.len || 6)) || (p.gen && (S.len || 6) > 10 && nd(p) >= 7 && nd(p) >= (S.len || 6) - 4 && lenFB());
     const top3Plans = () => { if (/^[xp]:/.test(String(S.pcat))) return ""; const cand = PLANS.filter(p => (S.pcat === "all" || p.mode === S.pcat) && (!S.themes.length || score(p) > 0) && lenOk(p)).map(p => ({ p, s: planScoreTop(p) })).sort((a, b) => b.s - a.s).slice(0, 5);
       return cand.length ? `<section class="pgrp rv" style="--i:2"><div class="listhead"><h2>น่าไปที่สุด 5 อันดับ</h2><span>${topBasis()}</span></div><div class="cards">${cand.map(({ p }, k) => card(p, score(p), k + 3)).join("")}</div></section>` : ""; };
     let gn = 0; const grp = (title, sub, list, i) => { if (!list.length) return ""; S.pexp = S.pexp || {}; S.pgo = S.pgo || {}; const gfirst = gn++ === 0; if (MOB() && !gfirst && !S.pgo[title] && !S.pexp[title]) return `<section class="pgrp rv" style="--i:${i}"><div class="listhead"><h2>${title}</h2><span>${list.length} ${tx("แพลน", list.length === 1 ? "plan" : "plans")}</span></div><div class="actions" style="margin-top:8px"><button class="btn" data-act="pgo" data-v="${esc(title)}">${tx("ดู " + list.length + " แพลน", "Show " + list.length + " plans")}</button></div></section>`; const open = !!S.pexp[title] || list.length <= LIM, shown = open ? list : list.slice(0, LIM);
