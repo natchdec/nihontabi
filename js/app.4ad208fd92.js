@@ -1497,6 +1497,11 @@
     if (i < 0) return;
     if (len === base.nDays) { if (p._orig) { PLANS[i] = base; ORIG[i] = JSON.parse(JSON.stringify(base.days)); } return; }
     if (p.nDays === len && p._orig && p.months && p.months.includes(S.month) === ((p._orig.months || []).includes(S.month))) return;
+    const np = adaptFor(base);
+    if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
+  }
+  function adaptFor(base) { // the generated plan rebuilt to the chosen day count and month (cached); null when it is already that length or cannot be rebuilt
+    const len = Math.max(LEN_MIN, Math.min(LEN_MAX, S.len || 6)); if (!base.gen || !base.nDays || len === base.nDays) return null;
     const mo = (base.months || []).includes(S.month) ? S.month : (base.months || [S.month])[0], key = [base.id, len, mo].join("|");
     let np = ADAPT[key];
     if (np === undefined) {
@@ -1508,7 +1513,7 @@
       if (r) { np = apToPlan(r); np.id = base.id; np.mode = base.mode; np.gen = true; np.auto = false; np.hub = base.hub; np.months = base.months; np.themes = base.themes; np.hideAI = base.hideAI; np._orig = base; np.title = base.title.replace(/\d+ วัน/, len + " วัน").replace(/( · [^·]*(pass|พาส)[^·]*)+$/i, "") + (r.passes.length ? " · " + r.passes.map(x => x.name).join(" + ") : ""); np.warnings = [`ปรับจากแผน ${base.nDays} วันเป็น ${len} วันอัตโนมัติ (เติมหรือตัดวันตามเดือน ${MTH[mo]} และ Pass เดิม)`].concat(np.warnings || []); }
       ADAPT[key] = np;
     }
-    if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
+    return np;
   }
   const save = () => store.set("state", { base:S.base, mode:S.mode, themes:S.themes, len:S.len, planId:S.planId, day:S.day, tab:S.tab, month:S.month, people:S.people, rooms:S.rooms, lt:S.lt, chk:S.chk, trip:(() => { try { return TRIP; } catch (e) { return undefined; } })(), sel:S.sel, want:S.want, planDays:S.planDays, pairOn:S.pairOn, arrOn:S.arrOn, depOn:S.depOn, pcat:S.pcat, pmap:S.pmap, pxw:S.pxw, lpass:S.lpass, hsel:S.hsel, hcity:S.hcity, fwin:S.fwin, pxn:S.pxn, pxd:S.pxd, pxt:S.pxt, tstart:S.tstart, spend:S.spend, spcap:S.spcap, fav:S.fav });
   const render = () => { draw(); save(); };
@@ -1613,6 +1618,7 @@
   const costFoot = p => { const c = planCostNums(p), k = v => Math.round(v / 100) * 100;
     return `<span class="cost" title="รวมตั๋วบินเฉลี่ย ${thb(k(c.flight))} + โรงแรมเฉลี่ย ${thb(k(c.hotel))} (2 คน/ห้อง) + เดินทาง/อาหาร/กิจกรรมในญี่ปุ่น ${thb(k(c.other))}"><b>~${thb(k(c.avg))}</b><span>${c.n} วัน · ต่อคน</span></span>`; };
   function card(p, s, i, rank) {
+    if (p.gen) p = adaptFor(p._orig || p) || p._orig || p; // show a generated plan as it will open: rebuilt to the chosen day count (title, route, cost), not its stored length
     const sty = "E", col = cardCollage(p);
     const L0 = S.len || 6, tm0 = /(\d+)\s*วัน/.exec(p.title || ""), base0 = nd(p) || (tm0 ? +tm0[1] : 0), adapted0 = !!(tm0 && base0 && base0 !== L0), dispTitle = planTitle(p), adTag = adapted0 ? (p.gen ? `<span class="tag warn" title="แผนนี้ปรับจำนวนวันให้พอดีเมื่อเปิดดู">ปรับจาก ${base0} วัน</span>` : `<span class="tag warn" title="แพลนนี้ออกแบบไว้ ${base0} วัน แสดงเพราะใกล้กับ ${L0} วันที่เลือก">แพลน ${base0} วัน (ใกล้ ${L0} วัน)</span>`) : "";
     const midD = (p.days || []).filter(d => d.mod && !/^(arrival|departure)$|arrival$|departure$/.test(d.mod) && d.passUsed != null), noP = d => String(d.passUsed).startsWith("ไม่ใช้พาส"), underN = midD.filter(d => !noP(d)).length, nPass = new Set(p.xpass || []).size;
@@ -1627,7 +1633,7 @@
     return `<button class="pc pc-${sty} rv ${p.id === S.planId ? "sel" : ""} ${S.themes.length && !s ? "dim" : ""}" style="--i:${i}" data-mode="${esc(p.mode)}" data-act="open" data-id="${esc(p.id)}">
       <div class="cover ${col ? "has-col" : ""}">${col}<span class="modetag">${esc(MODE_NAME[p.mode] || p.mode)}</span>${S.themes.length && s ? `<span class="match">${ic("check","sm")}ตรงแนว</span>` : ""}<span class="kj" aria-hidden="true">${MODE_KJ[p.mode] || "旅"}</span></div>
       <div class="pc-body"><h3>${E(dispTitle)}</h3>${strip}
-      <div class="row">${p.overnight ? `<span class="tag">ค้างคืน</span>` : ""}${th3}</div></div>
+      <div class="row">${p.nDays && p.nDays !== L0 ? `<span class="tag warn" title="${esc(tx("แพลนนี้ออกแบบไว้ " + p.nDays + " วัน แสดงเพราะใกล้กับ " + L0 + " วันที่เลือก", "This plan is " + p.nDays + " days, shown because it is close to the " + L0 + " days you chose"))}">${esc(tx("แพลน " + p.nDays + " วัน (เลือกไว้ " + L0 + " วัน)", p.nDays + "-day plan (you chose " + L0 + ")"))}</span>` : ""}${p.overnight ? `<span class="tag">ค้างคืน</span>` : ""}${th3}</div></div>
       <div class="pc-foot"><span class="pass"></span>${costFoot(p)}</div>
     </button>`;
   }
@@ -1993,6 +1999,7 @@
   const favStrip = () => { const F = (S.fav || []).filter(f => f && f.h && f.id && (f.h !== HB.id || PLANS.some(x => x.id === f.id))); if (!F.length) return "";
     return `<section class="glass" style="padding:12px 16px;margin:0 0 12px"><b>♥ ${E(tx("แผนที่บันทึกไว้", "Saved plans"))} (${F.length})</b><div class="chips" style="margin-top:8px">${F.map(f => { const p = f.h === HB.id ? PLANS.find(x => x.id === f.id) : null, nm = String(p ? planTitle(p) : f.t || f.id); return `<button class="chip" data-act="favgo" data-v="${esc(f.h + ":" + f.id)}">${f.h !== HB.id ? E(((HUBCFG[f.h] || {}).short || f.h) + " · ") : ""}${E(nm.length > 46 ? nm.slice(0, 45) + "…" : nm)}</button>`; }).join("")}</div></section>`; };
   function vPick() {
+    PLANS.forEach((x, i) => { if (x && x.gen && x._orig) { PLANS[i] = x._orig; ORIG[i] = JSON.parse(JSON.stringify(x._orig.days)); } }); // rank and filter on the stored plans, so the list does not reshuffle after a plan was opened (cards still show the rebuilt length via adaptFor)
     if (!S.mall && (S.themes || []).some(t => !themeOkNow(t))) { S.themes = S.themes.filter(themeOkNow); save(); }
     passFill();
     const chips = (arr, key, multi) => arr.map(([v, l]) => { const on = multi ? S[key].includes(v) : S[key] === v;
