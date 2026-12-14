@@ -88,6 +88,14 @@ jobs:
             npx --yes firebase-tools@15.38.1 deploy --only hosting --project nihontabi-63523
           fi
           rm -f "$RUNNER_TEMP/sa.json"
+      - name: Live check - the published page loads this build's js/app.<hash>.js and data (fails the job on a blank-page deploy)
+        if: env.TARGET == 'live'
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "no deploy happened, skip"; exit 0; fi
+          unset SA
+          node scripts/live_check.mjs --expect-local
       - name: Remove old hosting versions (keeps storage under the free quota)
         if: env.TARGET == 'live'
         continue-on-error: true

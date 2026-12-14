@@ -1510,7 +1510,7 @@
     }
     if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
   }
-  const save = () => store.set("state", { base:S.base, mode:S.mode, themes:S.themes, len:S.len, planId:S.planId, day:S.day, tab:S.tab, month:S.month, people:S.people, rooms:S.rooms, lt:S.lt, chk:S.chk, trip:(() => { try { return TRIP; } catch (e) { return undefined; } })(), sel:S.sel, want:S.want, planDays:S.planDays, pairOn:S.pairOn, arrOn:S.arrOn, depOn:S.depOn, pcat:S.pcat, pmap:S.pmap, pxw:S.pxw, lpass:S.lpass, hsel:S.hsel, hcity:S.hcity, fwin:S.fwin, pxn:S.pxn, pxd:S.pxd, pxt:S.pxt, tstart:S.tstart, spend:S.spend, spcap:S.spcap });
+  const save = () => store.set("state", { base:S.base, mode:S.mode, themes:S.themes, len:S.len, planId:S.planId, day:S.day, tab:S.tab, month:S.month, people:S.people, rooms:S.rooms, lt:S.lt, chk:S.chk, trip:(() => { try { return TRIP; } catch (e) { return undefined; } })(), sel:S.sel, want:S.want, planDays:S.planDays, pairOn:S.pairOn, arrOn:S.arrOn, depOn:S.depOn, pcat:S.pcat, pmap:S.pmap, pxw:S.pxw, lpass:S.lpass, hsel:S.hsel, hcity:S.hcity, fwin:S.fwin, pxn:S.pxn, pxd:S.pxd, pxt:S.pxt, tstart:S.tstart, spend:S.spend, spcap:S.spcap, fav:S.fav });
   const render = () => { draw(); save(); };
   const autoToday = () => { if (!/^\d{4}-\d{2}-\d{2}$/.test(S.tstart || "") || !TRIP || !TRIP.days) return; const n = new Date(), k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(S.tstart + "T00:00:00")) / 864e5), key = S.tstart + ":" + k; if (!(k >= 0 && k < TRIP.days.length)) return; let seen = null; try { seen = sessionStorage.getItem("jp:autoday"); } catch (e) { /* blocked: then jump every time */ } if (seen === key) return; try { sessionStorage.setItem("jp:autoday", key); } catch (e) { } S.tday = k; S.ttab = "days"; };
   const go = tab => { S.tab = tab; if (tab === "trip") autoToday(); anim = true; render(); window.scrollTo({ top: 0 }); };
@@ -1520,7 +1520,7 @@
   function draw() {
     const grp = ["pick", "plan", "cmp"].includes(S.tab) ? "pick" : S.tab; document.querySelectorAll(".tab").forEach(el => el.setAttribute("aria-selected", String(el.dataset.tab === grp)));
     const p = cur(); $("#selPill").textContent = grp === "pick" ? (p ? `${planTitle(p)} · ${p.nDays || S.len} วัน` : "แพลนสำเร็จรูป") : `ทริปของฉัน · ${TRIP.days.length} วัน`; $("#selPill").dataset.tab = grp === "pick" ? (p ? "plan" : "pick") : "trip";
-    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => infoView() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
+    const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => favStrip() + seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => infoView() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
     $("#app").innerHTML = `<section class="view ${anim ? "anim" : ""}">${v}</section>`;
     anim = false;
     try { document.getElementById("app").dataset.pass = S.pcat && S.pcat !== "all" ? "1" : "0"; } catch (e) { /* no app yet */ }
@@ -1933,7 +1933,7 @@
 
   // ---------- home overview map: pass zones + hubs (only Tokyo has plans yet; others show their passes)
 
-  const switchBase = (v, tab, extra) => { const o = store.get("state") || {}; store.set("state", Object.assign({ base: v, tab: tab || "pick", month: o.month, people: o.people, rooms: o.rooms, len: o.len }, extra || {})); const ov = document.createElement("div"); ov.style.cssText = "position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(10,10,14,.72);color:#fff;font:600 16px system-ui,sans-serif"; ov.textContent = "กำลังเปลี่ยนฐานเป็น " + HUBCFG[v].short + " …"; document.body.append(ov); setTimeout(() => location.reload(), 60); };
+  const switchBase = (v, tab, extra) => { const o = store.get("state") || {}; store.set("state", Object.assign({ base: v, tab: tab || "pick", month: o.month, people: o.people, rooms: o.rooms, len: o.len, fav: o.fav }, extra || {})); const ov = document.createElement("div"); ov.style.cssText = "position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(10,10,14,.72);color:#fff;font:600 16px system-ui,sans-serif"; ov.textContent = "กำลังเปลี่ยนฐานเป็น " + HUBCFG[v].short + " …"; document.body.append(ov); setTimeout(() => location.reload(), 60); };
   function hubMapSec() {
     const sel = S.hub || "", H = JPMAP.hubs.slice().sort((a, b) => (a.id === "okinawa") - (b.id === "okinawa")), Z = JPMAP.zones, cur = H.find(h => h.id === sel), liveH = h => !!HUBCFG[h.id];
     const zc = Object.fromEntries(Z.map(z => [z.id, z.c]));
@@ -1988,6 +1988,10 @@
   }
   const THEME_MON = { sakura: ["mar", "apr", "may"], foliage: ["sep", "oct", "nov", "dec"], snow: ["dec", "jan", "feb", "mar"] };
   const themeOkNow = t => S.mall || !THEME_MON[t] || THEME_MON[t].includes(S.month);
+  // saved plans (♥): {h: base city, id, t: title when saved} in S.fav, kept in jp:state (this device; synced when signed in). A plan of another base opens after switching base.
+  const isFav = id => (S.fav || []).some(f => f && f.h === HB.id && f.id === id);
+  const favStrip = () => { const F = (S.fav || []).filter(f => f && f.h && f.id && (f.h !== HB.id || PLANS.some(x => x.id === f.id))); if (!F.length) return "";
+    return `<section class="glass" style="padding:12px 16px;margin:0 0 12px"><b>♥ ${E(tx("แผนที่บันทึกไว้", "Saved plans"))} (${F.length})</b><div class="chips" style="margin-top:8px">${F.map(f => { const p = f.h === HB.id ? PLANS.find(x => x.id === f.id) : null, nm = String(p ? planTitle(p) : f.t || f.id); return `<button class="chip" data-act="favgo" data-v="${esc(f.h + ":" + f.id)}">${f.h !== HB.id ? E(((HUBCFG[f.h] || {}).short || f.h) + " · ") : ""}${E(nm.length > 46 ? nm.slice(0, 45) + "…" : nm)}</button>`; }).join("")}</div></section>`; };
   function vPick() {
     if (!S.mall && (S.themes || []).some(t => !themeOkNow(t))) { S.themes = S.themes.filter(themeOkNow); save(); }
     passFill();
@@ -2396,12 +2400,13 @@
     if (!night && !overnight && back > 21 * 60 + 30) tips.push(`กลับถึง ${HB.short} ดึก (~${tmStr(back)}) แนะนำเริ่มเร็วขึ้นหรือตัดจุดท้าย`), act.push(["-60", "เลื่อนเริ่มเร็วขึ้น 1 ชม."]);
     if (night && !overnight && back > 21 * 60 + 30) tips.push(`กลับถึง ${HB.short} ราว ${tmStr(back)} — ดึกได้เพราะมีกิจกรรมช่วงเย็น/กลางคืน ตรวจรถไฟขบวนสุดท้าย`);
     const okTxt = !tips.length ? "เวลากำลังดี" : "";
+    const lastTrain = !overnight && far >= 75 && !tips.some(x => /ขบวนสุดท้าย/.test(x)) ? far : 0; // far day trip: remind to look up the last train/bus back (no timetable data here)
     const sight = st.reduce((a, x) => a + parseDur(x.dur), 0);
-    return { first, end, back, sight, overnight, tips, act: act.filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i), okTxt };
+    return { first, end, back, sight, overnight, tips, act: act.filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i), okTxt, lastTrain };
   }
   function timingNote(d, edit) {
     const t = dayTiming(d); if (!t) return "";
-    return `<div class="note"><span>เวลา</span><p>เริ่ม ${tmStr(t.first)} · จบกิจกรรม ~${tmStr(t.end)} · ${t.overnight ? "ค้างคืนที่เมืองนี้ (ช่วงวันแรก)" : "ถึง " + HB.short + " ~" + tmStr(t.back)}${t.okTxt ? " ✓ " + t.okTxt : ""}<br><span class="sub">รวมเวลาที่แต่ละจุดควรใช้ ~${(t.sight / 60).toFixed(1).replace(/\.0$/, "")} ชม. · ที่เหลือเป็นเดินทาง/พักกิน/เว้นว่าง ~${(Math.max(0, t.end - t.first - t.sight) / 60).toFixed(1).replace(/\.0$/, "")} ชม.</span>${t.tips.length ? "<br>" + t.tips.map(E).join("<br>") : ""}${edit && t.act.length ? `<br>${t.act.map(([v, l]) => `<button class="btn sm" data-act="shifttime" data-v="${v}">${l}</button>`).join(" ")}` : ""}</p></div>`;
+    return `<div class="note"><span>เวลา</span><p>เริ่ม ${tmStr(t.first)} · จบกิจกรรม ~${tmStr(t.end)} · ${t.overnight ? "ค้างคืนที่เมืองนี้ (ช่วงวันแรก)" : "ถึง " + HB.short + " ~" + tmStr(t.back)}${t.okTxt ? " ✓ " + t.okTxt : ""}<br><span class="sub">รวมเวลาที่แต่ละจุดควรใช้ ~${(t.sight / 60).toFixed(1).replace(/\.0$/, "")} ชม. · ที่เหลือเป็นเดินทาง/พักกิน/เว้นว่าง ~${(Math.max(0, t.end - t.first - t.sight) / 60).toFixed(1).replace(/\.0$/, "")} ชม.</span>${t.tips.length ? "<br>" + t.tips.map(E).join("<br>") : ""}${t.lastTrain ? "<br>🚃 " + E(tx(`วันนี้ไปไกลจาก ${HB.short}: ดูเวลารถไฟ/รถบัสเที่ยวกลับรอบสุดท้ายก่อนออกเดินทาง (เช่น ใน Google Maps) แล้วเผื่อเวลาไว้`, `Long day trip from ${HB.short}: look up the last train/bus back before you set out (e.g. in Google Maps) and leave a margin`)) : ""}${edit && t.act.length ? `<br>${t.act.map(([v, l]) => `<button class="btn sm" data-act="shifttime" data-v="${v}">${l}</button>`).join(" ")}` : ""}</p></div>`;
   }
   function importPlan(id) {
     const p = PLANS.find(x => x.id === id); if (!p) return;
@@ -3883,7 +3888,7 @@ ${apSteps()}</div></section>
           <div class="wide"><dt>ฤดูที่ดีที่สุด</dt><dd>${E(pen(p, "bestSeason"))}</dd></div>
           ${p.april ? `<div class="wide"><dt>${esc("เดือนเมษายน " + starStr(p.april.stars))}</dt><dd><b>${E(p.april.verdict)}</b><br>${E(p.april.bloom)}<br><span class="sub">${E(p.april.tips)}</span></dd></div>` : ""}
         </dl>
-        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="shareimg">${tx("แชร์เป็นรูป", "Share as image")}</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
+        <div class="actions">${p.car ? "" : lenCtl()}<button class="btn" data-act="tab" data-tab="pick">${ic("left","sm")}เปลี่ยนแพลน</button><button class="btn pri" data-act="useplan" data-id="${esc(p.id)}">ใช้แพลนนี้เป็นทริปของฉัน</button><button class="btn" data-act="shareplan">แชร์ลิงก์แพลนนี้</button><button class="btn" data-act="copyplan">คัดลอกสรุป (วางใน LINE)</button><button class="btn" data-act="shareimg">${tx("แชร์เป็นรูป", "Share as image")}</button><button class="btn" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${isFav(p.id)}">${isFav(p.id) ? "♥ " + tx("บันทึกไว้แล้ว", "Saved") : "♡ " + tx("บันทึกแผนนี้", "Save this plan")}</button><button class="btn" data-act="printpage" data-v="short" title="ข้อความย่อ ประหยัดหน้ากระดาษ">พิมพ์/PDF แบบย่อ</button><button class="btn" data-act="printpage" data-v="full" title="มีรูปประกอบแต่ละจุดและรายละเอียดครบ">พิมพ์/PDF แบบเต็ม (มีรูป)</button></div>
       </div></header>
       ${ptabBar}
       ${pt === "days" ? `
@@ -4046,6 +4051,8 @@ ${apSteps()}</div></section>
       ["ฉันแพ้ไข่", "I am allergic to eggs", "私は卵にアレルギーがあります。"],
       ["ฉันแพ้นมและผลิตภัณฑ์จากนม", "I am allergic to milk and dairy", "私は乳製品にアレルギーがあります。"],
       ["ฉันกินหมูไม่ได้ ถ้ามีน้ำซุปหรือน้ำมันหมูผสมอยู่ ช่วยบอกด้วย", "I cannot eat pork. Please tell me if pork broth or lard is used", "豚肉は食べられません。豚のだしや豚の油が入っていたら教えてください。"],
+      ["ฉันเป็นมุสลิม กินหมูและแอลกอฮอล์ไม่ได้ (รวมถึงมิรินและเหล้าปรุงอาหาร)", "I am Muslim. I cannot eat pork or alcohol (including mirin and cooking sake)", "私はムスリムです。豚肉とアルコール（みりん・料理酒を含む）は食べられません。"],
+      ["ฉันกินมังสวิรัติ ไม่กินเนื้อสัตว์ทุกชนิด รวมถึงปลาและน้ำซุปปลา (ดาชิ)", "I am vegetarian. I do not eat any meat, including fish and fish stock (dashi)", "私はベジタリアンです。魚や魚のだしを含め、肉類は一切食べられません。"],
       ["ฉันกินของดิบไม่ได้", "I cannot eat raw food", "生ものは食べられません。"],
       ["ขอไม่เผ็ด", "Not spicy, please", "辛くしないでください。"],
       ["ขอน้ำเปล่า", "Water, please", "お水をください。"],
@@ -4080,9 +4087,21 @@ ${apSteps()}</div></section>
       ["ฉันพูดภาษาญี่ปุ่นไม่ได้ มีใครพูดภาษาอังกฤษได้ไหม", "I do not speak Japanese. Does anyone speak English?", "日本語が話せません。英語を話せる方はいますか？"]
     ] }
   ];
+  // Halal / vegetarian card (static text + official links). Facts and links checked 14 Dec 2026 on JNTO (japan.travel) and the airport operators' own pages; Halal Gourmet Japan is a private site that JNTO lists.
+  const dietBlock = () => {
+    const A = (u, t) => `<a href="${u}" target="_blank" rel="noopener nofollow">${E(t)}</a>`, li = (th, en) => `<li style="margin:4px 0">${E(tx(th, en))}</li>`;
+    return `<details class="ph" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:600">${E(tx("อาหารฮาลาล มังสวิรัติ/เจ และห้องละหมาด", "Halal, vegetarian food and prayer rooms"))}</summary><ul style="margin:8px 0 0;padding-left:20px">`
+      + li("น้ำซุปดาชิทำจากปลา ซุปและซอสส่วนใหญ่มีเนื้อสัตว์หรือปลา ตอนสั่งให้บอกทุกอย่างที่ไม่กิน (ใช้ประโยคด้านบน)", "Dashi is fish stock, and most soups and sauces contain meat or fish: name everything you avoid when you order (phrases above)")
+      + li("สำหรับมุสลิม: มิริน เหล้าปรุงอาหาร และซีอิ๊วใช้กันทั่วไป มิโซะบางชนิดมีแอลกอฮอล์ ขนมปังและขนมอาจมีเจลาตินหรือไขมันสัตว์ ร้านที่เขียนว่า Muslim-friendly อาจใช้ครัวร่วมและขายแอลกอฮอล์", "For Muslims: mirin, cooking sake and soy sauce are everyday seasonings, some miso contains alcohol, breads and sweets can contain gelatin or animal fat, and \"Muslim-friendly\" places may share a kitchen and serve alcohol")
+      + li("ดูสัญลักษณ์รับรอง: ฮาลาล เช่น Japan Muslim Association, Halal Japan Business Association · มังสวิรัติ เช่น Japan Vegetarian Association, VegeProject Japan, Japan Vegan Society", "Look for certification marks: halal (e.g. Japan Muslim Association, Halal Japan Business Association), vegetarian (e.g. Japan Vegetarian Association, VegeProject Japan, Japan Vegan Society)")
+      + li("อาหารวัด (โชจินเรียวริ) ดั้งเดิมไม่มีเนื้อสัตว์ ไม่ใส่กระเทียมและหัวหอม แต่บางวัดใช้นม ถามก่อน หากินได้ส่วนใหญ่ที่วัดและที่พักในวัด", "Temple food (shojin ryori) is traditionally meat-free without garlic or onion, but some temples use dairy: ask first. It is mostly served at temples and temple lodgings")
+      + li("ห้องละหมาด: นาริตะ (อาคาร 1–3) ฮาเนดะ (อาคาร 2 และ 3 อาคาร 1 ไม่มี) ชิโตเสะ (อาคารระหว่างประเทศ ชั้น 2) นาฮะ (ชั้น 4) สนามบินอื่นดูหน้ารวมของ JNTO เวลาเปิดอาจเปลี่ยน ตรวจก่อนไป", "Prayer rooms: Narita (Terminals 1-3), Haneda (Terminals 2 and 3; none in Terminal 1), New Chitose (international terminal, 2F), Naha (4F); other airports: see the JNTO list. Hours can change, check before you go")
+      + `</ul><p class="sub" style="margin:8px 0 0">${E(tx("ค้นร้าน", "Find restaurants"))}: ${A("https://www.halalgourmet.jp/", "Halal Gourmet Japan")} · ${A("https://www.japan.travel/en/gastronomy/restaurant-search/", tx("เว็บค้นร้านที่ JNTO รวมไว้ (มังสวิรัติ/ฮาลาล)", "JNTO restaurant search links (vegetarian/halal)"))}</p>`
+      + `<p class="sub" style="margin:6px 0 0">${E(tx("แหล่งข้อมูล (ตรวจ ธ.ค. 2026)", "Sources (checked Dec 2026)"))}: ${A("https://www.japan.travel/en/plan/muslim-travelers/", "JNTO Muslim travelers")} · ${A("https://www.japan.travel/en/my/muslim-guide/salat-information/", "JNTO Salat information")} · ${A("https://www.japan.travel/en/guide/vegetarian-guide/", "JNTO vegetarian guide")} · ${A("https://www.narita-airport.jp/en/service/other/prayer/", "Narita")} · ${A("https://tokyo-haneda.com/en/service/facilities/prayer_room.html", "Haneda")} · ${A("https://www.hokkaido-airports.com/rd_newchitose/en/service/other/chapel/", "New Chitose")} · ${A("https://www.naha-airport.co.jp/en/service/others/prayer_room/", "Naha")}</p></details>`;
+  };
   const phraseSec = () => sec(`${ic("book", "sm")} ${tx("ประโยคยื่นให้พนักงานดู (ไทย → ญี่ปุ่น)", "Show-the-staff phrases (Thai → Japanese)")}`, tx("ตัวใหญ่ ยื่นหน้าจอได้เลย", "Large text, just show the screen"),
     `<p class="sub" style="margin:0 0 8px">${E(tx("ประโยคมาตรฐานที่เขียนโดย AI ยังไม่ได้ให้เจ้าของภาษาตรวจ ถ้าเรื่องสำคัญ (แพ้อาหารรุนแรง ยา) ให้ยืนยันซ้ำกับคนญี่ปุ่นหรือล่ามอีกครั้ง", "Standard phrases written by AI and not yet checked by a native speaker. For anything serious (severe allergy, medicine) confirm again with a Japanese speaker or interpreter."))}</p>` +
-    PHRASES.map(g => `<details class="ph" style="margin:6px 0"><summary style="cursor:pointer;font-weight:600">${E(tx(g.g[0], g.g[1]))} <span class="sub">(${g.l.length})</span></summary>${g.l.map(x => `<div style="margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px"><div lang="ja" style="font-size:22px;line-height:1.5;font-weight:600">${E(x[2])}</div><div class="sub" style="margin-top:4px">${E(tx(x[0], x[1]))}</div></div>`).join("")}</details>`).join(""), 1, "sec-safety");
+    PHRASES.map(g => `<details class="ph" style="margin:6px 0"><summary style="cursor:pointer;font-weight:600">${E(tx(g.g[0], g.g[1]))} <span class="sub">(${g.l.length})</span></summary>${g.l.map(x => `<div style="margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px"><div lang="ja" style="font-size:22px;line-height:1.5;font-weight:600">${E(x[2])}</div><div class="sub" style="margin-top:4px">${E(tx(x[0], x[1]))}</div></div>`).join("")}</details>`).join("") + dietBlock(), 1, "sec-safety");
   // ---------- "help add a photo" card (Info tab): lists sight-like stops of this hub without a photo; the contributor uploads to Wikimedia Commons (their own photo, CC BY-SA) and sends the file link through the report channel for the owner to check. Nothing is added to the site automatically.
   const NOT_SIGHT = /เรือ|สนามบิน|ขับรถ|บัส|ข้าว|ที่พัก|ค้างคืน|การแสดง|ช่วง|ขบวน|ถึง |กลับ|เช็ค|รถไฟ|แท็กซี่|airport|ferry|check|bus stop/i;
   const NOT_SIGHT_START = /^(jr|station|สถานี|ร้าน|มื้อ|lunch|dinner|breakfast|hotel|โรงแรม|check|เช็ค|กลับ|return|เดิน|walk|ออก|shinkansen|limited|ขึ้น|นั่ง|ไป|ถึง|ฝาก|ซื้อ|กิน|ชิม|พัก|ช้อป|เที่ยว)/;
@@ -4310,6 +4329,8 @@ ${apSteps()}</div></section>
       const save = () => { const u = URL.createObjectURL(blob), lk = document.createElement("a"); lk.href = u; lk.download = file.name; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); say(tx("บันทึกรูปแล้ว ✓", "Image saved ✓")); };
       if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: trip ? "Nihontabi" : planTitle(p) }).catch(e => { if (!e || e.name !== "AbortError") save(); }); return; }
       save(); return; }
+    if (a === "fav") { const id = t.dataset.id, p = PLANS.find(x => x.id === id); if (!p) return; S.fav = (S.fav || []).filter(f => f && f.h && f.id); const i = S.fav.findIndex(f => f.h === HB.id && f.id === id); if (i >= 0) S.fav.splice(i, 1); else S.fav.unshift({ h: HB.id, id, t: String(planTitle(p)).slice(0, 80) }); S.fav = S.fav.slice(0, 30); save(); return render(); }
+    if (a === "favgo") { const k = String(v || ""), j = k.indexOf(":"), hb = k.slice(0, j), id = k.slice(j + 1); if (!hb || !id) return; if (hb === HB.id) { if (!PLANS.some(x => x.id === id)) return; S.planId = id; S.day = 0; return go("plan"); } if (HUBCFG[hb]) return switchBase(hb, "plan", { planId: id, day: 0 }); return; }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
     if (a === "pxw") { S.pxw = v; return render(); }
     if (a === "pxall") { S.pxall = !S.pxall; return render(); }
