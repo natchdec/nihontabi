@@ -2838,6 +2838,7 @@
     </article>`;
   }
   function vLib() {
+    S.lt = (S.themes || []).slice(); // the map fades and the place tags highlight by the one style setting (shared with the ready-made plans); the old separate style chips are gone
     let list = MODS.filter(m => m.kind === "daytrip" || m.kind === "city");
     if (AP.strat === "select" && AP.passes.length) list = list.filter(m => m.kind === "city" || AP.passes.some(pid => passCovers(pid, m.id)));
     if (AP.strat === "none") list = list.filter(m => m.kind === "city" || (m.kind !== "arrival" && m.kind !== "departure" && !apAnyPass(m.id)));
