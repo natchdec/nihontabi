@@ -12,7 +12,7 @@ def walk(o):
             for x in o.values(): walk(x)
     elif isinstance(o, list):
         for x in o: walk(x)
-for f in ["data/photos.json", "data/pmon.json"] + sorted(glob.glob("data/hub_*.json")):
+for f in ["data/photos.json", "data/pmon.json", "data/flowers.json"] + sorted(glob.glob("data/hub_*.json")):
     try: d = json.load(open(f, encoding="utf8"))
     except Exception: continue
     walk(d.get("photos") if isinstance(d, dict) and "photos" in d else d)

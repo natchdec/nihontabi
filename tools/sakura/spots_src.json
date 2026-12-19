@@ -1,5 +1,5 @@
 {
- "about": "Sakura spots for data/flowers.json. top100=1: the 100 spots of 日本さくら名所100選 (Japan Cherry Blossom Association, 1990) as listed on ja.wikipedia (fetched 2026-12-19). ll from the linked ja.wikipedia/Wikidata article; llApprox=1 means the municipality's coordinates were used because the article has none. top100=0: extra well-known spots. Build with scripts/build_sakura_spots.py.",
+ "about": "Sakura spots for data/flowers.json. top100=1: the 100 spots of 日本さくら名所100選 (Japan Cherry Blossom Association, 1990) as listed on ja.wikipedia (fetched 2026-12-19). ll from the linked ja.wikipedia/Wikidata article; llApprox=1 means the municipality's coordinates were used because the article has none. top100=0: extra well-known spots. Build with scripts/build_sakura_spots.py. kind = popular (well known to visitors) or hidden (less known), my judgement from general knowledge, not review counts.",
  "list_src": "https://ja.wikipedia.org/wiki/日本さくら名所100選",
  "spots": [
   {
@@ -1413,7 +1413,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/千鳥ヶ淵"
+   "wiki": "https://ja.wikipedia.org/wiki/千鳥ヶ淵",
+   "kind": "popular"
   },
   {
    "ja": "目黒川",
@@ -1426,7 +1427,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/目黒川"
+   "wiki": "https://ja.wikipedia.org/wiki/目黒川",
+   "kind": "popular"
   },
   {
    "ja": "六義園",
@@ -1439,7 +1441,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/六義園"
+   "wiki": "https://ja.wikipedia.org/wiki/六義園",
+   "kind": "popular"
   },
   {
    "ja": "谷中霊園",
@@ -1452,7 +1455,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/谷中霊園"
+   "wiki": "https://ja.wikipedia.org/wiki/谷中霊園",
+   "kind": "hidden"
   },
   {
    "ja": "国営昭和記念公園",
@@ -1465,7 +1469,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/国営昭和記念公園"
+   "wiki": "https://ja.wikipedia.org/wiki/国営昭和記念公園",
+   "kind": "popular"
   },
   {
    "ja": "新倉山浅間公園",
@@ -1478,7 +1483,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/新倉山浅間公園"
+   "wiki": "https://ja.wikipedia.org/wiki/新倉山浅間公園",
+   "kind": "popular"
   },
   {
    "ja": "飛鳥山公園",
@@ -1491,7 +1497,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/飛鳥山公園"
+   "wiki": "https://ja.wikipedia.org/wiki/飛鳥山公園",
+   "kind": "popular"
   },
   {
    "ja": "毛馬桜之宮公園",
@@ -1504,7 +1511,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/毛馬桜之宮公園"
+   "wiki": "https://ja.wikipedia.org/wiki/毛馬桜之宮公園",
+   "kind": "popular"
   },
   {
    "ja": "哲学の道",
@@ -1517,7 +1525,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/哲学の道"
+   "wiki": "https://ja.wikipedia.org/wiki/哲学の道",
+   "kind": "popular"
   },
   {
    "ja": "円山公園 (京都府)",
@@ -1530,7 +1539,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/円山公園_(京都府)"
+   "wiki": "https://ja.wikipedia.org/wiki/円山公園_(京都府)",
+   "kind": "popular"
   },
   {
    "ja": "元離宮二条城",
@@ -1543,7 +1553,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/元離宮二条城"
+   "wiki": "https://ja.wikipedia.org/wiki/元離宮二条城",
+   "kind": "popular"
   },
   {
    "ja": "京都御苑",
@@ -1556,7 +1567,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/京都御苑"
+   "wiki": "https://ja.wikipedia.org/wiki/京都御苑",
+   "kind": "popular"
   },
   {
    "ja": "平野神社",
@@ -1569,7 +1581,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/平野神社"
+   "wiki": "https://ja.wikipedia.org/wiki/平野神社",
+   "kind": "hidden"
   },
   {
    "ja": "蹴上インクライン",
@@ -1582,7 +1595,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/蹴上インクライン"
+   "wiki": "https://ja.wikipedia.org/wiki/蹴上インクライン",
+   "kind": "hidden"
   },
   {
    "ja": "中書島駅",
@@ -1595,7 +1609,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/中書島駅"
+   "wiki": "https://ja.wikipedia.org/wiki/中書島駅",
+   "kind": "popular"
   },
   {
    "ja": "日牟禮八幡宮",
@@ -1608,7 +1623,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/日牟禮八幡宮"
+   "wiki": "https://ja.wikipedia.org/wiki/日牟禮八幡宮",
+   "kind": "hidden"
   },
   {
    "ja": "彦根城",
@@ -1621,7 +1637,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/彦根城"
+   "wiki": "https://ja.wikipedia.org/wiki/彦根城",
+   "kind": "popular"
   },
   {
    "ja": "岡山後楽園",
@@ -1634,7 +1651,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/岡山後楽園"
+   "wiki": "https://ja.wikipedia.org/wiki/岡山後楽園",
+   "kind": "popular"
   },
   {
    "ja": "福山城 (備後国)",
@@ -1647,7 +1665,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/福山城_(備後国)"
+   "wiki": "https://ja.wikipedia.org/wiki/福山城_(備後国)",
+   "kind": "hidden"
   },
   {
    "ja": "縮景園",
@@ -1660,7 +1679,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/縮景園"
+   "wiki": "https://ja.wikipedia.org/wiki/縮景園",
+   "kind": "hidden"
   },
   {
    "ja": "広島平和記念公園",
@@ -1673,7 +1693,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/広島平和記念公園"
+   "wiki": "https://ja.wikipedia.org/wiki/広島平和記念公園",
+   "kind": "popular"
   },
   {
    "ja": "厳島",
@@ -1686,7 +1707,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/厳島"
+   "wiki": "https://ja.wikipedia.org/wiki/厳島",
+   "kind": "popular"
   },
   {
    "ja": "秋月城",
@@ -1699,7 +1721,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/秋月城"
+   "wiki": "https://ja.wikipedia.org/wiki/秋月城",
+   "kind": "hidden"
   },
   {
    "ja": "大濠公園",
@@ -1712,7 +1735,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/大濠公園"
+   "wiki": "https://ja.wikipedia.org/wiki/大濠公園",
+   "kind": "popular"
   },
   {
    "ja": "五稜郭",
@@ -1725,7 +1749,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/五稜郭"
+   "wiki": "https://ja.wikipedia.org/wiki/五稜郭",
+   "kind": "popular"
   },
   {
    "ja": "榴岡公園",
@@ -1738,7 +1763,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/榴岡公園"
+   "wiki": "https://ja.wikipedia.org/wiki/榴岡公園",
+   "kind": "popular"
   },
   {
    "ja": "八重岳",
@@ -1751,7 +1777,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/八重岳"
+   "wiki": "https://ja.wikipedia.org/wiki/八重岳",
+   "kind": "hidden"
   },
   {
    "ja": "今帰仁城",
@@ -1764,7 +1791,8 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/今帰仁城"
+   "wiki": "https://ja.wikipedia.org/wiki/今帰仁城",
+   "kind": "popular"
   },
   {
    "ja": "与儀公園",
@@ -1777,7 +1805,312 @@
    ],
    "llApprox": 0,
    "top100": 0,
-   "wiki": "https://ja.wikipedia.org/wiki/与儀公園"
+   "wiki": "https://ja.wikipedia.org/wiki/与儀公園",
+   "kind": "hidden"
+  },
+  {
+   "ja": "清水寺",
+   "th": "วัดคิโยมิสึเดระ",
+   "en": "Kiyomizu-dera",
+   "area": "Kyoto",
+   "ll": [
+    34.9948,
+    135.785
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "วัดมรดกโลกที่มีซากุระล้อมรอบ ช่วงบานคนแน่นมาก ควรไปเช้า",
+   "note_en": "UNESCO World Heritage temple ringed by cherry trees; very crowded at peak, go early.",
+   "wiki": "https://ja.wikipedia.org/wiki/清水寺"
+  },
+  {
+   "ja": "大覚寺",
+   "th": "วัดไดคากุจิ (สระโอซาวะ)",
+   "en": "Daikaku-ji (Osawa Pond)",
+   "area": "Saga, Kyoto",
+   "ll": [
+    35.0282,
+    135.6777
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "อดีตวังหลวงในย่านซากะ มีสระโอซาวะ คนน้อยกว่าอาราชิยามะที่อยู่ใกล้กัน",
+   "note_en": "Former imperial villa in Saga with Osawa Pond; quieter than nearby Arashiyama.",
+   "wiki": "https://ja.wikipedia.org/wiki/大覚寺"
+  },
+  {
+   "ja": "京都府立植物園",
+   "th": "สวนพฤกษศาสตร์เกียวโต",
+   "en": "Kyoto Botanical Garden",
+   "area": "Kyoto",
+   "ll": [
+    35.0483,
+    135.7611
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "สวนพฤกษศาสตร์สาธารณะเก่าแก่ของญี่ปุ่น (เปิด 1924) มีสวนซากุระหลายพันธุ์ มีค่าเข้า",
+   "note_en": "Japan's oldest public botanical garden (1924) with a cherry collection; admission charged.",
+   "wiki": "https://ja.wikipedia.org/wiki/京都府立植物園"
+  },
+  {
+   "ja": "高野山",
+   "th": "ภูเขาโคยะ",
+   "en": "Mt. Koya",
+   "area": "Koyasan, Wakayama",
+   "ll": [
+    34.2125,
+    135.5864
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ที่ระดับ ~800 ม. ซากุระบานช้ากว่าที่ราบมาก (ปลายเมษายน) ไม่เหมาะกับทริปต้นเมษายน",
+   "note_en": "At about 800 m altitude; cherries bloom much later than the plains (late April).",
+   "wiki": "https://ja.wikipedia.org/wiki/高野山"
+  },
+  {
+   "ja": "須磨浦公園",
+   "th": "สวนซุมะอุระ (โกเบ)",
+   "en": "Sumaura Park (Kobe)",
+   "area": "Kobe, Hyogo",
+   "ll": [
+    34.6424,
+    135.0978
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "สวนริมทะเล มีกระเช้าลอยฟ้าขึ้นเขา ชมซากุระพร้อมวิวทะเลเซโตะ",
+   "note_en": "Seaside park with a ropeway up the hill; cherries with Seto Inland Sea views.",
+   "wiki": "https://ja.wikipedia.org/wiki/須磨浦公園"
+  },
+  {
+   "ja": "神戸市立森林植物園",
+   "th": "สวนพฤกษศาสตร์ป่าโกเบ",
+   "en": "Kobe Forest Botanical Garden",
+   "area": "Kobe, Hyogo",
+   "ll": [
+    34.7376,
+    135.181
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "สวนใหญ่บนเขาหลังโกเบ มีซากุระหลายสายพันธุ์ คนน้อยกว่าในเมือง",
+   "note_en": "Large garden in the hills behind Kobe with many cherry varieties; quieter than the city.",
+   "wiki": "https://ja.wikipedia.org/wiki/神戸市立森林植物園"
+  },
+  {
+   "ja": "和歌山城",
+   "th": "ปราสาทวากายามะ",
+   "en": "Wakayama Castle",
+   "area": "Wakayama",
+   "ll": [
+    34.23,
+    135.17
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "ซากุระรอบสวนปราสาท ใกล้สถานี JR Wakayama ไปต่อ Kimii-dera ได้ในวันเดียว",
+   "note_en": "Cherries around the castle grounds, close to JR Wakayama.",
+   "wiki": "https://ja.wikipedia.org/wiki/和歌山城"
+  },
+  {
+   "ja": "竹田城",
+   "th": "ปราสาทบนเมฆ ทาเคดะ",
+   "en": "Takeda Castle ruins",
+   "area": "Asago, Hyogo",
+   "ll": [
+    35.3,
+    134.8289
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ซากปราสาทบนเขา อยู่สูง ซากุระบานช้ากว่าเมืองข้างล่าง ต้องดูพยากรณ์และเส้นทางรถบัสก่อนไป",
+   "note_en": "Hilltop castle ruins; blooms later than the town below. Check bus access before going.",
+   "wiki": "https://ja.wikipedia.org/wiki/竹田城"
+  },
+  {
+   "ja": "松本城",
+   "th": "ปราสาทมัตสึโมโตะ",
+   "en": "Matsumoto Castle",
+   "area": "Matsumoto, Nagano",
+   "ll": [
+    36.2391,
+    137.9691
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "ปราสาทดำที่มีเทือกเขาแอลป์ญี่ปุ่นเป็นฉาก ซากุระช่วงกลางเมษายน",
+   "note_en": "Black castle with the Japanese Alps behind; cherries around mid-April.",
+   "wiki": "https://ja.wikipedia.org/wiki/松本城"
+  },
+  {
+   "ja": "桜山八幡宮",
+   "th": "ศาลเจ้าซากุระยามะฮาจิมัง (ทากายามะ)",
+   "en": "Sakurayama Hachimangu (Takayama)",
+   "area": "Takayama, Gifu",
+   "ll": [
+    36.1482,
+    137.2609
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ศาลเจ้าในเมืองทากายามะ บานช้ากว่าทางตะวันตกมาก (กลางถึงปลายเมษายน)",
+   "note_en": "Shrine in Takayama; blooms much later than western Japan (mid to late April).",
+   "wiki": "https://ja.wikipedia.org/wiki/桜山八幡宮"
+  },
+  {
+   "ja": "鶴岡八幡宮",
+   "th": "ศาลเจ้าสึรุงาโอกะฮาจิมัง (คามากุระ)",
+   "en": "Tsurugaoka Hachimangu (Kamakura)",
+   "area": "Kamakura, Kanagawa",
+   "ll": [
+    35.3261,
+    139.5564
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "ถนนดันคาซุระเป็นอุโมงค์ซากุระนำไปศาลเจ้า ไปจากโตเกียวราว 1 ชม.",
+   "note_en": "Dankazura, a cherry-lined approach to the shrine; about 1 h from Tokyo.",
+   "wiki": "https://ja.wikipedia.org/wiki/鶴岡八幡宮"
+  },
+  {
+   "ja": "三渓園",
+   "th": "สวนซันเคเอ็น (โยโกฮามะ)",
+   "en": "Sankei-en (Yokohama)",
+   "area": "Yokohama, Kanagawa",
+   "ll": [
+    35.4169,
+    139.6589
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "สวนญี่ปุ่นมีสระและเจดีย์เก่า ซากุระสวยคู่สถาปัตยกรรม มีค่าเข้า",
+   "note_en": "Japanese garden with a pond and an old pagoda; admission charged.",
+   "wiki": "https://ja.wikipedia.org/wiki/三渓園"
+  },
+  {
+   "ja": "権現堂堤",
+   "th": "คันริมแม่น้ำกงเงนโด",
+   "en": "Gongendo embankment",
+   "area": "Satte, Saitama",
+   "ll": [
+    36.0904,
+    139.7256
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ซากุระยาวริมคัน มักบานคู่ผักกาดน้ำมันสีเหลืองช่วงปลายมีนาคมถึงเมษายน ไปจากโตเกียวราว 1–1.5 ชม.",
+   "note_en": "Long cherry embankment, often with yellow rape blossoms; roughly 1 to 1.5 h from Tokyo.",
+   "wiki": "https://ja.wikipedia.org/wiki/権現堂堤"
+  },
+  {
+   "ja": "河口湖",
+   "th": "ทะเลสาบคาวากุจิโกะ",
+   "en": "Lake Kawaguchi",
+   "area": "Fujikawaguchiko, Yamanashi",
+   "ll": [
+    35.5178,
+    138.7561
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "ซากุระคู่ภูเขาไฟฟูจิ บานช้ากว่าโตเกียวประมาณ 1–2 สัปดาห์ (กลางถึงปลายเมษายน)",
+   "note_en": "Cherries with Mt. Fuji; blooms about 1 to 2 weeks after Tokyo.",
+   "wiki": "https://ja.wikipedia.org/wiki/河口湖"
+  },
+  {
+   "ja": "霞城公園",
+   "th": "สวนคาโจ (ยามางาตะ)",
+   "en": "Kajo Park (Yamagata)",
+   "area": "Yamagata",
+   "ll": [
+    38.2554,
+    140.3281
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "สวนปราสาทกลางเมืองยามางาตะ ซากุระช่วงกลางเมษายน",
+   "note_en": "Castle park in central Yamagata; cherries in mid-April.",
+   "wiki": "https://ja.wikipedia.org/wiki/霞城公園"
+  },
+  {
+   "ja": "石割桜",
+   "th": "ซากุระผ่าหิน (โมริโอกะ)",
+   "en": "Ishiwari Sakura (Morioka)",
+   "area": "Morioka, Iwate",
+   "ll": [
+    39.7038,
+    141.1512
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ต้นซากุระที่งอกทะลุก้อนหินแกรนิตหน้าศาลจังหวัด เป็นสมบัติธรรมชาติ",
+   "note_en": "A cherry tree growing out of a granite boulder in front of the district court; a national natural monument.",
+   "wiki": "https://ja.wikipedia.org/wiki/石割桜"
+  },
+  {
+   "ja": "函館公園",
+   "th": "สวนฮาโกดาเตะ",
+   "en": "Hakodate Park",
+   "area": "Hakodate, Hokkaido",
+   "ll": [
+    41.7567,
+    140.7161
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "สวนในเมืองฮาโกดาเตะ ซากุระปลายเมษายนถึงต้นพฤษภาคม ไปคู่ป้อมโกเรียวคาคุ",
+   "note_en": "City park in Hakodate; late April to early May, easy to pair with Goryokaku.",
+   "wiki": "https://ja.wikipedia.org/wiki/函館公園"
+  },
+  {
+   "ja": "柳川市",
+   "th": "ยานางาวะ (ล่องเรือคลอง)",
+   "en": "Yanagawa canal boat ride",
+   "area": "Yanagawa, Fukuoka",
+   "ll": [
+    33.1631,
+    130.4058
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "popular",
+   "note_th": "ล่องเรือในคูเมือง ช่วงต้นเมษายนอาจมีซากุระริมคลอง ไปจากฮากาตะราว 1 ชม. (ตามที่ผมทราบ ยังไม่ได้ตรวจ)",
+   "note_en": "Boat rides on the town's canals; cherries may line the banks in early April (not verified).",
+   "wiki": "https://ja.wikipedia.org/wiki/柳川市"
+  },
+  {
+   "ja": "唐津城",
+   "th": "ปราสาทคารัตสึ",
+   "en": "Karatsu Castle",
+   "area": "Karatsu, Saga",
+   "ll": [
+    33.4535,
+    129.9782
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "kind": "hidden",
+   "note_th": "ปราสาทริมทะเลในซากะ ซากุระช่วงปลายมีนาคมถึงต้นเมษายน",
+   "note_en": "Seaside castle in Saga; cherries late March to early April.",
+   "wiki": "https://ja.wikipedia.org/wiki/唐津城"
   }
  ]
 }

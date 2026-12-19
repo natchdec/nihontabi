@@ -16,6 +16,7 @@ import json, math, sys, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools/sakura/spots_src.json"
+PHOTOS = ROOT / "tools/sakura/photos.json"  # {ja name: {f, a, l, p, t}} written by scripts/fetch_sakura_photos.py after a human review
 FLOWERS = ROOT / "data/flowers.json"
 SEASONS = ROOT / "data/seasons.json"
 
@@ -91,11 +92,12 @@ def build():
         return next(f for f in fl["hubs"][h]["flowers"] if f["id"] == fid)
 
     # drop spots added by an earlier run; reset fields this script owns on hand-written spots
+    ph = json.loads(PHOTOS.read_text(encoding="utf-8")) if PHOTOS.exists() else {}
     for h in HUBS:
         f = flower(h)
         f["spots"] = [s for s in f["spots"] if not s.get("gen")]
         for s in f["spots"]:
-            for k in ("ll", "km", "top100", "jma", "wiki", "ja"):
+            for k in ("ll", "km", "top100", "jma", "wiki", "ja", "kind", "ph"):
                 s.pop(k, None)
 
     added = {h: 0 for h in HUBS}
@@ -109,6 +111,12 @@ def build():
             flower(h)["spots"].append(spot)
             added[h] += 1
         spot["ja"] = s["ja"]
+        if s.get("kind"):
+            spot["kind"] = s["kind"]
+        if s.get("note_th") and not spot.get("note_th"):
+            spot["note_th"], spot["note_en"] = s["note_th"], s.get("note_en", s["note_th"])
+        if ph.get(s["ja"]):
+            spot["ph"] = ph[s["ja"]]
         spot["ll"] = s["ll"]
         spot["km"] = round(km(HUBS[h], s["ll"]))
         if s["top100"]:
