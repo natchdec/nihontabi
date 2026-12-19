@@ -1,0 +1,1783 @@
+{
+ "about": "Sakura spots for data/flowers.json. top100=1: the 100 spots of 日本さくら名所100選 (Japan Cherry Blossom Association, 1990) as listed on ja.wikipedia (fetched 2026-12-19). ll from the linked ja.wikipedia/Wikidata article; llApprox=1 means the municipality's coordinates were used because the article has none. top100=0: extra well-known spots. Build with scripts/build_sakura_spots.py.",
+ "list_src": "https://ja.wikipedia.org/wiki/日本さくら名所100選",
+ "spots": [
+  {
+   "ja": "松前公園",
+   "th": "สวนมัตสึมาเอะ (ปราสาทมัตสึมาเอะ)",
+   "en": "Matsumae Park (Matsumae Castle)",
+   "area": "Matsumae, Hokkaido",
+   "pref": "松前町",
+   "ll": [
+    41.43033,
+    140.1086
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/松前城"
+  },
+  {
+   "ja": "二十間道路桜並木",
+   "th": "ถนนซากุระนิจิกเคน (二十間道路)",
+   "en": "Nijikken Road cherry avenue",
+   "area": "Shinhidaka, Hokkaido",
+   "pref": "新ひだか町",
+   "ll": [
+    42.34125,
+    142.36861
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/二十間道路桜並木"
+  },
+  {
+   "ja": "弘前公園",
+   "th": "สวนฮิโรซากิ (ปราสาทฮิโรซากิ)",
+   "en": "Hirosaki Park (Hirosaki Castle)",
+   "area": "Hirosaki, Aomori",
+   "pref": "青森県弘前市",
+   "ll": [
+    40.60803,
+    140.46381
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/弘前公園"
+  },
+  {
+   "ja": "芦野池沼群県立自然公園藤枝ため池",
+   "th": "บ่อฟูจิเอดะ สวนอาชิโนะ",
+   "en": "Fujieda Pond, Ashino Park",
+   "area": "Goshogawara, Aomori",
+   "pref": "青森県五所川原市",
+   "ll": [
+    40.91917,
+    140.45583
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/芦野池沼群県立自然公園"
+  },
+  {
+   "ja": "高松公園",
+   "th": "สวนทากามัตสึ (โมริโอกะ)",
+   "en": "Takamatsu Park (Morioka)",
+   "area": "Morioka, Iwate",
+   "pref": "岩手県盛岡市",
+   "ll": [
+    39.70208,
+    141.1545
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/高松公園"
+  },
+  {
+   "ja": "北上市立公園展勝地",
+   "th": "สวนเทนโชจิ คิตากามิ",
+   "en": "Tenshochi Park, Kitakami",
+   "area": "Kitakami, Iwate",
+   "pref": "岩手県北上市",
+   "ll": [
+    39.28099,
+    141.12925
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/北上市立公園展勝地"
+  },
+  {
+   "ja": "船岡城址公園・白石川堤",
+   "th": "ปราสาทฟุนาโอกะและริมแม่น้ำชิโรอิชิ",
+   "en": "Funaoka Castle Park and Shiroishi River",
+   "area": "Ogawara / Shibata, Miyagi",
+   "pref": "宮城県大河原町・柴田町",
+   "ll": [
+    38.0535,
+    140.75494
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/船岡城"
+  },
+  {
+   "ja": "千秋公園",
+   "th": "สวนเซ็นชู (อากิตะ)",
+   "en": "Senshu Park (Akita)",
+   "area": "Akita, Akita",
+   "pref": "秋田県秋田市",
+   "ll": [
+    39.72196,
+    140.12411
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/千秋公園"
+  },
+  {
+   "ja": "真人公園",
+   "th": "สวนมาโตะ (โยโกเตะ)",
+   "en": "Mato Park (Yokote)",
+   "area": "Yokote, Akita",
+   "pref": "秋田県横手市",
+   "ll": [
+    39.20972,
+    140.57306
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/真人公園"
+  },
+  {
+   "ja": "桧木内川堤・角館武家屋敷",
+   "th": "ริมแม่น้ำฮิโนกิไนและย่านซามูไรคาคุโนะดาเตะ",
+   "en": "Hinokinai River bank and Kakunodate samurai district",
+   "area": "Semboku, Akita",
+   "pref": "秋田県仙北市",
+   "ll": [
+    39.58262,
+    140.55196
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/桧木内川"
+  },
+  {
+   "ja": "鶴岡公園",
+   "th": "สวนสึรุโอกะ",
+   "en": "Tsuruoka Park",
+   "area": "Tsuruoka, Yamagata",
+   "pref": "山形県鶴岡市",
+   "ll": [
+    38.72817,
+    139.82542
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/鶴岡公園"
+  },
+  {
+   "ja": "烏帽子山公園",
+   "th": "สวนเอโบชิยามะ (นันโย)",
+   "en": "Eboshiyama Park (Nanyo)",
+   "area": "Nanyo, Yamagata",
+   "pref": "山形県南陽市",
+   "ll": [
+    38.05114,
+    140.16692
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/烏帽子山公園"
+  },
+  {
+   "ja": "鶴ヶ城公園",
+   "th": "สวนปราสาทสึรุกะ (ไอซุวากามัตสึ)",
+   "en": "Tsurugajo Park (Aizu-Wakamatsu Castle)",
+   "area": "Aizuwakamatsu, Fukushima",
+   "pref": "福島県会津若松市",
+   "ll": [
+    37.48778,
+    139.92972
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/若松城"
+  },
+  {
+   "ja": "霞ヶ城公園",
+   "th": "สวนคาซุมิกาโจ (ปราสาทนิฮงมัตสึ)",
+   "en": "Kasumigajo Park (Nihonmatsu Castle)",
+   "area": "Nihonmatsu, Fukushima",
+   "pref": "福島県二本松市",
+   "ll": [
+    37.59964,
+    140.42799
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/二本松城"
+  },
+  {
+   "ja": "三春町のシダレザクラ",
+   "th": "ซากุระน้ำตกมิฮารุ (ทากิซากุระ)",
+   "en": "Miharu Takizakura weeping cherry",
+   "area": "Miharu, Fukushima",
+   "pref": "福島県三春町",
+   "ll": [
+    37.40804,
+    140.49983
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/三春滝桜"
+  },
+  {
+   "ja": "日立市かみね公園・平和通り",
+   "th": "สวนคามิเนะและถนนเฮวะ (ฮิตาจิ)",
+   "en": "Kamine Park and Heiwa-dori (Hitachi)",
+   "area": "Hitachi, Ibaraki",
+   "pref": "茨城県日立市",
+   "ll": [
+    36.60894,
+    140.65733
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/日立市かみね公園"
+  },
+  {
+   "ja": "静峰公園",
+   "th": "สวนชิซุมิเนะ",
+   "en": "Shizumine Furusato Park",
+   "area": "Naka, Ibaraki",
+   "pref": "茨城県那珂市",
+   "ll": [
+    36.50133,
+    140.41994
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/静峰ふるさと公園"
+  },
+  {
+   "ja": "日光街道桜並木",
+   "th": "ถนนซากุระนิกโกไคโด",
+   "en": "Nikko Kaido cherry avenue",
+   "area": "Utsunomiya, Tochigi",
+   "pref": "栃木県宇都宮市",
+   "ll": [
+    36.55511,
+    139.88256
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/日光街道"
+  },
+  {
+   "ja": "太平山県立自然公園",
+   "th": "อุทยานโอฮิระซัง",
+   "en": "Ohirasan Prefectural Natural Park",
+   "area": "Tochigi, Tochigi",
+   "pref": "栃木県栃木市",
+   "ll": [
+    36.36667,
+    139.6875
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/太平山県立自然公園_(栃木県)"
+  },
+  {
+   "ja": "赤城南面千本桜",
+   "th": "ซากุระพันต้นอาคางิ",
+   "en": "Akagi Nanmen Senbonzakura",
+   "area": "Maebashi, Gunma",
+   "pref": "群馬県前橋市",
+   "ll": [
+    36.3895,
+    139.06344
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/赤城南面千本桜"
+  },
+  {
+   "ja": "桜山公園",
+   "th": "สวนซากุระยามะ (ซากุระบานฤดูหนาว)",
+   "en": "Sakurayama Park (winter cherries)",
+   "area": "Fujioka, Gunma",
+   "pref": "群馬県藤岡市",
+   "ll": [
+    36.16169,
+    139.02117
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/桜山_(群馬県)"
+  },
+  {
+   "ja": "大宮公園",
+   "th": "สวนโอมิยะ",
+   "en": "Omiya Park",
+   "area": "Saitama, Saitama",
+   "pref": "埼玉県さいたま市",
+   "ll": [
+    35.91902,
+    139.63082
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/大宮公園"
+  },
+  {
+   "ja": "熊谷桜堤",
+   "th": "คันซากุระคุมากายะ",
+   "en": "Kumagaya Sakura Tsutsumi",
+   "area": "Kumagaya, Saitama",
+   "pref": "埼玉県熊谷市",
+   "ll": [
+    36.14739,
+    139.38864
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/熊谷桜堤"
+  },
+  {
+   "ja": "長瀞",
+   "th": "นางาโทโระ",
+   "en": "Nagatoro",
+   "area": "Nagatoro, Saitama",
+   "pref": "埼玉県長瀞町",
+   "ll": [
+    36.09178,
+    139.117
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/長瀞渓谷"
+  },
+  {
+   "ja": "泉自然公園",
+   "th": "สวนธรรมชาติอิซุมิ",
+   "en": "Izumi Nature Park",
+   "area": "Chiba, Chiba",
+   "pref": "千葉県千葉市",
+   "ll": [
+    35.57694,
+    140.22667
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/泉自然公園"
+  },
+  {
+   "ja": "清水公園",
+   "th": "สวนชิมิซุ (โนดะ)",
+   "en": "Shimizu Park (Noda)",
+   "area": "Noda, Chiba",
+   "pref": "千葉県野田市",
+   "ll": [
+    35.95984,
+    139.84986
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/清水公園"
+  },
+  {
+   "ja": "茂原公園",
+   "th": "สวนโมบาระ",
+   "en": "Mobara Park",
+   "area": "Mobara, Chiba",
+   "pref": "千葉県茂原市",
+   "ll": [
+    35.43056,
+    140.28417
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/茂原公園"
+  },
+  {
+   "ja": "新宿御苑",
+   "th": "สวนชินจูกุเกียวเอ็น",
+   "en": "Shinjuku Gyoen",
+   "area": "Shinjuku, Tokyo",
+   "pref": "東京都新宿区",
+   "ll": [
+    35.68528,
+    139.70972
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/新宿御苑"
+  },
+  {
+   "ja": "上野恩賜公園",
+   "th": "สวนอุเอโนะ",
+   "en": "Ueno Park",
+   "area": "Taito, Tokyo",
+   "pref": "東京都台東区",
+   "ll": [
+    35.71222,
+    139.77111
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/上野恩賜公園"
+  },
+  {
+   "ja": "隅田公園",
+   "th": "สวนสุมิดะ (ริมแม่น้ำสุมิดะ)",
+   "en": "Sumida Park",
+   "area": "Sumida / Taito, Tokyo",
+   "pref": "東京都墨田区",
+   "ll": [
+    35.71194,
+    139.80364
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/隅田公園"
+  },
+  {
+   "ja": "井の頭恩賜公園",
+   "th": "สวนอิโนะคาชิระ",
+   "en": "Inokashira Park",
+   "area": "Musashino / Mitaka, Tokyo",
+   "pref": "東京都武蔵野市",
+   "ll": [
+    35.69829,
+    139.57147
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/井の頭恩賜公園"
+  },
+  {
+   "ja": "小金井公園",
+   "th": "สวนโคกาเนอิ",
+   "en": "Koganei Park",
+   "area": "Koganei, Tokyo",
+   "pref": "東京都小金井市",
+   "ll": [
+    35.71444,
+    139.51889
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/小金井公園"
+  },
+  {
+   "ja": "神奈川県立三ツ池公園",
+   "th": "สวนมิตสึอิเกะ (โยโกฮามะ)",
+   "en": "Mitsuike Park (Yokohama)",
+   "area": "Yokohama, Kanagawa",
+   "pref": "神奈川県横浜市",
+   "ll": [
+    35.52289,
+    139.66031
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/神奈川県立三ツ池公園"
+  },
+  {
+   "ja": "衣笠山公園",
+   "th": "สวนคินุกาซายามะ (โยโกสุกะ)",
+   "en": "Kinugasayama Park (Yokosuka)",
+   "area": "Yokosuka, Kanagawa",
+   "pref": "神奈川県横須賀市",
+   "ll": [
+    35.25028,
+    139.65789
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/衣笠山公園"
+  },
+  {
+   "ja": "小田原城址公園・城山公園",
+   "th": "สวนปราสาทโอดาวาระ",
+   "en": "Odawara Castle Park",
+   "area": "Odawara, Kanagawa",
+   "pref": "神奈川県小田原市",
+   "ll": [
+    35.25075,
+    139.15478
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/小田原城址公園"
+  },
+  {
+   "ja": "大河津分水路",
+   "th": "ทางน้ำโอโคซุ บุนซุย",
+   "en": "Okozu Bunsui channel",
+   "area": "Tsubame, Niigata",
+   "pref": "新潟県燕市",
+   "ll": [
+    37.66617,
+    138.77822
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/大河津分水路"
+  },
+  {
+   "ja": "村松公園",
+   "th": "สวนมุรามัตสึ",
+   "en": "Muramatsu Park",
+   "area": "Gosen, Niigata",
+   "pref": "新潟県五泉市",
+   "ll": [
+    37.69283,
+    139.18817
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/村松公園"
+  },
+  {
+   "ja": "高田城址公園",
+   "th": "สวนปราสาททากาดะ",
+   "en": "Takada Castle Site Park",
+   "area": "Joetsu, Niigata",
+   "pref": "新潟県上越市",
+   "ll": [
+    37.14786,
+    138.23608
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/高田城址公園"
+  },
+  {
+   "ja": "松川公園",
+   "th": "สวนมัตสึกาวะ (โทยามะ)",
+   "en": "Matsukawa Park (Toyama)",
+   "area": "Toyama, Toyama",
+   "pref": "富山県富山市",
+   "ll": [
+    36.69443,
+    137.21088
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/松川公園"
+  },
+  {
+   "ja": "高岡古城公園",
+   "th": "สวนปราสาทเก่าทากาโอกะ",
+   "en": "Takaoka Kojo Park",
+   "area": "Takaoka, Toyama",
+   "pref": "富山県高岡市",
+   "ll": [
+    36.74917,
+    137.02056
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/高岡城"
+  },
+  {
+   "ja": "兼六園",
+   "th": "สวนเคนโรคุเอ็น",
+   "en": "Kenroku-en",
+   "area": "Kanazawa, Ishikawa",
+   "pref": "石川県金沢市",
+   "ll": [
+    36.56214,
+    136.6625
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/兼六園"
+  },
+  {
+   "ja": "足羽川・足羽山公園",
+   "th": "ริมแม่น้ำอาสุวะและสวนอาสุวะยามะ",
+   "en": "Asuwa River and Asuwayama Park",
+   "area": "Fukui, Fukui",
+   "pref": "福井県福井市",
+   "ll": [
+    36.06406,
+    136.21958
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/足羽川桜並木"
+  },
+  {
+   "ja": "霞ヶ城公園（丸岡城）",
+   "th": "ปราสาทมารุโอกะ (สวนคาซุมิกาโจ)",
+   "en": "Maruoka Castle (Kasumigajo Park)",
+   "area": "Sakai, Fukui",
+   "pref": "福井県坂井市",
+   "ll": [
+    36.1523,
+    136.2721
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/丸岡城"
+  },
+  {
+   "ja": "大法師公園",
+   "th": "สวนโอโบชิ",
+   "en": "Oboshi Park",
+   "area": "Fujikawa, Yamanashi",
+   "pref": "山梨県富士川町",
+   "ll": [
+    35.54583,
+    138.45556
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/大法師公園"
+  },
+  {
+   "ja": "臥竜公園",
+   "th": "สวนการิว (ซูซากะ)",
+   "en": "Garyu Park (Suzaka)",
+   "area": "Suzaka, Nagano",
+   "pref": "長野県須坂市",
+   "ll": [
+    36.64319,
+    138.31419
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/臥竜公園"
+  },
+  {
+   "ja": "小諸城趾懐古園",
+   "th": "ปราสาทโคโมโระ (ไคโคเอ็น)",
+   "en": "Komoro Castle (Kaikoen)",
+   "area": "Komoro, Nagano",
+   "pref": "長野県小諸市",
+   "ll": [
+    36.32734,
+    138.41725
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/小諸城"
+  },
+  {
+   "ja": "高遠城址公園",
+   "th": "สวนปราสาททากาโต",
+   "en": "Takato Castle Site Park",
+   "area": "Ina, Nagano",
+   "pref": "長野県伊那市",
+   "ll": [
+    35.83347,
+    138.06231
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/高遠城址公園"
+  },
+  {
+   "ja": "新境川堤・百十郎桜",
+   "th": "ริมแม่น้ำชินซาไก (คากามิงาฮาระ)",
+   "en": "Shinsakai River bank (Kakamigahara)",
+   "area": "Kakamigahara, Gifu",
+   "pref": "岐阜県各務原市",
+   "ll": [
+    35.37015,
+    136.80291
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/新境川"
+  },
+  {
+   "ja": "根尾谷・淡墨公園",
+   "th": "ซากุระอุสุซุมิ เนโอดานิ",
+   "en": "Usuzumi cherry, Neodani",
+   "area": "Motosu, Gifu",
+   "pref": "岐阜県本巣市",
+   "ll": [
+    35.483,
+    136.67864
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/根尾谷・淡墨公園"
+  },
+  {
+   "ja": "霞間ヶ渓",
+   "th": "หุบเขาคามากาทานิ",
+   "en": "Kamagatani",
+   "area": "Ikeda, Gifu",
+   "pref": "岐阜県池田町",
+   "ll": [
+    35.43036,
+    136.54869
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/霞間ヶ渓"
+  },
+  {
+   "ja": "さくらの里",
+   "th": "ซากุระโนะซาโตะ (อิโต)",
+   "en": "Sakura no Sato (Ito)",
+   "area": "Ito, Shizuoka",
+   "pref": "静岡県伊東市",
+   "ll": [
+    34.90694,
+    139.08972
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/さくらの里"
+  },
+  {
+   "ja": "冨士霊園",
+   "th": "สุสานฟูจิเรเอ็น",
+   "en": "Fuji Reien cemetery",
+   "area": "Oyama, Shizuoka",
+   "pref": "静岡県小山町",
+   "ll": [
+    35.37278,
+    138.91333
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/冨士霊園"
+  },
+  {
+   "ja": "山崎川四季の道",
+   "th": "ทางเดินริมแม่น้ำยามาซากิ",
+   "en": "Yamazaki River Shiki-no-Michi",
+   "area": "Nagoya, Aichi",
+   "pref": "愛知県名古屋市",
+   "ll": [
+    35.09254,
+    136.89431
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/山崎川"
+  },
+  {
+   "ja": "鶴舞公園",
+   "th": "สวนสึรุมะ",
+   "en": "Tsuruma Park",
+   "area": "Nagoya, Aichi",
+   "pref": "愛知県名古屋市",
+   "ll": [
+    35.15567,
+    136.91847
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/鶴舞公園"
+  },
+  {
+   "ja": "岡崎公園",
+   "th": "สวนปราสาทโอกาซากิ",
+   "en": "Okazaki Castle Park",
+   "area": "Okazaki, Aichi",
+   "pref": "愛知県岡崎市",
+   "ll": [
+    34.95654,
+    137.15933
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/岡崎城公園"
+  },
+  {
+   "ja": "五条川",
+   "th": "ริมแม่น้ำโกโจ",
+   "en": "Gojo River",
+   "area": "Iwakura / Konan, Aichi",
+   "pref": "愛知県岩倉市・江南市・大口町",
+   "ll": [
+    35.1854,
+    136.84483
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/五条川"
+  },
+  {
+   "ja": "三多気",
+   "th": "มิตาเกะ (ซากุระมิตาเกะ)",
+   "en": "Mitake cherry",
+   "area": "Tsu, Mie",
+   "pref": "三重県津市",
+   "ll": [
+    34.71844,
+    136.50578
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/三多気"
+  },
+  {
+   "ja": "宮川堤",
+   "th": "คันริมแม่น้ำมิยางาวะ",
+   "en": "Miyagawa embankment",
+   "area": "Ise, Mie",
+   "pref": "三重県伊勢市",
+   "ll": [
+    34.4875,
+    136.70931
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/宮川堤"
+  },
+  {
+   "ja": "豊公園",
+   "th": "สวนโฮโคเอ็น (ปราสาทนางาฮามะ)",
+   "en": "Hokoen Park (Nagahama Castle)",
+   "area": "Nagahama, Shiga",
+   "pref": "滋賀県長浜市",
+   "ll": [
+    35.3775,
+    136.2611
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/長浜城_(近江国)"
+  },
+  {
+   "ja": "海津大崎",
+   "th": "ไคซุโอซากิ",
+   "en": "Kaizu-Osaki",
+   "area": "Takashima, Shiga",
+   "pref": "滋賀県高島市",
+   "ll": [
+    35.44927,
+    136.08763
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/海津大崎"
+  },
+  {
+   "ja": "嵐山",
+   "th": "อาราชิยามะ",
+   "en": "Arashiyama",
+   "area": "Kyoto",
+   "pref": "京都府京都市",
+   "ll": [
+    35.00958,
+    135.66639
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/嵐山"
+  },
+  {
+   "ja": "御室桜",
+   "th": "ซากุระโอมุโระ วัดนินนะจิ",
+   "en": "Omuro cherries, Ninna-ji",
+   "area": "Kyoto",
+   "pref": "京都府京都市",
+   "ll": [
+    35.03106,
+    135.71381
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/仁和寺"
+  },
+  {
+   "ja": "醍醐寺",
+   "th": "วัดไดโกจิ",
+   "en": "Daigo-ji",
+   "area": "Kyoto",
+   "pref": "京都府京都市",
+   "ll": [
+    34.9515,
+    135.82178
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/醍醐寺"
+  },
+  {
+   "ja": "笠置山自然公園",
+   "th": "สวนธรรมชาติคาซากิยามะ",
+   "en": "Kasagiyama Nature Park",
+   "area": "Kasagi, Kyoto",
+   "pref": "京都府笠置町",
+   "ll": [
+    34.75,
+    135.94
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/笠置山_(京都府)"
+  },
+  {
+   "ja": "造幣局の通り抜け",
+   "th": "ทางผ่านซากุระ โรงกษาปณ์โอซาก้า",
+   "en": "Osaka Mint cherry passage",
+   "area": "Osaka",
+   "pref": "大阪府大阪市",
+   "ll": [
+    34.69622,
+    135.52094
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/桜の通り抜け_(大阪造幣局)"
+  },
+  {
+   "ja": "大阪城公園",
+   "th": "สวนปราสาทโอซาก้า",
+   "en": "Osaka Castle Park",
+   "area": "Osaka",
+   "pref": "大阪府大阪市",
+   "ll": [
+    34.68197,
+    135.53106
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/大阪城公園"
+  },
+  {
+   "ja": "万博記念公園",
+   "th": "สวนอนุสรณ์เอ็กซ์โป '70",
+   "en": "Expo '70 Commemorative Park",
+   "area": "Suita, Osaka",
+   "pref": "大阪府吹田市",
+   "ll": [
+    34.80952,
+    135.53241
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/万博記念公園"
+  },
+  {
+   "ja": "姫路城",
+   "th": "ปราสาทฮิเมจิ",
+   "en": "Himeji Castle",
+   "area": "Himeji, Hyogo",
+   "pref": "兵庫県姫路市",
+   "ll": [
+    34.83938,
+    134.6941
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/姫路城"
+  },
+  {
+   "ja": "明石公園",
+   "th": "สวนอากาชิ",
+   "en": "Akashi Park",
+   "area": "Akashi, Hyogo",
+   "pref": "兵庫県明石市",
+   "ll": [
+    34.1567,
+    134.99391
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/兵庫県立明石公園"
+  },
+  {
+   "ja": "夙川河川敷緑地",
+   "th": "ริมแม่น้ำชุคุกาวะ",
+   "en": "Shukugawa riverside park",
+   "area": "Nishinomiya, Hyogo",
+   "pref": "兵庫県西宮市",
+   "ll": [
+    34.73556,
+    135.32894
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/夙川河川敷緑地"
+  },
+  {
+   "ja": "奈良公園",
+   "th": "สวนนารา",
+   "en": "Nara Park",
+   "area": "Nara",
+   "pref": "奈良県奈良市",
+   "ll": [
+    34.68556,
+    135.84333
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/奈良公園"
+  },
+  {
+   "ja": "郡山城址公園",
+   "th": "สวนปราสาทโคริยามะ",
+   "en": "Koriyama Castle Park",
+   "area": "Yamatokoriyama, Nara",
+   "pref": "奈良県大和郡山市",
+   "ll": [
+    34.65192,
+    135.77894
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/郡山城_(大和国)"
+  },
+  {
+   "ja": "吉野山",
+   "th": "ภูเขาโยชิโนะ",
+   "en": "Mt. Yoshino",
+   "area": "Yoshino, Nara",
+   "pref": "奈良県吉野町",
+   "ll": [
+    34.3564,
+    135.8706
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/吉野山"
+  },
+  {
+   "ja": "紀三井寺",
+   "th": "วัดคิมิอิเดระ",
+   "en": "Kimii-dera",
+   "area": "Wakayama",
+   "pref": "和歌山県和歌山市",
+   "ll": [
+    34.18517,
+    135.19003
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/紀三井寺"
+  },
+  {
+   "ja": "根来寺",
+   "th": "วัดเนโกโรจิ",
+   "en": "Negoro-ji",
+   "area": "Iwade, Wakayama",
+   "pref": "和歌山県岩出市",
+   "ll": [
+    34.28722,
+    135.31667
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/根来寺"
+  },
+  {
+   "ja": "七川ダム湖畔",
+   "th": "ริมทะเลสาบเขื่อนชิจิกาวะ",
+   "en": "Shichikawa Dam lakeside",
+   "area": "Kozagawa, Wakayama",
+   "pref": "和歌山県古座川町",
+   "ll": [
+    33.59782,
+    135.69534
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/七川ダム"
+  },
+  {
+   "ja": "久松公園",
+   "th": "สวนคิวโช (ทตโตริ)",
+   "en": "Kyusho Park (Tottori)",
+   "area": "Tottori, Tottori",
+   "pref": "鳥取県鳥取市",
+   "ll": [
+    35.49439,
+    134.22161
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/久松公園"
+  },
+  {
+   "ja": "打吹公園",
+   "th": "สวนอุตสึบุกิ (คุราโยชิ)",
+   "en": "Utsubuki Park (Kurayoshi)",
+   "area": "Kurayoshi, Tottori",
+   "pref": "鳥取県倉吉市",
+   "ll": [
+    35.42992,
+    133.82197
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/打吹公園"
+  },
+  {
+   "ja": "松江城山公園",
+   "th": "สวนปราสาทมัตสึเอะ",
+   "en": "Matsue Castle Park",
+   "area": "Matsue, Shimane",
+   "pref": "島根県松江市",
+   "ll": [
+    35.47514,
+    133.05069
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/松江城"
+  },
+  {
+   "ja": "斐伊川堤防桜並木",
+   "th": "ถนนซากุระริมแม่น้ำฮิอิ",
+   "en": "Hii River embankment cherry avenue",
+   "area": "Unnan, Shimane",
+   "pref": "島根県雲南市",
+   "ll": [
+    35.30772,
+    132.90031
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/斐伊川堤防桜並木"
+  },
+  {
+   "ja": "鶴山公園",
+   "th": "สวนคากุซัง (ปราสาทสึยามะ)",
+   "en": "Kakuzan Park (Tsuyama Castle)",
+   "area": "Tsuyama, Okayama",
+   "pref": "岡山県津山市",
+   "ll": [
+    35.0628,
+    134.005
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/津山城"
+  },
+  {
+   "ja": "千光寺公園",
+   "th": "สวนเซ็นโคจิ (โอโนมิจิ)",
+   "en": "Senkoji Park (Onomichi)",
+   "area": "Onomichi, Hiroshima",
+   "pref": "広島県尾道市",
+   "ll": [
+    34.41028,
+    133.19667
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/千光寺公園"
+  },
+  {
+   "ja": "上野公園",
+   "th": "สวนอุเอโนะ (โชบาระ)",
+   "en": "Ueno Park (Shobara)",
+   "area": "Shobara, Hiroshima",
+   "pref": "広島県庄原市",
+   "ll": [
+    34.85775,
+    133.01728
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/庄原上野公園"
+  },
+  {
+   "ja": "常盤公園",
+   "th": "สวนโทคิวะ (อูเบะ)",
+   "en": "Tokiwa Park (Ube)",
+   "area": "Ube, Yamaguchi",
+   "pref": "山口県宇部市",
+   "ll": [
+    33.94578,
+    131.28308
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/常盤公園_(宇部市)"
+  },
+  {
+   "ja": "吉香公園・錦帯橋",
+   "th": "สวนคิกโก และสะพานคินไต",
+   "en": "Kikko Park and Kintai Bridge",
+   "area": "Iwakuni, Yamaguchi",
+   "pref": "山口県岩国市",
+   "ll": [
+    34.17008,
+    132.17575
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/吉香公園"
+  },
+  {
+   "ja": "西部公園",
+   "th": "สวนเซบุ (โทกุชิมะ)",
+   "en": "Seibu Park (Tokushima)",
+   "area": "Tokushima, Tokushima",
+   "pref": "徳島県徳島市",
+   "ll": [
+    34.07028,
+    134.55494
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/西部公園"
+  },
+  {
+   "ja": "琴弾公園",
+   "th": "สวนโคโตฮิกิ",
+   "en": "Kotohiki Park",
+   "area": "Kan'onji, Kagawa",
+   "pref": "香川県観音寺市",
+   "ll": [
+    34.13356,
+    133.64222
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/琴弾公園"
+  },
+  {
+   "ja": "城山公園",
+   "th": "สวนชิโรยามะ (ปราสาทมัตสึยามะ)",
+   "en": "Shiroyama Park (Matsuyama Castle)",
+   "area": "Matsuyama, Ehime",
+   "pref": "愛媛県松山市",
+   "ll": [
+    33.84475,
+    132.76536
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/城山公園_(松山市)"
+  },
+  {
+   "ja": "鏡野公園",
+   "th": "สวนคากามิโนะ",
+   "en": "Kagamino Park",
+   "area": "Kami, Kochi",
+   "pref": "高知県香美市",
+   "ll": [
+    33.60369,
+    133.68606
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/鏡野公園"
+  },
+  {
+   "ja": "牧野公園",
+   "th": "สวนมากิโนะ",
+   "en": "Makino Park",
+   "area": "Sakawa, Kochi",
+   "pref": "高知県佐川町",
+   "ll": [
+    33.50081,
+    133.28664
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/牧野公園"
+  },
+  {
+   "ja": "西公園",
+   "th": "สวนนิชิโคเอ็น (ฟุกุโอกะ)",
+   "en": "Nishi Park (Fukuoka)",
+   "area": "Fukuoka",
+   "pref": "福岡県福岡市",
+   "ll": [
+    33.59808,
+    130.37542
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/西公園_(福岡市)"
+  },
+  {
+   "ja": "小城公園",
+   "th": "สวนโองิ",
+   "en": "Ogi Park",
+   "area": "Ogi, Saga",
+   "pref": "佐賀県小城市",
+   "ll": [
+    33.28914,
+    130.19669
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/小城公園"
+  },
+  {
+   "ja": "大村公園",
+   "th": "สวนโอมุระ",
+   "en": "Omura Park",
+   "area": "Omura, Nagasaki",
+   "pref": "長崎県大村市",
+   "ll": [
+    32.89806,
+    129.95861
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/大村公園"
+  },
+  {
+   "ja": "熊本城",
+   "th": "ปราสาทคุมาโมโตะ",
+   "en": "Kumamoto Castle",
+   "area": "Kumamoto",
+   "pref": "熊本県熊本市",
+   "ll": [
+    32.80603,
+    130.7059
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/熊本城"
+  },
+  {
+   "ja": "水俣市チェリーライン",
+   "th": "เชอร์รีไลน์ มินามาตะ",
+   "en": "Minamata Cherry Line",
+   "area": "Minamata, Kumamoto",
+   "pref": "熊本県水俣市",
+   "ll": [
+    32.21186,
+    130.40875
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/水俣市チェリーライン"
+  },
+  {
+   "ja": "市房ダム湖畔",
+   "th": "ริมทะเลสาบเขื่อนอิจิฟุสะ",
+   "en": "Ichifusa Dam lakeside",
+   "area": "Mizukami, Kumamoto",
+   "pref": "熊本県水上村",
+   "ll": [
+    32.32028,
+    131.01278
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/市房ダム"
+  },
+  {
+   "ja": "岡城公園",
+   "th": "สวนปราสาทโอกะ",
+   "en": "Oka Castle Park",
+   "area": "Taketa, Oita",
+   "pref": "大分県竹田市",
+   "ll": [
+    32.96922,
+    131.40807
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/岡城_(豊後国)"
+  },
+  {
+   "ja": "母智丘・関之尾県立自然公園",
+   "th": "อุทยานโมจิโอ-เซกิโนโอ",
+   "en": "Mochio-Sekinoo Prefectural Natural Park",
+   "area": "Miyakonojo, Miyazaki",
+   "pref": "宮崎県都城市",
+   "ll": [
+    31.76212,
+    130.98611
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/母智丘・関之尾県立自然公園"
+  },
+  {
+   "ja": "忠元公園",
+   "th": "สวนทาดาโมโตะ",
+   "en": "Tadamoto Park",
+   "area": "Isa, Kagoshima",
+   "pref": "鹿児島県伊佐市",
+   "ll": [
+    32.05703,
+    130.61292
+   ],
+   "llApprox": 1,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/忠元公園"
+  },
+  {
+   "ja": "名護城公園",
+   "th": "สวนปราสาทนาโงะ",
+   "en": "Nago Castle Park",
+   "area": "Nago, Okinawa",
+   "pref": "沖縄県名護市",
+   "ll": [
+    26.58861,
+    127.99333
+   ],
+   "llApprox": 0,
+   "top100": 1,
+   "wiki": "https://ja.wikipedia.org/wiki/名護城"
+  },
+  {
+   "ja": "千鳥ヶ淵",
+   "th": "ชิโดริงาฟุจิ (คูวังอิมพีเรียล)",
+   "en": "Chidorigafuchi",
+   "area": "Chiyoda, Tokyo",
+   "ll": [
+    35.68972,
+    139.74861
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/千鳥ヶ淵"
+  },
+  {
+   "ja": "目黒川",
+   "th": "ริมแม่น้ำเมกุโระ (นากาเมกุโระ)",
+   "en": "Meguro River (Nakameguro)",
+   "area": "Meguro, Tokyo",
+   "ll": [
+    35.6443,
+    139.6992
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/目黒川"
+  },
+  {
+   "ja": "六義園",
+   "th": "สวนริคุงิเอ็น (ซากุระร้องไห้)",
+   "en": "Rikugien (weeping cherry)",
+   "area": "Bunkyo, Tokyo",
+   "ll": [
+    35.73306,
+    139.74667
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/六義園"
+  },
+  {
+   "ja": "谷中霊園",
+   "th": "สุสานยานากะ",
+   "en": "Yanaka Cemetery",
+   "area": "Taito, Tokyo",
+   "ll": [
+    35.72528,
+    139.77056
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/谷中霊園"
+  },
+  {
+   "ja": "国営昭和記念公園",
+   "th": "สวนโชวะคิเน็น",
+   "en": "Showa Kinen Park",
+   "area": "Tachikawa, Tokyo",
+   "ll": [
+    35.70742,
+    139.39431
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/国営昭和記念公園"
+  },
+  {
+   "ja": "新倉山浅間公園",
+   "th": "สวนอาราคุระยามะเซ็นเง็น (เจดีย์ชูเรโตะ)",
+   "en": "Arakurayama Sengen Park (Chureito Pagoda)",
+   "area": "Fujiyoshida, Yamanashi",
+   "ll": [
+    35.50119,
+    138.80139
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/新倉山浅間公園"
+  },
+  {
+   "ja": "飛鳥山公園",
+   "th": "สวนอาสุกะยามะ",
+   "en": "Asukayama Park",
+   "area": "Kita, Tokyo",
+   "ll": [
+    35.75056,
+    139.73889
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/飛鳥山公園"
+  },
+  {
+   "ja": "毛馬桜之宮公園",
+   "th": "สวนเคมะซากุระโนะมิยะ (ริมแม่น้ำโอกาวะ)",
+   "en": "Kema Sakuranomiya Park (Okawa River)",
+   "area": "Osaka",
+   "ll": [
+    34.69917,
+    135.52333
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/毛馬桜之宮公園"
+  },
+  {
+   "ja": "哲学の道",
+   "th": "ถนนนักปรัชญา",
+   "en": "Philosopher's Path",
+   "area": "Kyoto",
+   "ll": [
+    35.02513,
+    135.79617
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/哲学の道"
+  },
+  {
+   "ja": "円山公園 (京都府)",
+   "th": "สวนมารุยามะ (ซากุระร้องไห้กิออน)",
+   "en": "Maruyama Park (Gion weeping cherry)",
+   "area": "Kyoto",
+   "ll": [
+    35.00339,
+    135.78144
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/円山公園_(京都府)"
+  },
+  {
+   "ja": "元離宮二条城",
+   "th": "ปราสาทนิโจ",
+   "en": "Nijo Castle",
+   "area": "Kyoto",
+   "ll": [
+    35.01417,
+    135.7475
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/元離宮二条城"
+  },
+  {
+   "ja": "京都御苑",
+   "th": "เกียวโตเกียวเอ็น (สวนพระราชวังเกียวโต)",
+   "en": "Kyoto Gyoen",
+   "area": "Kyoto",
+   "ll": [
+    35.02329,
+    135.76331
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/京都御苑"
+  },
+  {
+   "ja": "平野神社",
+   "th": "ศาลเจ้าฮิราโนะ",
+   "en": "Hirano Shrine",
+   "area": "Kyoto",
+   "ll": [
+    35.03261,
+    135.73194
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/平野神社"
+  },
+  {
+   "ja": "蹴上インクライン",
+   "th": "รางเคอาเกะ อินไคลน์",
+   "en": "Keage Incline",
+   "area": "Kyoto",
+   "ll": [
+    35.00732,
+    135.79117
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/蹴上インクライン"
+  },
+  {
+   "ja": "中書島駅",
+   "th": "เรือจิกโกคุบุเนะ ฟุชิมิ (ล่องคลองซากุระ)",
+   "en": "Fushimi Jikkokubune boat ride",
+   "area": "Fushimi, Kyoto",
+   "ll": [
+    34.92688,
+    135.76002
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/中書島駅"
+  },
+  {
+   "ja": "日牟禮八幡宮",
+   "th": "คลองฮาจิมังโบริ (นั่งเรือ)",
+   "en": "Hachiman-bori canal (boat ride)",
+   "area": "Omihachiman, Shiga",
+   "ll": [
+    35.14103,
+    136.08958
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/日牟禮八幡宮"
+  },
+  {
+   "ja": "彦根城",
+   "th": "ปราสาทฮิโคเนะ",
+   "en": "Hikone Castle",
+   "area": "Hikone, Shiga",
+   "ll": [
+    35.27642,
+    136.25189
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/彦根城"
+  },
+  {
+   "ja": "岡山後楽園",
+   "th": "สวนโคราคุเอ็น (โอคายามะ)",
+   "en": "Korakuen (Okayama)",
+   "area": "Okayama",
+   "ll": [
+    34.66813,
+    133.93514
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/岡山後楽園"
+  },
+  {
+   "ja": "福山城 (備後国)",
+   "th": "ปราสาทฟุกุยามะ",
+   "en": "Fukuyama Castle",
+   "area": "Fukuyama, Hiroshima",
+   "ll": [
+    34.49104,
+    133.36112
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/福山城_(備後国)"
+  },
+  {
+   "ja": "縮景園",
+   "th": "สวนชุกเคเอ็น",
+   "en": "Shukkeien",
+   "area": "Hiroshima",
+   "ll": [
+    34.39972,
+    132.46747
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/縮景園"
+  },
+  {
+   "ja": "広島平和記念公園",
+   "th": "สวนสันติภาพฮิโรชิมา",
+   "en": "Hiroshima Peace Memorial Park",
+   "area": "Hiroshima",
+   "ll": [
+    34.39273,
+    132.45237
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/広島平和記念公園"
+  },
+  {
+   "ja": "厳島",
+   "th": "เกาะมิยาจิมะ",
+   "en": "Miyajima",
+   "area": "Hatsukaichi, Hiroshima",
+   "ll": [
+    34.26667,
+    132.3
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/厳島"
+  },
+  {
+   "ja": "秋月城",
+   "th": "อากิซึกิ (ทางซากุระซุงิโนบาบะ)",
+   "en": "Akizuki (Sugi-no-baba cherry lane)",
+   "area": "Asakura, Fukuoka",
+   "ll": [
+    33.46556,
+    130.69556
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/秋月城"
+  },
+  {
+   "ja": "大濠公園",
+   "th": "สวนโอโฮริ",
+   "en": "Ohori Park",
+   "area": "Fukuoka",
+   "ll": [
+    33.58586,
+    130.37625
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/大濠公園"
+  },
+  {
+   "ja": "五稜郭",
+   "th": "ป้อมโกเรียวคาคุ (ฮาโกดาเตะ)",
+   "en": "Goryokaku (Hakodate)",
+   "area": "Hakodate, Hokkaido",
+   "ll": [
+    41.7969,
+    140.75696
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/五稜郭"
+  },
+  {
+   "ja": "榴岡公園",
+   "th": "สวนสึทสึจิกาโอกะ",
+   "en": "Tsutsujigaoka Park",
+   "area": "Sendai, Miyagi",
+   "ll": [
+    38.26061,
+    140.89697
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/榴岡公園"
+  },
+  {
+   "ja": "八重岳",
+   "th": "ภูเขายาเอะ (ซากุระบานฤดูหนาว)",
+   "en": "Mt. Yae (winter cherries)",
+   "area": "Motobu, Okinawa",
+   "ll": [
+    26.63556,
+    127.92833
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/八重岳"
+  },
+  {
+   "ja": "今帰仁城",
+   "th": "ปราสาทนาคิจิน",
+   "en": "Nakijin Castle ruins",
+   "area": "Nakijin, Okinawa",
+   "ll": [
+    26.69078,
+    127.92978
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/今帰仁城"
+  },
+  {
+   "ja": "与儀公園",
+   "th": "สวนโยกิ (นาฮะ)",
+   "en": "Yogi Park (Naha)",
+   "area": "Naha, Okinawa",
+   "ll": [
+    26.20853,
+    127.69261
+   ],
+   "llApprox": 0,
+   "top100": 0,
+   "wiki": "https://ja.wikipedia.org/wiki/与儀公園"
+  }
+ ]
+}
