@@ -97,7 +97,7 @@ def build():
         f = flower(h)
         f["spots"] = [s for s in f["spots"] if not s.get("gen")]
         for s in f["spots"]:
-            for k in ("ll", "km", "top100", "jma", "wiki", "ja", "kind", "ph"):
+            for k in ("ll", "km", "top100", "jma", "wiki", "ja", "kind", "ph", "reg"):
                 s.pop(k, None)
 
     added = {h: 0 for h in HUBS}
@@ -121,6 +121,7 @@ def build():
         spot["km"] = round(km(HUBS[h], s["ll"]))
         if s["top100"]:
             spot["top100"] = 1
+            spot["reg"] = s["reg"]
         spot["wiki"] = s["wiki"]
         jma, m = station_fields(s["ll"], stations)
         spot["jma"] = jma

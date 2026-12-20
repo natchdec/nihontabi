@@ -1,5 +1,5 @@
 {
- "about": "Sakura spots for data/flowers.json. top100=1: the 100 spots of 日本さくら名所100選 (Japan Cherry Blossom Association, 1990) as listed on ja.wikipedia (fetched 2026-12-19). ll from the linked ja.wikipedia/Wikidata article; llApprox=1 means the municipality's coordinates were used because the article has none. top100=0: extra well-known spots. Build with scripts/build_sakura_spots.py. kind = popular (well known to visitors) or hidden (less known), my judgement from general knowledge, not review counts.",
+ "about": "Sakura spots for data/flowers.json. top100=1: the 100 spots of 日本さくら名所100選 (Japan Cherry Blossom Association, 1990) as listed on ja.wikipedia (fetched 2026-12-19). ll from the linked ja.wikipedia/Wikidata article; llApprox=1 means the municipality's coordinates were used because the article has none. top100=0: extra well-known spots. Build with scripts/build_sakura_spots.py. kind = popular (well known to visitors) or hidden (less known), my judgement from general knowledge, not review counts. reg = region heading used by the ja.wikipedia list (hokkaido, tohoku, kanto, chubu, kinki, chushikoku, kyushu); 14 spots whose names differ from the page were assigned by prefecture.",
  "list_src": "https://ja.wikipedia.org/wiki/日本さくら名所100選",
  "spots": [
   {
@@ -14,7 +14,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/松前城"
+   "wiki": "https://ja.wikipedia.org/wiki/松前城",
+   "reg": "hokkaido"
   },
   {
    "ja": "二十間道路桜並木",
@@ -28,7 +29,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/二十間道路桜並木"
+   "wiki": "https://ja.wikipedia.org/wiki/二十間道路桜並木",
+   "reg": "hokkaido"
   },
   {
    "ja": "弘前公園",
@@ -42,7 +44,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/弘前公園"
+   "wiki": "https://ja.wikipedia.org/wiki/弘前公園",
+   "reg": "tohoku"
   },
   {
    "ja": "芦野池沼群県立自然公園藤枝ため池",
@@ -56,7 +59,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/芦野池沼群県立自然公園"
+   "wiki": "https://ja.wikipedia.org/wiki/芦野池沼群県立自然公園",
+   "reg": "tohoku"
   },
   {
    "ja": "高松公園",
@@ -70,7 +74,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/高松公園"
+   "wiki": "https://ja.wikipedia.org/wiki/高松公園",
+   "reg": "tohoku"
   },
   {
    "ja": "北上市立公園展勝地",
@@ -84,7 +89,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/北上市立公園展勝地"
+   "wiki": "https://ja.wikipedia.org/wiki/北上市立公園展勝地",
+   "reg": "tohoku"
   },
   {
    "ja": "船岡城址公園・白石川堤",
@@ -98,7 +104,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/船岡城"
+   "wiki": "https://ja.wikipedia.org/wiki/船岡城",
+   "reg": "tohoku"
   },
   {
    "ja": "千秋公園",
@@ -112,7 +119,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/千秋公園"
+   "wiki": "https://ja.wikipedia.org/wiki/千秋公園",
+   "reg": "tohoku"
   },
   {
    "ja": "真人公園",
@@ -126,7 +134,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/真人公園"
+   "wiki": "https://ja.wikipedia.org/wiki/真人公園",
+   "reg": "tohoku"
   },
   {
    "ja": "桧木内川堤・角館武家屋敷",
@@ -140,7 +149,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/桧木内川"
+   "wiki": "https://ja.wikipedia.org/wiki/桧木内川",
+   "reg": "tohoku"
   },
   {
    "ja": "鶴岡公園",
@@ -154,7 +164,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/鶴岡公園"
+   "wiki": "https://ja.wikipedia.org/wiki/鶴岡公園",
+   "reg": "tohoku"
   },
   {
    "ja": "烏帽子山公園",
@@ -168,7 +179,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/烏帽子山公園"
+   "wiki": "https://ja.wikipedia.org/wiki/烏帽子山公園",
+   "reg": "tohoku"
   },
   {
    "ja": "鶴ヶ城公園",
@@ -182,7 +194,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/若松城"
+   "wiki": "https://ja.wikipedia.org/wiki/若松城",
+   "reg": "tohoku"
   },
   {
    "ja": "霞ヶ城公園",
@@ -196,7 +209,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/二本松城"
+   "wiki": "https://ja.wikipedia.org/wiki/二本松城",
+   "reg": "tohoku"
   },
   {
    "ja": "三春町のシダレザクラ",
@@ -210,7 +224,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/三春滝桜"
+   "wiki": "https://ja.wikipedia.org/wiki/三春滝桜",
+   "reg": "tohoku"
   },
   {
    "ja": "日立市かみね公園・平和通り",
@@ -224,7 +239,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/日立市かみね公園"
+   "wiki": "https://ja.wikipedia.org/wiki/日立市かみね公園",
+   "reg": "kanto"
   },
   {
    "ja": "静峰公園",
@@ -238,7 +254,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/静峰ふるさと公園"
+   "wiki": "https://ja.wikipedia.org/wiki/静峰ふるさと公園",
+   "reg": "kanto"
   },
   {
    "ja": "日光街道桜並木",
@@ -252,7 +269,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/日光街道"
+   "wiki": "https://ja.wikipedia.org/wiki/日光街道",
+   "reg": "kanto"
   },
   {
    "ja": "太平山県立自然公園",
@@ -266,7 +284,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/太平山県立自然公園_(栃木県)"
+   "wiki": "https://ja.wikipedia.org/wiki/太平山県立自然公園_(栃木県)",
+   "reg": "kanto"
   },
   {
    "ja": "赤城南面千本桜",
@@ -280,7 +299,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/赤城南面千本桜"
+   "wiki": "https://ja.wikipedia.org/wiki/赤城南面千本桜",
+   "reg": "kanto"
   },
   {
    "ja": "桜山公園",
@@ -294,7 +314,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/桜山_(群馬県)"
+   "wiki": "https://ja.wikipedia.org/wiki/桜山_(群馬県)",
+   "reg": "kanto"
   },
   {
    "ja": "大宮公園",
@@ -308,7 +329,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/大宮公園"
+   "wiki": "https://ja.wikipedia.org/wiki/大宮公園",
+   "reg": "kanto"
   },
   {
    "ja": "熊谷桜堤",
@@ -322,7 +344,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/熊谷桜堤"
+   "wiki": "https://ja.wikipedia.org/wiki/熊谷桜堤",
+   "reg": "kanto"
   },
   {
    "ja": "長瀞",
@@ -336,7 +359,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/長瀞渓谷"
+   "wiki": "https://ja.wikipedia.org/wiki/長瀞渓谷",
+   "reg": "kanto"
   },
   {
    "ja": "泉自然公園",
@@ -350,7 +374,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/泉自然公園"
+   "wiki": "https://ja.wikipedia.org/wiki/泉自然公園",
+   "reg": "kanto"
   },
   {
    "ja": "清水公園",
@@ -364,7 +389,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/清水公園"
+   "wiki": "https://ja.wikipedia.org/wiki/清水公園",
+   "reg": "kanto"
   },
   {
    "ja": "茂原公園",
@@ -378,7 +404,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/茂原公園"
+   "wiki": "https://ja.wikipedia.org/wiki/茂原公園",
+   "reg": "kanto"
   },
   {
    "ja": "新宿御苑",
@@ -392,7 +419,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/新宿御苑"
+   "wiki": "https://ja.wikipedia.org/wiki/新宿御苑",
+   "reg": "kanto"
   },
   {
    "ja": "上野恩賜公園",
@@ -406,7 +434,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/上野恩賜公園"
+   "wiki": "https://ja.wikipedia.org/wiki/上野恩賜公園",
+   "reg": "kanto"
   },
   {
    "ja": "隅田公園",
@@ -420,7 +449,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/隅田公園"
+   "wiki": "https://ja.wikipedia.org/wiki/隅田公園",
+   "reg": "kanto"
   },
   {
    "ja": "井の頭恩賜公園",
@@ -434,7 +464,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/井の頭恩賜公園"
+   "wiki": "https://ja.wikipedia.org/wiki/井の頭恩賜公園",
+   "reg": "kanto"
   },
   {
    "ja": "小金井公園",
@@ -448,7 +479,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/小金井公園"
+   "wiki": "https://ja.wikipedia.org/wiki/小金井公園",
+   "reg": "kanto"
   },
   {
    "ja": "神奈川県立三ツ池公園",
@@ -462,7 +494,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/神奈川県立三ツ池公園"
+   "wiki": "https://ja.wikipedia.org/wiki/神奈川県立三ツ池公園",
+   "reg": "kanto"
   },
   {
    "ja": "衣笠山公園",
@@ -476,7 +509,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/衣笠山公園"
+   "wiki": "https://ja.wikipedia.org/wiki/衣笠山公園",
+   "reg": "kanto"
   },
   {
    "ja": "小田原城址公園・城山公園",
@@ -490,7 +524,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/小田原城址公園"
+   "wiki": "https://ja.wikipedia.org/wiki/小田原城址公園",
+   "reg": "kanto"
   },
   {
    "ja": "大河津分水路",
@@ -504,7 +539,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/大河津分水路"
+   "wiki": "https://ja.wikipedia.org/wiki/大河津分水路",
+   "reg": "chubu"
   },
   {
    "ja": "村松公園",
@@ -518,7 +554,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/村松公園"
+   "wiki": "https://ja.wikipedia.org/wiki/村松公園",
+   "reg": "chubu"
   },
   {
    "ja": "高田城址公園",
@@ -532,7 +569,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/高田城址公園"
+   "wiki": "https://ja.wikipedia.org/wiki/高田城址公園",
+   "reg": "chubu"
   },
   {
    "ja": "松川公園",
@@ -546,7 +584,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/松川公園"
+   "wiki": "https://ja.wikipedia.org/wiki/松川公園",
+   "reg": "chubu"
   },
   {
    "ja": "高岡古城公園",
@@ -560,7 +599,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/高岡城"
+   "wiki": "https://ja.wikipedia.org/wiki/高岡城",
+   "reg": "chubu"
   },
   {
    "ja": "兼六園",
@@ -574,7 +614,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/兼六園"
+   "wiki": "https://ja.wikipedia.org/wiki/兼六園",
+   "reg": "chubu"
   },
   {
    "ja": "足羽川・足羽山公園",
@@ -588,7 +629,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/足羽川桜並木"
+   "wiki": "https://ja.wikipedia.org/wiki/足羽川桜並木",
+   "reg": "chubu"
   },
   {
    "ja": "霞ヶ城公園（丸岡城）",
@@ -602,7 +644,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/丸岡城"
+   "wiki": "https://ja.wikipedia.org/wiki/丸岡城",
+   "reg": "chubu"
   },
   {
    "ja": "大法師公園",
@@ -616,7 +659,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/大法師公園"
+   "wiki": "https://ja.wikipedia.org/wiki/大法師公園",
+   "reg": "chubu"
   },
   {
    "ja": "臥竜公園",
@@ -630,7 +674,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/臥竜公園"
+   "wiki": "https://ja.wikipedia.org/wiki/臥竜公園",
+   "reg": "chubu"
   },
   {
    "ja": "小諸城趾懐古園",
@@ -644,7 +689,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/小諸城"
+   "wiki": "https://ja.wikipedia.org/wiki/小諸城",
+   "reg": "chubu"
   },
   {
    "ja": "高遠城址公園",
@@ -658,7 +704,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/高遠城址公園"
+   "wiki": "https://ja.wikipedia.org/wiki/高遠城址公園",
+   "reg": "chubu"
   },
   {
    "ja": "新境川堤・百十郎桜",
@@ -672,7 +719,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/新境川"
+   "wiki": "https://ja.wikipedia.org/wiki/新境川",
+   "reg": "chubu"
   },
   {
    "ja": "根尾谷・淡墨公園",
@@ -686,7 +734,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/根尾谷・淡墨公園"
+   "wiki": "https://ja.wikipedia.org/wiki/根尾谷・淡墨公園",
+   "reg": "chubu"
   },
   {
    "ja": "霞間ヶ渓",
@@ -700,7 +749,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/霞間ヶ渓"
+   "wiki": "https://ja.wikipedia.org/wiki/霞間ヶ渓",
+   "reg": "chubu"
   },
   {
    "ja": "さくらの里",
@@ -714,7 +764,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/さくらの里"
+   "wiki": "https://ja.wikipedia.org/wiki/さくらの里",
+   "reg": "chubu"
   },
   {
    "ja": "冨士霊園",
@@ -728,7 +779,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/冨士霊園"
+   "wiki": "https://ja.wikipedia.org/wiki/冨士霊園",
+   "reg": "chubu"
   },
   {
    "ja": "山崎川四季の道",
@@ -742,7 +794,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/山崎川"
+   "wiki": "https://ja.wikipedia.org/wiki/山崎川",
+   "reg": "chubu"
   },
   {
    "ja": "鶴舞公園",
@@ -756,7 +809,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/鶴舞公園"
+   "wiki": "https://ja.wikipedia.org/wiki/鶴舞公園",
+   "reg": "chubu"
   },
   {
    "ja": "岡崎公園",
@@ -770,7 +824,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/岡崎城公園"
+   "wiki": "https://ja.wikipedia.org/wiki/岡崎城公園",
+   "reg": "chubu"
   },
   {
    "ja": "五条川",
@@ -784,7 +839,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/五条川"
+   "wiki": "https://ja.wikipedia.org/wiki/五条川",
+   "reg": "chubu"
   },
   {
    "ja": "三多気",
@@ -798,7 +854,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/三多気"
+   "wiki": "https://ja.wikipedia.org/wiki/三多気",
+   "reg": "kinki"
   },
   {
    "ja": "宮川堤",
@@ -812,7 +869,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/宮川堤"
+   "wiki": "https://ja.wikipedia.org/wiki/宮川堤",
+   "reg": "kinki"
   },
   {
    "ja": "豊公園",
@@ -826,7 +884,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/長浜城_(近江国)"
+   "wiki": "https://ja.wikipedia.org/wiki/長浜城_(近江国)",
+   "reg": "kinki"
   },
   {
    "ja": "海津大崎",
@@ -840,7 +899,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/海津大崎"
+   "wiki": "https://ja.wikipedia.org/wiki/海津大崎",
+   "reg": "kinki"
   },
   {
    "ja": "嵐山",
@@ -854,7 +914,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/嵐山"
+   "wiki": "https://ja.wikipedia.org/wiki/嵐山",
+   "reg": "kinki"
   },
   {
    "ja": "御室桜",
@@ -868,7 +929,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/仁和寺"
+   "wiki": "https://ja.wikipedia.org/wiki/仁和寺",
+   "reg": "kinki"
   },
   {
    "ja": "醍醐寺",
@@ -882,7 +944,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/醍醐寺"
+   "wiki": "https://ja.wikipedia.org/wiki/醍醐寺",
+   "reg": "kinki"
   },
   {
    "ja": "笠置山自然公園",
@@ -896,7 +959,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/笠置山_(京都府)"
+   "wiki": "https://ja.wikipedia.org/wiki/笠置山_(京都府)",
+   "reg": "kinki"
   },
   {
    "ja": "造幣局の通り抜け",
@@ -910,7 +974,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/桜の通り抜け_(大阪造幣局)"
+   "wiki": "https://ja.wikipedia.org/wiki/桜の通り抜け_(大阪造幣局)",
+   "reg": "kinki"
   },
   {
    "ja": "大阪城公園",
@@ -924,7 +989,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/大阪城公園"
+   "wiki": "https://ja.wikipedia.org/wiki/大阪城公園",
+   "reg": "kinki"
   },
   {
    "ja": "万博記念公園",
@@ -938,7 +1004,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/万博記念公園"
+   "wiki": "https://ja.wikipedia.org/wiki/万博記念公園",
+   "reg": "kinki"
   },
   {
    "ja": "姫路城",
@@ -952,7 +1019,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/姫路城"
+   "wiki": "https://ja.wikipedia.org/wiki/姫路城",
+   "reg": "kinki"
   },
   {
    "ja": "明石公園",
@@ -966,7 +1034,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/兵庫県立明石公園"
+   "wiki": "https://ja.wikipedia.org/wiki/兵庫県立明石公園",
+   "reg": "kinki"
   },
   {
    "ja": "夙川河川敷緑地",
@@ -980,7 +1049,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/夙川河川敷緑地"
+   "wiki": "https://ja.wikipedia.org/wiki/夙川河川敷緑地",
+   "reg": "kinki"
   },
   {
    "ja": "奈良公園",
@@ -994,7 +1064,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/奈良公園"
+   "wiki": "https://ja.wikipedia.org/wiki/奈良公園",
+   "reg": "kinki"
   },
   {
    "ja": "郡山城址公園",
@@ -1008,7 +1079,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/郡山城_(大和国)"
+   "wiki": "https://ja.wikipedia.org/wiki/郡山城_(大和国)",
+   "reg": "kinki"
   },
   {
    "ja": "吉野山",
@@ -1022,7 +1094,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/吉野山"
+   "wiki": "https://ja.wikipedia.org/wiki/吉野山",
+   "reg": "kinki"
   },
   {
    "ja": "紀三井寺",
@@ -1036,7 +1109,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/紀三井寺"
+   "wiki": "https://ja.wikipedia.org/wiki/紀三井寺",
+   "reg": "kinki"
   },
   {
    "ja": "根来寺",
@@ -1050,7 +1124,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/根来寺"
+   "wiki": "https://ja.wikipedia.org/wiki/根来寺",
+   "reg": "kinki"
   },
   {
    "ja": "七川ダム湖畔",
@@ -1064,7 +1139,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/七川ダム"
+   "wiki": "https://ja.wikipedia.org/wiki/七川ダム",
+   "reg": "kinki"
   },
   {
    "ja": "久松公園",
@@ -1078,7 +1154,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/久松公園"
+   "wiki": "https://ja.wikipedia.org/wiki/久松公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "打吹公園",
@@ -1092,7 +1169,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/打吹公園"
+   "wiki": "https://ja.wikipedia.org/wiki/打吹公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "松江城山公園",
@@ -1106,7 +1184,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/松江城"
+   "wiki": "https://ja.wikipedia.org/wiki/松江城",
+   "reg": "chushikoku"
   },
   {
    "ja": "斐伊川堤防桜並木",
@@ -1120,7 +1199,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/斐伊川堤防桜並木"
+   "wiki": "https://ja.wikipedia.org/wiki/斐伊川堤防桜並木",
+   "reg": "chushikoku"
   },
   {
    "ja": "鶴山公園",
@@ -1134,7 +1214,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/津山城"
+   "wiki": "https://ja.wikipedia.org/wiki/津山城",
+   "reg": "chushikoku"
   },
   {
    "ja": "千光寺公園",
@@ -1148,7 +1229,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/千光寺公園"
+   "wiki": "https://ja.wikipedia.org/wiki/千光寺公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "上野公園",
@@ -1162,7 +1244,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/庄原上野公園"
+   "wiki": "https://ja.wikipedia.org/wiki/庄原上野公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "常盤公園",
@@ -1176,7 +1259,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/常盤公園_(宇部市)"
+   "wiki": "https://ja.wikipedia.org/wiki/常盤公園_(宇部市)",
+   "reg": "chushikoku"
   },
   {
    "ja": "吉香公園・錦帯橋",
@@ -1190,7 +1274,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/吉香公園"
+   "wiki": "https://ja.wikipedia.org/wiki/吉香公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "西部公園",
@@ -1204,7 +1289,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/西部公園"
+   "wiki": "https://ja.wikipedia.org/wiki/西部公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "琴弾公園",
@@ -1218,7 +1304,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/琴弾公園"
+   "wiki": "https://ja.wikipedia.org/wiki/琴弾公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "城山公園",
@@ -1232,7 +1319,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/城山公園_(松山市)"
+   "wiki": "https://ja.wikipedia.org/wiki/城山公園_(松山市)",
+   "reg": "chushikoku"
   },
   {
    "ja": "鏡野公園",
@@ -1246,7 +1334,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/鏡野公園"
+   "wiki": "https://ja.wikipedia.org/wiki/鏡野公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "牧野公園",
@@ -1260,7 +1349,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/牧野公園"
+   "wiki": "https://ja.wikipedia.org/wiki/牧野公園",
+   "reg": "chushikoku"
   },
   {
    "ja": "西公園",
@@ -1274,7 +1364,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/西公園_(福岡市)"
+   "wiki": "https://ja.wikipedia.org/wiki/西公園_(福岡市)",
+   "reg": "kyushu"
   },
   {
    "ja": "小城公園",
@@ -1288,7 +1379,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/小城公園"
+   "wiki": "https://ja.wikipedia.org/wiki/小城公園",
+   "reg": "kyushu"
   },
   {
    "ja": "大村公園",
@@ -1302,7 +1394,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/大村公園"
+   "wiki": "https://ja.wikipedia.org/wiki/大村公園",
+   "reg": "kyushu"
   },
   {
    "ja": "熊本城",
@@ -1316,7 +1409,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/熊本城"
+   "wiki": "https://ja.wikipedia.org/wiki/熊本城",
+   "reg": "kyushu"
   },
   {
    "ja": "水俣市チェリーライン",
@@ -1330,7 +1424,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/水俣市チェリーライン"
+   "wiki": "https://ja.wikipedia.org/wiki/水俣市チェリーライン",
+   "reg": "kyushu"
   },
   {
    "ja": "市房ダム湖畔",
@@ -1344,7 +1439,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/市房ダム"
+   "wiki": "https://ja.wikipedia.org/wiki/市房ダム",
+   "reg": "kyushu"
   },
   {
    "ja": "岡城公園",
@@ -1358,7 +1454,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/岡城_(豊後国)"
+   "wiki": "https://ja.wikipedia.org/wiki/岡城_(豊後国)",
+   "reg": "kyushu"
   },
   {
    "ja": "母智丘・関之尾県立自然公園",
@@ -1372,7 +1469,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/母智丘・関之尾県立自然公園"
+   "wiki": "https://ja.wikipedia.org/wiki/母智丘・関之尾県立自然公園",
+   "reg": "kyushu"
   },
   {
    "ja": "忠元公園",
@@ -1386,7 +1484,8 @@
    ],
    "llApprox": 1,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/忠元公園"
+   "wiki": "https://ja.wikipedia.org/wiki/忠元公園",
+   "reg": "kyushu"
   },
   {
    "ja": "名護城公園",
@@ -1400,7 +1499,8 @@
    ],
    "llApprox": 0,
    "top100": 1,
-   "wiki": "https://ja.wikipedia.org/wiki/名護城"
+   "wiki": "https://ja.wikipedia.org/wiki/名護城",
+   "reg": "kyushu"
   },
   {
    "ja": "千鳥ヶ淵",
