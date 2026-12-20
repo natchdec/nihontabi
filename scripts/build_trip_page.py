@@ -281,4 +281,5 @@ def main():
     print("wrote trip/sakura-top100-9d.html", len(page) // 1024, "KB; stops with photo:", nph)
 
 
-main()
+if __name__ == "__main__":
+    main()
