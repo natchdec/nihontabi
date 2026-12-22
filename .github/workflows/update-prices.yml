@@ -6,20 +6,30 @@ on:
     inputs:
       provider:
         description: "travelpayouts (real) or mock (pipeline test, fake prices)"
+        type: choice
+        options: [travelpayouts, mock]
         default: "travelpayouts"
       target:
-        description: "live (nihontabi.web.app) or preview (temporary test channel, never live)"
+        description: "live (nihontabi.web.app, main only) or preview (temporary test channel, never live)"
+        type: choice
+        options: [live, preview]
         default: "live"
       force_hotels:
         description: "yes = refresh hotel prices now (otherwise only on the 1st of the month)"
+        type: choice
+        options: ["no", "yes"]
         default: "no"
+# one run at a time: two runs must not commit/deploy over each other
+concurrency:
+  group: update-prices-and-deploy
+  cancel-in-progress: false
 permissions:
   contents: write
   actions: read
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45   # includes the in-job smoke test of all hubs
     env:
       PROVIDER: ${{ github.event.inputs.provider || 'travelpayouts' }}
       TARGET: ${{ github.event.inputs.target || 'live' }}
@@ -57,14 +67,16 @@ jobs:
       - name: Safety check (never publish mock data live)
         run: |
           if grep -q '"mock": true' data/px_summary.json && [ "$TARGET" != "preview" ]; then echo "mock data must not go live"; exit 1; fi
-      - name: Gate (live runs only) - the latest finished smoke-test on main must be green
+      - name: Gate - live deploys only from main
         if: env.TARGET == 'live'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          c=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow smoke-test --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion')
-          echo "latest finished smoke-test on main: $c"
-          [ "$c" = "success" ] || { echo "smoke-test is not green; not publishing. Fix it or run with target=preview."; exit 1; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "live deploy is only allowed from main (this run: $GITHUB_REF). Use target=preview."; exit 1; }
+      - name: Gate - smoke-test the exact files this run is about to publish (headless Chrome, all hubs, quick walk)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npm install --no-save --no-audit --no-fund puppeteer-core@23.11.1
+          node scripts/smoke_test.mjs --quick
       - name: Commit changed price file (live runs only)
         if: env.TARGET == 'live'
         run: |
@@ -84,8 +96,10 @@ jobs:
           echo "$SA" > "$RUNNER_TEMP/sa.json"; export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
           if [ "$TARGET" = "preview" ]; then
             npx --yes firebase-tools@15.38.1 hosting:channel:deploy pxtest --only nihontabi --expires 1d --project nihontabi-63523
-          else
+          elif [ "$TARGET" = "live" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             npx --yes firebase-tools@15.38.1 deploy --only hosting --project nihontabi-63523
+          else
+            echo "refusing to deploy: target=$TARGET ref=$GITHUB_REF"; exit 1
           fi
           rm -f "$RUNNER_TEMP/sa.json"
       - name: Live check - the published page loads this build's js/app.<hash>.js and data (fails the job on a blank-page deploy)
