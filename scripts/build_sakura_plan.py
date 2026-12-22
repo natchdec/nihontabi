@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add the 9-day sakura plan (27 Mar - 4 Apr 2027, base Namba, JR West Sanyo-San'in 7-day pass) to data/hub_osaka.json as a normal plan
+"""SUPERSEDED 2026-12-22 by scripts/build_sakura_variants.py, which now holds all the sakura plan data. Kept for reference; do not run.
+Add the 9-day sakura plan (27 Mar - 4 Apr 2027, base Namba, JR West Sanyo-San'in 7-day pass) to data/hub_osaka.json as a normal plan
 (hub.plans) with its own day stops and photos (hub photos, keyed by stop name). Idempotent: replaces the plan with the same id.
 Stops/timings come from scripts/build_trip_page.py (DAYS); photos from tools/sakura/photos.json. Run, then `node scripts/stamp_data.mjs` and build_credits.py.
 usage (repo root): python3 scripts/build_sakura_plan.py"""

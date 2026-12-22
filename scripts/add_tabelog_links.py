@@ -1,11 +1,18 @@
 """Add `tb` ("area|keyword") to every eats item in data/hub_*.json (idempotent).
 
 The app turns `tb` into a Tabelog search URL sorted by rating that the VISITOR opens.
-We store NO Tabelog ratings/reviews (Tabelog terms forbid reuse). Area and keyword are
-derived by rules from the item name + day area; they are NOT verified against Tabelog.
-Items that are festival stalls etc. get no link.
+We store NO Tabelog ratings/reviews (Tabelog terms forbid reuse).
+Area = the municipality the food really is in: its own coordinates, else the coordinates of that day's stops, looked up in
+tools/tabelog/muni.json (built from the official boundaries by tools/tabelog/build_muni.py; run that again when coordinates change).
+Only items without any usable coordinate (mostly Okinawa) fall back to the word rules in PLACE.
+Keyword = Japanese text in the item name, else a dish found in the name, else a dish found in the description.
+Not verified against Tabelog (it blocks scripts). Items that are festival stalls etc. get no link.
 """
-import glob, json, re, sys
+import collections, glob, json, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools/tabelog"))
+from build_muni import key as gps_key
+MUNI = json.load(open(pathlib.Path(__file__).resolve().parent.parent / "tools/tabelog/muni.json", encoding="utf-8"))
 
 HUB_DEFAULT = {"tokyo": "東京都", "okinawa": "那覇市", "fukuoka": "福岡市", "nagoya": "名古屋市", "osaka": "大阪市", "sapporo": "札幌市", "sendai": "仙台市"}
 
@@ -19,18 +26,18 @@ PLACE = [
  (r"คุราชิกิ|Kurashiki", "倉敷市"), (r"ซากะ \(|Saga \(", "佐賀市"), (r"ยามากูจิ|Yamaguchi City", "山口市"), (r"ตาเกะตะ|Takeda\b|Naoiri", "竹田市"),
  (r"นางาฮามะ", "福岡市"), (r"มัตสึยามะ \(|Dogo|Matsuyama \(", "松山市"), (r"มุนากาตะ|Munakata", "宗像市"), (r"อิวากูนิ|Iwakuni", "岩国市"),
  (r"อุกิฮะ|Ukiha", "うきは市"), (r"ฮิเมจิ", "姫路市"), (r"ฮิเมะชิมะ|Himeshima|Imi\)", "姫島村"), (r"โกเบ", "神戸市"), (r"โคโคโนเอะ|Kokonoe", "九重町"),
- (r"อุสุกิ|Usuki|โออิตะ", "臼杵市"),
+ (r"อุสุกิ|Usuki", "臼杵市"), (r"โออิตะ", "大分市"),
  (r"Achi Village|Hirugami", "阿智村"), (r"Akame|Nabari", "名張市"), (r"Eiheiji|Maruoka", "永平寺町"), (r"Gamagori|Mikawa Bay", "蒲郡市"),
  (r"Hamamatsu|Hamana", "浜松市"), (r"Handa\b", "半田市"), (r"Himakajima|Minamichita", "南知多町"), (r"Iga-Ueno|伊賀", "伊賀市"),
  (r"Kameyama|Seki, Mie", "亀山市"), (r"Matsusaka", "松阪市"), (r"Gozaisho|Yunoyama|Komono", "菰野町"), (r"Nagahama", "長浜市"),
  (r"Okazaki|Hatcho", "岡崎市"), (r"Shinshiro", "新城市"), (r"Tahara|Irago", "田原市"), (r"Takahama", "高浜町"), (r"Tokoname", "常滑市"),
- (r"Toyokawa|Toyohashi", "豊川市"), (r"Yamanaka Onsen|Kaga\b", "加賀市"), (r"Yokkaichi", "四日市市"), (r"คิโซ|Kiso", "木曽町"), (r"มัตสึโมโตะ", "松本市"),
+ (r"Toyohashi", "豊橋市"), (r"Toyokawa", "豊川市"), (r"Yamanaka Onsen|Kaga\b", "加賀市"), (r"Yokkaichi", "四日市市"), (r"คิโซ|Kiso", "木曽町"), (r"มัตสึโมโตะ", "松本市"),
  (r"Kitadaito", "北大東村"), (r"Minamidaito", "南大東村"), (r"Yonaguni", "与那国町"),
  (r"Akashi|Maiko", "明石市"), (r"Ako City|Ako\b", "赤穂市"), (r"Amanohashidate|Miyazu", "宮津市"), (r"Asago", "朝来市"), (r"Obama|Wakasa", "小浜市"),
  (r"Fukui", "福井市"), (r"Iwami|Tottori", "鳥取市"), (r"Iya\b|Oboke", "三好市"), (r"Izumo", "出雲市"), (r"Joetsu|Myoko", "上越市"),
  (r"Kasumi|Hamasaka|Shinonsen", "香美町"), (r"Kotohira|Marugame", "琴平町"), (r"Matsue", "松江市"), (r"Mt\. Hiei|Sakamoto", "大津市"),
  (r"Rinku|Izumisano", "泉佐野市"), (r"Shodoshima|Olive Park|Kankakei", "小豆島町"), (r"Takamatsu", "高松市"), (r"Takarazuka", "宝塚市"),
- (r"Takashima, Shiga|Takashima \(", "高島市"), (r"Tamba|Sasayama", "丹波篠山市"), (r"Tokushima", "徳島市"), (r"Izushi|Toyooka", "豊岡市"), (r"USJ|Universal", "大阪市"),
+ (r"Omi-Takashima|Takashima, Shiga|Takashima \(|Makino", "高島市"), (r"Tamba|Sasayama", "丹波篠山市"), (r"Tokushima", "徳島市"), (r"Izushi|Toyooka", "豊岡市"), (r"USJ|Universal", "大阪市"),
  (r"Abashiri|Okhotsk", "網走市"), (r"Akan\b", "釧路市"), (r"Akkeshi", "厚岸町"), (r"Aomori City|Aomori Station|Aomori\b|青森", "青森市"),
  (r"Atsubetsu|Ebetsu", "札幌市"), (r"Biratori|Nibutani", "平取町"), (r"Erimo|Hidaka coast", "えりも町"), (r"Shikotsu", "千歳市"),
  (r"Engaru|Takinoue", "遠軽町"), (r"Eniwa", "恵庭市"), (r"Goshogawara|Kanagi", "五所川原市"), (r"Haboro|Teuri", "羽幌町"), (r"Hachimantai|Appi", "八幡平市"),
@@ -65,7 +72,7 @@ PLACE = [
  (r"Skytree|Solamachi|Sumida", "墨田区"), (r"Asakusa|Yanaka", "台東区"), (r"Minato Mirai|Yokohama|Red Brick", "横浜市"),
  (r"Gyoda|行田", "行田市"), (r"Matsumae", "松前町"), (r"Oshima Island|Oshima Park|Motomachi|大島町", "大島町"), (r"Kamikochi|Matsumoto|Nawate", "松本市"), (r"Miura|Misaki|Uramachi", "三浦市"),
  (r"Mitake|Ome\b", "青梅市"), (r"Odaiba|DECKS|Aqua City", "港区"), (r"Satte|สัตเตะ", "幸手市"), (r"Koga|โคงะ", "古河市"),
- (r"Shiobara|Momijidani", "那須塩原市"), (r"Tateyama|Murodo|Toyama|ทาเตยามะ|มูโรโด|โทยามะ", "富山市"), (r"Daigo|Okukuji", "大子町"),
+ (r"Shiobara|Momijidani", "那須塩原市"), (r"Tateyama|Murodo|Toyama|ทาเตยามะ|มูโรโด|โทยามะ", "富山市"), (r"Okukuji|Daigo \(Ibaraki|Fukuroda", "大子町"),
  (r"Hakuba|Happo", "白馬村"), (r"Nagano", "長野市"), (r"Kiyosato|Hokuto|Kobuchizawa|Seisen", "北杜市"),
  (r"Kofu|Fuefuki|Katsunuma|Houtou Kinpuu|Kosaku", "甲府市"), (r"Niijima|Habushiura|Yunohama", "新島村"),
  (r"Shinjuku", "新宿区"), (r"Nakameguro|นากาเมงุโระ", "目黒区"), (r"Omotesando|Rikugien|Bunkyo|Kagurazaka|Koenji|Yurakucho|Shimbashi|Kudanshita|Ichigaya|Asukayama|Oji", "東京都"),
@@ -79,8 +86,8 @@ PLACE = [
  (r"Ise\b|Oharai|Akafuku|伊勢", "伊勢市"), (r"Toba", "鳥羽市"), (r"Ogimachi|Shirakawa-go|Gassho|กัสโช", "白川村"),
  (r"Kanazawa|Omicho", "金沢市"), (r"Toyama|Kurobe|Tateyama|Murodo", "富山市"), (r"Kamikochi|Kappabashi", "松本市"),
  (r"Takayama|ทาคายามะ|Sanmachi|ฮิดะ", "高山市"), (r"Kuwana|Nabana", "桑名市"), (r"Korankei|Asuke|Toyota|โกเฮโมจิ", "豊田市"),
- (r"Magome", "中津川市"), (r"Tsumago", "南木曽町"), (r"Inuyama", "犬山市"), (r"Gifu|Yanagase|Kawaramachi|Ayu", "岐阜市"),
- (r"Gujo", "郡上市"), (r"Hikone|Omi|Funazushi|Castle Road|Ibuki|Mandokoro|Tsurukian|Sennaritei", "彦根市"),
+ (r"Magome", "中津川市"), (r"Tsumago", "南木曽町"), (r"Inuyama", "犬山市"), (r"Gifu|Yanagase", "岐阜市"),
+ (r"Gujo", "郡上市"), (r"Hikone|Castle Road|Ibuki|Mandokoro|Tsurukian|Sennaritei", "彦根市"),
  (r"Nagoya|Sakae|Osu\b|Atsuta|Kinshachi|นาโกย่า", "名古屋市"),
  (r"Himeji|姫路", "姫路市"), (r"Sannomiya|Kobe|Nankinmachi|Arima", "神戸市"), (r"Nara\b|Naramachi|Nakatanidou|Hirasou", "奈良市"),
  (r"Koya|Senjuinbashi|โคยะ", "高野町"), (r"Kibune|Kurama", "京都市"), (r"Otsu", "大津市"),
@@ -147,7 +154,6 @@ KW = [
 ]
 SKIP = r"ข้าวกล่อง|อาหารกล่อง|บูธ|ที่พักออนเซ็น|ในที่พัก|ร้านอาหารในโรงแรม|สะดวกซื้อ|ฟาร์มสตรอว์|ลานอาหารในสวน|เทศกาล|ซุ้ม|แผง|Fest|Fiesta|งานพลุ|วันพลุ|ตลาดคริสต์มาส|ในงาน|Rest House|ที่โรงแรม|ร้านโรงแรม|ออนเซ็นโรงแรม|ที่ออนเซ็นโรงแรม|ข้าวกล่อง|เบนโตะ/ของกินขึ้นเรือ|ของกินเล่นที่หมู่บ้านจิ้งจอก|ร้านที่โรงแรม"
 JP = re.compile(r"[぀-ヿ一-鿿][぀-ヿー・一-鿿 ]+")
-GENERIC_JP = {"和菓子", "海鮮丼", "餃子"}
 
 
 def _place(text, is_name):
@@ -162,66 +168,108 @@ def _place(text, is_name):
     return best[1] if best else None
 
 
-def resolve(name, day_area, hub, is_mod=False):
-    if re.search(SKIP, name):
+def muni(gps):
+    k = gps_key(gps)
+    return MUNI.get(k) if k else None
+
+
+WORD = re.compile(r"[A-Za-z]{4,}")
+COMMON = {"area", "station", "around", "near", "food", "local", "cafe", "ramen", "street", "park", "castle", "city", "town", "port", "island", "market", "shop", "restaurant", "lunch", "dinner"}
+
+
+def area_from_day(name, day, known=()):
+    """Item without coordinates: the stop it is named after, else the town where most of that day's stops are (airports/stations of the base do not count when there is anything else)."""
+    st = [(str(s.get("name") or ""), muni(s.get("gps"))) for s in day.get("stops") or []]
+    st = [(n, a) for n, a in st if a]
+    if not st:
         return None
-    if hub == "okinawa" or (is_mod and not re.search("กลับ|ก่อนขึ้น", name)):
-        # module (day-trip) eats: the module's own region is the reliable place
-        area = _place(day_area, is_mod) or _place(name, True)
-    else:
-        area = _place(name, True) or _place(day_area, is_mod)
-    if not area:
-        if is_mod:
-            return None          # unknown region: no link rather than a wrong city
-        area = HUB_DEFAULT[hub]
-    kw = ""
+    named = _place(name, True)          # the name itself says a town: trust it when the day goes there, or when the food of this base is known to be there
+    if named in {a for _, a in st}:
+        return named
+    w = {x.lower() for x in WORD.findall(name)} - COMMON
+    for n, a in st:
+        if w & ({x.lower() for x in WORD.findall(n)} - COMMON):
+            return a
+    if named and named in known:
+        return named
+    main = [a for n, a in st if not re.search(r"Airport|สนามบิน|กลับ|Back to|Station|สถานี", n)] or [a for n, a in st]
+    return collections.Counter(main).most_common(1)[0][0]
+
+
+def keyword(e):
+    name = e["name"]
     m = JP.search(name)
     if m and len(m.group(0).strip()) >= 3:
         kw = m.group(0).strip()
-        for suf in ("本店", "本館", " 本店"):
+        for suf in (" 本店", "本店", "本館"):
             kw = kw.replace(suf, "").strip()
-    if not kw:
-        for rx, k in KW:
-            if re.search(rx, name, re.I):
-                kw = k; break
-    return area + "|" + kw
+        if kw:
+            return kw
+    for rx, k in KW:
+        if re.search(rx, name, re.I):
+            return k
+    # not in the name: the dish the description mentions first (first sentence only, later sentences often name side dishes)
+    what = re.split(r"[.。\n]| · |ผมไม่ได้|ยังไม่ได้", str(e.get("what") or ""))[0][:160]
+    best = None
+    for rx, k in KW:
+        m = re.search(rx, what, re.I)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), k)
+    return best[1] if best else ""
+
+
+def resolve(e, day, hub, is_mod=False, known=()):
+    name = e["name"]
+    if re.search(SKIP, name):
+        return None
+    area = muni(e.get("gps")) or area_from_day(name, day, known)
+    if not area:                        # no coordinates at all: word rules, day area first
+        area = _place(day.get("area", ""), is_mod) or _place(name, True)
+    if not area:
+        if is_mod:
+            return None                 # unknown region: no link rather than a wrong city
+        area = HUB_DEFAULT[hub]
+    return area + "|" + keyword(e)
 
 
 def main():
-    stats = {}
+    stats = collections.defaultdict(lambda: [0, 0, 0])
+
+    def do(e, day, hub, is_mod, known, keep=False):
+        s = stats[hub]; s[0] += 1
+        if keep and "tb" in e:          # curated in build_sakura_plan.TB
+            s[1] += 1; s[2] += e["tb"].endswith("|"); return
+        e.pop("tb", None)
+        r = resolve(e, day, hub, is_mod, known)
+        if r:
+            e["tb"] = r; s[1] += 1; s[2] += r.endswith("|")
+
+    def write(f, doc):
+        open(f, "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+
     for f in sorted(glob.glob("data/hub_*.json")):
         hub = re.search(r"hub_(\w+)\.json", f).group(1)
         if hub not in HUB_DEFAULT:
             continue
         doc = json.load(open(f, encoding="utf-8"))
-        tot = lk = nokw = 0
+        known = {muni(e.get("gps")) for d in [d for p in doc["hub"]["plans"] for d in p.get("days", [])] + [m.get("day") or {} for m in doc["hub"].get("mods", [])] for e in (d.get("eats") or []) + (d.get("stops") or [])} - {None}
         for p in doc["hub"]["plans"]:
             for d in p.get("days", []):
-                for e in d.get("eats", []):
-                    tot += 1
-                    if p["id"].startswith("osaka-sk9-"):
-                        if "tb" in e:      # set by build_sakura_plan.TB (curated)
-                            lk += 1
-                            continue
-                    else:
-                        e.pop("tb", None)
-                    r = resolve(e["name"], d.get("area", ""), hub)
-                    if r:
-                        e["tb"] = r; lk += 1
-                        if r.endswith("|"):
-                            nokw += 1
+                for e in d.get("eats") or []:
+                    do(e, d, hub, False, known, p["id"].startswith("osaka-sk9-"))
         for m in doc["hub"].get("mods", []):
             day = m.get("day") or {}
-            for e in day.get("eats", []):
-                tot += 1
-                e.pop("tb", None)
-                r = resolve(e["name"], day.get("area", ""), hub, True)
-                if r:
-                    e["tb"] = r; lk += 1
-                    if r.endswith("|"):
-                        nokw += 1
-        open(f, "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
-        stats[hub] = (tot, lk, nokw)
+            for e in day.get("eats") or []:
+                do(e, day, hub, True, known)
+        write(f, doc)
+    # Tokyo (the default base) keeps most of its plans and city days in two files of their own
+    for f, days in (("data/plans.json", lambda D: ((d, False) for p in D for d in p["days"])), ("data/modules.json", lambda D: ((m.get("day") or {}, True) for m in D))):
+        doc = json.load(open(f, encoding="utf-8"))
+        known = {muni(e.get("gps")) for d, _ in days(doc) for e in (d.get("eats") or []) + (d.get("stops") or [])} - {None}
+        for d, is_mod in days(doc):
+            for e in d.get("eats") or []:
+                do(e, d, "tokyo", is_mod, known)
+        write(f, doc)
     for h, s in stats.items():
         print(h, "eats", s[0], "linked", s[1], "area-only", s[2])
 

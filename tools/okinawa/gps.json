@@ -1,0 +1,1930 @@
+{
+ "add": {
+  "อีออนโมลล์ โอกินาวาไรคอม (AEON Mall Okinawa Rycom)": {
+   "gps": "26.31423, 127.79592",
+   "src": "osm way 396524453",
+   "ja": "イオンモール沖縄ライカム",
+   "mods": [
+    "aeon-rycom-kitanakagusuku"
+   ]
+  },
+  "ร้านอาหารชั้นบนของห้าง (ร้านโอกินาวาและร้านทั่วไป)": {
+   "gps": "26.31423, 127.79592",
+   "src": "osm way 396524453",
+   "ja": "イオンモール沖縄ライカム",
+   "mods": [
+    "aeon-rycom-kitanakagusuku"
+   ],
+   "inside": true
+  },
+  "ร้านของฝากและร้านสินค้าโอกินาวาในห้าง": {
+   "gps": "26.31423, 127.79592",
+   "src": "osm way 396524453",
+   "ja": "イオンモール沖縄ライカム",
+   "mods": [
+    "aeon-rycom-kitanakagusuku"
+   ],
+   "inside": true
+  },
+  "โรงภาพยนตร์หรือกิจกรรมของห้าง (ถ้าต้องการ)": {
+   "gps": "26.31423, 127.79592",
+   "src": "osm way 396524453",
+   "ja": "イオンモール沖縄ライカム",
+   "mods": [
+    "aeon-rycom-kitanakagusuku"
+   ],
+   "inside": true
+  },
+  "首里琉染 (Shuri Ryusen) ย้อมปะการัง": {
+   "gps": "26.21908, 127.71211",
+   "src": "osm node 4832572822",
+   "ja": "首里琉染",
+   "mods": [
+    "bingata-workshop-shuri"
+   ]
+  },
+  "Bise Fukugi Road (備瀬フクギ並木)": {
+   "gps": "26.70142, 127.88004",
+   "src": "osm node 2002204635",
+   "ja": "備瀬のフクギ並木",
+   "mods": [
+    "bise-fukugi-motobu"
+   ]
+  },
+  "ช้อปปิ้งในห้าง iias": {
+   "gps": "26.15633, 127.65109",
+   "src": "osm node 10572246491",
+   "ja": "イーアス沖縄豊崎",
+   "mods": [
+    "dmm-kariyushi-aquarium"
+   ],
+   "inside": true
+  },
+  "ลานกลางแจ้งและสวนริมห้าง iias": {
+   "gps": "26.15633, 127.65109",
+   "src": "osm node 10572246491",
+   "ja": "イーアス沖縄豊崎",
+   "mods": [
+    "dmm-kariyushi-aquarium"
+   ],
+   "inside": true
+  },
+  "ขบวน Michijune (道ジュネー) คืนแรกบนถนนโกยะ": {
+   "gps": "26.33530, 127.80017",
+   "src": "osm node 256542408",
+   "ja": "胡屋十字路",
+   "mods": [
+    "eisa-summer-naha"
+   ]
+  },
+  "北谷公園サンセットビーチ (Chatan Park Sunset Beach)": {
+   "gps": "26.31317, 127.75510",
+   "src": "osm way 188840514",
+   "ja": "サンセットビーチ（北谷公園）",
+   "mods": [
+    "ginowan-mihama-sunset"
+   ]
+  },
+  "ชมพระอาทิตย์ตกบนชายหาด (ตามเดือน)": {
+   "gps": "26.31317, 127.75510",
+   "src": "osm way 188840514",
+   "ja": "サンセットビーチ（北谷公園）",
+   "mods": [
+    "ginowan-mihama-sunset"
+   ],
+   "inside": true
+  },
+  "ป้ายรถบัสคิยัง (Kyan) (ควรเช็คอีกครั้ง)": {
+   "gps": "26.09221, 127.66336",
+   "src": "osm node 12640176108",
+   "ja": "喜屋武（バス停）",
+   "mods": [
+    "gushikawa-castle-ruins"
+   ]
+  },
+  "ร้านคาเฟ่ในนอนอเรนพลาซ่า ซึโบยะ (Maruyoshi Cafe)": {
+   "gps": "26.21122, 127.68998",
+   "src": "osm way 531317604",
+   "ja": "のうれんプラザ",
+   "mods": [
+    "heiwa-dori-cafes-naha"
+   ],
+   "inside": true
+  },
+  "Itoman Peace Memorial Park หรือ Himeyuri (ถ้าต้องการต่อ)": {
+   "gps": "26.09560, 127.72373",
+   "src": "osm way 420670062",
+   "ja": "平和祈念公園",
+   "mods": [
+    "itoman-fish-market"
+   ]
+  },
+  "ตรวจสิทธิ์และเวลาเปิดปิดที่ทางเข้า": {
+   "gps": "26.35116, 127.74450",
+   "src": "osm way 440758351",
+   "ja": "嘉手納マリーナ",
+   "mods": [
+    "kadena-marina-complex"
+   ],
+   "inside": true
+  },
+  "เดินชายหาดและลานริมทะเลของมารีน่า": {
+   "gps": "26.34941, 127.74545",
+   "src": "osm way 439346077",
+   "ja": "嘉手納マリーナ（ビーチ）",
+   "mods": [
+    "kadena-marina-complex"
+   ]
+  },
+  "มื้อกลางวันที่ลานบาร์บีคิวหรือลานปิกนิก": {
+   "gps": "26.35116, 127.74450",
+   "src": "osm way 440758351",
+   "ja": "嘉手納マリーナ",
+   "mods": [
+    "kadena-marina-complex"
+   ],
+   "inside": true
+  },
+  "กิจกรรมทางน้ำ เช่นเช่าเรือ (ถ้าเปิด)": {
+   "gps": "26.35116, 127.74450",
+   "src": "osm way 440758351",
+   "ja": "嘉手納マリーナ",
+   "mods": [
+    "kadena-marina-complex"
+   ],
+   "inside": true
+  },
+  "นะฮะบัสเทอร์มินัล ขึ้นรถบัสไปป้าย Hiroei Danchi Entrance": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "kakazu-takadai-park"
+   ]
+  },
+  "ลูกโลกชมวิว (observation deck) ในสวน": {
+   "gps": "26.25868, 127.73648",
+   "src": "osm way 144867134",
+   "ja": "嘉数高台公園",
+   "mods": [
+    "kakazu-takadai-park"
+   ],
+   "inside": true
+  },
+  "สวนสาธารณะและจุดชมวิวรอบศูนย์ (ทมิกุสุกุ)": {
+   "gps": "26.18704, 127.68291",
+   "src": "osm way 977512051",
+   "ja": "沖縄空手会館",
+   "mods": [
+    "karate-kaikan-tomigusuku"
+   ],
+   "inside": true
+  },
+  "นะฮะบัสเทอร์มินัล ขึ้นรถบัสทางอุระโซเอะ": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "maeda-escarpment-urasoe"
+   ]
+  },
+  "ซากปราสาทนาโกะ (名護城跡) และจุดชมวิวบนยอด": {
+   "gps": "26.58861, 127.99333",
+   "src": "wikidata Q11415614",
+   "ja": "名護城跡",
+   "mods": [
+    "nago-castle-ruins"
+   ]
+  },
+  "สวนกลางนาโกะ (名護中央公園) สนามเด็กเล่นและพื้นที่ปิกนิก": {
+   "gps": "26.59120, 127.99568",
+   "src": "osm relation 6197592",
+   "ja": "名護城公園（名護中央公園）",
+   "mods": [
+    "nago-castle-ruins"
+   ]
+  },
+  "ท่านาฮะใหม่ (那覇新港ふ頭) ชมการแข่งเรือมังกร": {
+   "gps": "26.23367, 127.67736",
+   "src": "osm node 5885049690",
+   "ja": "那覇新港",
+   "mods": [
+    "naha-haarii-dragon-boat"
+   ]
+  },
+  "เวทีการแสดงและอาหารรอบงาน": {
+   "gps": "26.23367, 127.67736",
+   "src": "osm node 5885049690",
+   "ja": "那覇新港",
+   "mods": [
+    "naha-haarii-dragon-boat"
+   ],
+   "inside": true
+  },
+  "ชมการแข่งรอบบ่าย": {
+   "gps": "26.23367, 127.67736",
+   "src": "osm node 5885049690",
+   "ja": "那覇新港",
+   "mods": [
+    "naha-haarii-dragon-boat"
+   ],
+   "inside": true
+  },
+  "ฟู้ดคอร์ทในห้าง (อาหารโอกินาวาและราเมน)": {
+   "gps": "26.22569, 127.69517",
+   "src": "wikidata Q11305480",
+   "ja": "サンエー那覇メインプレイス",
+   "mods": [
+    "naha-main-place-shopping"
+   ],
+   "inside": true
+  },
+  "ร้านของฝากโอกินาวาและร้านยาในห้าง": {
+   "gps": "26.22569, 127.69517",
+   "src": "wikidata Q11305480",
+   "ja": "サンエー那覇メインプレイス",
+   "mods": [
+    "naha-main-place-shopping"
+   ],
+   "inside": true
+  },
+  "ซูเปอร์มาร์เก็ตและร้านอาหารสดในห้าง (ซื้อของฝากอาหาร)": {
+   "gps": "26.22569, 127.69517",
+   "src": "wikidata Q11305480",
+   "ja": "サンエー那覇メインプレイス",
+   "mods": [
+    "naha-main-place-shopping"
+   ],
+   "inside": true
+  },
+  "จุดออกตัวสวนโอโนยามะ (大野山公園) ดูการออกตัว": {
+   "gps": "26.20436, 127.67496",
+   "src": "osm way 53656607",
+   "ja": "奥武山公園",
+   "mods": [
+    "naha-marathon-december"
+   ]
+  },
+  "ด่านเวลา 21.3 กม. Peace Memorial Park (ตามหน้าทางการ)": {
+   "gps": "26.09560, 127.72373",
+   "src": "osm way 420670062",
+   "ja": "平和祈念公園",
+   "mods": [
+    "naha-marathon-december"
+   ]
+  },
+  "สี่แยกคุมูจิ (久茂地交差点) จุดชมหลัก": {
+   "gps": "26.21585, 127.67840",
+   "src": "osm node 5015873979",
+   "ja": "久茂地交差点",
+   "mods": [
+    "naha-tug-of-war-october"
+   ]
+  },
+  "ขบวนแห่และการแสดงคาราเต้บน Kokusai-dori": {
+   "gps": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "ja": "国際通り",
+   "mods": [
+    "naha-tug-of-war-october"
+   ]
+  },
+  "ดึงเชือกหลัก (大綱引き) บนถนนคุมูจิ": {
+   "gps": "26.21585, 127.67840",
+   "src": "osm node 5015873979",
+   "ja": "久茂地交差点",
+   "mods": [
+    "naha-tug-of-war-october"
+   ]
+  },
+  "เดินไปสถานีมากิชิ (Makishi) นั่งยุยเรล": {
+   "gps": "26.21719, 127.69259",
+   "src": "osm node 6540547650",
+   "ja": "牧志駅",
+   "mods": [
+    "naha-tug-of-war-october"
+   ]
+  },
+  "ตลาดมากิชิ (牧志公設市場) กินมื้อเย็น": {
+   "gps": "26.21453, 127.68828",
+   "src": "wikidata Q11570421",
+   "ja": "第一牧志公設市場",
+   "mods": [
+    "naha-tug-of-war-october"
+   ]
+  },
+  "ศูนย์ศิลปะวัฒนธรรมนาฮ่า なはーと (NAHArt)": {
+   "gps": "26.21649, 127.68255",
+   "src": "osm way 538823834",
+   "ja": "那覇文化芸術劇場なはーと",
+   "mods": [
+    "nahart-cultural-arts-theater"
+   ]
+  },
+  "การแสดงที่ NAHArt (ตามรอบ)": {
+   "gps": "26.21649, 127.68255",
+   "src": "osm way 538823834",
+   "ja": "那覇文化芸術劇場なはーと",
+   "mods": [
+    "nahart-cultural-arts-theater"
+   ],
+   "inside": true
+  },
+  "ร้านอาหารและร้านเครื่องดื่มในสวน": {
+   "gps": "26.21010, 127.76812",
+   "src": "osm way 554272054",
+   "ja": "西原マリンパーク",
+   "mods": [
+    "nishihara-marine-park"
+   ],
+   "inside": true
+  },
+  "ลานกิจกรรมและสนามหญ้าในสวน": {
+   "gps": "26.21010, 127.76812",
+   "src": "osm way 554272054",
+   "ja": "西原マリンパーク",
+   "mods": [
+    "nishihara-marine-park"
+   ],
+   "inside": true
+  },
+  "ตลาดมากิชิ (牧志公設市場) ของว่างกลับ": {
+   "gps": "26.21453, 127.68828",
+   "src": "wikidata Q11570421",
+   "ja": "第一牧志公設市場",
+   "mods": [
+    "okinawa-soba-tasting"
+   ]
+  },
+  "ตลาดปลาโทมาริ (泊 いゆまち)": {
+   "gps": "26.23007, 127.68025",
+   "src": "osm way 258538914",
+   "ja": "泊いゆまち",
+   "mods": [
+    "okinawan-breakfast-asahibashi"
+   ]
+  },
+  "Cafe Kwazie (คาเฟ่ในโรงแรม Hotel Trifeed Naha Asahibashi)": {
+   "gps": "26.21432, 127.67278",
+   "src": "osm way 958321714",
+   "ja": "ホテル・トリフィート那覇旭橋",
+   "mods": [
+    "okinawan-breakfast-asahibashi"
+   ],
+   "inside": true
+  },
+  "DFS T Galleria Okinawa (ディーエフエス ギャラリア沖縄)": {
+   "gps": "26.22310, 127.69672",
+   "src": "osm relation 20504307",
+   "ja": "DFSギャラリア沖縄",
+   "mods": [
+    "rainy-day-indoor-okinawa"
+   ]
+  },
+  "ซาวน่าและห้องพักผ่อนหลังแช่น้ำ": {
+   "gps": "26.21789, 127.68855",
+   "src": "osm way 419084275",
+   "ja": "りっかりっか湯",
+   "mods": [
+    "rikka-rikka-yu-naha-onsen"
+   ],
+   "inside": true
+  },
+  "เดินถนนคokusai-dori ช่วงเย็น": {
+   "gps": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "ja": "国際通り",
+   "mods": [
+    "rikka-rikka-yu-naha-onsen"
+   ]
+  },
+  "ป้ายรถเมล์ Naha Bus Terminal → นานหาระ": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "ryukyu-kasuri-hall-haebaru"
+   ]
+  },
+  "ดูกระบวนการทอคาสุริ (ถ้ามีรอบสาธิต)": {
+   "gps": "26.18939, 127.72766",
+   "src": "osm node 9481250930",
+   "ja": "琉球かすり会館",
+   "mods": [
+    "ryukyu-kasuri-hall-haebaru"
+   ],
+   "inside": true
+  },
+  "ป้ายรถบัสอุเอฮาระ (Uehara) (ควรเช็คอีกครั้ง)": {
+   "gps": "26.27666, 127.77734",
+   "src": "osm node 11218613980",
+   "ja": "上原（バス停・宜野湾市）",
+   "mods": [
+    "sakima-art-museum-ginowan"
+   ]
+  },
+  "สวนและลานหน้าพิพิธภัณฑ์": {
+   "gps": "26.27803, 127.77497",
+   "src": "wikidata Q11383094",
+   "ja": "佐喜眞美術館",
+   "mods": [
+    "sakima-art-museum-ginowan"
+   ],
+   "inside": true
+  },
+  "ถนนโคคุไซโดริ (Kokusai-dori) ย่านมะคิชิ": {
+   "gps": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "ja": "国際通り",
+   "mods": [
+    "shisa-workshop-naha"
+   ]
+  },
+  "ยุยเรลจากอาซาฮิบาชิไปสถานีกิโบ (儀保駅) (ควรเช็คอีกครั้ง)": {
+   "gps": "26.22459, 127.71908",
+   "src": "osm node 6540583675",
+   "ja": "儀保駅",
+   "mods": [
+    "sueyoshi-park-naha"
+   ]
+  },
+  "ป้ายรถบัสซุนาเบะ (砂辺バス停)": {
+   "gps": "26.33577, 127.75164",
+   "src": "osm node 5577855493",
+   "ja": "砂辺（バス停）",
+   "mods": [
+    "sunabe-seawall-sunset"
+   ]
+  },
+  "กำแพงกันคลื่นซุนาเบะ (砂辺の堤防)": {
+   "gps": "26.32882, 127.74405",
+   "src": "osm node 602948140",
+   "ja": "砂辺の堤防",
+   "mods": [
+    "sunabe-seawall-sunset"
+   ]
+  },
+  "ช่วงพระอาทิตย์ตกและถ่ายรูปทะเลสีส้ม": {
+   "gps": "26.32882, 127.74405",
+   "src": "osm node 602948140",
+   "ja": "砂辺の堤防",
+   "mods": [
+    "sunabe-seawall-sunset"
+   ],
+   "inside": true
+  },
+  "เดินถนนคokusai-dori และตลาดมาคิชิ": {
+   "gps": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "ja": "国際通り",
+   "mods": [
+    "tamagusuku-coffee-roasters-naha"
+   ]
+  },
+  "照屋食品 茶屋 首里とうふ (คาเฟ่เต้าหู้ในชูริ)": {
+   "gps": "26.21804, 127.72321",
+   "src": "osm way 169337495",
+   "ja": "茶屋首里とうふ",
+   "mods": [
+    "tofuyo-tasting"
+   ]
+  },
+  "ตลาดปลาท่าเรือ Tomari Iyumachi (泊いゆまち市場)": {
+   "gps": "26.23007, 127.68025",
+   "src": "osm way 258538914",
+   "ja": "泊いゆまち",
+   "mods": [
+    "tomari-iyumachi-fish-market"
+   ]
+  },
+  "ท่าประมงโทมาริ (泊漁港) ดูเรือประมง": {
+   "gps": "26.23007, 127.68025",
+   "src": "osm way 258538914",
+   "ja": "泊いゆまち",
+   "mods": [
+    "tomari-iyumachi-fish-market"
+   ]
+  },
+  "ร้านทำอาหารทะเลในตลาด (มื้อกลางวัน)": {
+   "gps": "26.23007, 127.68025",
+   "src": "osm way 258538914",
+   "ja": "泊いゆまち",
+   "mods": [
+    "tomari-iyumachi-fish-market"
+   ],
+   "inside": true
+  },
+  "ศูนย์งานฝีมือดั้งเดิมนาฮะ (那覇市伝統工芸センター)": {
+   "gps": "26.21613, 127.68932",
+   "src": "osm way 104977340",
+   "ja": "那覇市伝統工芸館",
+   "mods": [
+    "tsuboya-sakaemachi-nostalgic-naha"
+   ]
+  },
+  "Yuntanza Museum (世界遺産座喜味城跡 ユンタンザミュージアム)": {
+   "gps": "26.40693, 127.74267",
+   "src": "wikidata Q127420256",
+   "ja": "世界遺産座喜味城跡ユンタンザミュージアム",
+   "mods": [
+    "zakimi-castle-yomitan"
+   ]
+  },
+  "เดินชมเมืองโยมิตัน / หมู่บ้านเครื่องปั้นดินเผา": {
+   "gps": "26.40540, 127.75498",
+   "src": "osm node 2004299621",
+   "ja": "やちむんの里",
+   "mods": [
+    "zakimi-castle-yomitan"
+   ]
+  },
+  "โรงกลั่นจูอิเซ็น (瑞泉酒造) ชมวิดีโอและเข้าชมโรงผลิต": {
+   "gps": "26.21522, 127.72053",
+   "src": "wikidata Q11573900",
+   "ja": "瑞泉酒造",
+   "mods": [
+    "zuisen-distillery-shuri"
+   ]
+  },
+  "ชิมอาวาโมริ (試飲)": {
+   "gps": "26.21522, 127.72053",
+   "src": "wikidata Q11573900",
+   "ja": "瑞泉酒造",
+   "mods": [
+    "zuisen-distillery-shuri"
+   ],
+   "inside": true
+  },
+  "ท่าอาข่า (Aka Port, 阿嘉港) และหมู่บ้านอาข่า": {
+   "gps": "26.19119, 127.27956",
+   "src": "osm node 4728661670",
+   "ja": "阿嘉（集落）",
+   "mods": [
+    "aka-island-kerama"
+   ]
+  },
+  "ย่านบาร์และร้านเครื่องดื่มในย่านอเมริกันวิลเลจ (Chatan nightlife)": {
+   "gps": "26.31652, 127.75736",
+   "src": "osm node 4443303792",
+   "ja": "美浜アメリカンビレッジ",
+   "mods": [
+    "american-village-chatan"
+   ],
+   "inside": true
+  },
+  "ทางเข้าสวนบิออสโนโอกะ (Bios no Oka) อุรุมะ": {
+   "gps": "26.42167, 127.79686",
+   "src": "osm node 2004524869",
+   "ja": "ビオスの丘",
+   "mods": [
+    "bios-no-oka-uruma"
+   ]
+  },
+  "นั่งเรือในทะเลสาบของสวน": {
+   "gps": "26.42167, 127.79686",
+   "src": "osm node 2004524869",
+   "ja": "ビオスの丘",
+   "mods": [
+    "bios-no-oka-uruma"
+   ],
+   "inside": true
+  },
+  "เรือนกระจกและสวนดอกไม้": {
+   "gps": "26.42167, 127.79686",
+   "src": "osm node 2004524869",
+   "ja": "ビオスの丘",
+   "mods": [
+    "bios-no-oka-uruma"
+   ],
+   "inside": true
+  },
+  "มื้อเที่ยงในสวน": {
+   "gps": "26.42167, 127.79686",
+   "src": "osm node 2004524869",
+   "ja": "ビオスの丘",
+   "mods": [
+    "bios-no-oka-uruma"
+   ],
+   "inside": true
+  },
+  "ทางเดินป่าและลานพักผ่อนในสวน": {
+   "gps": "26.42167, 127.79686",
+   "src": "osm node 2004524869",
+   "ja": "ビオスの丘",
+   "mods": [
+    "bios-no-oka-uruma"
+   ],
+   "inside": true
+  },
+  "ชมพระอาทิตย์ขึ้น (ตามเวลาของเดือน)": {
+   "gps": "26.87197, 128.26564",
+   "src": "osm node 1094958091",
+   "ja": "辺戸岬",
+   "mods": [
+    "cape-hedo-sunrise"
+   ],
+   "inside": true
+  },
+  "ถ่ายรูปและเดินบริเวณแหลม": {
+   "gps": "26.87197, 128.26564",
+   "src": "osm node 1094958091",
+   "ja": "辺戸岬",
+   "mods": [
+    "cape-hedo-sunrise"
+   ],
+   "inside": true
+  },
+  "Onna no Eki (恩納村の駅)": {
+   "gps": "26.43635, 127.79464",
+   "src": "osm node 2004299631",
+   "ja": "おんなの駅 なかゆくい市場",
+   "mods": [
+    "cape-manzamo-onna"
+   ]
+  },
+  "Bise Fukugi Tree Road (備瀬のフクギ並木)": {
+   "gps": "26.70142, 127.88004",
+   "src": "osm node 2002204635",
+   "ja": "備瀬のフクギ並木",
+   "mods": [
+    "churaumi-motobu"
+   ]
+  },
+  "ศูนย์รถบัสนาฮะ (Naha Bus Terminal) ขึ้นรถบัสไปอุรุมะ": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "hamahiga-island"
+   ]
+  },
+  "ถนนกลางทะเล (Kaichu-doro) และเกาะยกุซัน": {
+   "gps": "26.33280, 127.93543",
+   "src": "osm way 660728464",
+   "ja": "海中道路",
+   "mods": [
+    "hamahiga-island"
+   ]
+  },
+  "สนามบินนาฮะ (ขึ้นเครื่องไปอิชิงากิ)": {
+   "gps": "26.19670, 127.64895",
+   "src": "osm way 324129153",
+   "ja": "那覇空港",
+   "mods": [
+    "hateruma-island",
+    "hatoma-island",
+    "kohama-island"
+   ]
+  },
+  "ท่าเรือฮาเตรูมะและหมู่บ้าน": {
+   "gps": "24.06731, 123.76577",
+   "src": "osm node 4472713875",
+   "ja": "波照間港",
+   "mods": [
+    "hateruma-island"
+   ]
+  },
+  "อนุสรณ์จุดใต้สุดของญี่ปุ่น (日本最南端の碑)": {
+   "gps": "24.04786, 123.79488",
+   "src": "osm node 9591588942",
+   "ja": "日本最南端之碑",
+   "mods": [
+    "hateruma-island"
+   ]
+  },
+  "ท่าเรือฮาเตรูมะ เรือกลับอิชิงากิ": {
+   "gps": "24.06731, 123.76577",
+   "src": "osm node 4472713875",
+   "ja": "波照間港",
+   "mods": [
+    "hateruma-island"
+   ]
+  },
+  "ท่าเรือฮาโตมะ เรือกลับ": {
+   "gps": "24.46794, 123.82051",
+   "src": "osm node 4623237389",
+   "ja": "鳩間港",
+   "mods": [
+    "hatoma-island"
+   ]
+  },
+  "อาซาฮิบาชิ → ศูนย์รถบัสนาฮะ → Yanbaru Express": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "helios-brewery-nago"
+   ]
+  },
+  "ร้านขายของที่โรงกลั่น": {
+   "gps": "26.53696, 127.96237",
+   "src": "osm way 1564810181",
+   "ja": "ヘリオス酒造",
+   "mods": [
+    "helios-brewery-nago"
+   ],
+   "inside": true
+  },
+  "ลานชมพระอาทิตย์ขึ้นที่ฮิงาชิเฮนนาซากิ (東平安名崎)": {
+   "gps": "24.71889, 125.46889",
+   "src": "wikidata Q5753922",
+   "ja": "東平安名崎",
+   "mods": [
+    "higashi-hennazaki-sunrise"
+   ]
+  },
+  "ประภาคารเฮนนาซากิ (平安名崎灯台)": {
+   "gps": "24.71953, 125.46852",
+   "src": "osm way 681502553",
+   "ja": "平安名埼灯台",
+   "mods": [
+    "higashi-hennazaki-sunrise"
+   ]
+  },
+  "Okuma Beach Iriguchi bus stop (大浦ビーチ入口)": {
+   "gps": "26.73155, 128.16993",
+   "src": "osm node 4144063733",
+   "ja": "奥間ビーチ入口（バス停）",
+   "mods": [
+    "hiji-falls-kunigami"
+   ]
+  },
+  "ยอดเขาตัชชู (立つ岩 / Tacchu) — จุดชมวิวสัญลักษณ์เกาะ": {
+   "gps": "26.71972, 127.80722",
+   "src": "wikidata Q4521310",
+   "ja": "城山（伊江島タッチュー）",
+   "mods": [
+    "ie-island"
+   ]
+  },
+  "ปั่นจักรยานรอบเกาะ + ทุ่งดอกลิลลี่ (ตามฤดู) (ควรเช็คอีกครั้ง)": {
+   "gps": "26.73653, 127.80994",
+   "src": "osm way 1184929249",
+   "ja": "リリーフィールド公園",
+   "mods": [
+    "ie-island"
+   ]
+  },
+  "ศูนย์รถบัสนาฮะ (Naha Bus Terminal) ไปท่าอันเท็น": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "iheya-island"
+   ]
+  },
+  "ท่าอิเฮยะ (Iheya Port, 伊平屋港) และหมู่บ้าน": {
+   "gps": "27.03655, 127.96832",
+   "src": "osm node 5885064107",
+   "ja": "前泊港",
+   "mods": [
+    "iheya-island"
+   ]
+  },
+  "อาซาฮิบาชิ → สนามบินนาฮะ (那覇空港)": {
+   "gps": "26.19670, 127.64895",
+   "src": "osm way 324129153",
+   "ja": "那覇空港",
+   "mods": [
+    "ikema-island"
+   ]
+  },
+  "เดินเล่นบนเกาะอิเกะมะ": {
+   "gps": "24.92925, 125.24360",
+   "src": "osm relation 4858183",
+   "ja": "池間島",
+   "mods": [
+    "ikema-island"
+   ]
+  },
+  "กลับสนามบินมิยาโกะเพื่อเที่ยวบินกลับ": {
+   "gps": "24.78277, 125.29618",
+   "src": "osm way 57015910",
+   "ja": "宮古空港",
+   "mods": [
+    "ikema-island"
+   ]
+  },
+  "ท่าเรือซาระฮามะ (佐良浜港)": {
+   "gps": "24.83822, 125.21407",
+   "src": "osm node 7820421364",
+   "ja": "佐良浜港",
+   "mods": [
+    "irabu-island"
+   ]
+  },
+  "Naha Airport (OKA) → Ishigaki Airport (ISG) เที่ยวแรก": {
+   "gps": "26.19670, 127.64895",
+   "src": "osm way 324129153",
+   "ja": "那覇空港",
+   "mods": [
+    "iriomote-yubu"
+   ]
+  },
+  "Ishigaki Ferry Terminal → เรือไป Uehara (上原港)": {
+   "gps": "24.33755, 124.15553",
+   "src": "osm node 3247461087",
+   "ja": "石垣港離島ターミナル",
+   "mods": [
+    "iriomote-yubu"
+   ]
+  },
+  "Uehara (上原) → เรือเล็กหรือรถ ไปเกาะยูบุ (由布島)": {
+   "gps": "24.34431, 123.93541",
+   "src": "osm relation 4858185",
+   "ja": "由布島",
+   "mods": [
+    "iriomote-yubu"
+   ]
+  },
+  "เกวียนควายยูบุ (水牛車) ข้ามทะเลกลับ": {
+   "gps": "24.34486, 123.92695",
+   "src": "osm node 3906028557",
+   "ja": "由布島水牛車乗場",
+   "mods": [
+    "iriomote-yubu"
+   ]
+  },
+  "ถึงสนามบินอิชิงากิ เดินทางไปท่าเรือคาบิระ": {
+   "gps": "24.39562, 124.24497",
+   "src": "osm way 214850676",
+   "ja": "石垣空港",
+   "mods": [
+    "ishigaki-manta-snorkel"
+   ]
+  },
+  "ล่องเรือกลับและพักผ่อนริมอ่าวคาบิระ": {
+   "gps": "24.45007, 124.14365",
+   "src": "osm node 12819124352",
+   "ja": "川平湾",
+   "mods": [
+    "ishigaki-manta-snorkel"
+   ]
+  },
+  "กลับสนามบินอิชิงากิ": {
+   "gps": "24.39562, 124.24497",
+   "src": "osm way 214850676",
+   "ja": "石垣空港",
+   "mods": [
+    "ishigaki-manta-snorkel"
+   ]
+  },
+  "ท่าเรือ Ishigaki Port Ferry Terminal (石垣港離島ターミナル) → เรือไปทาเกโทมิ": {
+   "gps": "24.33755, 124.15553",
+   "src": "osm node 3247461087",
+   "ja": "石垣港離島ターミナル",
+   "mods": [
+    "ishigaki-taketomi"
+   ]
+  },
+  "รถวัว (水牛車) ชมหมู่บ้านทาเกโทมิ": {
+   "gps": "24.33013, 124.08539",
+   "src": "osm node 4472816571",
+   "ja": "竹富（集落）",
+   "mods": [
+    "ishigaki-taketomi"
+   ]
+  },
+  "สนามบินนาฮะ (OKA) ขึ้นเครื่องไปอิชิงากิ": {
+   "gps": "26.19670, 127.64895",
+   "src": "osm way 324129153",
+   "ja": "那覇空港",
+   "mods": [
+    "ishigaki-yaima-village-nagura"
+   ]
+  },
+  "กลับสนามบินอิชิงากิและขึ้นเครื่องกลับนาฮะ": {
+   "gps": "24.39562, 124.24497",
+   "src": "osm way 214850676",
+   "ja": "石垣空港",
+   "mods": [
+    "ishigaki-yaima-village-nagura"
+   ]
+  },
+  "แหลมคัทสึเรน (勝連半島) — จุดเริ่มก่อนขึ้นไคจูโดโระ": {
+   "gps": "26.32000, 127.90000",
+   "src": "wikidata Q11361898",
+   "ja": "勝連半島（与勝半島）",
+   "mods": [
+    "kaichu-road-henza-uruma"
+   ]
+  },
+  "ถึงซามามิและเดินชมหมู่บ้าน (Zamami village)": {
+   "gps": "26.23004, 127.30015",
+   "src": "osm node 8299864731",
+   "ja": "座間味（集落）",
+   "mods": [
+    "kerama-zamami-tokashiki"
+   ]
+  },
+  "สนามบินคิตาไดโต เตรียมเที่ยวบินกลับ": {
+   "gps": "25.94472, 131.32694",
+   "src": "wikidata Q1930831",
+   "ja": "北大東空港",
+   "mods": [
+    "kita-daito-island"
+   ]
+  },
+  "กลับท่าเรือโคฮามะ เรือกลับอิชิงากิ": {
+   "gps": "24.34444, 123.99167",
+   "src": "osm node 1668722931",
+   "ja": "小浜港",
+   "mods": [
+    "kohama-island"
+   ]
+  },
+  "Tinu Beach (ティーヌ海岸, Kouri Island)": {
+   "gps": "26.71378, 128.01484",
+   "src": "osm node 5885017116",
+   "ja": "ティーヌ浜",
+   "mods": [
+    "kouri-yagaji-sesoko"
+   ]
+  },
+  "Warumi Bridge (我部大橋)": {
+   "gps": "26.66740, 127.99497",
+   "src": "osm way 1122591705",
+   "ja": "ワルミ大橋",
+   "mods": [
+    "kouri-yagaji-sesoko"
+   ]
+  },
+  "Tokujin Port และเช่าจักรยานใกล้ท่าเรือ": {
+   "gps": "26.15385, 127.88480",
+   "src": "osm node 4701202455",
+   "ja": "徳仁港",
+   "mods": [
+    "kudaka-island"
+   ]
+  },
+  "ทัวร์ Hatenohama (ฮาเตโนฮามะ) เรือกระจกครึ่งวัน": {
+   "gps": "26.34570, 126.88539",
+   "src": "osm node 4832279529",
+   "ja": "はての浜",
+   "mods": [
+    "kume-island"
+   ]
+  },
+  "หาดอิฟ (イーフ浜)": {
+   "gps": "26.33224, 126.81083",
+   "src": "osm way 594284231",
+   "ja": "イーフビーチ",
+   "mods": [
+    "kume-island"
+   ]
+  },
+  "พายคาโนะป่าชายเลนแม่น้ำเกซาชิ (Gesashi River Mangrove)": {
+   "gps": "26.60589, 128.14179",
+   "src": "osm node 4424483193",
+   "ja": "慶佐次湾のヒルギ林",
+   "mods": [
+    "mangrove-canoe-nature-activities"
+   ]
+  },
+  "กลับสนามบินมินามิไดโต เพื่อเที่ยวบินกลับ": {
+   "gps": "25.84667, 131.26361",
+   "src": "wikidata Q1057877",
+   "ja": "南大東空港",
+   "mods": [
+    "minami-daito-island"
+   ]
+  },
+  "หาดทรายขาวและแช่น้ำทะเลใส (Minna Beach)": {
+   "gps": "26.64773, 127.81992",
+   "src": "osm way 170224978",
+   "ja": "水納ビーチ",
+   "mods": [
+    "minna-island-motobu"
+   ]
+  },
+  "หาดโยนาฮามาเอะ (与那覇前浜ビーチ)": {
+   "gps": "24.73605, 125.26119",
+   "src": "osm way 1007334733",
+   "ja": "与那覇前浜",
+   "mods": [
+    "miyako-island"
+   ]
+  },
+  "ป้าย 県庁北口 (นาฮะ) → Nago Bus Terminal (รถ Yanbaru Express)": {
+   "gps": "26.21352, 127.67972",
+   "src": "osm node 2435063177",
+   "ja": "県庁北口（バス停）",
+   "mods": [
+    "motobu-nago-cycling-loop"
+   ]
+  },
+  "เดินชมนาโกะอะกรีพาร์กและร้านของฝาก": {
+   "gps": "26.61242, 127.99336",
+   "src": "osm way 1378448338",
+   "ja": "なごアグリパーク",
+   "mods": [
+    "nago-cafe-hopping"
+   ]
+  },
+  "Nago Central Park (名護中央公園)": {
+   "gps": "26.59120, 127.99568",
+   "src": "osm relation 6197592",
+   "ja": "名護城公園（名護中央公園）",
+   "mods": [
+    "nakijin-nago-sakura"
+   ]
+  },
+  "Nago City Center (名護市街)": {
+   "gps": "26.59161, 127.97761",
+   "src": "osm way 374383523",
+   "ja": "名護市街（名護市役所）",
+   "mods": [
+    "nakijin-nago-sakura"
+   ]
+  },
+  "แท็กซี่จาก Nago Bus Terminal ไป Neo Park Okinawa": {
+   "gps": "26.59649, 127.96546",
+   "src": "osm node 3090451166",
+   "ja": "名護バスターミナル",
+   "mods": [
+    "neo-park-okinawa"
+   ]
+  },
+  "พักกลางวันและเดินโซนพรรณไม้ในร่ม": {
+   "gps": "26.61180, 127.99101",
+   "src": "osm way 415712228",
+   "ja": "ネオパークオキナワ",
+   "mods": [
+    "neo-park-okinawa"
+   ],
+   "inside": true
+  },
+  "เดินหมู่บ้านคิโจกะ (喜如嘉集落) — บ้านดั้งเดิมและแปลงกล้วย": {
+   "gps": "26.70572, 128.14506",
+   "src": "osm way 189630664",
+   "ja": "喜如嘉集落（喜如嘉公民館）",
+   "mods": [
+    "ogimi-kijoka-bashofu"
+   ]
+  },
+  "ถึงสวนและซื้อบัตรเข้าชม": {
+   "gps": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "ja": "OKINAWAフルーツらんど",
+   "mods": [
+    "okinawa-fruits-land-nago"
+   ]
+  },
+  "เดินชมสวนผลไม้เขตร้อนและพืชเขตร้อน": {
+   "gps": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "ja": "OKINAWAフルーツらんど",
+   "mods": [
+    "okinawa-fruits-land-nago"
+   ]
+  },
+  "ชิมผลไม้สดตามฤดูกาล": {
+   "gps": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "ja": "OKINAWAフルーツらんど",
+   "mods": [
+    "okinawa-fruits-land-nago"
+   ],
+   "inside": true
+  },
+  "พักกลางวันที่คาเฟ่ผลไม้ในสวน (Fruit Cafe LO)": {
+   "gps": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "ja": "OKINAWAフルーツらんど",
+   "mods": [
+    "okinawa-fruits-land-nago"
+   ],
+   "inside": true
+  },
+  "เดินชมส่วนกลางแจ้งและจุดถ่ายรูป": {
+   "gps": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "ja": "OKINAWAフルーツらんど",
+   "mods": [
+    "okinawa-fruits-land-nago"
+   ],
+   "inside": true
+  },
+  "Super Eisa Show (スーパーエイサーショー)": {
+   "gps": "26.13944, 127.75043",
+   "src": "osm way 1417147676",
+   "ja": "おきなわワールド",
+   "mods": [
+    "okinawa-world-gyokusendo"
+   ],
+   "inside": true
+  },
+  "Habu Snake Show (ハブショー・スネークパーク)": {
+   "gps": "26.14015, 127.74874",
+   "src": "osm node 4557638875",
+   "ja": "ハブ博物公園",
+   "mods": [
+    "okinawa-world-gyokusendo"
+   ]
+  },
+  "Ryukyu Kingdom castle town (หมู่บ้านอาณาจักรริวกิวในโอกินาวาเวิลด์)": {
+   "gps": "26.13944, 127.75043",
+   "src": "osm way 1417147676",
+   "ja": "おきなわワールド",
+   "mods": [
+    "okinawa-world-gyokusendo"
+   ],
+   "inside": true
+  },
+  "ลานพักและร้านของฝาก (Okinawa World souvenirs)": {
+   "gps": "26.13944, 127.75043",
+   "src": "osm way 1417147676",
+   "ja": "おきなわワールド",
+   "mods": [
+    "okinawa-world-gyokusendo"
+   ],
+   "inside": true
+  },
+  "ขึ้นรถบัส 89 ที่นะฮะบัสเทอร์มินัลไปอิโตมันบัสเทอร์มินัล": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "ryukyu-glass-village"
+   ]
+  },
+  "เปลี่ยนเป็นรถบัสสาย 82 ที่อิโตมันบัสเทอร์มินัล": {
+   "gps": "26.12899, 127.66350",
+   "src": "osm way 104324004",
+   "ja": "糸満バスターミナル",
+   "mods": [
+    "ryukyu-glass-village"
+   ]
+  },
+  "ทำแก้วเป่าด้วยมือ (glass making workshop)": {
+   "gps": "26.09754, 127.67777",
+   "src": "osm node 1997920514",
+   "ja": "琉球ガラス村",
+   "mods": [
+    "ryukyu-glass-village"
+   ],
+   "inside": true
+  },
+  "ช้อปแก้วของฝากในร้านรอบลาน": {
+   "gps": "26.09754, 127.67777",
+   "src": "osm node 1997920514",
+   "ja": "琉球ガラス村",
+   "mods": [
+    "ryukyu-glass-village"
+   ],
+   "inside": true
+  },
+  "Naha Bus Terminal (ขึ้นรถบัสสาย 20 ไปทางนาโกะ)": {
+   "gps": "26.21121, 127.67664",
+   "src": "osm relation 20282035",
+   "ja": "那覇バスターミナル",
+   "mods": [
+    "ryukyu-mura-onna"
+   ]
+  },
+  "การแสดงเอซะรอบแรก (ที่หมู่บ้านริวกิว)": {
+   "gps": "26.42963, 127.77531",
+   "src": "osm way 396210563",
+   "ja": "琉球村",
+   "mods": [
+    "ryukyu-mura-onna"
+   ]
+  },
+  "เดินชมหมู่บ้านและบ้านทรงริวกิว": {
+   "gps": "26.42963, 127.77531",
+   "src": "osm way 396210563",
+   "ja": "琉球村",
+   "mods": [
+    "ryukyu-mura-onna"
+   ],
+   "inside": true
+  },
+  "พักทานข้าวในหมู่บ้าน": {
+   "gps": "26.42963, 127.77531",
+   "src": "osm way 396210563",
+   "ja": "琉球村",
+   "mods": [
+    "ryukyu-mura-onna"
+   ],
+   "inside": true
+  },
+  "การแสดงเอซะรอบที่สอง": {
+   "gps": "26.42963, 127.77531",
+   "src": "osm way 396210563",
+   "ja": "琉球村",
+   "mods": [
+    "ryukyu-mura-onna"
+   ],
+   "inside": true
+  },
+  "ซาชิกิโนะ สารุจิน โนะ ยู (さしきの猿人の湯)": {
+   "gps": "26.16459, 127.77065",
+   "src": "osm node 5598415124",
+   "ja": "さしきの猿人の湯",
+   "mods": [
+    "sashikino-onsen-nanjo"
+   ]
+  },
+  "Himeyuri Peace Museum & Himeyuri Tower (ひめゆりの塔・ひめゆり平和祈念資料館)": {
+   "gps": "26.09639, 127.69070",
+   "src": "osm node 1579342046",
+   "ja": "ひめゆりの塔",
+   "mods": [
+    "southern-peace-himeyuri"
+   ]
+  },
+  "Mabuni Hill (摩文仁の丘)": {
+   "gps": "26.09198, 127.71975",
+   "src": "osm node 5630024187",
+   "ja": "摩文仁の丘（黎明之塔）",
+   "mods": [
+    "southern-peace-himeyuri"
+   ]
+  },
+  "ลานดูดาวและหอดูดาวในสวน": {
+   "gps": "26.73300, 128.19032",
+   "src": "osm way 415221750",
+   "ja": "国頭村森林公園",
+   "mods": [
+    "stargazing-kunigami-village"
+   ],
+   "inside": true
+  },
+  "ห้าง Ashibinaa Outlet (あしびなーアウトレット)": {
+   "gps": "26.15887, 127.65708",
+   "src": "osm way 537326013",
+   "ja": "沖縄アウトレットモール あしびなー",
+   "mods": [
+    "tomigusuku-navy-tunnel-outlet"
+   ]
+  },
+  "ร้านอาหารกลางวันในห้าง Ashibinaa": {
+   "gps": "26.15887, 127.65708",
+   "src": "osm way 537326013",
+   "ja": "沖縄アウトレットモール あしびなー",
+   "mods": [
+    "tomigusuku-navy-tunnel-outlet"
+   ],
+   "inside": true
+  },
+  "ช้อปปิ้งต่อในห้าง Ashibinaa": {
+   "gps": "26.15887, 127.65708",
+   "src": "osm way 537326013",
+   "ja": "沖縄アウトレットモール あしびなー",
+   "mods": [
+    "tomigusuku-navy-tunnel-outlet"
+   ],
+   "inside": true
+  },
+  "ท่าเฮชิกิยะ (Heshikiya Port) ในอุรุมะ": {
+   "gps": "26.30719, 127.92271",
+   "src": "osm node 4591948565",
+   "ja": "平敷屋港",
+   "mods": [
+    "tsuken-island-uruma"
+   ]
+  },
+  "ท่าสึเคน (Tsuken Port) และเดินเข้าเกาะ": {
+   "gps": "26.24461, 127.93534",
+   "src": "osm node 4591949018",
+   "ja": "津堅港",
+   "mods": [
+    "tsuken-island-uruma"
+   ]
+  },
+  "หาดโทไม (Tomai Beach)": {
+   "gps": "26.25529, 127.93882",
+   "src": "osm way 1204156470",
+   "ja": "トマイ浜",
+   "mods": [
+    "tsuken-island-uruma"
+   ]
+  },
+  "ขึ้นเรือ Queen Zamami จากท่า Tomari ไปซามามิ": {
+   "gps": "26.22533, 127.68280",
+   "src": "osm node 1084044903",
+   "ja": "泊港",
+   "mods": [
+    "whale-watching-naha"
+   ]
+  },
+  "ออกเรือดูวาฬหลังค่อมจากท่าซามามิ (Zamami Port)": {
+   "gps": "26.22645, 127.30135",
+   "src": "osm node 11333075352",
+   "ja": "座間味港",
+   "mods": [
+    "whale-watching-naha"
+   ]
+  },
+  "Asahibashi → สนามบิน Naha (OKA)": {
+   "gps": "26.19670, 127.64895",
+   "src": "osm way 324129153",
+   "ja": "那覇空港",
+   "mods": [
+    "yonaguni"
+   ]
+  },
+  "อนุสาวรีย์ใต้น้ำยอนากูนิ (与那国海底遺跡) — ดำน้ำหรือดูจากเรือ": {
+   "gps": "24.43583, 123.01139",
+   "src": "wikidata Q995511",
+   "ja": "与那国島海底地形",
+   "mods": [
+    "yonaguni"
+   ]
+  },
+  "รับรถเช่าที่สนามบินอิชิงากิ แล้วขับไปหาดโยเนฮาระ": {
+   "gps": "24.39562, 124.24497",
+   "src": "osm way 214850676",
+   "ja": "石垣空港",
+   "mods": [
+    "yonehara-beach-ishigaki"
+   ]
+  },
+  "สโนเคิลดูปะการังและปลาในน้ำตื้น": {
+   "gps": "24.45564, 124.18742",
+   "src": "wikidata Q63245553",
+   "ja": "米原ビーチ",
+   "mods": [
+    "yonehara-beach-ishigaki"
+   ],
+   "inside": true
+  },
+  "คืนรถเช่าและกลับสนามบินอิชิงากิ": {
+   "gps": "24.39562, 124.24497",
+   "src": "osm way 214850676",
+   "ja": "石垣空港",
+   "mods": [
+    "yonehara-beach-ishigaki"
+   ]
+  },
+  "โยมิตันบัสเทอร์มินัล (読谷バスターミナル)": {
+   "gps": "26.41942, 127.73267",
+   "src": "wikidata Q11631653",
+   "ja": "読谷バスターミナル",
+   "mods": [
+    "zanpa-cape-sunset"
+   ]
+  },
+  "ชมพระอาทิตย์ตกบนลานหินริมแหลม (ตามเดือน)": {
+   "gps": "26.44050, 127.71192",
+   "src": "osm node 602936534",
+   "ja": "残波岬",
+   "mods": [
+    "zanpa-cape-sunset"
+   ],
+   "inside": true
+  }
+ },
+ "fix": [
+  {
+   "where": "kume-island",
+   "list": "stops",
+   "name": "ปราสาทกุชิคาวะ (具志川城跡)",
+   "old": "26.08033, 127.66456",
+   "new": "26.38333, 126.75086",
+   "src": "osm way 1169680273 (= wikidata Q20043998)",
+   "why": "pinned to the Itoman castle of the same name",
+   "km": 97.2
+  },
+  {
+   "where": "kume-island",
+   "list": "more",
+   "name": "ปราสาทกุชิคาวะ (具志川城跡)",
+   "old": "26.08033, 127.66456",
+   "new": "26.38333, 126.75086",
+   "src": "osm way 1169680273 (= wikidata Q20043998)",
+   "why": "pinned to the Itoman castle of the same name",
+   "km": 97.2
+  },
+  {
+   "where": "iriomote-yubu",
+   "list": "stops",
+   "name": "ล่องเรือป่าชายเลน (マングローブ) บนแม่น้ำอุราอุจิ (浦内川) (ควรเช็คอีกครั้ง)",
+   "old": "26.33308, 126.76889",
+   "new": "24.40336, 123.77657",
+   "src": "osm way 168883577 (浦内橋; jawiki 浦内川: boat landing is beside this bridge)",
+   "why": "pinned to a rental-car shop on Kume Island",
+   "km": 369.4
+  },
+  {
+   "where": "naha-night-izakaya",
+   "list": "stops",
+   "name": "ร้านอิซากายะเพลงมินโยสด (民謡居酒屋) เช่น Akaga-ra (赤がら) หรือ Warayui (笑結)",
+   "old": "26.69550, 127.94817",
+   "new": null,
+   "src": "赤がら / 笑結: no open-source record of the right shop - remove the pin",
+   "why": "pinned to 民謡居酒屋ちゃんぷるー in Nakijin"
+  },
+  {
+   "where": "goya-champuru-lunch",
+   "list": "stops",
+   "name": "ร้านอาหารโอกินาว่า คังเง็น โชเต็ง (沖縄料理 寛現商店) โกยะชัมปุรุ",
+   "old": "26.45077, 127.80429",
+   "new": null,
+   "src": "寛現商店: no open-source record of the right shop - remove the pin",
+   "why": "pinned to a food stall in Onna"
+  },
+  {
+   "where": "agu-pork-meal",
+   "list": "stops",
+   "name": "ขนมซาตาอันดากี (サーターアンダギー) ร้านริมถนน",
+   "old": "26.33644, 126.79914",
+   "new": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "why": "pinned to a shop on Kume Island; text says shops along Kokusai-dori",
+   "km": 89.6
+  },
+  {
+   "where": "agu-pork-meal",
+   "list": "eats",
+   "name": "サーターアンダギー (ร้านทั่วไปในโคกุไซ)",
+   "old": "26.33644, 126.79914",
+   "new": "26.21597, 127.68728",
+   "src": "wikidata Q4616917",
+   "why": "pinned to a shop on Kume Island; text says shops along Kokusai-dori",
+   "km": 89.6
+  },
+  {
+   "where": "heiwa-dori-cafes-naha",
+   "list": "eats",
+   "name": "Maruyoshi Cafe (ในนอนอเรนพลาซ่า ซึโบยะ)",
+   "old": "26.31568, 127.75580",
+   "new": "26.21122, 127.68998",
+   "src": "osm way 531317604",
+   "why": "pinned to a cafe in Chatan; shop is inside のうれんプラザ",
+   "km": 13.3
+  },
+  {
+   "where": "okinawan-breakfast-asahibashi",
+   "list": "stops",
+   "name": "ร้านอาหารเช้า Miso-meshiya Marutama (味噌飯屋 まるたま) อิซุมิซากิ",
+   "old": "26.23992, 127.68460",
+   "new": "26.21054, 127.67987",
+   "src": "osm node 10921553987",
+   "why": "pinned to another まるたま in Akebono; this one is in Izumizaki",
+   "km": 3.3
+  },
+  {
+   "where": "okinawan-breakfast-asahibashi",
+   "list": "eats",
+   "name": "Miso-meshiya Marutama (味噌飯屋 まるたま) อิซุมิซากิ",
+   "old": "26.23992, 127.68460",
+   "new": "26.21054, 127.67987",
+   "src": "osm node 10921553987",
+   "why": "pinned to another まるたま in Akebono; this one is in Izumizaki",
+   "km": 3.3
+  },
+  {
+   "where": "okinawan-breakfast-asahibashi",
+   "list": "eats",
+   "name": "Cafe Kwazie (ในโรงแรม Trifeed Naha Asahibashi)",
+   "old": "26.31568, 127.75580",
+   "new": "26.21432, 127.67278",
+   "src": "osm way 958321714",
+   "why": "pinned to a cafe in Chatan",
+   "km": 14.0
+  },
+  {
+   "where": "tamagusuku-coffee-roasters-naha",
+   "list": "stops",
+   "name": "เดินไปร้าน Tamagusuku Coffee Roasters ย่านมัตสึโอะ",
+   "old": "26.32080, 127.78446",
+   "new": null,
+   "src": "松尾2-19-39: no open-source record of the right shop - remove the pin",
+   "why": "pinned to another roastery in Okinawa City"
+  },
+  {
+   "where": "tamagusuku-coffee-roasters-naha",
+   "list": "eats",
+   "name": "ร้านกาแฟ Tamagusuku Coffee Roasters",
+   "old": "26.32080, 127.78446",
+   "new": null,
+   "src": "松尾2-19-39: no open-source record of the right shop - remove the pin",
+   "why": "pinned to another roastery in Okinawa City"
+  },
+  {
+   "where": "zuisen-distillery-shuri",
+   "list": "stops",
+   "name": "ซื้อของฝากที่ร้านค้า (売店)",
+   "old": "26.20027, 127.69926",
+   "new": "26.21522, 127.72053",
+   "src": "wikidata Q11573900",
+   "why": "pinned to a kiosk in Yogi",
+   "km": 2.7
+  },
+  {
+   "where": "zuisen-distillery-shuri",
+   "list": "more",
+   "name": "Yui Rail Shuri Station (ゆいレール 首里駅)",
+   "old": "26.24206, 127.74091",
+   "new": "26.21917, 127.72555",
+   "src": "osm node 6540583676",
+   "why": "pinned near the Urasoe end of the line",
+   "km": 3.0
+  },
+  {
+   "where": "ishigaki-taketomi",
+   "list": "stops",
+   "name": "อาหารกลางวันโซบะยาเอยามะ (八重山そば)",
+   "old": "26.22259, 127.68225",
+   "new": null,
+   "src": "generic meal, no shop named - remove the pin",
+   "why": "pinned to a building in Naha"
+  },
+  {
+   "where": "sashikino-onsen-nanjo",
+   "list": "eats",
+   "name": "ร้านโซบะโอกินาวา (沖縄そば) ในนันโจ",
+   "old": "26.36516, 127.82332",
+   "new": null,
+   "src": "generic meal, no shop named - remove the pin",
+   "why": "pinned to a shop in Okinawa City"
+  },
+  {
+   "where": "nago-cafe-hopping",
+   "list": "stops",
+   "name": "FIFI Parlor (フィーフィーパーラー) คาเฟ่ริมทะเล",
+   "old": "26.44887, 127.80424",
+   "new": null,
+   "src": "フィーフィーパーラー: no open-source record of the right shop - remove the pin",
+   "why": "pinned to ONNA PARLOR in Onna, a different shop"
+  },
+  {
+   "where": "nago-cafe-hopping",
+   "list": "eats",
+   "name": "FIFI Parlor",
+   "old": "26.44887, 127.80424",
+   "new": null,
+   "src": "フィーフィーパーラー: no open-source record of the right shop - remove the pin",
+   "why": "pinned to ONNA PARLOR in Onna, a different shop"
+  },
+  {
+   "where": "nago-cafe-hopping",
+   "list": "more",
+   "name": "FIFI Parlor (フィーフィーパーラー)",
+   "old": "26.44887, 127.80424",
+   "new": null,
+   "src": "フィーフィーパーラー: no open-source record of the right shop - remove the pin",
+   "why": "pinned to ONNA PARLOR in Onna, a different shop"
+  },
+  {
+   "where": "okinawa-fruits-land-nago",
+   "list": "eats",
+   "name": "Fruit Cafe LO (ในสวน)",
+   "old": "26.21791, 127.72386",
+   "new": "26.61803, 127.96889",
+   "src": "osm way 1212911860",
+   "why": "pinned to Cafe Lotta in Shuri",
+   "km": 50.7
+  },
+  {
+   "where": "nanjo-gangala-tamagusuku",
+   "list": "more",
+   "name": "Okinawa World (沖縄ワールド) — ถ้ำกยกุเซ็นโด",
+   "old": "26.62395, 127.92651",
+   "new": "26.13944, 127.75043",
+   "src": "osm way 1417147676",
+   "why": "pinned to an archaeological site in Nago",
+   "km": 56.7
+  },
+  {
+   "where": "yanbaru-hedo-kunigami",
+   "list": "more",
+   "name": "Yui Yui Kunigami roadside station (道の駅 ゆいゆい国頭)",
+   "old": "26.15748, 127.65552",
+   "new": "26.73194, 128.16945",
+   "src": "osm way 412912391 (= wikidata Q11640984)",
+   "why": "pinned to Toyosaki, Tomigusuku",
+   "km": 81.8
+  },
+  {
+   "where": "mangrove-canoe-nature-activities",
+   "list": "more",
+   "name": "Kanucha Resort (Gesashi Mangrove Kayak)",
+   "old": "26.44272, 127.80623",
+   "new": "26.54870, 128.07610",
+   "src": "osm way 374922712",
+   "why": "pinned to a hotel in Onna",
+   "km": 29.3
+  },
+  {
+   "where": "itoman-fish-market",
+   "list": "more",
+   "name": "Itoman Peace Memorial Park (糸満市 平和祈念公園)",
+   "old": "26.12342, 127.66605",
+   "new": "26.09560, 127.72373",
+   "src": "osm way 420670062",
+   "why": "pinned to Itoman city hall",
+   "km": 6.5
+  },
+  {
+   "where": "nakijin-nago-sakura",
+   "list": "more",
+   "name": "Nago Sakura Festival (名護さくら)",
+   "old": "26.62391, 127.97404",
+   "new": "26.59120, 127.99568",
+   "src": "osm relation 6197592",
+   "why": "pinned to Meio University; festival is at 名護城公園",
+   "km": 4.2
+  },
+  {
+   "where": "kume-island",
+   "list": "stops",
+   "name": "ร้านและพิพิธภัณฑ์ผ้าสึมุกิคุเมจิมะ (久米島紬)",
+   "old": "26.34594, 126.75113",
+   "new": "26.35552, 126.80600",
+   "src": "osm node 5272572812",
+   "why": "pinned to the weaving company in Ota; the museum/shop ゆいまーる館 is in Maja",
+   "km": 5.6
+  },
+  {
+   "where": "kume-island",
+   "list": "more",
+   "name": "Kumejima Tsumugi Village (久米島紬)",
+   "old": "26.34594, 126.75113",
+   "new": "26.35552, 126.80600",
+   "src": "osm node 5272572812",
+   "why": "pinned to the weaving company in Ota; the museum/shop ゆいまーる館 is in Maja",
+   "km": 5.6
+  },
+  {
+   "where": "kerama-zamami-tokashiki",
+   "list": "stops",
+   "name": "ท่าโทมาริ เหนือ (Hokugan) ขึ้นเรือเร็ว Queen Zamami",
+   "old": "26.22150, 127.67050",
+   "new": "26.22533, 127.68280",
+   "src": "osm node 1084044903",
+   "why": "pinned on a road in Tsuji, not at the port",
+   "km": 1.3
+  },
+  {
+   "where": "kadena-marina-complex",
+   "list": "eats",
+   "name": "ร้านอาหารในเมืองอเมริกันวิลเลจ (北谷)",
+   "old": "26.30577, 127.76159",
+   "new": "26.31652, 127.75736",
+   "src": "osm node 4443303792",
+   "why": "pinned south of the village",
+   "km": 1.3
+  },
+  {
+   "where": "kadena-marina-complex",
+   "list": "more",
+   "name": "อเมริกันวิลเลจ (北谷)",
+   "old": "26.30577, 127.76159",
+   "new": "26.31652, 127.75736",
+   "src": "osm node 4443303792",
+   "why": "pinned south of the village",
+   "km": 1.3
+  },
+  {
+   "where": "higashi-hennazaki-sunrise",
+   "list": "stops",
+   "name": "เมืองฮิรารา (平良) พักผ่อนและช้อปปิ้ง",
+   "old": "24.80320, 125.30298",
+   "new": "24.80550, 125.28117",
+   "src": "wikidata Q714329",
+   "why": "pinned about 2 km east of the town centre",
+   "km": 2.2
+  },
+  {
+   "where": "miyako-island",
+   "list": "more",
+   "name": "เมืองฮิราระ (平良) ย่านกลางเกาะ",
+   "old": "24.80320, 125.30298",
+   "new": "24.80550, 125.28117",
+   "src": "wikidata Q714329",
+   "why": "pinned about 2 km east of the town centre",
+   "km": 2.2
+  },
+  {
+   "where": "iheya-island",
+   "list": "stops",
+   "name": "สะพานไปเกาะโนโบ (Nobo Island, 野甫島) (ควรเช็คอีกครั้ง)",
+   "old": "26.99569, 127.91944",
+   "new": "26.99826, 127.93118",
+   "src": "osm way 1145541285 (野甫大橋)",
+   "why": "stop is the bridge, pin is on the island",
+   "km": 1.2
+  },
+  {
+   "where": "kohama-island",
+   "list": "stops",
+   "name": "ท่าเรือโคฮามะ (小浜港) และเช่าจักรยาน",
+   "old": "24.34815, 123.99849",
+   "new": "24.34444, 123.99167",
+   "src": "osm node 1668722931",
+   "why": "pin is NE of the ferry terminal",
+   "km": 0.8
+  },
+  {
+   "where": "kohama-island",
+   "list": "more",
+   "name": "ท่าเรือโคฮามะ (小浜港)",
+   "old": "24.34815, 123.99849",
+   "new": "24.34444, 123.99167",
+   "src": "osm node 1668722931",
+   "why": "pin is NE of the ferry terminal",
+   "km": 0.8
+  }
+ ],
+ "unsure": [
+  {
+   "name": "Matsumoto Agu Shabu-shabu Senmonten (松本アグーしゃぶしゃぶ専門店)",
+   "mods": [
+    "agu-pork-meal"
+   ],
+   "why": "松本アグー: not in OSM/Wikidata (only an unrelated まつもと in Kume 2-chome)"
+  },
+  {
+   "name": "Bise Fukugi Namiki Iriguchi (備瀬フクギ並木入口)",
+   "mods": [
+    "bise-fukugi-motobu"
+   ],
+   "why": "bus stop 備瀬フクギ並木入口 not in OSM; avenue itself is pinned"
+  },
+  {
+   "name": "Bise Beach (備瀬ビーチ)",
+   "mods": [
+    "bise-fukugi-motobu"
+   ],
+   "why": "no beach object named 備瀬ビーチ in open data"
+  },
+  {
+   "name": "軍病院前 (Gunbyoin-mae bus stop)",
+   "mods": [
+    "ginowan-mihama-sunset"
+   ],
+   "why": "bus stop 軍病院前 not in OSM"
+  },
+  {
+   "name": "ชูริซาโบ มิซาโตะ อุดง (首里茶房 美里うどぅん) โกยะชัมปุรุ",
+   "mods": [
+    "goya-champuru-lunch"
+   ],
+   "why": "首里茶房 美里うどぅん not in open data"
+  },
+  {
+   "name": "Kitanakagusuku Castle Ruins (北中城城跡)",
+   "mods": [
+    "kitanakagusuku-castle",
+    "nakamura-house-nakijin"
+   ],
+   "why": "no 北中城城跡 separate from 中城城跡 in Wikidata/jawiki/OSM (中城城跡 straddles both villages) - the stop may not exist"
+  },
+  {
+   "name": "ชมวิวและถ่ายรูปรอบซาก",
+   "mods": [
+    "kitanakagusuku-castle"
+   ],
+   "why": "same as Kitanakagusuku Castle Ruins"
+  },
+  {
+   "name": "โรงกลั่นคุเมเซ็น (久米仙酒造)",
+   "mods": [
+    "kumesen-distillery-naha"
+   ],
+   "why": "久米仙酒造 (仲井真155) has no coordinates in open data"
+  },
+  {
+   "name": "ชมขั้นตอนการผลิตอาวาโมริ (ถ้าเปิดให้เข้าชม)",
+   "mods": [
+    "kumesen-distillery-naha"
+   ],
+   "why": "inside 久米仙酒造"
+  },
+  {
+   "name": "ชิมอาวาโมริ (ถ้ามีบริการ)",
+   "mods": [
+    "kumesen-distillery-naha"
+   ],
+   "why": "inside 久米仙酒造"
+  },
+  {
+   "name": "ซื้อของฝากที่ร้านของโรงกลั่น",
+   "mods": [
+    "kumesen-distillery-naha"
+   ],
+   "why": "inside 久米仙酒造"
+  },
+  {
+   "name": "ถ้ำคัมปัง (カンパン壕) ตามทางที่กำหนด",
+   "mods": [
+    "maeda-escarpment-urasoe"
+   ],
+   "why": "カンパン壕 not in open data"
+  },
+  {
+   "name": "คาเมคาเมโซบะ (Kame Kame Soba) วาคาซะ",
+   "mods": [
+    "okinawa-soba-tasting"
+   ],
+   "why": "亀かめそば (若狭) not in open data"
+  },
+  {
+   "name": "工房ちゅらうみ家 (Churaumi Kobo) มะคิชิ 3-โชเมะ",
+   "mods": [
+    "shisa-workshop-naha"
+   ],
+   "why": "工房ちゅらうみ家 not in open data"
+  },
+  {
+   "name": "ガラス館 (Glass-kan) ถนนโคคุไซโดริ",
+   "mods": [
+    "shisa-workshop-naha"
+   ],
+   "why": "ガラス館 on Kokusai-dori not in open data"
+  },
+  {
+   "name": "ดื่มกาแฟคั่วสดและเลือกเมล็ดกลับบ้าน",
+   "mods": [
+    "tamagusuku-coffee-roasters-naha"
+   ],
+   "why": "inside Tamagusuku Coffee Roasters (松尾2-19-39), shop not in open data"
+  },
+  {
+   "name": "泡盛と沖縄料理 龍泉 地下蔵店 (ร้านอาหารโอกินาวาและอาวาโมริ)",
+   "mods": [
+    "tofuyo-tasting"
+   ],
+   "why": "龍泉 地下蔵店 not in open data"
+  },
+  {
+   "name": "地豆堂 (จีมาเมโดว) ร้านขนมเต้าหู้จีมามีโดฟุ",
+   "mods": [
+    "tofuyo-tasting"
+   ],
+   "why": "地豆堂 not in open data"
+  },
+  {
+   "name": "กลับไปท่าอาข่าเพื่อขึ้นเรือกลับ",
+   "mods": [
+    "aka-island-kerama"
+   ],
+   "why": "阿嘉港 pier not in open data (village node used for the arrival stop, pier is a few hundred m away)"
+  },
+  {
+   "name": "ชายหาดทะเลใสบนเกาะ",
+   "mods": [
+    "hateruma-island"
+   ],
+   "why": "beach not named; likely ニシ浜 (24.06408, 123.76140, osm node 6373647187) but text does not say so"
+  },
+  {
+   "name": "ชายหาดฮาโตมะ",
+   "mods": [
+    "hatoma-island"
+   ],
+   "why": "beach not named (Hatoma has several)"
+  },
+  {
+   "name": "ชายหาดอิเฮยะ (Iheya beach) และพักค้างคืน",
+   "mods": [
+    "iheya-island"
+   ],
+   "why": "beach not named (Iheya has several)"
+  },
+  {
+   "name": "ล่องเรือไปจุดมันตาเรย์ (Manta Point) และสโนเคิล",
+   "mods": [
+    "ishigaki-manta-snorkel"
+   ],
+   "why": "マンタスクランブル dive point off 川平石崎 has no coordinates in open data"
+  },
+  {
+   "name": "ตลาดคาริวชิโมโตบุ (もとぶかりゆし市場)",
+   "mods": [
+    "motobu-nago-cycling-loop"
+   ],
+   "why": "もとぶかりゆし市場 not in open data (本部町営市場 is a different market)"
+  },
+  {
+   "name": "ชายหาดนาโก้ (Nago city beach)",
+   "mods": [
+    "nago-pineapple-orion"
+   ],
+   "why": "beach not confirmed in the text itself; candidate 21世紀の森ビーチ (26.59051, 127.97240, osm relation 6191652)"
+  },
+  {
+   "name": "ย่านโคซ่า: ถนนศิลปะและร้านของที่ระลึก (Koza)",
+   "mods": [
+    "okinawa-zoo-koza-music"
+   ],
+   "why": "no single street named; Koza has several (コザゲート通り, パークアベニュー)"
+  },
+  {
+   "name": "ป้ายรถบัสใกล้ Yuinchi Hotel Nanjo (ที่ซาชิกิ)",
+   "mods": [
+    "sashikino-onsen-nanjo"
+   ],
+   "why": "stop not named; hotel is 26.16503, 127.76931 (osm node 6211828571)"
+  },
+  {
+   "name": "Kayo Bay Mangroves (嘉陽湾マングローブ)",
+   "mods": [
+    "yanbaru-hedo-kunigami"
+   ],
+   "why": "no mangrove at 嘉陽 in open data (the one in OSM is at 慶佐次) - the stop may be a mistake"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build trip/sakura-top100-9d.html: a 9-day sakura plan (27 Mar - 4 Apr 2027, base Namba, JR West Sanyo-San'in 7-day pass)
+"""SUPERSEDED 2026-12-22 by scripts/build_sakura_variants.py, which now holds all the sakura plan data. Kept for reference; do not run.
+Build trip/sakura-top100-9d.html: a 9-day sakura plan (27 Mar - 4 Apr 2027, base Namba, JR West Sanyo-San'in 7-day pass)
 with photos, infographics (route sketch, bloom timeline, daily load) and an emergency page at the very end.
 
 Inputs: tools/sakura/spots_src.json (coordinates), tools/sakura/photos.json (reviewed photos {ja: {f,a,l,p}}), data/seasons.json (JMA).

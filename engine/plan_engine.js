@@ -1,6 +1,8 @@
 /*
  * PlanEngine — automatic day-by-day trip planner for the Japan trip planner.
  *
+ * EDIT ONLY engine/plan_engine.js: index.html holds a generated copy, and scripts/stamp_data.mjs overwrites that copy from this file.
+ *
  * Pure, deterministic, dependency-free. Works as CommonJS (node) and as a browser
  * global (window.PlanEngine). Code is English; Thai appears only in user-facing strings
  * and in the regexes that read the (Thai) module database.
@@ -161,12 +163,16 @@
       else if (pid === "jrp_national" && !(data.cover || {}).jrp_national && (ps.jrEast === true || ps.tokyoWide === true))
         r = { src: "derived", conf: "derived" };   // hub without a national-pass cover map (Tokyo): JR East lines are JR lines
     }
+    // a partly covered route: `pay` = yen of the day's fare still paid with this pass, `none` = the counted fare is not covered at all (scripts/set_partial_pay.py)
+    const pt = r && ((data.cover || {})[pid] && data.cover[pid].partial || []).find(x => x && x.m === id);
+    if (pt && pt.none) r = null; else if (pt && pt.pay != null) r = { src: r.src, conf: pt.unsure ? "unverified" : r.conf, pay: pt.pay };
     // a non-JR pass credited with a fare that the module prices on JR / Shinkansen: saving may be overstated
     if (r && r.conf !== "derived" && !isEnd(m) && P.group[pid] && P.group[pid] !== "jr" &&
-      RX_JR_ROUTE.test(((m.fromHub || m.fromUeno || {}).route || "") + " " + ((m.fare || {}).note || ""))) r = { src: r.src, conf: "route" };
+      RX_JR_ROUTE.test(((m.fromHub || m.fromUeno || {}).route || "") + " " + ((m.fare || {}).note || ""))) r = { src: r.src, conf: "route", pay: r.pay || 0 };
     P.cov[key] = r;
     return r;
   }
+  const covYen = (cov, fare) => (cov ? Math.max(0, fare - (cov.pay || 0)) : 0); // the part of a day's fare that the pass really pays
   // Synthesized away-* modules list passes valid at the destination; the hub's curated cover map says
   // whether the pass also works from this hub. Explicit exclusions win; otherwise the claim is unverified
   // unless the cover text names the destination.
@@ -242,8 +248,8 @@
     }
     const ids = x => (Array.isArray(x) ? x : []).filter(id => typeof id === "string");
     const must = ids(o.mustInclude), avoid = ids(o.avoid);
-    must.forEach(id => { const m = (data.MOD || {})[id]; if (!m) errs.push("ไม่พบโมดูล \"" + id + "\" ที่ต้องการให้รวม"); else if (isEnd(m)) errs.push("โมดูล " + id + " เป็นวันมาถึง/กลับ ใส่ใน mustInclude ไม่ได้"); });
-    must.forEach(id => { if (avoid.includes(id)) errs.push("โมดูล " + id + " อยู่ทั้งใน mustInclude และ avoid"); });
+    must.forEach(id => { const m = (data.MOD || {})[id]; if (!m) errs.push("ไม่พบที่เที่ยว \"" + id + "\" ที่ต้องการให้รวม"); else if (isEnd(m)) errs.push("รหัส " + id + " เป็นวันมาถึง/กลับ ใส่ใน mustInclude ไม่ได้"); });
+    must.forEach(id => { if (avoid.includes(id)) errs.push("รหัส " + id + " อยู่ทั้งใน mustInclude และ avoid"); });
     const arrival = o.arrival !== false, departure = o.departure !== false;
     const free = (Number.isInteger(days) ? days : 0) - (arrival ? 1 : 0) - (departure ? 1 : 0);
     if (Number.isInteger(days) && free < 1) errs.push("ไม่มีวันว่างให้เที่ยว (วันทั้งหมด " + days + " วัน รวมวันมาถึง/วันกลับ)");
@@ -375,15 +381,15 @@
     const m = (data.MOD || {})[endId];
     if (!m || !pid) return null;
     const rule = AIRPORT_RULES[data.hubId];
-    if (rule) return rule.passes.includes(pid) ? { fare: rule.fare, conf: "estimate", label: rule.covered, note: rule.note } : null;
+    if (rule) return rule.passes.includes(pid) ? { fare: Math.min(rule.fare, fareOf(m) || rule.fare), full: rule.fare, conf: "estimate", label: rule.covered, note: rule.note } : null;
     const r = coverOf(data, P, pid, endId, o);
-    return r ? { fare: fareOf(m), conf: r.conf, label: null, note: "" } : null;
+    return r ? { fare: fareOf(m), full: fareOf(m), pay: r.pay || 0, conf: r.conf, label: null, note: "" } : null;
   }
   function singleLegLabel(data, m) {
     const rule = AIRPORT_RULES[data.hubId];
     if (rule) return rule.single;
     const r = String(((m && (m.fromHub || m.fromUeno)) || {}).route || "").split(/\s*[|;]\s*/)[0];
-    return r ? "รถสนามบินตามเส้นทางในโมดูล (" + (r.length > 70 ? r.slice(0, 70) + "…" : r) + ")" : "รถสนามบิน";
+    return r ? "รถสนามบินตามเส้นทางของฐานนี้ (" + (r.length > 70 ? r.slice(0, 70) + "…" : r) + ")" : "รถสนามบิน";
   }
 
   // ------------------------------------------------------------------ window capacities
@@ -425,10 +431,10 @@
     const cityMax = cityTarget(o), citySupply = 2 * cands.filter(c => c.city).length;
     const cityMin = Math.min(citySupply, o.strategy === "select" ? Math.min(cityMax, cap.out) : cityMax);
     const chosen = [], useCount = {}, relaxed = [];
-    const costIn = (c, t) => (t !== "out" && coverOf(data, P, cfg[t].id, c.id, o) ? 0 : c.fare);
+    const paidBy = (c, t) => (t === "out" ? 0 : covYen(coverOf(data, P, cfg[t].id, c.id, o), c.fare)), costIn = (c, t) => c.fare - paidBy(c, t);
     // inside a pass window a covered module also earns its fare back (the pass is already paid for),
     // so window days go to the covered trips with the largest fare saving
-    const useBonus = (c, t) => (t !== "out" && coverOf(data, P, cfg[t].id, c.id, o) ? PASS_USE_BONUS * w * c.fare : 0);
+    const useBonus = (c, t) => PASS_USE_BONUS * w * paidBy(c, t);
     const val = (c, t, reuse) => c.q * (reuse ? 0.5 : 1) * areaPenalty(P, c, chosen) - w * costIn(c, t) + useBonus(c, t);
     const remaining = () => types.reduce((a, t) => a + capOf[t] - used[t], 0);
     const cityCount = () => chosen.filter(x => x.c.city).length;
@@ -559,7 +565,7 @@
     return cfgKey(a.cfg) < cfgKey(b.cfg);
   }
   function windowSavings(data, P, ev) {
-    return ev.cfg.map((x, i) => ev.sel.winCovered[i].reduce((a, c) => a + c.fare, 0) + ev.endByWin[i] - x.price);
+    return ev.cfg.map((x, i) => ev.sel.winCovered[i].reduce((a, c) => a + covYen(coverOf(data, P, x.id, c.id), c.fare), 0) + ev.endByWin[i] - x.price);
   }
   function searchAuto(data, P, o, cands, ypp, considered) {
     const pool = [];
@@ -574,7 +580,7 @@
       if (nCov < 2) return;
       variants.push({ id: p.id, L, price, name: passName(p) });
     }));
-    const strict = ev => ev.cfg.map((x, i) => ev.sel.winCovered[i].filter(c => coverOf(data, P, x.id, c.id, o).conf !== "route").reduce((a, c) => a + c.fare, 0) + ev.endByWin[i] - x.price);
+    const strict = ev => ev.cfg.map((x, i) => ev.sel.winCovered[i].filter(c => coverOf(data, P, x.id, c.id, o).conf !== "route").reduce((a, c) => a + covYen(coverOf(data, P, x.id, c.id, o), c.fare), 0) + ev.endByWin[i] - x.price);
     const ok = ev => ev && ev.sel.complete && ev.sel.winCovered.every(w => w.length >= 2) && strict(ev).every(s => s > 0);
     const singles = [];
     variants.forEach(v => {
@@ -761,7 +767,7 @@
     if (c.city) why.push("วันในเมือง เดินทางสั้น (~" + c.mins + " นาที) ใช้ IC card จ่ายตามจริง ~" + yen(c.fare));
     else why.push("เดินทางเที่ยวเดียวราว " + c.mins + " นาที" + (c.long ? " (วันไกล ≥120 นาที)" : "") + " ค่าตั๋วไป-กลับ ~" + yen(c.fare));
     if (passOfDay) {
-      if (coveredBy) why.push("อยู่ในช่วง " + passOfDay.name + " และพาสครอบคลุมเส้นทางนี้ ประหยัดค่าตั๋ว ~" + yen(c.fare) + ({ unverified: " (ความครอบคลุมยังไม่ยืนยัน ควรเช็ค)", derived: " (อนุมานจากธง JR ของโมดูล ควรเช็ค)", route: " (ตามรายการพาสเอกชน ค่าตั๋วจริงตามเส้นทางพาสอาจต่ำกว่า)", partial: " (ครอบคลุมเฉพาะรถไฟหลัก: " + partialWhy(data, passOfDay.id, c.id) + ")" }[coveredBy.conf] || ""));
+      if (coveredBy) why.push("อยู่ในช่วง " + passOfDay.name + " และพาสครอบคลุมเส้นทางนี้ ประหยัดค่าตั๋ว ~" + yen(covYen(coveredBy, c.fare)) + (coveredBy.pay ? " (ยังต้องจ่ายเองอีก ~" + yen(Math.min(coveredBy.pay, c.fare)) + ")" : "") + ({ unverified: " (ความครอบคลุมยังไม่ยืนยัน ควรเช็ค)", derived: " (อนุมานจากเส้นทาง JR ควรเช็ค)", route: " (ตามรายการพาสเอกชน ค่าตั๋วจริงตามเส้นทางพาสอาจต่ำกว่า)", partial: " (ครอบคลุมเฉพาะรถไฟหลัก: " + partialWhy(data, passOfDay.id, c.id) + ")" }[coveredBy.conf] || ""));
       else {
         const pw = partialWhy(data, passOfDay.id, c.id);
         why.push("อยู่ในช่วง " + passOfDay.name + " แต่พาสไม่ครอบคลุมวันนี้" + (pw ? " (ครอบคลุมบางส่วน: " + pw + ")" : "") + " จ่ายตามจริง ~" + yen(c.fare) + (c.city ? " — วันพักในช่วงพาสตามจังหวะทริป" : ""));
@@ -769,16 +775,16 @@
     } else {
       why.push(c.city || c.fare <= 3000 ? "อยู่นอกช่วงพาส: เลือกที่ใกล้/ค่ารถถูก จ่ายตามจริง ~" + yen(c.fare) : "อยู่นอกช่วงพาส: จ่ายตามจริง ~" + yen(c.fare) + " (คุ้มเพราะคะแนนสูงกว่าตัวเลือกที่ถูกกว่า)");
     }
-    if (c.extra) why.push("ค่าใช้จ่ายเพิ่มที่พาส/ตั๋วไม่รวม ~" + yen(c.extra) + " (รถท้องถิ่น/ค่าเข้า ตามข้อมูลโมดูล)");
+    if (c.extra) why.push("ค่าใช้จ่ายเพิ่มที่พาส/ตั๋วไม่รวม ~" + yen(c.extra) + " (รถท้องถิ่น/ค่าเข้า โดยประมาณ)");
     const ev = (data.events || []).filter(e => e.city === c.id && (e.months || []).includes(o.month));
     if (ev.length) why.push("มีอีเวนต์เดือนนี้: " + ev.map(e => e.name + (e.datesTypical ? " (" + e.datesTypical + ")" : "")).join("; "));
     if (d.block) why.push("ทริปค้างคืนต่อเนื่อง วันที่ " + (n - d.block.i) + "–" + (n - d.block.i + d.block.n - 1) + ": คืนนี้" + (d.block.i === d.block.n - 1 ? "นอนนอกฐานคืนสุดท้าย แล้วกลับฐานเช้าวันถัดไป" : "นอนนอกฐาน (ฝากกระเป๋าใหญ่ไว้ที่โรงแรมฐาน)"));
-    else if (m.overnight === true) why.push("โมดูลนี้แนะนำให้ค้างคืน 1 คืน (ไป-กลับวันเดียวเหนื่อยมาก)");
+    else if (m.overnight === true) why.push("ที่นี่แนะนำให้ค้างคืน 1 คืน (ไป-กลับวันเดียวเหนื่อยมาก)");
     if (d.seg === "start") why.push(c.city ? "วันแรกหลังลงเครื่อง: วันเบา ๆ ในเมืองใกล้ที่พัก ให้ปรับตัวจากไฟลต์กลางคืน" : "วันแรกหลังลงเครื่อง: เลือกที่เดินทางสั้นที่สุดที่เหลือ (~" + c.mins + " นาที) ให้ปรับตัวจากไฟลต์กลางคืน");
     if (d.seg === "end") why.push(c.city ? "วันก่อนกลับ: วันเบา ๆ ในเมือง เก็บของฝาก/ช้อปปิ้ง ไม่เสี่ยงตกรถไฟไกล" : "วันก่อนกลับ: ไม่มีวันในเมืองเหลือ จึงเลือกที่เดินทางสั้นที่สุดที่เหลือ (~" + c.mins + " นาที) กลับที่พักให้เร็ว");
     if (d.afterBlock) why.push("เช้าวันนี้ต้องเดินทางกลับฐานจาก " + d.afterBlock.short + " (~" + d.afterBlock.mins + " นาที) จึงเป็นวันเบา" + (c.city ? "" : " — ถ้าเหนื่อยให้ตัดเหลือครึ่งวัน"));
     if (d.rest) why.push("วันพัก/วันเบา: แทรกหลังวันเดินทางไกลติดกัน ตามจังหวะทริปแบบ" + PACE[o.pace].label);
-    if (d.reuse) why.push("ใช้โมดูลในเมืองนี้ซ้ำเป็นวันเก็บตก/พักผ่อน เพราะไม่มีที่อื่นที่เหมาะพอในเดือนนี้");
+    if (d.reuse) why.push("กลับมาเมืองนี้อีกครั้งเป็นวันเก็บตก/พักผ่อน เพราะไม่มีที่อื่นที่เหมาะพอในเดือนนี้");
     if (d.flag === "must") why.push("ผู้ใช้กำหนดให้รวมที่นี่");
     if (c.forcedWhy) why.push("หมายเหตุ: ปกติจะถูกคัดออก (" + ({ month: "คะแนนเดือนต่ำ", overnight: "ต้องค้างคืน", minutes: "เดินทางนานเกินกำหนด" })[c.forcedWhy] + ") แต่รวมไว้ตามที่ผู้ใช้กำหนด");
     const cl = (m.closures || []).filter(Boolean);
@@ -813,14 +819,14 @@
       if (d.end) {
         m = MOD[d.end] || { id: d.end, kind: d.end, title: d.end === "arrival" ? "วันมาถึง" : "วันกลับ" };
         const leg = pw ? airportLeg(data, P, o, pw.id, m.id) : null;
-        cov = leg ? { conf: leg.conf } : null;
+        cov = leg ? { conf: leg.conf, pay: leg.pay || 0 } : null;
         fare = leg ? leg.fare : fareOf(m);
         const single = singleLegLabel(data, m), rule = AIRPORT_RULES[data.hubId];
         why = [d.end === "arrival" ? "วันแรก: เดินทางจากสนามบินเข้าที่พัก เที่ยวเบา ๆ ใกล้ที่พัก" : "วันสุดท้าย: เดินทางไปสนามบิน เผื่อเวลาเช็คอิน"];
         if (leg) {
-          why.push((leg.label ? "ใช้ " + leg.label + " (รวมในพาส " + pw.name + ")" : "ใช้รถไฟสนามบินที่รวมในพาส " + pw.name + " (ตามข้อมูลความครอบคลุมของฐานนี้)") + " ค่าตั๋วปกติ ~" + yen(leg.fare) + " นับเป็นส่วนที่พาสนี้ประหยัด");
+          why.push((leg.label ? "ใช้ " + leg.label + " (รวมในพาส " + pw.name + ")" : "ใช้รถไฟสนามบินที่รวมในพาส " + pw.name + " (ตามข้อมูลความครอบคลุมของฐานนี้)") + " ค่าตั๋วปกติ ~" + yen(leg.full) + " นับเป็นส่วนที่พาสนี้ประหยัด");
           if (leg.note) why.push(leg.note);
-          if (rule && fareOf(m) && fareOf(m) < leg.fare) why.push("หมายเหตุ: ถ้าไม่มีพาส ตั๋ว " + rule.single + " ~" + yen(fareOf(m)) + " ถูกกว่า ส่วนประหยัดจริงเทียบ " + rule.single + " จึงเป็น ~" + yen(fareOf(m)));
+          if (rule && fareOf(m) && fareOf(m) < leg.full) why.push("หมายเหตุ: ถ้าไม่มีพาส ตั๋ว " + rule.single + " ~" + yen(fareOf(m)) + " ถูกกว่า ส่วนประหยัดจริงเทียบ " + rule.single + " จึงเป็น ~" + yen(fareOf(m)));
           if (leg.conf === "unverified" || leg.conf === "partial") why.push("ความครอบคลุมรถสนามบินมาจากข้อมูลที่ยังไม่ยืนยัน ควรเช็ค");
         } else {
           why.push("ซื้อตั๋ว " + single + " เป็นเที่ยว ~" + yen(fare) + (pw ? " — พาส " + pw.name + " ยังนับวันนี้ (ช่วงพาสยาวกว่าวันเที่ยว) แต่ไม่ครอบคลุมรถสนามบินนี้" : " (ไม่มีพาสที่ใช้ได้วันนี้)"));
@@ -830,13 +836,14 @@
         cov = pw ? coverOf(data, P, pw.id, m.id, o) : null;
         why = dayWhy(data, P, o, d, n, pw, cov);
       }
-      if (cov) { passCoverage[wi].days.push(n); passCoverage[wi].fare += fare; passCoverage[wi].conf.add(cov.conf); }
-      payPerRide += fare; if (!cov) uncovered += fare; localExtras += extra;
+      const byPass = covYen(cov, fare);
+      if (cov) { passCoverage[wi].days.push(n); passCoverage[wi].fare += byPass; passCoverage[wi].conf.add(cov.conf); }
+      payPerRide += fare; uncovered += fare - byPass; localExtras += extra;
       days.push({
         n, mod: m.id, kind: m.kind, title: m.title || m.id, short: shortT(m), minutes: minsOf(m),
         passId: pw ? pw.id : null, covered: !!cov, fare, overnight: !!(d.block), why
       });
-      perDay.push({ n, mod: m.id, fare, covered: !!cov, payPerRide: fare, withPasses: cov ? 0 : fare, extra });
+      perDay.push({ n, mod: m.id, fare, covered: !!cov, payPerRide: fare, withPasses: fare - byPass, extra });
     });
     const passes = sch.wins.slice().sort((a, b) => a.start - b.start).map(w => {
       const x = cfg[w.wi], pc = passCoverage[w.wi], p = data.PASSCAT.find(y => y.id === x.id) || {};
@@ -868,10 +875,10 @@
     const est = dd.filter(d => RX_EST.test(((MOD[d.mod] || {}).fare || {}).note || "")).length;
     if (est) warnings.push("ค่าโดยสาร " + est + " จาก " + dd.length + " วันเป็นค่าประมาณจากฐานข้อมูล (ตั๋วไป-กลับต่อผู้ใหญ่ 1 คน) ควรเช็คกับ Jorudan/Navitime ก่อนซื้อพาส");
     passes.forEach(p => {
-      if (p.coverageConfidence === "unverified") warnings.push(p.name + ": ความครอบคลุมบางวันมาจากข้อมูลที่ยังไม่ยืนยัน (cover.confidence = unverified) ควรตรวจเส้นทางกับเว็บทางการ");
-      if (p.coverageConfidence === "derived") warnings.push(p.name + ": ฐานนี้ไม่มีแผนที่ความครอบคลุมของพาสนี้ ระบบอนุมานจากธง JR East/Tokyo Wide ของโมดูล (เส้นทาง JR) — รถเอกชน เช่น Tobu ไม่ครอบคลุม ควรเช็ค");
-      if (p.coverageConfidence === "route") warnings.push(p.name + ": ความครอบคลุมมาจากรายการพาสรถไฟเอกชน (xpass) ส่วนค่าตั๋วเทียบใช้เส้นทางในโมดูล (มักเป็น JR/ชินคันเซ็น) เส้นทางของพาสอาจช้ากว่าและค่าตั๋วจริงต่ำกว่า ส่วนที่ประหยัดจึงอาจน้อยกว่าที่แสดง");
-      if (p.coverageConfidence === "partial") warnings.push(p.name + ": บางวันพาสครอบคลุมเฉพาะช่วงรถไฟหลัก (ข้อมูล cover.partial) รถบัส/รถเอกชนช่วงท้ายต้องจ่ายเอง ส่วนที่ประหยัดจริงจะน้อยกว่าที่แสดงตามค่ารถช่วงนั้น");
+      if (p.coverageConfidence === "unverified") warnings.push(p.name + ": ความครอบคลุมบางวันมาจากข้อมูลที่ยังไม่ยืนยัน ควรตรวจเส้นทางกับเว็บทางการ");
+      if (p.coverageConfidence === "derived") warnings.push(p.name + ": ฐานนี้ไม่มีแผนที่ความครอบคลุมของพาสนี้ จึงประเมินจากเส้นทาง JR — รถเอกชน เช่น Tobu ไม่ครอบคลุม ควรเช็ค");
+      if (p.coverageConfidence === "route") warnings.push(p.name + ": ความครอบคลุมมาจากรายการพาสรถไฟเอกชน ส่วนค่าตั๋วเทียบใช้เส้นทางหลัก (มักเป็น JR/ชินคันเซ็น) เส้นทางของพาสอาจช้ากว่าและค่าตั๋วจริงต่ำกว่า ส่วนที่ประหยัดจึงอาจน้อยกว่าที่แสดง");
+      if (p.coverageConfidence === "partial") warnings.push(p.name + ": บางวันพาสครอบคลุมเฉพาะช่วงรถไฟหลัก รถบัส/รถเอกชนช่วงท้ายต้องจ่ายเอง (รวมในค่าเดินทางแล้ว)");
       if (p.saving < 0) warnings.push(p.name + " ไม่คุ้มในแผนนี้: " + p.arithmetic + (o.strategy === "select" ? " (คงพาสไว้ตามที่ผู้ใช้เลือก)" : ""));
       if (p.truncated) warnings.push(p.name + " แบบ " + p.days + " วัน แต่ใช้ได้จริงในทริปนี้ " + p.usedDays + " วัน (ทริปจบก่อนพาสหมดอายุ)");
       if (p.consecutive) warnings.push(p.name + ": ใช้ได้ " + p.days + " วันติดต่อกัน (วันที่ " + p.startDay + "–" + p.endDay + ") ต้องเปิดใช้งานวันที่ " + p.startDay);
@@ -1114,5 +1121,41 @@
     return L.join("\n");
   }
 
-  return { VERSION, MONTHS, THEMES, THEME_TH, PACE, generate, listPassOptions, fromHubFiles, fromPageGlobals, formatPlanText, _internal: { capacities, inferThemes, coverOf, prep } };
+  // ------------------------------------------------------------------ one pass calculation for every card
+  // ids = the module of each trip day, in order. Compares every pass of the hub with buying single tickets for exactly these days.
+  //  base  = all fares as single tickets (airport trips included), rows = each pass at its best start day, cheapest total first,
+  //  best  = the set of non-overlapping passes that saves the most ([] = single tickets are cheapest), total = what the trip then costs.
+  // Same fares and coverage rules as generate(), so a generated plan's own cost equals the row of its pass. Only sure rows (`sure`) can win:
+  // not coverage that is unverified or priced on another railway, and not tickets sold for weekends/holidays only.
+  // own (optional) = the passes a plan already uses: [{id, price, start, end}] (1-based days) -> out.own = {list, total}
+  function passTable(ids, data, own) {
+    const P = prep(data), N = ids.length, o = { hub: data.hubId, strategy: "select" }, sum = a => a.reduce((x, y) => x + y, 0);
+    const fare = ids.map(id => fareOf((data.MOD || {})[id])), base = sum(fare), rows = [], wins = [];
+    hubPasses(data.hubId, data).forEach(p => {
+      const some = /weekend|holiday|เสาร์|อาทิตย์/i.test(p.v || ""), cov = ids.map(id => { const m = (data.MOD || {})[id]; return !m ? null : isEnd(m) ? airportLeg(data, P, o, p.id, id) : coverOf(data, P, p.id, id, o); });
+      let top = null;
+      data.PASSWIN[p.id].o.forEach(([L, price]) => {
+        for (let s = 0; s < N; s++) {
+          const e = Math.min(N, s + L), dd = []; for (let d = s; d < e; d++) if (covYen(cov[d], fare[d]) > 0) dd.push(d);
+          if (!dd.length || dd[0] !== s) continue; // a window starts on a day it is used
+          const val = sum(dd.map(d => covYen(cov[d], fare[d]))), cf = dd.map(d => cov[d].conf), sure = !some && !cf.some(c => c === "route" || c === "unverified");
+          const w = { id: p.id, name: passName(p), L, price, s, e, days: dd.map(d => d + 1), val, gain: val - price, total: base - val + price, sure, some, part: cf.includes("partial") };
+          if (!top || w.gain > top.gain) top = w;
+          if (sure && w.gain > 0) wins.push(w);
+        }
+      });
+      if (top) rows.push(top);
+    });
+    rows.sort((a, b) => a.total - b.total || cmpStr(a.id, b.id));
+    const dp = [{ g: 0, set: [] }]; // best set of windows that ends by day i
+    for (let i = 1; i <= N; i++) { let b = dp[i - 1]; wins.forEach(w => { if (w.e === i && dp[w.s].g + w.gain > b.g + 1) b = { g: dp[w.s].g + w.gain, set: dp[w.s].set.concat([w]) }; }); dp.push(b); }
+    let mine = null;
+    if (own && own.length) {
+      const list = own.map(q => { const dd = []; let val = 0; for (let d = q.start; d <= Math.min(N, q.end); d++) { const id = ids[d - 1], m = (data.MOD || {})[id], cov = !m ? null : isEnd(m) ? airportLeg(data, P, o, q.id, id) : coverOf(data, P, q.id, id, o), v = covYen(cov, fare[d - 1]); if (v > 0) { dd.push(d); val += v; } } return Object.assign({}, q, { days: dd, val, gain: val - q.price }); });
+      mine = { list, total: base - sum(list.map(x => x.gain)) };
+    }
+    return { base, fare, rows, best: dp[N].set, gain: dp[N].g, total: base - dp[N].g, own: mine };
+  }
+
+  return { VERSION, MONTHS, THEMES, THEME_TH, PACE, generate, passTable, listPassOptions, fromHubFiles, fromPageGlobals, formatPlanText, _internal: { capacities, inferThemes, coverOf, prep } };
 });

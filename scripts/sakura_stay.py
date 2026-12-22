@@ -1,4 +1,5 @@
-"""Airbnb stay + per-day boarding station for the osaka-sk9-* plans.
+"""SUPERSEDED 2026-12-22 by scripts/build_sakura_variants.py, which now holds all the sakura plan data. Kept for reference; do not run.
+Airbnb stay + per-day boarding station for the osaka-sk9-* plans.
 
 Stay: Airbnb room 1575203157485232132 "Kuromon walk" (Dotonbori ~5 min on foot;
 Nipponbashi Sta. (Sakaisuji Line) ~9-10 min per the listing). Airbnb hides the exact
