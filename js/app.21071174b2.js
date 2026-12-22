@@ -3816,9 +3816,18 @@
   const atStyle = (at, w, h) => { const sc = Math.max(w / AT_TW, h / AT_TH); return `background-image:url(img/dishatlas${at[0]}.webp);background-size:${(AT_W * sc).toFixed(1)}px ${(AT_H * sc).toFixed(1)}px;background-position:${(-(at[1] * sc) - (AT_TW * sc - w) / 2).toFixed(1)}px ${(-(at[2] * sc) - (AT_TH * sc - h) / 2).toFixed(1)}px`; };
   const DISH_RE = (DISH.r || []).map(r => { try { return { k: r.k, re: new RegExp(r.re, "i") }; } catch (x) { return null; } }).filter(Boolean);
   const dishOf = e => { const t = (e.name || "") + " " + (e.what || ""); const r = DISH_RE.find(x => x.re.test(t)); return r ? Object.assign({ _k: r.k }, DISH.d[r.k]) : null; };
+  // saved trips / AI-edited days may hold an older copy of a food item without `tb`: look it up by name in the current hub
+  function tbIdx() {
+    const hid = (typeof HB !== "undefined" && HB && HB.id) || "";
+    if (tbIdx.m && tbIdx.h === hid) return tbIdx.m;
+    const m = {}, add = a => (a || []).forEach(x => { if (x && x.name && typeof x.tb === "string" && x.tb && !m[x.name]) m[x.name] = x.tb; });
+    try { Object.values(MOD || {}).forEach(x => add(x && x.day && x.day.eats)); (PLANS || []).forEach(p => (p.days || []).forEach(d => add(d.eats))); } catch (_) {}
+    tbIdx.m = m; tbIdx.h = hid; return m;
+  }
   function tbLink(e) {
-    if (typeof e.tb !== "string" || !e.tb) return "";
-    const [area, kw] = e.tb.split("|");
+    const tb = (typeof e.tb === "string" && e.tb) || tbIdx()[e.name] || "";
+    if (!tb) return "";
+    const [area, kw] = tb.split("|");
     const u = "https://tabelog.com/rstLst/?vs=1&SrtT=rt&sa=" + encodeURIComponent(area || "") + "&sk=" + encodeURIComponent(kw || "");
     return ` <a href="${esc(u)}" target="_blank" rel="noopener">${tx("ดูคะแนน Tabelog", "Tabelog ratings")}</a>`;
   }
@@ -4437,7 +4446,7 @@
     else o.map = mapUrl(o.name + " Japan");
     return o;
   };
-  const cleanEat = e => { const o = { name: str(e.name, 120), what: str(e.what, 400), price: str(e.price, 60) }; const g = str(e.gps, 40).trim(); if (GPS.test(g)) o.gps = g; return o; };
+  const cleanEat = e => { const o = { name: str(e.name, 120), what: str(e.what, 400), price: str(e.price, 60) }; const t = str(e.tb, 80); if (/^[^|]{1,40}\|[^|]{0,40}$/.test(t)) o.tb = t; const g = str(e.gps, 40).trim(); if (GPS.test(g)) o.gps = g; return o; };
   const RULES = [
     "คุณคือผู้ช่วยปรับแพลนเที่ยวญี่ปุ่นในแอป Japan Trip Planner สำหรับทริป (ผู้ใหญ่ทั้งหมด ไม่มีเด็ก) ตอบเป็นภาษาไทย กระชับ เป็นกันเอง",
     "กติกา:",
