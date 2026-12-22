@@ -7,10 +7,68 @@ Items that are festival stalls etc. get no link.
 """
 import glob, json, re, sys
 
-HUB_DEFAULT = {"fukuoka": "福岡市", "nagoya": "名古屋市", "osaka": "大阪市", "sapporo": "札幌市", "sendai": "仙台市"}
+HUB_DEFAULT = {"tokyo": "東京都", "okinawa": "那覇市", "fukuoka": "福岡市", "nagoya": "名古屋市", "osaka": "大阪市", "sapporo": "札幌市", "sendai": "仙台市"}
 
 # (regex, Japanese area) - first match wins, most specific first
 PLACE = [
+ # ---- far-away day-trip regions (module areas) ----
+ (r"Akiyoshidai|Mine \(Yamaguchi", "美祢市"), (r"Chiran|Minamikyushu|ชิรัน", "南九州市"), (r"Fukue|Goto\b", "五島市"), (r"Futsukaichi|Chikushino", "筑紫野市"),
+ (r"Hagi\b|萩", "萩市"), (r"Ibusuki|Satsuma Peninsula", "指宿市"), (r"Iki \(|Gonoura|Ashibe", "壱岐市"), (r"Izumi city|Kagoshima Prefecture", "出水市"),
+ (r"Kagoshima|Sakurajima|คาโกชิมะ|Yakushima", "鹿児島市"), (r"Kirishima", "霧島市"), (r"Ebino", "えびの市"), (r"Kurume|Chikugo|คุรุเมะ", "久留米市"),
+ (r"Miyazaki|Aoshima|มิยาซากิ", "宮崎市"), (r"Nagato", "長門市"), (r"Takachiho", "高千穂町"), (r"คาชิมะ|Hizen-Hamashuku", "鹿島市"),
+ (r"คุราชิกิ|Kurashiki", "倉敷市"), (r"ซากะ \(|Saga \(", "佐賀市"), (r"ยามากูจิ|Yamaguchi City", "山口市"), (r"ตาเกะตะ|Takeda\b|Naoiri", "竹田市"),
+ (r"นางาฮามะ", "福岡市"), (r"มัตสึยามะ \(|Dogo|Matsuyama \(", "松山市"), (r"มุนากาตะ|Munakata", "宗像市"), (r"อิวากูนิ|Iwakuni", "岩国市"),
+ (r"อุกิฮะ|Ukiha", "うきは市"), (r"ฮิเมจิ", "姫路市"), (r"ฮิเมะชิมะ|Himeshima|Imi\)", "姫島村"), (r"โกเบ", "神戸市"), (r"โคโคโนเอะ|Kokonoe", "九重町"),
+ (r"อุสุกิ|Usuki|โออิตะ", "臼杵市"),
+ (r"Achi Village|Hirugami", "阿智村"), (r"Akame|Nabari", "名張市"), (r"Eiheiji|Maruoka", "永平寺町"), (r"Gamagori|Mikawa Bay", "蒲郡市"),
+ (r"Hamamatsu|Hamana", "浜松市"), (r"Handa\b", "半田市"), (r"Himakajima|Minamichita", "南知多町"), (r"Iga-Ueno|伊賀", "伊賀市"),
+ (r"Kameyama|Seki, Mie", "亀山市"), (r"Matsusaka", "松阪市"), (r"Gozaisho|Yunoyama|Komono", "菰野町"), (r"Nagahama", "長浜市"),
+ (r"Okazaki|Hatcho", "岡崎市"), (r"Shinshiro", "新城市"), (r"Tahara|Irago", "田原市"), (r"Takahama", "高浜町"), (r"Tokoname", "常滑市"),
+ (r"Toyokawa|Toyohashi", "豊川市"), (r"Yamanaka Onsen|Kaga\b", "加賀市"), (r"Yokkaichi", "四日市市"), (r"คิโซ|Kiso", "木曽町"), (r"มัตสึโมโตะ", "松本市"),
+ (r"Kitadaito", "北大東村"), (r"Minamidaito", "南大東村"), (r"Yonaguni", "与那国町"),
+ (r"Akashi|Maiko", "明石市"), (r"Ako City|Ako\b", "赤穂市"), (r"Amanohashidate|Miyazu", "宮津市"), (r"Asago", "朝来市"), (r"Obama|Wakasa", "小浜市"),
+ (r"Fukui", "福井市"), (r"Iwami|Tottori", "鳥取市"), (r"Iya\b|Oboke", "三好市"), (r"Izumo", "出雲市"), (r"Joetsu|Myoko", "上越市"),
+ (r"Kasumi|Hamasaka|Shinonsen", "香美町"), (r"Kotohira|Marugame", "琴平町"), (r"Matsue", "松江市"), (r"Mt\. Hiei|Sakamoto", "大津市"),
+ (r"Rinku|Izumisano", "泉佐野市"), (r"Shodoshima|Olive Park|Kankakei", "小豆島町"), (r"Takamatsu", "高松市"), (r"Takarazuka", "宝塚市"),
+ (r"Takashima, Shiga|Takashima \(", "高島市"), (r"Tamba|Sasayama", "丹波篠山市"), (r"Tokushima", "徳島市"), (r"Izushi|Toyooka", "豊岡市"), (r"USJ|Universal", "大阪市"),
+ (r"Abashiri|Okhotsk", "網走市"), (r"Akan\b", "釧路市"), (r"Akkeshi", "厚岸町"), (r"Aomori City|Aomori Station|Aomori\b|青森", "青森市"),
+ (r"Atsubetsu|Ebetsu", "札幌市"), (r"Biratori|Nibutani", "平取町"), (r"Erimo|Hidaka coast", "えりも町"), (r"Shikotsu", "千歳市"),
+ (r"Engaru|Takinoue", "遠軽町"), (r"Eniwa", "恵庭市"), (r"Goshogawara|Kanagi", "五所川原市"), (r"Haboro|Teuri", "羽幌町"), (r"Hachimantai|Appi", "八幡平市"),
+ (r"Hiraoka|Kiyota|Fukuzumi|Hitsujigaoka|Makomanai|Takino|Miyanosawa|Nijuyonken|Hoheikyo|Toyohira", "札幌市"), (r"Ikeda\b", "池田町"),
+ (r"Ishikari", "石狩市"), (r"Iwanai|Shakotan", "積丹町"), (r"Kamifurano|Tokachidake", "上富良野町"), (r"Kiroro|Akaigawa", "赤井川村"),
+ (r"Kitahiroshima", "北広島市"), (r"Kitami|Onneyu", "北見市"), (r"Kuriyama", "栗山町"), (r"Kushiro|Tsurui", "釧路市"), (r"Kyogoku|Yotei", "京極町"),
+ (r"Shikaribetsu|Nukabira", "鹿追町"), (r"Mashike", "増毛町"), (r"Mikasa|Bibai", "三笠市"), (r"Mombetsu", "紋別市"), (r"Morioka", "盛岡市"),
+ (r"Muroran", "室蘭市"), (r"Nemuro", "根室市"), (r"Obihiro|Tokachi", "帯広市"), (r"Oshamambe|Yakumo|Uchiura", "長万部町"), (r"Rishiri|Rebun|Wakkanai|Soya", "稚内市"),
+ (r"Rusutsu", "留寿都村"), (r"Shikabe", "鹿部町"), (r"Shinhidaka|Shizunai|Niikappu", "新ひだか町"), (r"Shiraoi", "白老町"),
+ (r"Shiretoko|Utoro|Shari\b", "斜里町"), (r"Sounkyo", "上川町"), (r"Sunagawa", "砂川市"), (r"Takikawa|Hokuryu", "滝川市"),
+ (r"Tomakomai|Utonai", "苫小牧市"), (r"Tomamu|Shimukappu", "占冠村"), (r"Yubari|Shuparo", "夕張市"),
+ (r"Ashikaga|Sano\b", "足利市"), (r"Fukushima City|Fukushima city|Iizaka|Takayu|Tsuchiyu|Fukushima \(", "福島市"), (r"Funaoka|Shibata|Ogawara", "柴田町"),
+ (r"Hakkoda|Sukayu", "青森市"), (r"Hanamaki", "花巻市"), (r"Haranomachi|Minamisoma", "南相馬市"), (r"Ishinomaki|Tashirojima", "石巻市"),
+ (r"Iwaki", "いわき市"), (r"Juniko|Fukaura", "深浦町"), (r"Kinugawa|Nikko|Oku-Nikko", "日光市"), (r"Kitakami", "北上市"),
+ (r"Koiwai|Shizukuishi", "雫石町"), (r"Inawashiro", "猪苗代町"), (r"Minakami", "みなかみ町"), (r"Minamisanriku|Shizugawa", "南三陸町"),
+ (r"\bMito\b", "水戸市"), (r"Takao|Hachioji", "八王子市"), (r"Narita", "成田市"), (r"Nasu", "那須町"), (r"Niigata", "新潟市"),
+ (r"Tachikawa", "立川市"), (r"Nobiru|Higashimatsushima", "東松島市"), (r"Odawara", "小田原市"), (r"Onagawa", "女川町"),
+ (r"Osorezan|Mutsu|Shimokita", "むつ市"), (r"Takasaki", "高崎市"), (r"Tome\b|Kurihara", "登米市"), (r"Tono City|Tono\b", "遠野市"),
+ (r"Tsunagi", "盛岡市"), (r"Urabandai", "北塩原村"), (r"Yuriage|Natori", "名取市"),
+ (r"สตรอว์เบอร์รี่ Ishigaki|Shizuoka|ชิซึโอกะ", "静岡市"), (r"Shimoda|Perry|Shirahama Beach|ชิราฮามะ", "下田市"),
+ (r"Hateruma|\bHatoma\b|Kohama|Taketomi|Yubu|ยูบุ", "竹富町"), (r"Ishigaki|อิชิงากิ", "石垣市"), (r"Miyako|Hirara|มิยาโกะ", "宮古島市"),
+ (r"Zamami|Kerama|Aka\b|อาข่า", "座間味村"), (r"Kumejima|久米島", "久米島町"), (r"Iheya", "伊平屋村"), (r"Ie Port|Ie Island", "伊江村"),
+ (r"Minna|Motobu|Bise|Toguchi|โมโตบุ|บิเซ", "本部町"), (r"Kunigami|Hedo|Yona\b|Yanbaru|Gesashi", "国頭村"),
+ (r"\bNago\b|นาโกะ|Kyoda", "名護市"), (r"Onna|Manzamo|Moon Beach|Ryukyu Mura", "恩納村"), (r"Yomitan|โยมิตัน|Zanpa", "読谷村"),
+ (r"Chatan|Mihama|American Village|ชาตัน|北谷", "北谷町"), (r"Kadena", "嘉手納町"), (r"Okinawa City|Koza|Goya Cross", "沖縄市"),
+ (r"Uruma|อุรุมะ|Hamahiga", "うるま市"), (r"Kitanakagusuku|Nakagusuku|AEON Rycom|北中城", "北中城村"), (r"Ginowan|กินโวน|Kakazu", "宜野湾市"),
+ (r"Nishihara", "西原町"), (r"Haebaru", "南風原町"), (r"Urasoe|อุระโซเอะ|อุรัสโซะ|Maeda|浦添", "浦添市"),
+ (r"Tomigusuku|ทมิกุสุกุ|Toyosaki|iias", "豊見城市"), (r"Itoman|อิโตมัน|Kyan|いとまん", "糸満市"), (r"Nanjo|Chinen|Okinawa World|นันโจ|ชินเนน", "南城市"),
+ (r"Naha|นาฮะ|นะฮะ|Kokusai|Makishi|มาคิชิ|มากิชิ|Asahibashi|อาซาฮิบาชิ|Shuri|ชูริ|ซูริ|Tsuboya|Tomari|โทมาริ|Omoromachi|Matsuyama|Sakaemachi|Heiwa|เฮวะ|Kumoji|Naminoue|Kumesen|Umikaji|Oroku", "那覇市"),
+ (r"Chichibu|ชิจิบุ", "秩父市"), (r"Kawaguchiko|Fujiyoshida|Narusawa|โฮโตะ", "富士河口湖町"), (r"Hitachinaka|Nakaminato|ひたちなか", "ひたちなか市"),
+ (r"Kamakura|Komachi|Meigetsu|Hato Sabure", "鎌倉市"), (r"Katashina|Numata|Jomo-Kogen|Hatomachi|Yama-no-hana", "片品村"),
+ (r"Skytree|Solamachi|Sumida", "墨田区"), (r"Asakusa|Yanaka", "台東区"), (r"Minato Mirai|Yokohama|Red Brick", "横浜市"),
+ (r"Gyoda|行田", "行田市"), (r"Matsumae", "松前町"), (r"Oshima Island|Oshima Park|Motomachi|大島町", "大島町"), (r"Kamikochi|Matsumoto|Nawate", "松本市"), (r"Miura|Misaki|Uramachi", "三浦市"),
+ (r"Mitake|Ome\b", "青梅市"), (r"Odaiba|DECKS|Aqua City", "港区"), (r"Satte|สัตเตะ", "幸手市"), (r"Koga|โคงะ", "古河市"),
+ (r"Shiobara|Momijidani", "那須塩原市"), (r"Tateyama|Murodo|Toyama|ทาเตยามะ|มูโรโด|โทยามะ", "富山市"), (r"Daigo|Okukuji", "大子町"),
+ (r"Hakuba|Happo", "白馬村"), (r"Nagano", "長野市"), (r"Kiyosato|Hokuto|Kobuchizawa|Seisen", "北杜市"),
+ (r"Kofu|Fuefuki|Katsunuma|Houtou Kinpuu|Kosaku", "甲府市"), (r"Niijima|Habushiura|Yunohama", "新島村"),
+ (r"Shinjuku", "新宿区"), (r"Nakameguro|นากาเมงุโระ", "目黒区"), (r"Omotesando|Rikugien|Bunkyo|Kagurazaka|Koenji|Yurakucho|Shimbashi|Kudanshita|Ichigaya|Asukayama|Oji", "東京都"),
  (r"Dazaifu|ดาไซฟุ", "太宰府市"), (r"Mojiko|Kokura|Tanga|Kitakyushu", "北九州市"), (r"Karato|Shimonoseki", "下関市"),
  (r"Arita", "有田町"), (r"Takeo", "武雄市"), (r"Yobuko|Karatsu", "唐津市"), (r"Aso\b|Kusasenri", "阿蘇市"),
  (r"Kumamoto|Josaien", "熊本市"), (r"Kannawa|Beppu", "別府市"), (r"Yufuin|Yunotsubo|Kuju", "由布市"), (r"Oita", "大分市"),
@@ -45,6 +103,13 @@ PLACE = [
 ]
 # (regex, keyword) - first match wins
 KW = [
+ (r"沖縄そば|โซบะโอกินา|Okinawa Soba|โอกินาว่าโซบะ|Shuri Soba|โซบะชูริ|โอกินาวาโซบะ", "沖縄そば"), (r"Taco Rice|ทาโกะไรซ์", "タコライス"),
+ (r"Goya Champuru|ゴーヤ", "ゴーヤーチャンプルー"), (r"ซาตาอันดากี|サーターアンダギー", "サーターアンダギー"), (r"\bAgu\b|アグー", "アグー豚"),
+ (r"Awamori|泡盛", "泡盛"), (r"บาร์เบอร์|เบอร์เกอร์|burger", "ハンバーガー"), (r"ほうとう|Houtou|โฮโตะ|โฮโต้", "ほうとう"),
+ (r"มิโซะพอตะโตะ|味噌ポテト", "みそポテト"), (r"วาราจิ", "わらじカツ丼"), (r"ชิราสุ", "しらす丼"), (r"ฟราย|フライ|Zeri", "フライ"),
+ (r"เทมปุระ|天ぷら", "天ぷら"), (r"ยากิโซบะ|焼きそば", "焼きそば"), (r"คากิโกริ|かき氷", "かき氷"), (r"โอเด้ง", "おでん"),
+ (r"ชาโม|ไก่ชามo", "しゃも"), (r"ไวน์|Koshu", "ワイン"), (r"ปิ้งย่าง", "焼肉"), (r"ราเมน", "ラーメン"), (r"ขนมญี่ปุ่น", "和菓子"),
+ (r"เบเกอรี|เบเกอรี่", "パン"), (r"ไอติม", "アイス"), (r"โฮชิอิโมะ|干し芋", "干し芋"), (r"ซุปเต้าหู้|とうふ|เต้าหู้", "豆腐"),
  (r"ราเมงเย็น|冷やし", "冷やしラーメン"), (r"มิโสะคัตสึ|miso.?katsu", "味噌カツ"), (r"ปีกไก่|手羽先|yamachan", "手羽先"),
  (r"Asahikawa Ramen Village|ラーメン村", "ラーメン"), (r"ฮิตสึมาบูชิ|hitsumabushi", "ひつまぶし"),
  (r"Motsunabe", "もつ鍋"), (r"mentaiko|เมนไทโกะ|ไข่ปลาคอด|ปลาไข่ cod", "明太子"), (r"Mizutaki", "水炊き"),
@@ -80,7 +145,7 @@ KW = [
  (r"เนื้อ|beef|ข้าวหน้าเนื้อ", "焼肉"), (r"ไก่", "鶏料理"), (r"หม้อไฟ|nabe|ซุปเนื้อ", "鍋"),
  (r"ปลาน้ำจืด", "川魚"), (r"อาหารทะเล|ซีฟู้ด|seafood", "海鮮"), (r"คาเฟ่|cafe|café|กาแฟ", "カフェ"), (r"ขนม|พุดดิ้ง|พาย|bread|เบเกอรี่", "スイーツ"),
 ]
-SKIP = r"เทศกาล|ซุ้ม|แผง|Fest|Fiesta|งานพลุ|วันพลุ|ตลาดคริสต์มาส|ในงาน|Rest House|ที่โรงแรม|ร้านโรงแรม|ออนเซ็นโรงแรม|ที่ออนเซ็นโรงแรม|ข้าวกล่อง|เบนโตะ/ของกินขึ้นเรือ|ของกินเล่นที่หมู่บ้านจิ้งจอก|ร้านที่โรงแรม"
+SKIP = r"ข้าวกล่อง|อาหารกล่อง|บูธ|ที่พักออนเซ็น|ในที่พัก|ร้านอาหารในโรงแรม|สะดวกซื้อ|ฟาร์มสตรอว์|ลานอาหารในสวน|เทศกาล|ซุ้ม|แผง|Fest|Fiesta|งานพลุ|วันพลุ|ตลาดคริสต์มาส|ในงาน|Rest House|ที่โรงแรม|ร้านโรงแรม|ออนเซ็นโรงแรม|ที่ออนเซ็นโรงแรม|ข้าวกล่อง|เบนโตะ/ของกินขึ้นเรือ|ของกินเล่นที่หมู่บ้านจิ้งจอก|ร้านที่โรงแรม"
 JP = re.compile(r"[぀-ヿ一-鿿][぀-ヿー・一-鿿 ]+")
 GENERIC_JP = {"和菓子", "海鮮丼", "餃子"}
 
@@ -97,10 +162,18 @@ def _place(text, is_name):
     return best[1] if best else None
 
 
-def resolve(name, day_area, hub):
+def resolve(name, day_area, hub, is_mod=False):
     if re.search(SKIP, name):
         return None
-    area = _place(name, True) or _place(day_area, False) or HUB_DEFAULT[hub]
+    if hub == "okinawa" or (is_mod and not re.search("กลับ|ก่อนขึ้น", name)):
+        # module (day-trip) eats: the module's own region is the reliable place
+        area = _place(day_area, is_mod) or _place(name, True)
+    else:
+        area = _place(name, True) or _place(day_area, is_mod)
+    if not area:
+        if is_mod:
+            return None          # unknown region: no link rather than a wrong city
+        area = HUB_DEFAULT[hub]
     kw = ""
     m = JP.search(name)
     if m and len(m.group(0).strip()) >= 3:
@@ -137,6 +210,16 @@ def main():
                         e["tb"] = r; lk += 1
                         if r.endswith("|"):
                             nokw += 1
+        for m in doc["hub"].get("mods", []):
+            day = m.get("day") or {}
+            for e in day.get("eats", []):
+                tot += 1
+                e.pop("tb", None)
+                r = resolve(e["name"], day.get("area", ""), hub, True)
+                if r:
+                    e["tb"] = r; lk += 1
+                    if r.endswith("|"):
+                        nokw += 1
         open(f, "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
         stats[hub] = (tot, lk, nokw)
     for h, s in stats.items():
