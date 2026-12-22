@@ -290,7 +290,7 @@ def build():
                 "must": ("จุด Top 100 วันนี้: " + " · ".join(tops)) if tops else "วันเดินทางเบา ๆ / จุดไม่ติด Top 100",
                 "planB": "ผมยังไม่ได้เขียนแผนสำรองเมื่อฝนตกรายวัน: ถ้าฝนหนัก ให้ตัดจุดริมน้ำ/ขึ้นเขา แล้วสลับไปวันที่ยืดหยุ่น",
                 "season": B.bloom_line(dd), "stops": stops,
-                "eats": [{"name": n, "what": w, "price": p, "gps": g} for n, w, p, g in dd["eats"]],
+                "eats": [B.eat_dict(*e) for e in dd["eats"]],
             })
         hub["plans"].append({
             "id": P["id"], "mode": "osaka", "hub": "osaka", "xpass": P["xpass"], "sakura": True, "sakuraSpots": spots, "nDays": 9,

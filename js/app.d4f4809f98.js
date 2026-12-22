@@ -3815,10 +3815,16 @@
   const atStyle = (at, w, h) => { const sc = Math.max(w / AT_TW, h / AT_TH); return `background-image:url(img/dishatlas${at[0]}.webp);background-size:${(AT_W * sc).toFixed(1)}px ${(AT_H * sc).toFixed(1)}px;background-position:${(-(at[1] * sc) - (AT_TW * sc - w) / 2).toFixed(1)}px ${(-(at[2] * sc) - (AT_TH * sc - h) / 2).toFixed(1)}px`; };
   const DISH_RE = (DISH.r || []).map(r => { try { return { k: r.k, re: new RegExp(r.re, "i") }; } catch (x) { return null; } }).filter(Boolean);
   const dishOf = e => { const t = (e.name || "") + " " + (e.what || ""); const r = DISH_RE.find(x => x.re.test(t)); return r ? Object.assign({ _k: r.k }, DISH.d[r.k]) : null; };
+  function tbLink(e) {
+    if (typeof e.tb !== "string" || !e.tb) return "";
+    const [area, kw] = e.tb.split("|");
+    const u = "https://tabelog.com/rstLst/?vs=1&SrtT=rt&sa=" + encodeURIComponent(area || "") + "&sk=" + encodeURIComponent(kw || "");
+    return ` <a href="${esc(u)}" target="_blank" rel="noopener">${tx("ดูคะแนน Tabelog", "Tabelog ratings")}</a>`;
+  }
   function eatItem(e) {
     const g = typeof e.gps === "string" && /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(e.gps.trim()) ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.gps.replace(/\s/g, ""))}` : null;
     const dp = dishOf(e);
-    return `<div class="eat ${dp ? "has-ph" : ""}">${dp ? `<span class="eat-ph" role="img" data-ph="dish:${esc(dp._k)}" aria-label="${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))}" style="${esc(atStyle(dp.at, 56, 56))}"></span>` : ic("bowl")}<div><b>${E(e.name)}</b><p>${E(e.what)}</p>${dp ? `<div class="eat-cr">${tx("รูปอาหารประกอบ: ", "Food photo: ")}${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))} · ${tx("ภาพ ", "Photo ")}${E(dp.author || "")} ${E(dp.license || "")}</div>` : ""}${g ? `<a href="${esc(g)}" target="_blank" rel="noopener">แผนที่</a>` : ""}</div><span class="price">${E(e.price)}</span></div>`;
+    return `<div class="eat ${dp ? "has-ph" : ""}">${dp ? `<span class="eat-ph" role="img" data-ph="dish:${esc(dp._k)}" aria-label="${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))}" style="${esc(atStyle(dp.at, 56, 56))}"></span>` : ic("bowl")}<div><b>${E(e.name)}</b><p>${E(e.what)}</p>${dp ? `<div class="eat-cr">${tx("รูปอาหารประกอบ: ", "Food photo: ")}${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))} · ${tx("ภาพ ", "Photo ")}${E(dp.author || "")} ${E(dp.license || "")}</div>` : ""}${g ? `<a href="${esc(g)}" target="_blank" rel="noopener">แผนที่</a>` : ""}${tbLink(e)}</div><span class="price">${E(e.price)}</span></div>`;
   }
   // ---------- extra features: share code, easy filter, route link, climate + packing card, calendar export
   const EASY_MIN = 150;
