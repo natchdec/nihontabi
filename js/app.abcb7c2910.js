@@ -3009,6 +3009,7 @@
         <p class="sub wx" data-wx="${S.tday}">${wxHtml(S.tday)}</p>
         <dl class="facts">
           <div class="wide"><dt>การเดินทาง</dt><dd>${E(d.transit)}</dd></div>
+          ${d.board ? `<div class="wide"><dt>ขึ้นรถที่</dt><dd>${E(d.board)}</dd></div>` : ""}
           <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
           ${hotelLine(d.mod || d.mid || modOfDay(d))}
           ${verifiedRow(MOD[d.mod || d.mid])}
@@ -3962,6 +3963,7 @@
         <h2>${E(d.title)}</h2><p class="sub wx" data-wx="${S.day}" data-wxp="1">${wxHtml(S.day, true)}</p>
         <dl class="facts">
           <div class="wide"><dt>การเดินทาง</dt><dd>${E(dayTr(p, d, S.day))}</dd></div>
+          ${d.board ? `<div class="wide"><dt>ขึ้นรถที่</dt><dd>${E(d.board)}</dd></div>` : ""}
           <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
           ${hotelLine(d.mod || d.mid || modOfDay(d))}
           ${verifiedRow(MOD[d.mod || d.mid])}
@@ -4333,7 +4335,7 @@
       const stopH = x => full ? `<li>${thumb(x)}<b>${eh(x.time)} ${eh(x.name)}</b>${x.dur ? " · " + eh(x.dur) : ""}${x.cost ? " · " + eh(x.cost) : ""}<br>${eh(x.hi)}</li>` : `<li><b>${eh(x.time)} ${eh(x.name)}</b>${x.cost ? " · " + eh(x.cost) : ""}</li>`;
       const body = `<h1>${eh(ptitle)}</h1>${full && pen(p, "tagline") ? `<p class="tl">${eh(pen(p, "tagline"))}</p>` : ""}<p>${days.length} วัน · ฐานที่พัก ${eh(HB.short)} · เดือน ${eh(MTH[S.month])}${isTrip ? "" : " · ค่าเดินทาง/คน ประมาณ " + eh(yen(p.transportBudget && p.transportBudget.adultJPY))}</p>`
         + ((p.passes || []).length ? `<h2>Pass</h2><ul>${p.passes.map(x => `<li><b>${eh(x.name)}</b> ${eh(x.days)} · ${eh(yen(x.adult))}${full ? "<br>" + eh(x.note) : ""}</li>`).join("")}</ul>` : "")
-        + days.map((d, i) => `<section><h2>วัน ${i + 1}: ${eh(d.title)}</h2><p class="m">${eh(d.area)}</p><p><b>การเดินทาง:</b> ${eh(isTrip ? d.transit : dayTr(p, d, i))}</p>` + (full ? `<p><b>Pass:</b> ${eh(d.passUsed)}</p><p><b>ห้ามพลาด:</b> ${eh(d.must)}</p><p><b>ถ้าฝนตก/ปิด:</b> ${eh(d.planB)}</p>` : "")
+        + days.map((d, i) => `<section><h2>วัน ${i + 1}: ${eh(d.title)}</h2><p class="m">${eh(d.area)}</p><p><b>การเดินทาง:</b> ${eh(isTrip ? d.transit : dayTr(p, d, i))}</p>` + (d.board ? `<p><b>ขึ้นรถที่:</b> ${eh(d.board)}</p>` : "") + (full ? `<p><b>Pass:</b> ${eh(d.passUsed)}</p><p><b>ห้ามพลาด:</b> ${eh(d.must)}</p><p><b>ถ้าฝนตก/ปิด:</b> ${eh(d.planB)}</p>` : "")
           + `<ol>${(d.stops || []).map(stopH).join("")}</ol>`
           + (full && (d.eats || []).length ? `<p><b>กินอะไรดี:</b> ${d.eats.map(e => eh(e.name) + (e.price ? " (" + eh(e.price) + ")" : "")).join(" · ")}</p>` : "") + `</section>`).join("")
         + `<p class="m" style="margin-top:18px">${tx("สร้างจาก Nihontabi · nihontabi.web.app · ราคาและเวลาเป็นค่าประมาณ ตรวจซ้ำก่อนเดินทาง", "Made with Nihontabi · nihontabi.web.app · Prices and times are estimates; please re-check before you travel")}</p>`;

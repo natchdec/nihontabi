@@ -312,6 +312,8 @@ def build():
     mh = sum(x[0] for x in [(d["hrs"],) for d in T.DAYS]); mm = max(d["hrs"] for d in T.DAYS[1:-1])
     mp["tagline"] += f" · Top 100 {len(set(mp['sakuraSpots']))} จุด · รถรวม ~{mh:g} ชม. (วันยาวสุด ~{mm:g} ชม.)"
     print("main stats", len(set(mp["sakuraSpots"])), mh, mm)
+    import sakura_stay
+    print("stay/board days:", sakura_stay.apply(doc))
     B.HUBF.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
