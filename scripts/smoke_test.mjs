@@ -88,7 +88,7 @@ async function walk(hub, lang) {
   if (!QUICK) {
     await click('[data-act="useplan"]'); await sl(2000);
     const nT = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
-    if (nT !== 3) fail(tag, `trip page has ${nT} sub-tabs, expected 3`);
+    if (nT !== 4) fail(tag, `trip page has ${nT} sub-tabs, expected 4`);
     for (const k of ["money", "prep", "days"]) { await click(`[data-act="ttab"][data-v="${k}"]`); await sl(700); }
     await click('.tab[data-tab="lib"]'); await sl(1200);
     const ids = await pg.evaluate(() => { try { const J = JSON.parse(document.querySelector(".rmv").dataset.j); const P = J.pts.filter(p => p.c !== "away"); if (!P.length) return []; const a = P[0], k = Math.cos(a.lat * Math.PI / 180), d = p => (p.lat - a.lat) ** 2 + ((p.lon - a.lon) * k) ** 2; /* first stop + its 3 nearest: the first 4 listed stops can be 150 km apart (Sapporo), which no driving day can chain */ return [a].concat(P.slice(1).sort((x, y) => d(x) - d(y)).slice(0, 3)).map(p => p.id); } catch (e) { return []; } });
