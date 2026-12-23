@@ -2227,7 +2227,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   document.addEventListener("click", e => { const n = e.target.closest && e.target.closest("#app .dh [data-nt]"); if (!n || e.target.closest("a, button, summary, details")) return; n.classList.toggle("ncl"); });
   const howBtn = () => `<button class="howbtn" type="button" data-act="howto" aria-expanded="${!!S.how}">${E(tx("วิธีใช้", "How to use"))} ${S.how ? "▴" : "▾"}</button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-  const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
+  const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? (window.__EN ? "Free" : "ฟรี") : "—");
   const PASS_NAME = { wide: "Wide Pass", east: "JR East Pass", other: "Pass เฉพาะทาง", none: "ไม่ใช้ Pass" };
   function thOf(o, k) { const t = o && o._th && o._th[k]; return t && t[0] === o[k] ? t[1] : o && o[k]; } // a function declaration: it is used above this line while the plans are prepared
   const passInfo = d => { if (d && d._pk) return d._pk; const t = String((d && thOf(d, "passUsed")) || ""), head = t.split("—")[0];
@@ -2240,7 +2240,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   const dayRange = a => a.map(i => "D" + (i + 1)).join(", ");
   const passNm = d => d._pn || (m => m ? m[0].replace(/\s+(?:day|วันที่|วัน)\s*\d.*$/i, "").trim() : "")(/^[A-Za-z0-9'’&+\-–. \u0e00-\u0e7f]*(?:Pass(?:port)?|Ticket)\b[^(—;:·/]*/i.exec(String(d.passUsed || "").replace(/^ใช้\s*/, ""))) || PASS_NAME[passInfo(d)];
   function passSummary(days) {
-    const byN = new Map(), none = [], cnt = n => tx(n + " วัน", n + (n === 1 ? " day" : " days")); days.forEach((d, i) => { if (passInfo(d) === "none") { none.push(i); return; } const nm = passNm(d); if (!byN.has(nm)) byN.set(nm, []); byN.get(nm).push(i); });
+    const byN = new Map(), none = [], cnt = n => tx(n + " วัน", n + (n === 1 ? " day" : " days")); days.forEach((d, i) => { if (passInfo(d) === "none") { none.push(i); return; } let nm = passNm(d); nm = [...byN.keys()].find(k => k.toLowerCase() === String(nm).toLowerCase()) || nm; if (!byN.has(nm)) byN.set(nm, []); byN.get(nm).push(i); });
     const parts = [], gaps = []; byN.forEach((ix, nm) => { parts.push(`<b>${E(nm)}</b>: ${dayRange(ix)} (${cnt(ix.length)})`); if (ix[ix.length - 1] - ix[0] + 1 !== ix.length && passInfo(days[ix[0]]) !== "other") gaps.push(nm); });
     if (none.length) parts.push(`<b>${byN.size ? tx("ไม่ต้องใช้ Pass จ่ายตามเที่ยวด้วย " + HB.ic, "No pass needed, pay per ride with " + HB.ic) : tx("ไม่ต้องซื้อ Pass จ่ายตามเที่ยวด้วย " + HB.ic, "No pass to buy, pay per ride with " + HB.ic)}</b>: ${dayRange(none)}`);
     return parts.join("<br>") + gaps.map(nm => `<br><span class="sub">⚠ ${E(nm)} ${tx("ใช้ได้เฉพาะวันที่ต่อเนื่องกัน ควรจัดวันที่ใช้ Pass ให้ติดกัน", "only works on consecutive days: keep its days together")}</span>`).join("");
@@ -2267,11 +2267,12 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     return ds.map((d, i) => {
       const inW = i >= from && i < from + k, j = i - from + 1;
       if (!inW) return Object.assign({}, d, { _pk: "none", passUsed: "ตั๋วเดี่ยว / Suica (นอกช่วง JR East Pass — " + (i === n - 1 ? "ช้อปแล้วไปสนามบินด้วย Skyliner/ตั๋วเดี่ยว" : "ไม่ใช้ Pass") + ")" });
-      let t = String(thOf(d, "passUsed") || "");
+      let t = String(thOf(d, "passUsed") || ""), en = "JR East Pass day " + j + "/5" + (i === n - 1 ? ": last shopping, then the Narita Express or Tokyo Monorail to the airport (covered; Skyliner is not)" : ": use the JR East Pass today");
       const wasEast = passInfo(d) === "east";
-      if (wasEast) t = t.replace(/วันที่ \d+\s*\/\s*\d+/, "วันที่ " + j + "/5");
+      if (wasEast) { t = t.replace(/วันที่ \d+\s*\/\s*\d+/, "วันที่ " + j + "/5"); en = LANG === "en" && d.passUsed !== t ? String(d.passUsed || "").replace(/\bday \d+\s*\/\s*\d+/i, "day " + j + "/5") : t; }
       else t = "JR East Pass วันที่ " + j + "/5" + (i === n - 1 ? " — ช้อปปิ้งสุดท้ายแล้วไปสนามบินด้วย Narita Express / Tokyo Monorail (ครอบคลุม; Skyliner ไม่ครอบคลุม)" : " — วันนี้ใช้ JR East Pass");
-      if (po === "A" && i === 0) t = "JR East Pass วันที่ 1/5 — เปิดใช้ที่สนามบิน (Narita Express ครอบคลุม; Skyliner ไม่ครอบคลุม)";
+      if (po === "A" && i === 0) { t = "JR East Pass วันที่ 1/5 — เปิดใช้ที่สนามบิน (Narita Express ครอบคลุม; Skyliner ไม่ครอบคลุม)"; en = "JR East Pass day 1/5: activate it at the airport (Narita Express is covered, Skyliner is not)"; }
+      if (LANG === "en") return Object.assign({}, d, { _pk: "east", passUsed: en, _th: Object.assign({}, d._th, { passUsed: [en, t] }) }); // code that reads this text as data gets the Thai (thOf)
       return Object.assign({}, d, { _pk: "east", passUsed: t });
     });
   }
@@ -2285,7 +2286,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
         A: `แนะนำ (ถ้าเครื่องถึงเช้า ก่อน ~11:00): เปิด Pass วันแรกที่สนามบิน ขึ้น Narita Express แล้วไปเที่ยวเมืองที่ใกล้ที่สุดของแพลนต่อเลย (รวมวันมาถึงเข้ากับวันเที่ยว) ใช้ Pass ครบ ${k} วัน D1–D${k}; วันสุดท้ายช้อป + ไปสนามบินด้วยตั๋วเดี่ยว/Skyliner`,
         B: `ถ้าเครื่องถึงสาย/เย็น: เริ่ม Pass วันที่ 2 ใช้ครบ ${k} วัน D${n - k + 1}–D${n} วันสุดท้ายช้อปปิ้งแล้วไปสนามบินด้วย Narita Express หรือ Tokyo Monorail (Pass ครอบคลุม)` }[curOpt(p)] || "";
       const worth = known.length === paid.length && paid.length ? `ค่าตั๋วเดี่ยวไป-กลับของวันที่ใช้ Pass รวม ~${yen(sum)} เทียบ Pass ${yen(35000)} → ${sum > 35000 ? "ประหยัดประมาณ " + yen(sum - 35000) : "ตั๋วเดี่ยวถูกกว่า Pass ประมาณ " + yen(35000 - sum)}` : (known.length ? `ค่าตั๋วเดี่ยวที่ทราบ ~${yen(sum)} (บางวันยังไม่มีข้อมูล) เทียบ Pass ${yen(35000)}` : "ยังไม่มีค่าโดยสารรายวันของแพลนนี้ — ดูตัวช่วยเลือก Pass ในแท็บ \"ทริปของฉัน\"");
-      return sec(`${ic("ticket", "sm")} ใช้ JR East Pass ให้คุ้ม (5 วันติดกัน)`, "", `<div class="chips">${opt("cur", "ตามแพลน")}${opt("A", "A · ถึงเช้า เริ่มวันแรก")}${opt("B", "B · ถึงสาย เริ่มวันที่ 2")}</div><p style="margin:10px 0 0">${E(exp)}</p><p class="sub" style="margin:6px 0 0">${E(worth)}</p>`, 1);
+      return sec(`${ic("ticket", "sm")} ${tx("ใช้ JR East Pass ให้คุ้ม (5 วันติดกัน)", "Get the most from the JR East Pass (5 days in a row)")}`, "", `<div class="chips">${opt("cur", "ตามแพลน")}${opt("A", "A · ถึงเช้า เริ่มวันแรก")}${opt("B", "B · ถึงสาย เริ่มวันที่ 2")}</div><p style="margin:10px 0 0">${E(exp)}</p><p class="sub" style="margin:6px 0 0">${E(worth)}</p>`, 1);
     }
     if (p.mode === "wide" || days.some(d => passInfo(d) === "wide")) {
       const non = days.map((d, i) => ({ d, i })).filter(x => passInfo(x.d) === "none" && !(x.d.mod === "arrival" || x.d.mod === "departure"));
@@ -4530,7 +4531,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     const { base, air, extra, inc, trans } = planTrans(p, days);
     const passes = p.car ? tx("ค่ารถเช่า+น้ำมัน+ทางด่วน+ที่จอด (แบ่ง 2 คน)", "Rental car + fuel + tolls + parking (split by 2)") : p.mode === "city" || !(p.passes || []).length ? tx("ค่ารถตามแพลน (ตั๋วเดี่ยว/", "Transport per plan (single tickets / ") + HB.ic + ")" : (p.passes[0].name || "").replace(/\s*\(.*$/, "") + tx(" + ตั๋วเดี่ยวส่วนที่เหลือ", " + single tickets for the rest");
     const fa = planFoodAct(days);
-    return budgetCard({ n: days.length, trans, food: fa.food, act: fa.act, foodNote: `เฉลี่ย ~${yen(Math.round(fa.food / days.length))}/วัน จากราคาร้านและเมนูที่แนะนำในแพลน (${fa.foodDays} จาก ${days.length} วันมีข้อมูลร้าน ที่เหลือใช้ ¥3,500)`, actNote: fa.paid ? `รวมค่าเข้า/ตั๋วลิฟต์ที่ระบุใน ${fa.paid} จุดของแพลน ไม่รวมค่ารถและของกิน` : "แพลนนี้เข้าฟรีเป็นส่วนใหญ่", sub: `${passes} ${yen(base)}${extra ? " + วันเสริม ~" + yen(extra) : ""} ${p.car ? "" : inc ? " (รวมรถสนามบินแล้ว)" : air ? ` + รถสนามบินไป-กลับ ~${yen(air)}` : ""} — ค่าประมาณ${p.sakura ? "" : " ไม่รวมรถบัสท้องถิ่น/ค่าเข้า"}` });
+    return budgetCard({ n: days.length, trans, food: fa.food, act: fa.act, foodNote: `เฉลี่ย ~${yen(Math.round(fa.food / days.length))}/วัน จากราคาร้านและเมนูที่แนะนำในแพลน (${fa.foodDays} จาก ${days.length} วันมีข้อมูลร้าน ที่เหลือใช้ ¥3,500)`, actNote: fa.paid ? `รวมค่าเข้า/ตั๋วลิฟต์ที่ระบุใน ${fa.paid} จุดของแพลน ไม่รวมค่ารถและของกิน` : "แพลนนี้เข้าฟรีเป็นส่วนใหญ่", sub: `${passes} ${yen(base)}${extra ? tx(" + วันเสริม ~", " + extra days ~") + yen(extra) : ""} ${p.car ? "" : inc ? tx(" (รวมรถสนามบินแล้ว)", " (airport trains included)") : air ? tx(` + รถสนามบินไป-กลับ ~${yen(air)}`, ` + airport train both ways ~${yen(air)}`) : ""}${tx(" — ค่าประมาณ", " (estimate)")}${p.sakura ? "" : tx(" ไม่รวมรถบัสท้องถิ่น/ค่าเข้า", ", local buses and entry fees not included")}` });
   }
   function budgetCard(o) {
     const n = o ? o.n : TRIP.days.length, nights = Math.max(0, n - 1), r = o ? null : tripCalc(), rate = rateNow();
