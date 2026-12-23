@@ -9,9 +9,11 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { writeEventDays } from "./event_days.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
+{ const L = writeEventDays(ROOT, CHECK); if (L.length && CHECK) { console.error("festival calendar days are out of date in " + L.join(", ") + ": run  node scripts/stamp_data.mjs"); process.exit(1); } if (L.length) console.log("festival calendar days written: " + L.join(", ")); }
 // ---------- derived per-hub files (generated here so they can never drift from their sources)
 //  data/plan_text_<hub>.json  : the part of data/plan_text.json (all hubs, checked by scripts/check_plan_text.py) for one hub; the page loads only its own hub's part
 //  data/hubmap_<hub>.json     : what the page needs about the OTHER hubs (overview map, pass coverage, popups): hub data without plans and with slim modules (~3-4 % of hub_<hub>.json)
