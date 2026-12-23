@@ -11,7 +11,11 @@ for h in "tokyo osaka nagoya fukuoka sapporo sendai okinawa".split():
         if not p.get("gen") or p.get("car") or not c or c.get("skip"): continue
         b = p["transportBudget"]; B, T = c["base"], c["total"]
         if not c["own"] and "ถูกที่สุด รวม" in b["note"]:          # already turned into a single-ticket plan
-            if b["adultJPY"] != B: b["adultJPY"] = B; n_all["single"] += 1
+            if b["adultJPY"] != B: b["adultJPY"] = B; n_all["single"] += 1; ch += 1
+            old = p["tagline"]; new = re.sub(r"(ค่าเดินทางประมาณ )¥[\d,]+", rf"\g<1>{y(B)}", old); e = t.get(old)          # the card's line follows the budget
+            if new != old: p["tagline"] = t(new, re.sub(r"¥[\d,]+(?= ?(?:per person|/ ?person|pp))", y(B), e, count=1))
+            old = b["note"]; new = re.sub(r"(ถูกที่สุด รวม )¥[\d,]+", rf"\g<1>{y(B)}", old)
+            if new != old: b["note"] = t(re.sub(r"แล้วแพงกว่า ¥[\d,]+", "แล้วแพงกว่า", new), re.sub(r"would cost ¥[\d,]+ more", "would cost more", re.sub(r"¥[\d,]+", y(B), t.get(old), count=1)))
             continue
         if "รวมค่าเข้าสถานที่ด้วย" in b["note"]: continue
         old = p["tagline"]; s = B - T; word = f" ประหยัด {y(s)}" if s > 0 else f" แพงกว่าตั๋วเดี่ยว {y(-s)}" if s < 0 else ""

@@ -2193,7 +2193,7 @@
 "months": [
 "apr"
 ],
-"fit": "1/5",
+"fit": "0/5",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -4306,7 +4306,7 @@
 "fit": "3/11",
 "verdict": "relabel",
 "better": [
-"shop",
+"food",
 "park"
 ],
 "off_season": [],
@@ -4411,7 +4411,7 @@
 "nov",
 "oct"
 ],
-"fit": "3/9",
+"fit": "4/9",
 "verdict": "relabel",
 "better": [
 "shop",

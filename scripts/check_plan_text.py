@@ -30,7 +30,7 @@ def main():
         if not p:
             bad[pid] = ["unknown plan id"]
             continue
-        allowed = nums(p.get("title")) | nums(p.get("tagline")) | {str(p.get("nDays"))} | {"5"}  # "/5" of the month score
+        allowed = nums(p.get("title")) | nums(p.get("tagline")) | {str(p.get("nDays"))} | {"5", "1"}  # "/5" of the month score, "1 night"
         for lang in ("th", "en"):
             t = o.get(lang) or {}
             for k in ("title", "tagline", "who"):

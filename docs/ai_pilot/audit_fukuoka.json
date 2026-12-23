@@ -645,7 +645,7 @@
 "months": [
 "apr"
 ],
-"fit": "2/9",
+"fit": "1/9",
 "verdict": "relabel",
 "better": [
 "nature",
@@ -663,7 +663,7 @@
 "months": [
 "sep"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -1061,7 +1061,7 @@
 "months": [
 "jul"
 ],
-"fit": "4/5",
+"fit": "3/5",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -1108,9 +1108,10 @@
 "months": [
 "aug"
 ],
-"fit": "2/6",
+"fit": "3/6",
 "verdict": "relabel",
 "better": [
+"shop",
 "photo"
 ],
 "off_season": [],
@@ -1260,7 +1261,7 @@
 "months": [
 "jul"
 ],
-"fit": "9/11",
+"fit": "10/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -1275,7 +1276,7 @@
 "months": [
 "aug"
 ],
-"fit": "4/9",
+"fit": "5/9",
 "verdict": "relabel",
 "better": [
 "food",
@@ -1293,7 +1294,7 @@
 "months": [
 "aug"
 ],
-"fit": "6/12",
+"fit": "7/12",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -1520,9 +1521,10 @@
 "months": [
 "aug"
 ],
-"fit": "0/6",
+"fit": "1/6",
 "verdict": "relabel",
 "better": [
+"shop",
 "chill"
 ],
 "off_season": [],
@@ -1848,12 +1850,9 @@
 "months": [
 "aug"
 ],
-"fit": "6/11",
-"verdict": "relabel",
-"better": [
-"culture",
-"chill"
-],
+"fit": "7/11",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -1881,12 +1880,9 @@
 "months": [
 "dec"
 ],
-"fit": "5/9",
-"verdict": "relabel",
-"better": [
-"food",
-"photo"
-],
+"fit": "6/9",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -1899,7 +1895,7 @@
 "months": [
 "apr"
 ],
-"fit": "6/12",
+"fit": "7/12",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -1917,7 +1913,7 @@
 "months": [
 "aug"
 ],
-"fit": "8/9",
+"fit": "7/9",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -2467,13 +2463,11 @@
 "months": [
 "nov"
 ],
-"fit": "9/10",
+"fit": "10/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": [
-"away-kirishima"
-]
+"unknown_modules": []
 },
 {
 "id": "fukuoka-gp-9016",
@@ -2487,13 +2481,11 @@
 "months": [
 "apr"
 ],
-"fit": "9/10",
+"fit": "10/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": [
-"away-kirishima"
-]
+"unknown_modules": []
 },
 {
 "id": "fukuoka-gp-9018",
@@ -3308,7 +3300,7 @@
 "months": [
 "dec"
 ],
-"fit": "2/6",
+"fit": "3/6",
 "verdict": "relabel",
 "better": [
 "food",
@@ -3410,7 +3402,7 @@
 "months": [
 "apr"
 ],
-"fit": "2/7",
+"fit": "1/7",
 "verdict": "relabel",
 "better": [
 "food",
@@ -3527,7 +3519,7 @@
 "months": [
 "jul"
 ],
-"fit": "4/5",
+"fit": "3/5",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -3611,7 +3603,7 @@
 "months": [
 "aug"
 ],
-"fit": "6/6",
+"fit": "5/6",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -3697,7 +3689,7 @@
 "months": [
 "sep"
 ],
-"fit": "2/8",
+"fit": "1/8",
 "verdict": "relabel",
 "better": [
 "food",
@@ -3755,8 +3747,8 @@
 "fit": "0/6",
 "verdict": "relabel",
 "better": [
-"shop",
-"night"
+"food",
+"photo"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -3930,7 +3922,7 @@
 "months": [
 "mar"
 ],
-"fit": "3/11",
+"fit": "2/11",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -3951,8 +3943,8 @@
 "fit": "0/13",
 "verdict": "relabel",
 "better": [
-"food",
-"photo"
+"culture",
+"chill"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4002,7 +3994,7 @@
 "months": [
 "apr"
 ],
-"fit": "9/13",
+"fit": "10/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4035,7 +4027,7 @@
 "months": [
 "may"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4119,7 +4111,7 @@
 "months": [
 "nov"
 ],
-"fit": "3/10",
+"fit": "2/10",
 "verdict": "relabel",
 "better": [
 "food",
@@ -4152,7 +4144,7 @@
 "months": [
 "nov"
 ],
-"fit": "10/13",
+"fit": "11/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4240,7 +4232,7 @@
 "apr",
 "mar"
 ],
-"fit": "8/12",
+"fit": "9/12",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4255,12 +4247,9 @@
 "months": [
 "apr"
 ],
-"fit": "5/10",
-"verdict": "relabel",
-"better": [
-"nature",
-"food"
-],
+"fit": "6/10",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -4292,7 +4281,7 @@
 "months": [
 "may"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4326,7 +4315,7 @@
 "verdict": "relabel",
 "better": [
 "nature",
-"food"
+"shop"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4343,8 +4332,8 @@
 "fit": "1/13",
 "verdict": "relabel",
 "better": [
-"culture",
-"chill"
+"chill",
+"photo"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4394,12 +4383,9 @@
 "months": [
 "aug"
 ],
-"fit": "7/13",
-"verdict": "relabel",
-"better": [
-"culture",
-"chill"
-],
+"fit": "8/13",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -4464,12 +4450,9 @@
 "months": [
 "oct"
 ],
-"fit": "7/12",
-"verdict": "relabel",
-"better": [
-"culture",
-"chill"
-],
+"fit": "8/12",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -7001,7 +6984,7 @@
 "months": [
 "jun"
 ],
-"fit": "7/8",
+"fit": "6/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7338,7 +7321,7 @@
 "months": [
 "dec"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7593,7 +7576,7 @@
 "months": [
 "aug"
 ],
-"fit": "7/10",
+"fit": "8/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7609,7 +7592,7 @@
 "jan",
 "oct"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -8167,7 +8150,7 @@
 "months": [
 "oct"
 ],
-"fit": "12/13",
+"fit": "11/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],

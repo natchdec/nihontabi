@@ -697,7 +697,7 @@
 "months": [
 "may"
 ],
-"fit": "3/7",
+"fit": "1/7",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -1075,12 +1075,9 @@
 "months": [
 "may"
 ],
-"fit": "4/8",
-"verdict": "relabel",
-"better": [
-"shop",
-"photo"
-],
+"fit": "5/8",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -1255,8 +1252,8 @@
 "fit": "0/9",
 "verdict": "relabel",
 "better": [
-"chill",
-"night"
+"festival",
+"chill"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -1454,7 +1451,7 @@
 "months": [
 "aug"
 ],
-"fit": "4/8",
+"fit": "3/8",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -1491,7 +1488,7 @@
 "nov",
 "oct"
 ],
-"fit": "4/7",
+"fit": "3/7",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -1759,7 +1756,7 @@
 "months": [
 "aug"
 ],
-"fit": "5/8",
+"fit": "6/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -1944,7 +1941,7 @@
 "months": [
 "feb"
 ],
-"fit": "2/8",
+"fit": "1/8",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -2061,7 +2058,7 @@
 "months": [
 "aug"
 ],
-"fit": "5/8",
+"fit": "6/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -2158,8 +2155,8 @@
 "fit": "5/12",
 "verdict": "relabel",
 "better": [
-"chill",
-"night"
+"onsen",
+"photo"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -2299,7 +2296,7 @@
 "months": [
 "aug"
 ],
-"fit": "6/10",
+"fit": "7/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -2867,7 +2864,7 @@
 "months": [
 "apr"
 ],
-"fit": "4/8",
+"fit": "3/8",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -3352,12 +3349,9 @@
 "months": [
 "aug"
 ],
-"fit": "3/6",
-"verdict": "relabel",
-"better": [
-"onsen",
-"night"
-],
+"fit": "4/6",
+"verdict": "keep",
+"better": [],
 "off_season": [],
 "unknown_modules": []
 },
@@ -3671,11 +3665,11 @@
 "months": [
 "may"
 ],
-"fit": "3/8",
+"fit": "1/8",
 "verdict": "relabel",
 "better": [
-"shop",
-"photo"
+"nature",
+"culture"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -3973,7 +3967,7 @@
 "fit": "0/10",
 "verdict": "relabel",
 "better": [
-"shop",
+"nature",
 "photo"
 ],
 "off_season": [],
@@ -4147,7 +4141,7 @@
 "fit": "4/11",
 "verdict": "relabel",
 "better": [
-"food",
+"onsen",
 "photo"
 ],
 "off_season": [],
@@ -4180,7 +4174,7 @@
 "months": [
 "feb"
 ],
-"fit": "2/9",
+"fit": "1/9",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -4274,7 +4268,7 @@
 "verdict": "relabel",
 "better": [
 "photo",
-"night"
+"park"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4292,7 +4286,7 @@
 "verdict": "relabel",
 "better": [
 "photo",
-"night"
+"park"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4376,7 +4370,7 @@
 "fit": "5/10",
 "verdict": "relabel",
 "better": [
-"shop",
+"onsen",
 "photo"
 ],
 "off_season": [],
@@ -4409,7 +4403,7 @@
 "months": [
 "aug"
 ],
-"fit": "9/13",
+"fit": "8/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7035,7 +7029,7 @@
 "feb",
 "jan"
 ],
-"fit": "6/8",
+"fit": "5/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7170,7 +7164,7 @@
 "months": [
 "aug"
 ],
-"fit": "5/7",
+"fit": "6/7",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7218,7 +7212,7 @@
 "months": [
 "aug"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7323,7 +7317,7 @@
 "months": [
 "jun"
 ],
-"fit": "8/10",
+"fit": "7/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7389,7 +7383,7 @@
 "months": [
 "jul"
 ],
-"fit": "7/8",
+"fit": "6/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7404,7 +7398,7 @@
 "months": [
 "aug"
 ],
-"fit": "4/6",
+"fit": "5/6",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7649,7 +7643,6 @@
 "fit": "3/8",
 "verdict": "relabel",
 "better": [
-"shop",
 "photo"
 ],
 "off_season": [],
@@ -7847,7 +7840,7 @@
 "months": [
 "aug"
 ],
-"fit": "5/8",
+"fit": "6/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7895,7 +7888,7 @@
 "months": [
 "dec"
 ],
-"fit": "6/8",
+"fit": "5/8",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -8054,11 +8047,11 @@
 "months": [
 "apr"
 ],
-"fit": "1/13",
+"fit": "2/13",
 "verdict": "relabel",
 "better": [
 "shop",
-"culture"
+"photo"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -8090,7 +8083,7 @@
 "months": [
 "oct"
 ],
-"fit": "9/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -8206,7 +8199,7 @@
 "months": [
 "jul"
 ],
-"fit": "6/10",
+"fit": "7/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -8221,7 +8214,7 @@
 "months": [
 "jul"
 ],
-"fit": "11/12",
+"fit": "10/12",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -8287,7 +8280,7 @@
 "months": [
 "dec"
 ],
-"fit": "10/11",
+"fit": "9/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],

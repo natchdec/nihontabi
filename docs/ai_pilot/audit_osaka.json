@@ -1957,7 +1957,7 @@
 "aug",
 "jul"
 ],
-"fit": "8/9",
+"fit": "7/9",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -2061,11 +2061,11 @@
 "dec",
 "feb"
 ],
-"fit": "3/8",
+"fit": "2/8",
 "verdict": "relabel",
 "better": [
 "culture",
-"night"
+"park"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -2527,7 +2527,7 @@
 "months": [
 "jun"
 ],
-"fit": "5/12",
+"fit": "4/12",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -2612,7 +2612,7 @@
 "months": [
 "jan"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -2627,7 +2627,7 @@
 "months": [
 "feb"
 ],
-"fit": "3/10",
+"fit": "2/10",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -3159,13 +3159,11 @@
 "months": [
 "jul"
 ],
-"fit": "7/10",
+"fit": "8/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
-"unknown_modules": [
-"away-tottori"
-]
+"unknown_modules": []
 },
 {
 "id": "osaka-gp-9012",
@@ -4296,7 +4294,7 @@
 "oct",
 "sep"
 ],
-"fit": "5/9",
+"fit": "4/9",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -4318,7 +4316,7 @@
 "verdict": "relabel",
 "better": [
 "culture",
-"night"
+"park"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4336,7 +4334,7 @@
 "verdict": "relabel",
 "better": [
 "culture",
-"night"
+"park"
 ],
 "off_season": [],
 "unknown_modules": []
@@ -4351,7 +4349,7 @@
 "feb",
 "oct"
 ],
-"fit": "5/12",
+"fit": "3/12",
 "verdict": "relabel",
 "better": [
 "food",
@@ -4387,7 +4385,7 @@
 "may",
 "oct"
 ],
-"fit": "4/10",
+"fit": "3/10",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -4420,7 +4418,7 @@
 "months": [
 "may"
 ],
-"fit": "6/13",
+"fit": "5/13",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -4474,7 +4472,7 @@
 "months": [
 "sep"
 ],
-"fit": "6/13",
+"fit": "4/13",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -4510,7 +4508,7 @@
 "months": [
 "nov"
 ],
-"fit": "6/12",
+"fit": "5/12",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -4528,7 +4526,7 @@
 "months": [
 "dec"
 ],
-"fit": "5/10",
+"fit": "4/10",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -4564,7 +4562,7 @@
 "months": [
 "jan"
 ],
-"fit": "9/13",
+"fit": "10/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -4733,7 +4731,7 @@
 "months": [
 "aug"
 ],
-"fit": "7/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -6672,7 +6670,7 @@
 "months": [
 "jul"
 ],
-"fit": "11/13",
+"fit": "10/13",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -6738,7 +6736,7 @@
 "months": [
 "feb"
 ],
-"fit": "9/11",
+"fit": "8/11",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -6804,7 +6802,7 @@
 "months": [
 "jul"
 ],
-"fit": "8/12",
+"fit": "9/12",
 "verdict": "keep",
 "better": [],
 "off_season": [],

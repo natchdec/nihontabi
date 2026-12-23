@@ -330,7 +330,7 @@
 "months": [
 "aug"
 ],
-"fit": "3/6",
+"fit": "2/6",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -379,7 +379,7 @@
 "months": [
 "sep"
 ],
-"fit": "3/7",
+"fit": "2/7",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -397,7 +397,7 @@
 "months": [
 "sep"
 ],
-"fit": "3/8",
+"fit": "2/8",
 "verdict": "relabel",
 "better": [
 "culture",
@@ -3878,7 +3878,7 @@
 "months": [
 "jul"
 ],
-"fit": "4/8",
+"fit": "3/8",
 "verdict": "relabel",
 "better": [
 "shop",
@@ -3983,7 +3983,7 @@
 "months": [
 "aug"
 ],
-"fit": "3/9",
+"fit": "4/9",
 "verdict": "relabel",
 "better": [
 "nature",
