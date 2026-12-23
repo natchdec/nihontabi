@@ -14,7 +14,15 @@ SLUG = r"([a-z]+(?:-[a-z0-9]+)+)"
 def th_name(m): i = m.group(1); return "“" + short(allmods[i]["title"]) + "”" if i in allmods else i
 def en_name(slug): return slug.replace("-", " ").title()
 
+KANJI = {"石垣島・竹富島": "เกาะอิชิงากิและทาเคโตมิ", "宮古島": "เกาะมิยาโกะ", "久米島": "เกาะคุเมจิมะ", "周防大島": "เกาะซูโอะโอชิมะ", "友ヶ島": "โทโมกาชิมะ", "赤湯温泉・南陽市": "อาคายุออนเซ็น"}
+KANJI_EN = {"石垣島・竹富島": "Ishigaki and Taketomi", "宮古島": "Miyako Island", "久米島": "Kumejima", "周防大島": "Suo-Oshima", "友ヶ島": "Tomogashima", "赤湯温泉・南陽市": "Akayu Onsen"}
+RX_KEN = re.compile(r"(^|: | · |[Ff]rom |[Tt]o |Day \d+ )(" + "|".join(KANJI_EN) + r")(?=$|:| · | ~|,| \(~| to | and )")
+def kanji_en(s): return RX_KEN.sub(lambda m: m.group(1) + KANJI_EN[m.group(2)], s) if re.search("[A-Za-z]", s) else s
+def kanji_name(m): return m.group(1) + KANJI[m.group(2)]
 TH = [
+ (r"จึงประหยัดได้น้อยกว่าที่แสดง", "(รวมในค่าเดินทางแล้ว)"), (r"(?<=\) )regular ticket price", "ค่าตั๋วปกติ"),
+ (r"มันซาม\u0c4bโม|มันซามโมะ", "มันซาโมะ"),
+ (r"(^|: | · |วันที่ \d+ |จาก |ไป |“)(" + "|".join(KANJI) + r")(?: \((?:โทโมกาชิมะ|Akayu Onsen / Nanyo)\))?(?=$|[:：”]| · | ~| ไป| และ| \(~| \(#| ถึง)", kanji_name),
  (r"\s*\(\s*(?:ข้อมูล\s*)?cover\.partial\s*\)", ""), (r"\s*\(cover\.confidence = unverified\)", ""), (r"\s*\(xpass\)", ""),
  (r"รถเอกชนช่วงท้ายต้องจ่ายเอง ส่วนที่ประหยัดจริงจะน้อยกว่าที่แสดงตามค่ารถช่วงนั้น", "รถเอกชนช่วงท้ายต้องจ่ายเอง จึงประหยัดได้น้อยกว่าที่แสดง"),
  (r"ข้อมูลพาสในแคตตาล็อกมีความมั่นใจระดับ \S+ ควรตรวจราคา/เงื่อนไขอีกครั้ง", "ควรตรวจราคาและเงื่อนไขกับเว็บทางการอีกครั้ง"),
@@ -32,6 +40,8 @@ TH = [
  (r"→ (ประหยัด ¥[\d,]+) · ประหยัดราว ¥[\d,]+", r"→ \1"), (r"→ (ขาดทุน ¥[\d,]+) · ประหยัดราว ¥-[\d,]+", r"→ \1"), (r"\(ประหยัด ¥-([\d,]+)\)", r"(แพงกว่าตั๋วเดี่ยว ¥\1)"), (r"ประหยัดราว ¥-([\d,]+)", r"แพงกว่าตั๋วเดี่ยว ¥\1"),
 ]
 EN = [
+ (r"[,;.]?\s*(?:so|thus|therefore)?,?\s*(?:the )?(?:actual|real) savings? (?:will|may|are|is) (?:be )?(?:less|lower|smaller) than [^.·]*\.?", " (already counted in the transport cost)"),
+ (r"友ヶ島 \((Tomogashima)\)", r"\1"), (r"赤湯温泉・南陽市 \(Akayu Onsen / Nanyo\)", "Akayu Onsen"), (r"赤湯温泉・南陽市", "Akayu Onsen"), (r"(^|: | · |from |to |Day \d+ )友ヶ島", r"\1Tomogashima"),
  (r"\s*\((?:data:? ?)?cover\.partial(?: data)?\)", ""), (r"\s*\(cover\.confidence ?=? ?unverified\)", ""), (r"\s*\(xpass\)", ""),
  (r"(estimates?) (?:based on|from|using) (?:the )?module(?:'s)? data", r"\1"), (r",?\s*(?:per|from|based on|according to|using|by) (?:the )?module(?:'s)? data(?=\))", ", estimated"), (r"module data", "our estimates"),
  (r"\bmodule " + SLUG, lambda m: "“" + en_name(m.group(1)) + "”"), (SLUG + r" module\b", lambda m: "“" + en_name(m.group(1)) + "”"),
@@ -49,7 +59,7 @@ def sub(rules, s):
 cnt = collections.Counter(); left = collections.Counter()
 def walk(o, name, D, moves):
     if isinstance(o, str):
-        if not THAI.search(o): return o
+        if not THAI.search(o): return kanji_en(o)
         n = sub(TH, o)
         if n != o:
             cnt[name] += 1; moves[trh(o)] = n
@@ -79,7 +89,7 @@ if __name__ == "__main__":
         for k in moves:
             if k not in keep: D.pop(k, None)
         for k in list(D):
-            v = sub(EN, D[k])
+            v = kanji_en(sub(EN, D[k]))
             if v != D[k]: D[k] = v; nen += 1
             for m in re.finditer(r".{0,25}\bmodule.{0,15}|sav\w+ ¥ ?[-−]\S+|Jorudan.{0,25}(?:confirmed|verified).{0,10}2027", D[k], re.I): eleft[m.group(0)] += 1
         print(name, "thai", cnt[name], "| english", nen, "| without English:", sum(1 for k in keep if k not in D))

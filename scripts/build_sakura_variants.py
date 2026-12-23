@@ -347,6 +347,33 @@ def transport(days):
     return dict(passes=pk, pass_yen=sum(PASS[k]["adult"] for k in pk), rest=sum(day_cost(d, k) for d, k in days), nopass=sum(day_cost(d, None) for d, _ in days))
 
 
+def compare(days):
+    """the same shape as PlanEngine.passTable in the app: every pass at its best start day against single tickets, and the cheapest set of passes that do not overlap"""
+    keys = [d for d, _ in days]; base = [day_cost(k, None) for k in keys]; none, N = sum(base), len(keys); rows, wins = [], []
+    for pk, P in PASS.items():
+        top = None
+        for s in range(N):
+            e = min(N, s + P["len"]); save = [base[i] - day_cost(keys[i], pk) for i in range(s, e)]
+            if not save[0]:
+                continue
+            w = {"id": P["xp"], "name": P["name"], "L": P["len"], "price": P["adult"], "s": s, "e": e, "days": [s + 1 + j for j, v in enumerate(save) if v], "val": sum(save), "gain": sum(save) - P["adult"], "total": none - sum(save) + P["adult"], "sure": True}
+            top = w if not top or w["gain"] > top["gain"] else top
+            if w["gain"] > 0:
+                wins.append(w)
+        if top:
+            rows.append(top)
+    best = [(0, [])]
+    for i in range(1, N + 1):
+        b = best[-1]
+        for w in wins:
+            if w["e"] == i and best[w["s"]][0] + w["gain"] > b[0] + 1:
+                b = (best[w["s"]][0] + w["gain"], best[w["s"]][1] + [w])
+        best.append(b)
+    own = [{"id": PASS[k]["xp"], "name": PASS[k]["name"], "price": PASS[k]["adult"], "start": 1 + min(i for i, (_, q) in enumerate(days) if q == k), "end": 1 + max(i for i, (_, q) in enumerate(days) if q == k)} for k in transport(days)["passes"]]
+    tp = transport(days)
+    return {"base": none, "rows": sorted(rows, key=lambda w: w["total"]), "best": best[-1][1], "gain": best[-1][0], "total": none - best[-1][0], "own": {"list": own, "total": tp["pass_yen"] + tp["rest"]}}
+
+
 def bloom(st, d):
     if not st:
         return tr("วันเดินทาง ยังไม่ได้ชมซากุระ", "Travel day, no cherry viewing yet")
@@ -382,7 +409,7 @@ def build_day(pid, i, key, pk, idx, npk, photos):
     title = tr(f"{WD_TH[d.weekday()]} {d.day}/{d.month} · {t['th']}", f"{WD_EN[d.weekday()]} {dm(d)[1]} · {t['en']}")
     o = {"n": i + 1, "optional": False, "mod": ("sk9" if pid == MAIN else pid) + f"-d{i + 1}", "title": title, "area": tr(" · ".join(STOP[s][0] for _, s in t["stops"][:3]), " · ".join(STOP[s][1] for _, s in t["stops"][:3])),
          "transit": tr(tth, ten), "passUsed": tr(put, pue) if put != pue else put, "_pk": "other" if pk else "none", "must": tr("จุด Top 100 วันนี้: " + " · ".join(a for a, _ in tops), "Top 100 spots today: " + " · ".join(b for _, b in tops)) if tops else tr("วันเบา ๆ ไม่มีจุด Top 100", "An easy day without Top 100 spots"),
-         "planB": tr(*t["planb"]), "season": bloom(t["st"], d), "stops": stops, "eats": [], "board": tr(*t["board"])}
+         "planB": tr(*t["planb"]), "season": bloom(t["st"], d), "stops": stops, "eats": [], "board": tr(*t["board"]), "fareJPY": day_cost(key, None)}
     if pk:
         o["_pn"] = PASS[pk]["name"]
     for k in t["eats"]:
@@ -417,6 +444,13 @@ def main():
                 assert idx <= PASS[pk]["len"], (pid, i, pk)
             o, tt = build_day(pid, i, k, pk, idx, PASS[pk]["len"] if pk else 0, photos); built.append(o); tops += [x for x in tt if x not in tops]
         hrs = sum(D[k]["hrs"] for k, _ in days); mx = max(D[k]["hrs"] for k, _ in days); total = tp["pass_yen"] + tp["rest"]; summ[pid] = dict(letter=letter, total=total, tops=len(tops), hrs=hrs, mx=mx, nopass=tp["nopass"])
+        cmp = compare(days)
+        if pid == MAIN:  # reaching Iwakuni by JR local train from Hiroshima makes the 5-day pass work for that day too
+            k = PASS["K"]; w = {"id": k["xp"], "name": k["name"], "L": k["len"], "price": k["adult"], "s": 1, "e": 6, "days": [2, 3, 4, 5, 6], "val": tp["nopass"] - alt + k["adult"], "gain": tp["nopass"] - alt, "total": alt, "sure": True,
+                                "note": tr("ต้องไปอิวาคุนิด้วย JR ท้องถิ่นจากฮิโรชิมา ใช้เวลานานกว่านั่งชินคันเซ็นถึง Shin-Iwakuni", "Needs the JR local train from Hiroshima to Iwakuni, which takes longer than the Shinkansen to Shin-Iwakuni")}
+            cmp["rows"] = sorted([x for x in cmp["rows"] if x["id"] != k["xp"]] + [w], key=lambda x: x["total"])
+            if alt < cmp["total"]:
+                cmp.update(best=[w], gain=w["gain"], total=alt)
         passes = []
         for k in tp["passes"]:
             P = PASS[k]; j = [i for i, (_, q) in enumerate(days) if q == k]; a = D1 + datetime.timedelta(days=j[0]); b = a + datetime.timedelta(days=P["len"] - 1)
@@ -432,7 +466,7 @@ def main():
                     "tagline": tr(f"{g1} · Top 100 {len(tops)} จุด · นั่งรถรวม ~{hrs:g} ชม. (วันยาวสุด ~{mx:g} ชม.)", f"{g2} · {len(tops)} Top 100 spots · ~{hrs:g} h on trains in all (longest day ~{mx:g} h)"), "who": tr(w1, w2),
                     "base": [{"area": tr("Osaka (คุโรมอน/นิปปงบาชิ)", "Osaka (Kuromon/Nipponbashi)"), "nights": tr("8 คืน", "8 nights"), "why": tr("เดินถึง Nipponbashi, Namba และ JR Namba จึงขึ้นได้ทั้ง Metro, Kintetsu, Nankai และ JR โดทงโบริกับชินไซบาชิเดินไปได้", "Nipponbashi, Namba and JR Namba are all within walking distance, so you can use the Metro, Kintetsu, Nankai and JR. Dotonbori and Shinsaibashi are on foot"),
                               "hotelTip": tr("ถามที่พักเรื่องลิฟต์และการฝากกระเป๋าวันกลับ เวลาเดินไปสถานีเป็นค่าประมาณ", "Ask your hotel about a lift and luggage storage on the last day. Walking times to stations are estimates")}],
-                    "passes": passes, "transportBudget": {"adultJPY": total, "note": tr(n1, n2)},
+                    "passes": passes, "cmp": cmp, "transportBudget": {"adultJPY": total, "note": tr(n1, n2)},
                     "bestSeason": tr("27 มี.ค.–4 เม.ย.: ค่าเฉลี่ย JMA ของโอซาก้า เกียวโต และฮิโรชิมาบานเต็มที่ช่วงปลายมีนาคมถึงต้นเมษายน", "27 Mar–4 Apr: JMA averages put full bloom in Osaka, Kyoto and Hiroshima between late March and early April"), "warnings": WARN,
                     "sources": [{"t": "日本さくら名所100選 — ja.wikipedia", "u": "https://ja.wikipedia.org/wiki/日本さくら名所100選"}] + [{"t": PASS[k]["name"], "u": PASS[k]["url"]} for k in tp["passes"]] + [{"t": u, "u": STOP[s][11]} for u, s in dict((STOP[s][1], s) for k, _ in days for _, s in D[k]["stops"] if STOP[s][11]).items()],
                     "themes": ["sakura", "nature", "photo"], "days": built})
@@ -446,8 +480,8 @@ def main():
     acc = []; leaves(out, acc); miss = [s for s in set(acc) if s not in EN]
     assert not miss, ("no English", len(miss), miss[:5])
     en = json.loads(ENF.read_text(encoding="utf-8")); en.update({trh(k): v for k, v in EN.items()}); ENF.write_text(json.dumps(en, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    for s in summ.values():
-        print(s)
+    for s, p in zip(summ.values(), out):
+        print(s, "| cheapest:", " + ".join(f"{w['name']} D{w['s'] + 1}-D{w['e']}" for w in p["cmp"]["best"]) or "single tickets", p["cmp"]["total"])
     print("main plan with Kansai-Hiroshima 5-day:", alt, "| English strings:", len(EN))
 
 
