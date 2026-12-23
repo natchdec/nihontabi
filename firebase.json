@@ -89,7 +89,7 @@
           ]
         },
         {
-          "source": "/data/@(hub_*|hubmap_*|plan_text_*|plan_fix|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers|stations|elev).json",
+          "source": "/data/@(hub_*|hubmap_*|plan_text_*|plan_fix|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers|stations|elev|exits).json",
           "headers": [
             {
               "key": "Cache-Control",

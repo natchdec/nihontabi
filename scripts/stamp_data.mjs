@@ -39,7 +39,7 @@ const CHECK = process.argv.includes("--check");
   if (stale && CHECK) { console.error(stale + " derived per-hub file(s) (plan_text_<hub>, hubmap_<hub>) are OUT OF DATE: run  node scripts/stamp_data.mjs"); process.exit(1); }
   if (stale) console.log("derived per-hub files written: " + stale);
 }
-const STAMPED = /^(hub_[a-z]+|hubmap_[a-z]+|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers|stations|elev|plan_text_[a-z]+|plan_fix)\.json$/;
+const STAMPED = /^(hub_[a-z]+|hubmap_[a-z]+|modules|plans|i18n_en|car_geo|car_rules|photos|aerial|events|xpass|flowers|stations|elev|exits|plan_text_[a-z]+|plan_fix)\.json$/;
 const rel = [];
 for (const f of fs.readdirSync(path.join(ROOT, "data")).sort()) if (STAMPED.test(f)) rel.push("data/" + f);
 if (fs.existsSync(path.join(ROOT, "data/en"))) for (const f of fs.readdirSync(path.join(ROOT, "data/en")).sort()) if (f.endsWith(".json")) rel.push("data/en/" + f);

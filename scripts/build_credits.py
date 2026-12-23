@@ -31,6 +31,7 @@ page = f'''<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name
 <p><a href="/">← กลับไปหน้าวางแผน</a></p><h1>เครดิตรูปภาพและแผนที่</h1>
 <p>รูปถ่ายสถานที่ส่วนใหญ่ในเว็บนี้มาจาก <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> และส่วนน้อยมาจาก Flickr ผ่าน <a href="https://openverse.org/">Openverse</a> ภายใต้ใบอนุญาตครีเอทีฟคอมมอนส์ (CC BY, CC BY-SA, CC0) หรือสาธารณสมบัติ ขอบคุณผู้ถ่ายทุกท่าน ตารางด้านล่างระบุผู้ถ่าย ใบอนุญาต และลิงก์ไปหน้าต้นทางของรูปที่ใช้ รูปถูกย่อและตัดเป็นอัตราส่วนสำหรับแสดงผล ไม่ได้แก้ไขเนื้อหาอื่น หากพบข้อผิดพลาดหรือต้องการให้นำรูปออก ติดต่อได้ที่ <a href="mailto:hmath_@hotmail.com">hmath_@hotmail.com</a></p>
 <p>แผนที่พื้นหลัง: © ผู้ร่วมจัดทำ <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ข้อมูลภายใต้ ODbL)</p>
+<p>ทางออกสถานีที่ใกล้สถานที่: © ผู้ร่วมจัดทำ <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · ตำแหน่งสถานีและสายรถไฟ: 「国土数値情報（鉄道データ）」（国土交通省） นำมาดัดแปลง · ชื่อสถานีภาษาอังกฤษ: Wikidata (CC0) · ความสูงของพื้นที่: <a href="https://open-meteo.com/">Open-Meteo</a>, Copernicus DEM</p>
 <p class="m">ทั้งหมด {len(rows)} รูป · ปรับปรุง {datetime.date.today().isoformat()}</p>
 <table><tr><th>รูป (ไฟล์ต้นทาง)</th><th>ผู้ถ่าย</th><th>ใบอนุญาต</th></tr>{body}</table></body></html>'''
 open("credits.html", "w", encoding="utf8").write(page)
