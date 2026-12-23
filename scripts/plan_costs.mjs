@@ -4,8 +4,7 @@ import fs from "node:fs"; import { fileURLToPath } from "node:url"; import path 
 const R = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), H = fs.readFileSync(path.join(R, "index.html"), "utf8"), J = f => JSON.parse(fs.readFileSync(path.join(R, f), "utf8"));
 const a = H.indexOf("(function (root, factory) {"), m = { exports: {} }; new Function("module", "exports", H.slice(a, H.indexOf("</script>", a)))(m, m.exports); const PE = m.exports;
 const emb = id => { const t = `<script type="application/json" id="${id}">`, i = H.indexOf(t); if (i < 0) return []; return JSON.parse(H.slice(i + t.length, H.indexOf("</script>", i))); };
-const i0 = H.indexOf("const PASSWIN = ") + 16; let d = 0, j = i0; for (; ; j++) { if (H[j] === "{") d++; if (H[j] === "}" && --d === 0) break; }
-const passwin = JSON.parse(H.slice(i0, j + 1)), passcat = emb("passcat"), xp = emb("xpass"), out = {};
+const passwin = PE.TABLES.PASSWIN, passcat = emb("passcat"), xp = emb("xpass"), out = {};
 // cheap = the cheapest set of passes for these days, for scripts/best_gen_passes.py
 const w1 = w => ({ id: w.id, name: w.name, L: w.L, price: w.price, start: w.s + 1, end: w.e, days: w.days, val: w.val, gain: w.gain }), pick = t => ({ total: t.cheap.total, set: t.cheap.set.map(w1) });
 for (const h of ["tokyo", "osaka", "nagoya", "fukuoka", "sapporo", "sendai", "okinawa"]) {

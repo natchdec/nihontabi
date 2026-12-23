@@ -25,7 +25,14 @@ if (blocks[1][2].includes("document.currentScript")) { console.error("app script
 const code = blocks[0][2].replace(/^[\r\n]+/, "") + "\n;\n" + blocks[1][2].replace(/^[\r\n]+/, "");
 const hash = crypto.createHash("md5").update(code.split("\r\n").join("\n")).digest("hex").slice(0, 10);
 const name = `app.${hash}.js`;
-const web = html.slice(0, blocks[0][0]) + `<script src="/js/${name}" charset="utf-8"></script>` + html.slice(blocks[1][1]);
+const page = html.slice(0, blocks[0][0]) + `<script src="/js/${name}" charset="utf-8"></script>` + html.slice(blocks[1][1]);
+// Content-Security-Policy for scripts: our own files, the inline scripts of this very page (by hash) and the services in use; an injected <script> or onclick= does not run.
+// A new outside script host must be added here, or the browser blocks it. Styles, images and data requests are not restricted.
+const HOSTS = ["https://www.gstatic.com", "https://apis.google.com", "https://www.googletagmanager.com"]; // Firebase SDK, Google sign-in, Analytics
+const hashes = [...page.matchAll(/<script(?: type="module")?>([\s\S]*?)<\/script>/g)].map(m => "'sha256-" + crypto.createHash("sha256").update(m[1].replace(/\r\n?/g, "\n")).digest("base64") + "'");
+const csp = `<meta http-equiv="Content-Security-Policy" content="script-src 'self' ${[...new Set(hashes)].join(" ")} ${HOSTS.join(" ")}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">`;
+if ((page.match(/<meta charset=utf8>/g) || []).length !== 1) { console.error("<meta charset=utf8> not found once: the security policy has no place"); process.exit(2); }
+const web = page.replace("<meta charset=utf8>", () => "<meta charset=utf8>" + csp);
 
 const jsDir = path.join(ROOT, "js"), wf = path.join(ROOT, "index.web.html"), vf = path.join(ROOT, "version.json"), ver = JSON.stringify({ app: name }) + "\n"; // version.json: the page compares its own build with this to reload a stale tab
 const olds = fs.existsSync(jsDir) ? fs.readdirSync(jsDir).filter(f => /^app\.[0-9a-f]{10}\.js$/.test(f)) : [];
