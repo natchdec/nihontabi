@@ -1618,11 +1618,14 @@
   const sec = (title, aside, body, i = 0, cls = "") => `<section class="glass rv ${cls}" style="--i:${i}"><div class="sec-h"><h2>${title}</h2>${aside ? `<span class="aside">${aside}</span>` : ""}</div>${body}</section>`;
 
   let loadOthers = () => { };
-  function draw() {
+  // small data files (prices, seasons, exchange rate) arrive one by one after the first paint: redraw once for all of them, and only when the page really changes
+  let bgT = 0, bgAt = 0, lastV = ""; const bgDraw = (...tabs) => { if (tabs.length && !tabs.includes(S.tab)) return; const now = Date.now(); if (!bgT) bgAt = now; clearTimeout(bgT); bgT = setTimeout(() => { bgT = 0; draw(true); }, Math.max(0, Math.min(300, bgAt + 1500 - now))); };
+  function draw(soft) {
     const grp = ["pick", "plan", "cmp"].includes(S.tab) ? "pick" : S.tab; document.querySelectorAll(".tab").forEach(el => el.setAttribute("aria-selected", String(el.dataset.tab === grp)));
     if (S.tab !== "season") { const o = document.getElementById("spSheet"); if (o) o.remove(); }
     const p = cur(); $("#selPill").textContent = grp === "pick" ? (p ? planTitle(p) : "แพลนสำเร็จรูป") : TRIPMINE ? `ทริปของฉัน · ${TRIP.days.length} วัน` : tx("ยังไม่มีทริป", "No trip yet"); $("#selPill").dataset.tab = grp === "pick" ? (p ? "plan" : "pick") : "trip";
     const v = ({ season: vSeason, px: vPx, lib: vLib, trip: vTrip, pick: () => favStrip() + seasonPromo() + vPick(), plan: vPlan, cmp: vCmp, info: () => infoView() }[S.tab] || (() => { S.tab = "pick"; return vPick(); }))();
+    if (soft && v === lastV) return; if (!soft && bgT) { clearTimeout(bgT); bgT = 0; } lastV = v;
     $("#app").innerHTML = `<section class="view ${anim ? "anim" : ""}">${v}</section>`;
     anim = false;
     try { document.getElementById("app").dataset.pass = S.pcat && S.pcat !== "all" ? "1" : "0"; } catch (e) { /* no app yet */ }
@@ -2240,7 +2243,7 @@
     if (RMAP.ready && RMAP.map) { el.classList.add("live"); const m = RMAP.map; try { m.resize(); m.getSource("rm-pts").setData(rmFeat(J)); m.getSource("rm-lines").setData(rmLines(J)); m.getSource("rm-home").setData(rmHome(J)); if (RMAP.fit !== fitS) { RMAP.fit = fitS; m.fitBounds(FB(), { padding: 10, duration: 600 }); } } catch (e) { } }
   }
   // ---------- seasons: sakura & autumn colour (JMA phenology statistics 1991-2020 + last-10-year trend); NOT an official forecast
-  let SEAS = null; fetch("data/seasons.json").then(r => r.ok ? r.json() : null).then(j => { SEAS = j; if (S.tab === "season" || S.tab === "pick") draw(); }).catch(() => { });
+  let SEAS = null; fetch("data/seasons.json").then(r => r.ok ? r.json() : null).then(j => { SEAS = j; bgDraw("season", "pick"); }).catch(() => { });
   const CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], ENM = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const mdDoy = md => { const t = String(md).split("-").map(Number); return CUM[t[0] - 1] + t[1]; };
   const doyLab = x => { x = Math.round(x); if (x < 1) x += 365; if (x > 365) x -= 365; let m = 11; while (CUM[m] >= x) m--; return LANG === "en" ? ENM[m] + " " + (x - CUM[m]) : (x - CUM[m]) + " " + MTHX[m]; };
@@ -2324,7 +2327,7 @@
   const SEA_COLS = ["#8a94a6", "#f7b6cf", "#f48fb1", "#e91e63", "#ff9800", "#aed581", "#d84315", "#f9a825", "#8d6e63"];
   const seaAddIcons = (map) => Promise.all(Object.keys(SKINDS).flatMap(k => SEA_COLS.map(c => new Promise(res => { const img = new Image(48, 48); img.onload = () => { try { if (!map.hasImage(k + c)) map.addImage(k + c, img, { pixelRatio: 2 }); } catch (e) { } res(); }; img.onerror = () => res(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(seaIconSvg(k, c, 48)); }))));
   // ---------- flowers by month for each hub (data/flowers.json, researched per hub)
-  let FL = null; fetch("data/flowers.json").then(r => r.ok ? r.json() : null).then(j => { FL = j; if (S.tab === "season") draw(); }).catch(() => { });
+  let FL = null; fetch("data/flowers.json").then(r => r.ok ? r.json() : null).then(j => { FL = j; bgDraw("season"); }).catch(() => { });
   const flFrom = s => LANG === "en" ? s : String(s || "").replace(/\babout\b/gi, "ประมาณ").replace(/\bby (?:local )?train\b/gi, "โดยรถไฟ").replace(/\bby bus\b/gi, "โดยรถบัส").replace(/\bby (?:car|rental car)\b/gi, "โดยรถยนต์").replace(/\b(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hours?)\b/gi, "$1 ชม.").replace(/\b(\d+)\s*(?:min|mins|minutes?)\b/gi, "$1 นาที").replace(/\bfrom\b/gi, "จาก");
   // one place in a flower card; sakura places may carry Top 100 flag, straight-line km from the hub, nearest JMA station and coordinates (scripts/build_sakura_spots.py)
   const flSpot = (s, ML) => `<li style="margin-bottom:8px"><b>${E(tx(s.th, s.en))}</b>${s.top100 ? ` <span class="pill" style="background:#e91e63;color:#fff;font-size:10.5px;padding:1px 6px">Top 100</span>` : ""}${s.kind ? ` <span class="pill" style="background:var(--glass,rgba(127,127,127,.18));font-size:10.5px;padding:1px 6px">${E(s.kind === "popular" ? tx("คนนิยมไป", "Popular") : tx("ยังไม่ค่อยมีคนรู้จัก", "Lesser known"))}</span>` : ""}${s.ph && s.ph.f ? `<figure style="margin:6px 0 2px"><img src="${E(s.ph.f)}" alt="${E(s.en)}" loading="lazy" width="320" height="200" style="width:100%;max-width:320px;height:auto;border-radius:10px;display:block"><figcaption class="sub" style="font-size:11px;margin:2px 0 0">${s.ph.sakura === false ? E(tx("ภาพสถานที่ (ไม่เห็นซากุระในภาพ) · ", "Place photo (no blossoms visible) · ")) : ""}${E(s.ph.a)} · <a href="${E(s.ph.p)}" target="_blank" rel="noopener nofollow">${E(s.ph.l)}</a></figcaption></figure>` : ""}<div class="sub" style="margin:1px 0 0">${E(s.area || "")}${s.from ? " · " + E(flFrom(s.from)) : s.km != null ? " · " + E(tx(`ห่างจากเมืองฐานราว ${s.km} กม. (เส้นตรง)`, `about ${s.km} km from the base city (straight line)`)) : ""}${s.m ? " · " + E(ML[s.m[0] - 1] + (s.m[1] !== s.m[0] ? "–" + ML[s.m[1] - 1] : "")) : ""}</div>${s.jma && s.jma.n ? `<div class="sub" style="margin:1px 0 0">${E(tx(`บานเต็มที่เฉลี่ย ${doyLab(mdDoy(s.jma.n))}${s.jma.r10 ? ` · 10 ปีหลัง ${doyLab(mdDoy(s.jma.r10))}` : ""} (สถานี JMA ${s.jma.st_en} ห่าง ${s.jma.st_km} กม.)`, `Average full bloom ${doyLab(mdDoy(s.jma.n))}${s.jma.r10 ? ` · last 10 years ${doyLab(mdDoy(s.jma.r10))}` : ""} (JMA ${s.jma.st_en} station, ${s.jma.st_km} km away)`))}</div>` : ""}${s.note_th || s.note_en ? `<div class="sub" style="margin:1px 0 0;color:var(--ink-2)">${E(tx(s.note_th || "", s.note_en || s.note_th || ""))}</div>` : ""}${s.ll ? `<a class="sub" style="font-size:12.5px" href="https://www.google.com/maps/search/?api=1&query=${s.ll[0]},${s.ll[1]}" target="_blank" rel="noopener nofollow">${tx(s.llApprox ? "แผนที่ (ตำแหน่งระดับเมือง) ↗" : "แผนที่ ↗", s.llApprox ? "Map (town-level position) ↗" : "Map ↗")}</a>` : ""}</li>`;
@@ -3155,8 +3158,7 @@
     return `<svg class="spk" viewBox="0 0 ${W} ${H}" aria-label="กราฟราคา ${v.length} ครั้ง"><polyline points="${pts.join(" ")}"/><circle cx="${pts[pts.length - 1].split(",")[0]}" cy="${pts[pts.length - 1].split(",")[1]}" r="2.5"/></svg>`; };
   const delta = (cur, prev) => { if (typeof cur !== "number" || typeof prev !== "number" || cur === prev) return ""; const d = cur - prev;
     return `<span class="${d < 0 ? "gain" : "loss"}">${d < 0 ? "▼" : "▲"} ${thb(Math.abs(d))}</span>`; };
-  // the price files arrive one by one: redraw once for all of them, only on pages that show prices
-  let pxT = 0; const pxDraw = () => { clearTimeout(pxT); pxT = setTimeout(() => { if (["px", "trip", "pick", "plan"].includes(S.tab)) draw(); }, 80); };
+  const pxDraw = () => bgDraw("px", "trip", "pick", "plan");
   let PXSUM = null; fetch("data/px_summary.json").then(r => r.json()).then(j => { PXSUM = j; pxDraw(); }).catch(() => { });
   const pxStatic = (links) => { const d = PXSUM && PXSUM[HB.id]; if (!d || !(d.flights || []).length) return ""; const mx = Math.max(...d.flights.map(f => f.thb)), mn = Math.min(...d.flights.map(f => f.thb)), dm = x => { const t = String(x).split("-"); return (+t[2]) + " " + ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][(+t[1]) - 1] + " " + t[0]; };
     const rows = d.flights.map(f => `<tr><td>${esc(dm(f.dep))}</td><td style="width:55%"><div style="height:10px;border-radius:6px;background:linear-gradient(90deg,var(--accent,#c0392b),var(--accent,#c0392b));width:${Math.round(40 + 60 * (f.thb - mn) / Math.max(1, mx - mn) * 0.6)}%;opacity:${f.thb === mn ? 1 : .55}"></div></td><td class="num">${thb(f.thb)}</td><td class="num" style="opacity:.8">${f.directThb ? thb(f.directThb) : "–"}</td></tr>`).join("");
@@ -3164,7 +3166,7 @@
     return pxHubDetail() + tgCard() + hotelCard() + (HB.id === "tokyo" ? hotelsOther() : "") + pxCalc(d) + sec(`${ic("coin", "sm")} เช็กราคาล่าสุดก่อนจอง`, "", `<p class="mp-note" style="margin:0 0 8px">ราคาด้านบนเป็นค่าประมาณจากการค้นหาที่เก็บไว้ ไม่ใช่ราคาตอนจอง กดปุ่มด้านล่างเพื่อดูราคาจริงวันนี้</p>${links}`, 0); };
 
   const MTHX = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-  let PXH = null; fetch("data/px_history.json").then(r => r.json()).then(j => { PXH = j; if (S.tab === "px") pxDraw(); }).catch(() => { });
+  let PXH = null; fetch("data/px_history.json").then(r => r.json()).then(j => { PXH = j; bgDraw("px"); }).catch(() => { });
   const pxHist = (hid, k) => ((PXH && PXH[hid] && PXH[hid][k]) || []);
   const hubMonths = hid => { const o = {}; ((PXSUM && PXSUM[hid] && PXSUM[hid].flights) || []).forEach(f => { const k = String(f.dep).slice(0, 7); if (!o[k] || f.thb < o[k].thb) o[k] = f; }); return o; };
   const pxHubName = h => h === "tokyo" ? "Tokyo" : (HUBCFG[h] && HUBCFG[h].short) || h;
@@ -3231,7 +3233,7 @@
       nodes.forEach(n => { if (!THAI.test(n.__th || n.nodeValue) || !n.nodeValue.trim()) return; if (LANG === "en") { const core = (n.__th || n.nodeValue).trim().replace(/\s+/g, " "), t = i18nOne(core); if (t != null) { if (!n.__th) n.__th = n.nodeValue; n.nodeValue = t; } } else if (n.__th) { n.nodeValue = n.__th; n.__th = null; } });
       r.querySelectorAll("[placeholder],[title],[aria-label]").forEach(e => { for (const a of ["placeholder", "title", "aria-label"]) { const o = e.getAttribute("data-th-" + a); if (LANG === "en") { const v = o || e.getAttribute(a); if (v && THAI.test(v)) { const t = i18nOne(v.replace(/\s+/g, " ").trim()); if (t != null) { e.setAttribute("data-th-" + a, v); e.setAttribute(a, t); } } } else if (o) { e.setAttribute(a, o); e.removeAttribute("data-th-" + a); } } }); }); };
   // ---------- DOM post-processing after every render: (1) show baht next to yen amounts, (2) English dictionary (see I18N)
-  let FX = null; fetch("data/fx.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.rates && j.rates.THB) { FX = { r: j.rates.THB, d: j.date }; draw(); } }).catch(() => { });
+  let FX = null; fetch("data/fx.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.rates && j.rates.THB) { FX = { r: j.rates.THB, d: j.date }; bgDraw(); } }).catch(() => { });
   // one yen-baht rate for the whole page: the visitor's choice on the budget card, else the latest reference rate (data/fx.json), else a rough 0.21
   const rateNow = () => +S.rate || (FX && FX.r) || 0.21;
   const yenToBaht = (n) => { const v = n * rateNow(), r = v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v); return "฿" + r.toLocaleString("en-US"); };
@@ -3251,7 +3253,7 @@
     nodes.forEach(n => { const t = n.nodeValue; re.lastIndex = 0; let m, last = 0, frag = null; while ((m = re.exec(t))) { const a = +m[1].replace(/,/g, ""), b = m[2] ? +m[2].replace(/,/g, "") : null; if (a < 100 && !(b && b >= 100)) continue; frag = frag || document.createDocumentFragment(); const end = m.index + m[0].length; frag.appendChild(document.createTextNode(t.slice(last, end))); const sm = document.createElement("small"); sm.className = "fx"; sm.style.cssText = "color:var(--muted);font-weight:400;margin-left:3px;white-space:nowrap"; sm.textContent = "(≈" + yenToBaht(a) + (b ? "–" + yenToBaht(b).slice(1) : "") + ")"; frag.appendChild(sm); last = end; }
       if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(frag, n); } }); };
   // ---------- Telegram flight-price alert (card appears once data/telegram.json has the bot username)
-  let TGC = null; fetch("data/telegram.json").then(r => r.ok ? r.json() : null).then(j => { TGC = j; if (j && j.bot && S.tab === "px") draw(); }).catch(() => { });
+  let TGC = null; fetch("data/telegram.json").then(r => r.ok ? r.json() : null).then(j => { TGC = j; if (j && j.bot) bgDraw("px"); }).catch(() => { });
   const tgCard = () => { if (!TGC || !TGC.bot) return ""; const hubD = PXM && PXM.hubs && PXM.hubs[HB.id]; if (!hubD) return ""; const ms = Object.keys(hubD).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
     const all = ms.flatMap(m => [hubD[m].nonstop && hubD[m].nonstop[0], hubD[m].one && hubD[m].one[0]]).filter(Boolean).map(x => x.p); if (!all.length) return ""; const mn = Math.min(...all);
     if (!S.tgthr || S.tgHub !== HB.id) { S.tgthr = Math.max(3000, Math.floor(mn * 1.05 / 100) * 100); S.tgHub = HB.id; } S.tgm = S.tgm === "any" || ms.includes(S.tgm) ? S.tgm : "any";
@@ -4372,7 +4374,7 @@
   document.addEventListener("focusin", e => { if (!CANHOVER()) return; const el = e.target.closest && e.target.closest("[data-ph]"); if (el) { const r = el.getBoundingClientRect(); tipShow(el, r.left, r.bottom); } });
   document.addEventListener("focusout", () => { if (tip) tip.hidden = true; });
   document.addEventListener("scroll", () => { if (tip) tip.hidden = true; }, true);
-  applyEdits();
+  applyEdits(); await new Promise(r => setTimeout(r, 0)); // let the phone answer touches between start-up work and the first drawing
   if (S.tab === "plan" && !cur()) S.tab = "pick";
   try { const tq = new URLSearchParams(location.search).get("trip"); if (tq && /^[A-Za-z0-9_-]{8,6000}$/.test(tq)) { const r = importTrip("JPT1." + tq); if (r.ok) S.tab = "trip"; { const u = new URL(location.href); u.searchParams.delete("trip"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } } catch (e) { }
   draw(); wxLoad();
@@ -4382,5 +4384,5 @@
   // other cities' summaries are only needed to draw where a chosen pass reaches outside this base: load them when a pass is picked, not on every visit
   let othersAsked = false; loadOthers = async () => { if (othersAsked || !S.hpass || S.hpass === "none" || __slow) return; othersAsked = true; let n = 0; for (const h of __HUBS.filter(x => x !== __B)) { if (HUBDATA[h] && HUBDATA[h]._stub) { await __loadHub(h); n++; } } if (n && (S.tab === "pick" || S.tab === "lib")) draw(); };
   setTimeout(loadOthers, 1500);
-  PH_READY.then(() => { PHR = true; if (S.tab === "trip") autoToday(); draw(); });
+  PH_READY.then(() => { PHR = true; if (S.tab === "trip") autoToday(); draw(true); });
 })();
