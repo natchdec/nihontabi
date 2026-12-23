@@ -288,7 +288,7 @@ J = lambda *a: list(a)
 # id, letter, title th/en, tagline th/en, who th/en, days [(type, pass or None)]
 PLANS = [
  (MAIN, "", "ซากุระ Top 100 · 9 วัน 8 คืน (27 มี.ค.–4 เม.ย. 2027) จากนัมบะ", "Top 100 sakura · 9 days, 8 nights (27 Mar–4 Apr 2027) from Namba",
-  "ฮิโรชิมา · อิวาคุนิ · เกียวโต · โอโนมิจิ · วากายามะ · โกเบ · โคริยามะ เรียงตามวันบานเฉลี่ย ปิดท้ายที่ปราสาทโอซาก้า", "Hiroshima · Iwakuni · Kyoto · Onomichi · Wakayama · Kobe · Koriyama, ordered by average bloom date and ending at Osaka Castle",
+  "ฮิโรชิมา · อิวาคุนิ · เกียวโต · โอโนมิจิ · วากายามะ · โกเบ · โคริยามะ ปิดท้ายที่ปราสาทโอซาก้า", "Hiroshima · Iwakuni · Kyoto · Onomichi · Wakayama · Kobe · Koriyama, ending at Osaka Castle",
   "คนที่อยากไล่เก็บซากุระ Top 100 ของญี่ปุ่นฝั่งตะวันตก ถึงคันไซช่วงเย็นวันแรกและบินกลับช่วงเย็นวันสุดท้าย ไม่รวม Himeji, Hikone และ Arashiyama ซึ่งมีในแพลนอื่น", "For collecting western Japan's Top 100 cherry spots, arriving at Kansai in the evening and flying home in the evening. Himeji, Hikone and Arashiyama are in other plans",
   J(("arr", None), ("iwakuni", "S"), ("daigo_east", "S"), ("onomichi", "S"), ("wakayama", "S"), ("kobe4", "S"), ("kasagi", "S"), ("fushimi_jr", "S"), ("dep_castle", None))),
  ("osaka-sk9-alt-max", "A", "ซากุระ 9 วัน แบบ A · เก็บ Top 100 ให้มากที่สุด", "Sakura 9 days, option A · the most Top 100 spots",

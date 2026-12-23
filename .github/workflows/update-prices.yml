@@ -60,6 +60,12 @@ jobs:
       - name: Refresh sakura / autumn colour statistics (JMA; current-year observations appear when JMA publishes them)
         continue-on-error: true
         run: python3 scripts/build_seasons.py
+      - name: List pass prices and festival dates that need a new check (Mondays to the owner's Telegram, if TELEGRAM_OWNER_CHAT is set)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT: ${{ secrets.TELEGRAM_OWNER_CHAT }}
+        run: node scripts/stale_prices.mjs
       - name: Rebuild guide pages (price tables) and sitemap
         run: python3 scripts/build_pages.py
       - name: Stamp data URLs (content hashes in index.html; long-cache data files depend on this)
