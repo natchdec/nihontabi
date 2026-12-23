@@ -2025,12 +2025,22 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   { const seen = new Map(); PLANS.forEach(p => { if (p.car || !(p.days || []).length || !p.days.every(d => d.mod)) return; const k = p.days.map(d => d.mod).join(","), L = seen.get(k) || []; if (L.some(q => !q.months || !p.months || q.months.some(m => p.months.includes(m)))) p._dup = true; else { L.push(p); seen.set(k, L); } }); }
   PLANS.filter(p => p.car && p.carPlan && p.carPlan.mix).forEach(p => { const fx = d => { if (d && d.transit) MIX3H.forEach(([a, b]) => { d.transit = d.transit.replace(a, b); }); }; p.days.forEach(fx); ((p.en || {}).days || []).forEach(fx); });
   PLANS.filter(p => p.car).forEach(p => p.days.forEach(d => { if (d._carFixed) return; d._carFixed = 1; if (d.cityTrain) { d.transit = [d.intro, d.transit, d.outro].filter(Boolean).join(" · "); return; } d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(s.name || "")).map(s => Object.assign({}, s, { time: "" })); }));
-  // ORIG keeps the plan days by reference (no deep copy at startup: Osaka went from 13 MB to 97 MB heap and ~0.3 s with two full copies);
-  // only a day the user edited is replaced by a copy of the stored edit. Code that changes a day works on a copy (userEditDay), never in place.
-  const ORIG = PLANS.map(p => p.days.slice());
+  // The user's changes to a plan day are stored as operations (EDITS[planId][day n] = {b: which day it was made on, ops: [...]}) and replayed on the current
+  // day, so later data fixes reach edited days; when that day number now holds another day, the edit is left out. Entries with "stops" are full copies from older versions.
+  // Code that changes a day works on a copy, never in place: rawDays keeps the plan's own days by reference.
+  const RAWD = new WeakMap(), rawDays = p => { let r = RAWD.get(p); if (!r) RAWD.set(p, r = p.days.slice()); return r; };
   let EDITS = store.get("edits") || {};
-  const applyEdits = () => PLANS.forEach((p, pi) => { const ed = EDITS[p.id]; p.days = ed ? ORIG[pi].map(d => ed[d.n] ? JSON.parse(JSON.stringify(ed[d.n])) : d) : ORIG[pi].slice(); });
-  applyEdits();
+  const dayKey = d => d.mod || d.bgk || "", copyOf = o => JSON.parse(JSON.stringify(o));
+  // a stop is remembered by place and position, not by name (names change with the language and with text fixes)
+  const stopAt = (list, r) => { const g = pg(r.g), c = (list || []).map((s, i) => ({ i, k: g && pg(s.gps) ? hav(g, pg(s.gps)) : g || pg(s.gps) ? 9 : 0 })).filter(x => x.k < 0.2).sort((a, b) => Math.abs(a.i - r.i) - Math.abs(b.i - r.i)); return c.length ? c[0].i : -1; };
+  const editOp = (d, o) => {
+    if (o.t === "shift") d.stops.forEach(x => { const m = tmNum(x.time); if (m != null) x.time = tmStr(Math.max(0, m + o.v)); });
+    else if (o.t === "rm") { const k = stopAt(d.stops, o); if (k >= 0 && d.stops.length > 1) d.stops.splice(k, 1); }
+    else if (o.t === "add") { const m = MOD[o.m], L = m ? ((m.day || {}).stops || []).concat(m.more || []) : [], k = stopAt(L, o); if (k >= 0) { const c = copyOf(L[k]); c.time = ""; c.star = false; d.stops.push(c); } }
+    else if (o.t === "swap") { const m = MOD[o.m]; if (!m) return; const md = copyOf(m.day); ["title", "area", "transit", "must", "planB", "season", "stops", "eats"].forEach(k => { if (md[k] != null) d[k] = md[k]; }); d.mod = m.id; delete d.bgk; delete d.board; delete d.whyFull; d.suggest = md.suggest || undefined; } };
+  const editDay = (d, e) => { if (!e) return d; if (e.stops) return copyOf(e); if (!Array.isArray(e.ops) || e.b !== dayKey(d)) return d; const c = copyOf(d); c.stops = c.stops || []; e.ops.forEach(o => editOp(c, o)); c.aiEdited = c.userEdited = true; return c; };
+  const editPlan = p => { const raw = rawDays(p), ed = EDITS[p.id]; p.days = ed ? raw.map(d => editDay(d, ed[d.n])) : raw.slice(); };
+  const applyEdits = () => PLANS.forEach(p => { if (EDITS[p.id] || RAWD.has(p)) editPlan(p); });
   const saveEdits = () => store.set("edits", EDITS);
   let anim = true;
   const $ = s => document.querySelector(s);
@@ -2352,10 +2362,10 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   function adaptGen(p) {
     const base = p._orig || p, len = Math.max(LEN_MIN, Math.min(LEN_MAX, S.len || 6)), i = PLANS.findIndex(x => x.id === p.id);
     if (i < 0) return;
-    if (len === base.nDays) { if (p._orig) { PLANS[i] = base; ORIG[i] = JSON.parse(JSON.stringify(base.days)); } return; }
+    if (len === base.nDays) { if (p._orig) { PLANS[i] = base; editPlan(base); } return; }
     if (p.nDays === len && p._orig && p.months && p.months.includes(S.month) === ((p._orig.months || []).includes(S.month))) return;
     const np = adaptFor(base);
-    if (np) { PLANS[i] = np; ORIG[i] = JSON.parse(JSON.stringify(np.days)); }
+    if (np) { PLANS[i] = np; editPlan(np); }
   }
   function adaptFor(base) { // the generated plan rebuilt to the chosen day count and month (cached); null when it is already that length or cannot be rebuilt
     const len = Math.max(LEN_MIN, Math.min(LEN_MAX, S.len || 6)); if (!base.gen || !base.nDays || len === base.nDays) return null;
@@ -2462,7 +2472,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     return { food, act, paid: paid.length, foodDays: days.filter(d => (d.eats || []).some(e => yenMid(e.price) > 0)).length };
   }
   // transport of a plan per person: its budget + added days + the airport trips when the plan's own figure does not already contain them (generated plans add the arrival/departure fares; the others say so in their note)
-  const planTrans = (p, days) => { const tb = p.transportBudget || {}, base = tb.adultJPY || 0, swap = (p.gen || p.auto) && !p.car && days.some((d, i) => (((ORIG[PLANS.indexOf(p)] || [])[i]) || d).mod !== d.mod), rc = swap ? planCalc(p, days) : null, inc = !!(p.car || p.gen || p.auto || /skyliner|สนามบิน|airport|KIX|NRT|HND|\bARR\b/i.test(String(tb.note || "")));
+  const planTrans = (p, days) => { const tb = p.transportBudget || {}, base = tb.adultJPY || 0, swap = (p.gen || p.auto) && !p.car && days.some((d, i) => (rawDays(p)[i] || d).mod !== d.mod), rc = swap ? planCalc(p, days) : null, inc = !!(p.car || p.gen || p.auto || /skyliner|สนามบิน|airport|KIX|NRT|HND|\bARR\b/i.test(String(tb.note || "")));
     const f = k => (MOD[k] && MOD[k].fare && MOD[k].fare.singleRT) || 0, air = inc ? 0 : f("arrival") + f("departure"), extra = days.filter(d => d.extra).reduce((a, d) => a + (dayFare(d) || 2000), 0);
     if (rc) { const t = Math.round(rc.own ? rc.own.total : rc.base); return { base: t, air: 0, extra: 0, inc: true, trans: t }; }
     return { base, air, extra, inc, trans: base + air + extra }; };
@@ -2812,7 +2822,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       const ids = new Set(r.days.map(d => d.mod).filter(m => m && MOD[m] && MOD[m].kind !== "arrival" && MOD[m].kind !== "departure"));
       if (have.some(h => jc(h, ids) >= 0.6)) continue;
       const np = apToPlan(r); np.id = [HB.id, "pf", pid, mo, L, added].join("-"); np.mode = HB.id; np.gen = true; np.auto = false; np.hub = HB.id; np.months = [mo]; np.xpass = [pid];
-      PLANS.push(np); ORIG.push(JSON.parse(JSON.stringify(np.days))); have.push(ids); added++; }
+      PLANS.push(np); have.push(ids); added++; }
   }
   const THEME_MON = { sakura: ["mar", "apr", "may"], foliage: ["sep", "oct", "nov", "dec"], snow: ["dec", "jan", "feb", "mar"] };
   const themeOkNow = t => S.mall || !THEME_MON[t] || THEME_MON[t].includes(S.month);
@@ -2824,7 +2834,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   const favStrip = () => { const F = (S.fav || []).filter(f => f && f.h && f.id && (f.h !== HB.id || PLANS.some(x => x.id === f.id))); if (!F.length) return "";
     return `<section class="glass" style="padding:12px 16px;margin:0 0 12px"><b>♥ ${E(tx("แผนที่บันทึกไว้", "Saved plans"))} (${F.length})</b><div class="chips" style="margin-top:8px">${F.map(f => { const p = f.h === HB.id ? PLANS.find(x => x.id === f.id) : null, nm = String(p ? planTitle(p) : f.t || f.id); return `<button class="chip" data-act="favgo" data-v="${esc(f.h + ":" + f.id)}">${f.h !== HB.id ? E(((HUBCFG[f.h] || {}).short || f.h) + " · ") : ""}${E(nm.length > 46 ? nm.slice(0, 45) + "…" : nm)}</button>`; }).join("")}</div></section>`; };
   function vPick() {
-    PLANS.forEach((x, i) => { if (x && x.gen && x._orig) { PLANS[i] = x._orig; ORIG[i] = JSON.parse(JSON.stringify(x._orig.days)); } }); // rank and filter on the stored plans, so the list does not reshuffle after a plan was opened (cards still show the rebuilt length via adaptFor)
+    PLANS.forEach((x, i) => { if (x && x.gen && x._orig) { PLANS[i] = x._orig; } }); // rank and filter on the stored plans, so the list does not reshuffle after a plan was opened (cards still show the rebuilt length via adaptFor)
     if (!S.mall && (S.themes || []).some(t => !themeOkNow(t))) { S.themes = S.themes.filter(themeOkNow); save(); }
     passFill();
     const chips = (arr, key, multi) => arr.map(([v, l]) => { const on = multi ? S[key].includes(v) : S[key] === v;
@@ -2850,7 +2860,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
             const ids = ms({ days: r.days }); if (have.some(h => jc(h, ids) >= 0.6)) continue;
             const np = apToPlan(r); np.id = [HB.id, "tf", tk.replace(/[^a-z0-9]+/gi, "_"), added].join("-"); np.mode = HB.id === "tokyo" ? "city" : HB.id; np.gen = true; np.auto = false; np.hub = HB.id; np.months = [S.month]; np.themes = S.themes.slice(); np.tf = 1;
             if (HB.id === "tokyo") np.mode = (np.xpass || []).includes("jre_eastpass_new") ? "east" : (np.xpass || []).length ? "wide" : "city";
-            PLANS.push(np); ORIG.push(JSON.parse(JSON.stringify(np.days))); have.push(ids); added++; } } } }
+            PLANS.push(np); have.push(ids); added++; } } } }
     const modSet = p => new Set((p.days || []).map(d => d.mod).filter(m => m && !/^(arrival|departure)$|arrival$|departure$/.test(m)));
     const jac = (A, B) => { if (!A.size || !B.size) return 0; let i = 0; A.forEach(x => { if (B.has(x)) i++; }); return i / (A.size + B.size - i); };
     const diverse = arr => { if (arr.length < 3) return arr; const sets = new Map(arr.map(p => [p, modSet(p)])), out = [], rest = arr.slice();
@@ -3203,11 +3213,12 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     return `<li class="st leg"><div class="st-time"></div><div class="st-rail"></div><div class="st-body"><div class="leg-txt ${L.mode}">${txt}<a class="btn sm" href="${esc(dirUrl(o, d, L.mode === "transit" ? "transit" : "walking"))}" target="_blank" rel="noopener">ดูเส้นทางจริง</a></div></div></li>`;
   }
   // ---------- user edits on a ready-made plan day: remove stops, add stops from other cities, swap the whole day
-  function userEditDay(mutate) {
+  function userEditDay(op) {
     const p = cur(); if (!p) return; const d = applyPassOpt(p, planDays(p))[S.day]; if (!d || d.extra) return;
-    const base = p.days.find(x => x.n === d.n); if (!base) return;
-    const nd = JSON.parse(JSON.stringify(base)); mutate(nd, base); nd.aiEdited = true; nd.userEdited = true;
-    (EDITS[p.id] = EDITS[p.id] || {})[nd.n] = nd; saveEdits(); applyEdits(); render();
+    const base = rawDays(p).find(x => x.n === d.n); if (!base) return; const E0 = EDITS[p.id] = EDITS[p.id] || {}; let e = E0[d.n];
+    if (e && e.stops && op.t !== "swap") { e = copyOf(e); editOp(e, op); } // an older full copy: keep changing the copy
+    else { const L = e && !e.stops && e.b === dayKey(base) && op.t !== "swap" ? e.ops.slice() : [], z = L[L.length - 1]; if (op.t === "shift" && z && z.t === "shift") { L.pop(); if (z.v + op.v) L.push({ t: "shift", v: z.v + op.v }); } else L.push(op); e = { b: dayKey(base), ops: L }; }
+    if (e.ops && !e.ops.length) delete E0[d.n]; else E0[d.n] = e; saveEdits(); applyEdits(); render();
   }
   function dayEditPanel(p, d) {
     if (d.extra) return `<p class="sub" style="margin:8px 0 0">วันเสริมแก้ไขไม่ได้ — ลดจำนวนวันด้วยปุ่ม − แทน</p>`;
@@ -3782,40 +3793,46 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     const d = WX.by[wxKey(w0.c)], i = d ? d.time.indexOf(wxDate(k)) : -1; if (i < 0) return "";
     const c = d.weather_code[i], hi = d.temperature_2m_max[i], lo = d.temperature_2m_min[i], p = d.precipitation_probability_max[i]; if (![c, hi, lo].every(Number.isFinite)) return "";
     const snowy = (c >= 71 && c <= 77) || c === 85 || c === 86 || lo <= 1, w = wxCode(c), wet = (Number.isFinite(p) && p >= 60) || c >= 51, hasB = !!(day && day.planB);
-    return `${E(w0.n)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(snowy ? tx("ฝน/หิมะ", "Rain/snow") : tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" data-v="${inPlan ? "plan" : "trip"}" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
+    return `${E(w0.n)}: ${w[0]} ${esc(tx(w[1], w[2]))} · ${Math.round(hi)}°/${Math.round(lo)}°${Number.isFinite(p) ? ` · ${esc(snowy ? tx("ฝน/หิมะ", "Rain/snow") : tx("ฝน", "Rain"))} ${Math.round(p)}%` : ""} <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(tx("สภาพอากาศ", "Weather"))}: Open-Meteo.com</a>${wet && hasB ? `<br><button class="btn sm" data-act="wxplanb" style="margin-top:4px">☔ ${esc(tx("ฝนมีโอกาสสูง ดูแผนสำรองของวันนี้", "Rain likely: see today's backup plan"))}</button>` : ""}`;
   };
   const wxPaint = () => document.querySelectorAll("[data-wx]").forEach(el => { el.innerHTML = wxHtml(+el.dataset.wx, el.dataset.wxp === "1"); });
   // ask for every trip day inside the window at once, so the whole trip is on the device before going offline
   const wxLoad = () => { try { if (!TRIPMINE || !S.tstart) return; tripPlan().days.forEach((d, k) => { const a = wxAhead(k); if (a >= 0 && a <= 15) wxWant(wxPlace(d).c); }); } catch (e) { } };
 
-  function tripDayDetail() {
-    const tp = tripPlan(), d = tp.days[S.tday];
-    return `<header class="dh glass rv" style="--i:4">
-        <div class="label"><span class="dnum">DAY ${S.tday + 1}</span>${E(d.area)}${d.aiEdited ? ` · <span class="tag shu">แก้ด้วย AI</span> <button class="btn sm" data-act="resetmday" data-id="${esc(d.mid)}">คืนค่าเดิม</button>` : ""}</div>
+  // the facts of one day, shared by the day page, the printout and the text for LINE: [key, label, text]
+  const dayFacts = (d, tr) => [["go", tx("การเดินทาง", "Transport"), tr || d.transit], ["board", tx("ขึ้นรถที่", "Board at"), d.board], ["pass", tx("Pass ที่ใช้", "Pass used"), d.passUsed], ["must", tx("ห้ามพลาด", "Must-see"), d.must], ["rain", tx("ฝนตก/ปิด", "Rain/closed"), d.planB]].filter(x => x[2]);
+  // one day, the same in "My trip" and in a plan. o: i (day index), days, act (pager button), p (the plan; none for the trip), tag (text after the area), after (html below the timeline)
+  function dayView(d, o) {
+    const p = o.p, i = o.i, id = d.mod || d.mid, F = Object.fromEntries(dayFacts(d, p ? dayTr(p, d, i) : "").map(x => [x[0], x])), row = (k, html) => F[k] ? `<div class="wide"><dt>${esc(F[k][1])}</dt><dd>${html || E(F[k][2])}</dd></div>` : "";
+    const note = (k, cls, at) => F[k] ? `<div class="note${cls}"${at || ""}><span>${esc(F[k][1])}</span><p>${E(F[k][2])}</p></div>` : "", more = (sum, t) => `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">${sum}</summary><p>${E(t)}</p></details>`;
+    const t = String((p ? daySeasonLine(d) : d.season) || ""), sp = t.lastIndexOf(" ", 230), short = t.length > 230 ? t.slice(0, sp > 120 ? sp : 230) + "…" : t, sl = p && p.car ? "" : farSuggest(d, MOD[id]);
+    const go = (k, l) => `<button class="btn" data-act="${o.act}" data-v="${k}">${l}</button>`;
+    return `<header class="dh glass rv" style="--i:${p ? 2 : 4}">
+        <div class="label"><span class="dnum">DAY ${i + 1}</span>${E(d.area)}${o.tag || ""}</div>
         <h2>${E(d.title)}</h2>
-        <p class="sub wx" data-wx="${S.tday}">${wxHtml(S.tday)}</p>
+        <p class="sub wx" data-wx="${i}"${p ? ' data-wxp="1"' : ""}>${wxHtml(i, !!p)}</p>
         <dl class="facts">
-          <div class="wide"><dt>การเดินทาง</dt><dd>${E(d.transit)}</dd></div>
-          ${d.board ? `<div class="wide"><dt>${tx("ขึ้นรถที่", "Board at")}</dt><dd>${E(d.board)}</dd></div>` : ""}
-          <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
-          ${hotelLine(d.mod || d.mid || modOfDay(d))}
-          ${verifiedRow(MOD[d.mod || d.mid])}
+          ${row("go")}${row("board")}${row("pass", passBadge2(d) + " " + E(d.passUsed))}
+          ${hotelLine(id || modOfDay(d))}
+          ${verifiedRow(MOD[id])}
         </dl>
         <div class="notes">
-          <div class="note n1"><span>ห้ามพลาด</span><p>${E(d.must)}</p></div>
-          <div class="note" id="tripPlanB"><span>ฝนตก/ปิด</span><p>${E(d.planB)}</p></div>
-          <div class="note"><span>ตามเดือน</span><p>${E(d.season)}</p></div>
-          ${timingNote(d, false)}
-          ${farSuggest(d, MOD[d.mid]) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d, MOD[d.mid]))}</p></div>` : ""}
+          ${note("must", " n1")}${note("rain", "", ' id="dayPlanB"')}
+          ${short || d.whyFull ? `<div class="note"><span>${tx("ตามเดือน", "By month")}</span>${short ? `<p>${E(short)}</p>` : ""}${t.length > 230 ? more("ดูทั้งหมด", t) : ""}${d.whyFull ? more("ทำไมระบบเลือกวันนี้", d.whyFull) : ""}</div>` : ""}
+          ${timingNote(d, !!p && !d.extra)}
+          ${sl ? `<div class="note"><span>${tx("ที่นอน", "Where to sleep")}</span><p>${E(sl)}</p></div>` : ""}
         </div>
       </header>
       ${dayMap(d)}
       ${dayRouteBtn(d)}
-      <ol class="tline glass">${stopsHtml(d, false, tripPlan().days, S.tday)}</ol>
-      ${(d.eats || []).length ? sec(`${ic("bowl", "sm")} กินอะไรดีวันนี้`, "", (d.eats || []).map(eatItem).join("") + dietBtn(), 5) : ""}
-      ${eventsSec(d.mid)}
-      <div class="pager">${S.tday > 0 ? `<button class="btn" data-act="viewday" data-v="${S.tday - 1}">${ic("left","sm")}D${S.tday}</button>` : "<span></span>"}${S.tday < tp.days.length - 1 ? `<button class="btn" data-act="viewday" data-v="${S.tday + 1}">D${S.tday + 2}${ic("chev","sm")}</button>` : ""}</div>`;
+      <ol class="tline glass">${stopsHtml(d, !!p && !d.extra, o.days, i)}</ol>
+      ${o.after || ""}
+      ${(d.eats || []).length ? sec(`${ic("bowl", "sm")} กินอะไรดีวันนี้`, "", (d.eats || []).map(eatItem).join("") + dietBtn(), 4) : ""}
+      ${eventsSec(id)}
+      <div class="pager">${i > 0 ? go(i - 1, `${ic("left", "sm")}D${i}`) : "<span></span>"}${i < o.days.length - 1 ? go(i + 1, `D${i + 2}${ic("chev", "sm")}`) : ""}</div>`;
   }
+  const tripDayDetail = () => { const days = tripPlan().days, d = days[S.tday];
+    return dayView(d, { i: S.tday, days, act: "viewday", tag: d.aiEdited ? ` · <span class="tag shu">${tx("ปรับเอง", "Edited")}</span> <button class="btn sm" data-act="resetmday" data-id="${esc(d.mid)}">คืนค่าเดิม</button>` : "" }); };
   const fold = (title, sub, html) => html ? `<details class="fold glass"><summary><b>${E(title)}</b><span class="sub">${E(sub)}</span></summary>${html}</details>` : "";
   // ---------- "today" card on the trip tab: remembers the trip start date and opens the matching day
   const todayCard = () => {
@@ -4277,7 +4294,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       carPlan: { airport: code, airportName: apt[1], airportTh: apt[2], airportBack: code2, airportBackTh: apt2[2], airportBackName: apt2[1], oneWay, oneWayFee: owFee, pickupDay: 1, returnDay: N, rentalDays, km: totKm, rental, rentalPerDay, rentalVerified: true, rentalNational: code !== "HND" && code !== "NRT", fuel, toll, parking: park, total, perPerson2: pp, style: "auto", days: order.map((id, i) => ({ mod: id, min: legs[i].min, km: legs[i].km, toll: legs[i].toll })), back: { min: back.min, km: back.km } }, days, en: planEn };
     return { plan, err: "" };
   };
-  const apStore = plan => { const i = PLANS.findIndex(x => x.id === "auto-plan"); if (i >= 0) { PLANS[i] = plan; ORIG[i] = JSON.parse(JSON.stringify(plan.days)); } else { PLANS.push(plan); ORIG.push(JSON.parse(JSON.stringify(plan.days))); } };
+  const apStore = plan => { const i = PLANS.findIndex(x => x.id === "auto-plan"); if (i >= 0) PLANS[i] = plan; else PLANS.push(plan); };
   const apBuild = () => {
     if (AP.drive) { const r = carBuild(); AP.built = r; AP.key = ""; if (r.plan) apStore(r.plan); return r; }
     const v = AP_VARS.find(x => x[0] === (AP.variant || "bal")) || AP_VARS[0];
@@ -4288,7 +4305,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     if (AP.strat === "select" && !AP.passes.length) built.err = "เลือก Pass อย่างน้อย 1 ใบ หรือเปลี่ยนเป็น “ให้ระบบเลือก”";
     else { try { const r = PlanEngine.generate(o, apData()); if (r && r.ok) { if (apDays() > (S.len || 6)) r.warnings = [`เลือกไว้ ${apMust().length} เมือง ต้องใช้อย่างน้อย ${apDays()} วัน (รวมวันมาถึงและวันกลับ) ระบบจึงขยายจาก ${S.len || 6} วันเป็น ${apDays()} วัน`].concat(r.warnings || []); built = { r, plan: apToPlan(r) }; } else built.err = (r && (r.error || (r.errors || []).join(" / "))) || "จัดแพลนไม่ได้ ลองเปลี่ยนเงื่อนไข"; } catch (e) { built.err = "จัดแพลนไม่ได้: " + (e && e.message || e); } }
     AP.key = key; AP.built = built;
-    if (built.plan) { const i = PLANS.findIndex(x => x.id === "auto-plan"); if (i >= 0) { PLANS[i] = built.plan; ORIG[i] = JSON.parse(JSON.stringify(built.plan.days)); } else { PLANS.push(built.plan); ORIG.push(JSON.parse(JSON.stringify(built.plan.days))); } }
+    if (built.plan) { apStore(built.plan); }
     return built;
   };
   const apToPlan = r => {
@@ -4647,31 +4664,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       ${hubCard(days, "")}
       ${infoTrip(days)}
       <div class="stripw"><button type="button" class="sn l" data-act="stripgo" data-v="-1" aria-label="ก่อนหน้า">‹</button><button type="button" class="sn r" data-act="stripgo" data-v="1" aria-label="ถัดไป">›</button><div class="strip rv" style="--i:1" role="tablist" aria-label="เลือกวัน">${dayChips}</div></div>
-      <header class="dh glass rv" style="--i:2">
-        <div class="label"><span class="dnum">DAY ${S.day + 1}</span>${E(d.area)}${d.optional ? ` · <span class="tag warn">ตัดได้ถ้าไป 5 วัน</span>` : ""}${d.aiEdited ? ` · <span class="tag shu">${d.userEdited ? "ปรับเอง" : "แก้ด้วย AI"}</span> <button class="btn sm" data-act="resetday" data-v="${esc(d.n)}">คืนค่าเดิม</button>` : ""}</div>
-        <h2>${E(d.title)}</h2><p class="sub wx" data-wx="${S.day}" data-wxp="1">${wxHtml(S.day, true)}</p>
-        <dl class="facts">
-          <div class="wide"><dt>การเดินทาง</dt><dd>${E(dayTr(p, d, S.day))}</dd></div>
-          ${d.board ? `<div class="wide"><dt>${tx("ขึ้นรถที่", "Board at")}</dt><dd>${E(d.board)}</dd></div>` : ""}
-          <div class="wide"><dt>Pass ที่ใช้</dt><dd>${passBadge2(d)} ${E(d.passUsed)}</dd></div>
-          ${hotelLine(d.mod || d.mid || modOfDay(d))}
-          ${verifiedRow(MOD[d.mod || d.mid])}
-        </dl>
-        <div class="notes">
-          <div class="note n1"><span>ห้ามพลาด</span><p>${E(d.must)}</p></div>
-          <div class="note" id="planPlanB"><span>ฝนตก</span><p>${E(d.planB)}</p></div>
-          <div class="note"><span>ตามฤดู</span>${(() => { const t = daySeasonLine(d), short = t.length > 230 ? t.slice(0, t.lastIndexOf(" ", 230) > 120 ? t.lastIndexOf(" ", 230) : 230) + "…" : t; return `${short ? `<p>${E(short)}</p>` : ""}${t.length > 230 ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ดูทั้งหมด</summary><p>${E(t)}</p></details>` : ""}`; })()}${d.whyFull ? `<details><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">ทำไมระบบเลือกวันนี้</summary><p>${E(d.whyFull)}</p></details>` : ""}</div>
-          ${timingNote(d, !d.extra)}
-          ${!p.car && farSuggest(d) ? `<div class="note"><span>ที่นอน</span><p>${E(farSuggest(d))}</p></div>` : ""}
-        </div>
-      </header>
-      ${dayMap(d)}
-      ${dayRouteBtn(d)}
-      <ol class="tline glass">${stopsHtml(d, !d.extra, days, S.day)}</ol>
-      ${dayEditPanel(p, d)}
-      ${(d.eats || []).length ? sec(`${ic("bowl","sm")} กินอะไรดีวันนี้`, "", (d.eats || []).map(eatItem).join("") + dietBtn(), 4) : ""}
-      ${eventsSec(d.mod)}
-      <div class="pager">${S.day > 0 ? `<button class="btn" data-act="day" data-v="${S.day - 1}">${ic("left","sm")}D${S.day}</button>` : "<span></span>"}${S.day < days.length - 1 ? `<button class="btn" data-act="day" data-v="${S.day + 1}">D${S.day + 2}${ic("chev","sm")}</button>` : ""}</div>
+      ${dayView(d, { p, i: S.day, days, act: "day", after: dayEditPanel(p, d), tag: (d.optional ? ` · <span class="tag warn">ตัดได้ถ้าไป 5 วัน</span>` : "") + (d.aiEdited ? ` · <span class="tag shu">ปรับเอง</span> <button class="btn sm" data-act="resetday" data-v="${esc(d.n)}">คืนค่าเดิม</button>` : "") })}
 ` : ""}
       ${pt === "money" ? `
       ${p.car ? carPlanCard(p) : planPassCmp(p, days) || passPlanCard(p, days)}
@@ -4901,8 +4894,8 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     if (a === "cmon") { S.cm = +v; S.cday = null; return render(); }
     if (a === "cday") { S.cday = +v; return render(); }
     if (a === "pmore") { S.pexp = S.pexp || {}; S.pexp[v] = !S.pexp[v]; return render(); }
-    if (a === "shifttime") { const delta = +v; userEditDay(nd => { nd.stops.forEach(x => { const m = tmNum(x.time); if (m != null) x.time = tmStr(Math.max(0, m + delta)); }); }); return; }
-    if (a === "stoprm") { userEditDay(nd => { const k = +v; if (nd.stops.length > 1 && nd.stops[k]) nd.stops.splice(k, 1); }); return; }
+    if (a === "shifttime") { if (+v) userEditDay({ t: "shift", v: +v }); return; }
+    if (a === "stoprm") { const p = cur(), d = p && applyPassOpt(p, planDays(p))[S.day], s = d && (d.stops || [])[+v]; if (s && d.stops.length > 1) userEditDay({ t: "rm", g: s.gps || "", i: +v }); return; }
     if (a === "dpgo") { S.dpMode = v; S.dpDay = S.day; S.dpick = ""; return go("lib"); }
     if (a === "dpcancel") { S.dpMode = null; S.day = S.dpDay || 0; return go("plan"); }
     if (a === "clayer") { S.clayer = v; S.pcity = null; S.pspoke = null; return render(); }
@@ -4918,9 +4911,9 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
     if (a === "dpnear") { S.dpNear = S.dpNear === false; return render(); }
     if (a === "dpdone") { S.dpMode = null; S.dpick = ""; return render(); }
     if (a === "dppick") { const id = t.dataset.id, m = MOD[id]; if (!m) return; S.day = S.dpDay || 0;
-      if (S.dpMode === "swap") { S.tab = "plan"; userEditDay((nd, base) => { const md = JSON.parse(JSON.stringify(m.day)); ["title", "area", "transit", "must", "planB", "season", "stops", "eats"].forEach(k => { if (md[k] != null) nd[k] = md[k]; }); nd.mod = m.id; delete nd.bgk; nd.passUsed = base.passUsed; nd.suggest = md.suggest || undefined; S.dpMode = null; S.dpick = ""; }); window.scrollTo({ top: 0 }); return; }
+      if (S.dpMode === "swap") { S.tab = "plan"; S.dpMode = null; S.dpick = ""; userEditDay({ t: "swap", m: m.id }); window.scrollTo({ top: 0 }); return; }
       S.dpick = id; return go("plan"); }
-    if (a === "dpadd") { const m = MOD[S.dpick]; if (!m) return; const st = (m.day.stops || []).concat(m.more || [])[+v]; if (!st) return; userEditDay(nd => { const c = JSON.parse(JSON.stringify(st)); c.time = ""; c.star = false; nd.stops.push(c); }); return; }
+    if (a === "dpadd") { const m = MOD[S.dpick]; if (!m) return; const st = (m.day.stops || []).concat(m.more || [])[+v]; if (st) userEditDay({ t: "add", m: m.id, g: st.gps || "", i: +v }); return; }
     if (a === "cstyle") { S.cs = v; return render(); }
     if (a === "passopt") { S.passOpt = v; return render(); }
     if (a === "themeall") { S.themes = []; return render(); }
@@ -5002,11 +4995,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       const days = tripPlan().days.map(x => ({ title: x.title, stops: x.stops, transit: x.transit })); saveIcs(buildIcs(days, "trip", iv), "japan-my-trip.ics"); return; }
     if (a === "icsplan") { const p = cur(); if (!p) return; const days = applyPassOpt(p, planDays(p)); const iv = (document.getElementById("icsDate") || {}).value; const msg = document.getElementById("icsMsg");
       if (!iv || !/^\d{4}-\d{2}-\d{2}$/.test(iv)) { if (msg) msg.textContent = "เลือกวันเริ่มทริปก่อน"; return; }
-      const ymd = d0 => d0.toISOString().slice(0, 10).replace(/-/g, ""); const base = new Date(iv + "T00:00:00Z"); const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      const ev = days.map((d, i) => { const s0 = new Date(base.getTime() + i * 86400000), e0 = new Date(base.getTime() + (i + 1) * 86400000); const desc = (d.stops || []).map(x => (x.time ? x.time + " " : "") + x.name).join("\n") + (d.transit ? "\nการเดินทาง: " + d.transit : "");
-        return ["BEGIN:VEVENT", "UID:jpt-" + p.id + "-" + i + "-" + iv + "@japan-trip-planner", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(s0), "DTEND;VALUE=DATE:" + ymd(e0), "SUMMARY:" + icsEsc("ญี่ปุ่น D" + (i + 1) + ": " + d.title), "DESCRIPTION:" + icsEsc(desc), "END:VEVENT"].join("\r\n"); });
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Japan Trip Planner//TH", "CALSCALE:GREGORIAN"].concat(ev, ["END:VCALENDAR"]).join("\r\n");
-      (async () => { try { const dl = await window.claude.use("downloads"); if (!dl) { if (msg) msg.textContent = "บันทึกไฟล์ไม่ได้ในหน้านี้"; return; } await dl.save({ filename: "japan-" + p.id + ".ics", data: ics }); if (msg) msg.textContent = "บันทึกแล้ว ✓ เปิดไฟล์ .ics เพื่อเพิ่มลงปฏิทิน"; } catch (e) { if (msg) msg.textContent = "บันทึกไฟล์ไม่ได้ในหน้านี้"; } })(); return; }
+      saveIcs(buildIcs(days, p.id, iv), "japan-" + p.id + ".ics"); return; }
     if (a === "copytrip") { const txt = tripSummaryText(); const done = ok => { t.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้ ลองเลือกข้อความด้านล่าง";
         if (!ok) { let ta = document.getElementById("copyTa"); if (!ta) { ta = document.createElement("textarea"); ta.id = "copyTa"; ta.className = "inp"; ta.readOnly = true; ta.rows = 8; t.closest(".actions").after(ta); } ta.value = txt; ta.focus(); ta.select(); } };
       try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); } return; }
@@ -5016,7 +5005,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       const stopH = x => full ? `<li>${thumb(x)}<b>${eh(x.time)} ${eh(x.name)}</b>${x.dur ? " · " + eh(x.dur) : ""}${x.cost ? " · " + eh(x.cost) : ""}<br>${eh(x.hi)}</li>` : `<li><b>${eh(x.time)} ${eh(x.name)}</b>${x.cost ? " · " + eh(x.cost) : ""}</li>`;
       const body = `<h1>${eh(ptitle)}</h1>${full && pen(p, "tagline") ? `<p class="tl">${eh(genLine(p, days, "tagline"))}</p>` : ""}<p>${days.length} วัน · ฐานที่พัก ${eh(HB.short)} · เดือน ${eh(MTH[S.month])}${isTrip ? "" : " · ค่าเดินทาง/คน ประมาณ " + eh(yen(p.transportBudget && p.transportBudget.adultJPY))}</p>`
         + ((p.passes || []).length ? `<h2>Pass</h2><ul>${p.passes.map(x => `<li><b>${eh(x.name)}</b> ${eh(x.days)} · ${eh(yen(x.adult))}${full ? "<br>" + eh(x.note) : ""}</li>`).join("")}</ul>` : "")
-        + days.map((d, i) => `<section><h2>วัน ${i + 1}: ${eh(d.title)}</h2><p class="m">${eh(d.area)}</p><p><b>การเดินทาง:</b> ${eh(isTrip ? d.transit : dayTr(p, d, i))}</p>` + (d.board ? `<p><b>${tx("ขึ้นรถที่", "Board at")}:</b> ${eh(d.board)}</p>` : "") + (full ? `<p><b>Pass:</b> ${eh(d.passUsed)}</p><p><b>ห้ามพลาด:</b> ${eh(d.must)}</p><p><b>ถ้าฝนตก/ปิด:</b> ${eh(d.planB)}</p>` : "")
+        + days.map((d, i) => `<section><h2>วัน ${i + 1}: ${eh(d.title)}</h2><p class="m">${eh(d.area)}</p>` + dayFacts(d, isTrip ? "" : dayTr(p, d, i)).filter(x => full || x[0] === "go" || x[0] === "board").map(x => `<p><b>${eh(x[1])}:</b> ${eh(x[2])}</p>`).join("")
           + `<ol>${(d.stops || []).map(stopH).join("")}</ol>`
           + (full && (d.eats || []).length ? `<p><b>กินอะไรดี:</b> ${d.eats.map(e => eh(e.name) + (e.price ? " (" + eh(e.price) + ")" : "")).join(" · ")}</p>` : "") + `</section>`).join("")
         + `<p class="m" style="margin-top:18px">${tx("สร้างจาก Nihontabi · nihontabi.web.app · ราคาและเวลาเป็นค่าประมาณ ตรวจซ้ำก่อนเดินทาง", "Made with Nihontabi · nihontabi.web.app · Prices and times are estimates; please re-check before you travel")}</p>`;
@@ -5037,14 +5026,14 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
       if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) { if (msg) msg.textContent = tx("ติดตั้งเป็นแอปอยู่แล้ว ✓","Already installed as an app ✓"); return; }
       if (ev) { ev.prompt(); window.__ntInstall = null; return; }
       if (msg) msg.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent) ? tx("บน iPhone: แตะปุ่มแชร์ (ไอคอนสี่เหลี่ยมมีลูกศรขึ้น) ใน Safari แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\"", "On iPhone: tap the Share button (the square with an up arrow) in Safari, then choose \"Add to Home Screen\".") : tx("เปิดเมนูของเบราว์เซอร์ แล้วเลือก \"ติดตั้งแอป\" หรือ \"เพิ่มไปยังหน้าจอหลัก\"", "Open the browser menu, then choose \"Install app\" or \"Add to Home screen\"."); return; }
-    if (a === "wxplanb") { const n = document.getElementById(v === "plan" ? "planPlanB" : "tripPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (a === "wxplanb") { const n = document.getElementById("dayPlanB"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (a === "useplan") { importPlan(t.dataset.id); go("trip"); if (window.__ntNudge) window.__ntNudge(); return; }
     if (a === "tripundo") { const pv = store.get("tripPrev"); if (pv && Array.isArray(pv.days)) { pv.days.forEach(d => (d.opts || []).forEach(ensureMod)); if (validTrip(pv)) { pv.days.forEach(d => { if (!(d.pick >= 0 && d.pick < d.opts.length)) d.pick = 0; }); TRIP = pv; S.tday = 0; S.importNote = "คืนทริปเดิมแล้ว"; } } S.tripUndo = 0; store.set("tripPrev", null); saveTrip(); return render(); }
-    if (a === "copyplan") { const p = cur(), days = applyPassOpt(p, planDays(p)), tx = ["✈ " + planTitle(p), genLine(p, days, "tagline"), (LANG === "en" ? `${days.length} days · base ${HB.short} · transport per person ~${yen(p.transportBudget?.adultJPY)}` : `${days.length} วัน · ฐาน ${HB.short} · ค่าเดินทาง/คน ~${yen(p.transportBudget?.adultJPY)}`), ""];
-      (p.passes || []).forEach(x => tx.push(`🎫 ${x.name} ${x.days} ${yen(x.adult)}`));
-      days.forEach((d, i) => tx.push("", LANG === "en" ? `Day ${i + 1}: ${d.title}` : `วัน ${i + 1}: ${d.title}`, (LANG === "en" ? "  Travel: " : "  ไป: ") + dayTr(p, d, i), (LANG === "en" ? "  Must-do: " : "  ห้ามพลาด: ") + d.must));
-      tx.push("", (LANG === "en" ? "Details: " : "ดูรายละเอียด: ") + planLink(p));
-      const txt = tx.join("\n"), done = ok => { t.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้ ลองเลือกข้อความด้านล่าง";
+    if (a === "copyplan") { const p = cur(), days = applyPassOpt(p, planDays(p)), out = ["✈ " + planTitle(p), genLine(p, days, "tagline"), (LANG === "en" ? `${days.length} days · base ${HB.short} · transport per person ~${yen(p.transportBudget?.adultJPY)}` : `${days.length} วัน · ฐาน ${HB.short} · ค่าเดินทาง/คน ~${yen(p.transportBudget?.adultJPY)}`), ""];
+      (p.passes || []).forEach(x => out.push(`🎫 ${x.name} ${x.days} ${yen(x.adult)}`));
+      days.forEach((d, i) => out.push("", tx("วัน ", "Day ") + (i + 1) + ": " + d.title, ...dayFacts(d, dayTr(p, d, i)).filter(x => /go|board|must/.test(x[0])).map(x => "  " + x[1] + ": " + x[2])));
+      out.push("", (LANG === "en" ? "Details: " : "ดูรายละเอียด: ") + planLink(p));
+      const txt = out.join("\n"), done = ok => { t.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้ ลองเลือกข้อความด้านล่าง";
         if (!ok) { let ta = document.getElementById("copyTa"); if (!ta) { ta = document.createElement("textarea"); ta.id = "copyTa"; ta.className = "inp"; ta.readOnly = true; ta.rows = 8; t.closest(".actions").after(ta); } ta.value = txt; ta.focus(); ta.select(); } };
       try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); } return; }
     if (a === "shareimg") { // summary card as a PNG (canvas, drawn on this device, nothing uploaded): native share sheet with the file when the browser allows it, otherwise a download
@@ -5170,6 +5159,7 @@ window.__enEmb=function(E){if(E)["photos","pmon","events","dishes","xpass","pass
   document.addEventListener("focusin", e => { if (!CANHOVER()) return; const el = e.target.closest && e.target.closest("[data-ph]"); if (el) { const r = el.getBoundingClientRect(); tipShow(el, r.left, r.bottom); } });
   document.addEventListener("focusout", () => { if (tip) tip.hidden = true; });
   document.addEventListener("scroll", () => { if (tip) tip.hidden = true; }, true);
+  applyEdits();
   if (S.tab === "plan" && !cur()) S.tab = "pick";
   try { const tq = new URLSearchParams(location.search).get("trip"); if (tq && /^[A-Za-z0-9_-]{8,6000}$/.test(tq)) { const r = importTrip("JPT1." + tq); if (r.ok) S.tab = "trip"; { const u = new URL(location.href); u.searchParams.delete("trip"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } } catch (e) { }
   draw(); wxLoad();
