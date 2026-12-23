@@ -189,7 +189,10 @@ EVENTS, SAK = [], []
 for hub, (th, en, base) in HUBS.items():
     H = json.load(open(f"data/hub_{hub}.json", encoding="utf8"))["hub"]
     mids = {m["id"] for m in ALL if m["hub"] == hub}
-    for ev in H.get("events") or []:
+    # Tokyo keeps most of its events in data/events.json; an id already in the hub file is not repeated
+    tk = json.load(open("data/events.json", encoding="utf8")) if hub == "tokyo" else []
+    hv = {e["id"] for e in H.get("events") or []}
+    for ev in (H.get("events") or []) + [e for e in tk if e["id"] not in hv]:
         EVENTS.append((hub, th, ev, ev.get("city") in mids))
     for m in H["mods"]:
         for sp in (m.get("sakura100") or []):
