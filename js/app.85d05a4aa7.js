@@ -1640,12 +1640,15 @@
   const picTokens = p => String((p.title || "") + " " + (p.tagline || "")).toLowerCase().split(/[\s·—–,/+:()\[\]\-]+/).filter(t => t.length >= 3 && !PIC_STOP.has(t) && !/^\d/.test(t));
   const PL_STOP = new Set(["lake", "mount", "the", "old", "station", "park", "castle", "shrine", "temple", "onsen", "hot", "spring", "ueno", "tokyo", "kyu", "shin", "garden", "gardens", "street", "bridge", "falls", "ropeway", "town", "city", "market"]);
   const placeId = n => { const w = (String(n).match(/[A-Za-z][A-Za-z'\-]{3,}/g) || []).map(x => x.toLowerCase()).filter(x => !PL_STOP.has(x)); return w.slice(0, 2).join(" ") || String(n).toLowerCase().replace(/[^฀-๿a-z]+/g, "").slice(0, 8); };
+  // season seen in a photo, from its file name (or ph.s: "sp"/"au"/"wi"): a February card must not show a cherry-blossom picnic
+  const PH_SEAS = [["sp", /sakura|cherry|blossom|hanami|桜|花見|\bplum\b|梅/i, ["jan", "feb", "mar", "apr", "may"]], ["au", /autumn|(?:^|[^a-z])fall(?:$|[^a-z])|foliage|k[oō]y[oō]|momiji|紅葉|黄葉/i, ["sep", "oct", "nov", "dec"]], ["wi", /snow|winter|juhyo|樹氷|雪|illuminat/i, ["nov", "dec", "jan", "feb", "mar"]]], PH_SMEMO = {};
+  const offSeason = ph => { if (S.mall || !S.month) return false; const k = ph.p || ph.f; let s = PH_SMEMO[k]; if (s === undefined) { let u = String(ph.p || ""); try { u = decodeURIComponent(u); } catch (e) { } u = u.split("/").pop(); s = PH_SMEMO[k] = PH_SEAS.find(x => ph.s ? x[0] === ph.s : x[1].test(u)) || null; } return !!s && !s[2].includes(S.month); };
   function picCands(p) {
     const n = p.days.length, toks = picTokens(p), out = [];
     p.days.forEach((d, di) => (d.stops || []).forEach(st => { const ph = phOf(st.name); if (!ph || !ph.f) return; const mid = n < 3 || (di > 0 && di < n - 1);
       const txt = (st.name + " " + (d.title || "") + " " + (d.area || "")).toLowerCase(), hits = toks.filter(t => txt.includes(t)).length;
       const generic = /ameyoko|アメ横|อาเมโยโกะ|haneda|narita|skyliner|สนามบิน|เช็คอิน|เช็คเอาท์|ฝากกระเป๋า|tokyo station|ueno park|อุเอโนะ/i.test(st.name) ? 40 : 0, stn = /^\s*(สถานี|station)|station\b|สถานี\s/i.test(st.name) ? 18 : 0;
-      PIC_NM[ph.f] = st.name; out.push({ di, f: ph.f, id: ph.p || ph.f, pl: placeId(st.name), score: (st.star ? 0 : 10) + (mid ? 0 : 30) + generic + stn - 20 * Math.min(hits, 2) }); }));
+      PIC_NM[ph.f] = st.name; out.push({ di, f: ph.f, id: ph.p || ph.f, pl: placeId(st.name), score: (st.star ? 0 : 10) + (mid ? 0 : 30) + generic + stn + (offSeason(ph) ? 200 : 0) - 20 * Math.min(hits, 2) }); }));
     return out;
   }
   function picAlloc() {
