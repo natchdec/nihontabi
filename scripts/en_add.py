@@ -12,7 +12,7 @@ TH = re.compile(r"[\u0e00-\u0e7f]")
 
 class En:
     def __init__(self, name):
-        self.f = EN / (f"{name}.json" if name in ("plans", "modules") else f"hub_{name}.json")
+        self.f = EN / (f"{name}.json" if name in ("plans", "modules", "emb") else f"hub_{name}.json")
         self.raw = self.f.read_text(encoding="utf-8"); self.d = json.loads(self.raw); self.n = 0
 
     def __call__(self, th, en):

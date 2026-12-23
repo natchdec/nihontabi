@@ -66,6 +66,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OWNER_CHAT: ${{ secrets.TELEGRAM_OWNER_CHAT }}
         run: node scripts/stale_prices.mjs
+      - name: Compare pass prices with the official pages (Mondays, report only)
+        continue-on-error: true
+        run: if [ "$(date -u +%u)" = "1" ]; then python3 scripts/check_pass_prices.py; fi
       - name: Rebuild guide pages (price tables) and sitemap
         run: python3 scripts/build_pages.py
       - name: Stamp data URLs (content hashes in index.html; long-cache data files depend on this)
