@@ -9,7 +9,7 @@ const plans = J("data/plans.json"); HUBS.forEach(h => { const H = J(`data/hub_${
 const E0 = J("data/events.json"); ev.push(...(Array.isArray(E0) ? E0 : E0.events || []));
 const old = cat.filter(p => used[p.id]).map(p => ({ p, d: iso.test(p.ck || "") ? p.ck : iso.test(p.pd || "") ? p.pd : "" })).filter(x => !x.d || age(x.d) > DAYS).sort((a, b) => used[b.p.id] - used[a.p.id]);
 const MK = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], next = [0, 1, 2].map(i => MK[(now.getMonth() + i) % 12]).slice(0, 2 + (now.getDate() > 1 ? 1 : 0)), seen = new Set();
-const evs = ev.filter(e => !e.confirmed2027 && (e.months || []).some(m => next.includes(m)) && !seen.has(e.id || e.name) && seen.add(e.id || e.name));
+const evs = ev.filter(e => !e.confirmed2027 && !e.yr && (e.months || []).some(m => next.includes(m)) && !seen.has(e.id || e.name) && seen.add(e.id || e.name));
 const src = p => ((p.src || [])[0] || "").split(" ")[0], lines = [`ราคาพาสที่ควรตรวจใหม่ (เกิน ${DAYS} วันหรือไม่เคยตรวจ): ${old.length} ใบ`, ...old.slice(0, 15).map(x => `• ${x.p.n.replace(/\s*\(.*$/, "")} — ${x.d ? "ตรวจ " + x.d + " (" + age(x.d) + " วัน)" : "ไม่มีวันที่ตรวจ"} · ใช้ใน ${used[x.p.id]} แพลน ${src(x.p)}`), old.length > 15 ? `… และอีก ${old.length - 15} ใบ` : "", "", `งานเทศกาลช่วงใกล้นี้ที่ยังไม่ยืนยันวัน: ${evs.length}`, ...evs.slice(0, 15).map(e => `• ${e.th || e.name} (${(e.months || []).join(", ")})`)].filter((x, i, a) => x || a[i - 1]);
 const text = lines.join("\n"); console.log(text); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text.replace(/\n/g, "  \n") + "\n");
 const { TELEGRAM_BOT_TOKEN: T, TELEGRAM_OWNER_CHAT: C } = process.env;

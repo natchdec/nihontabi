@@ -789,7 +789,7 @@
       why.push(c.city || c.fare <= 3000 ? "อยู่นอกช่วงพาส: เลือกที่ใกล้/ค่ารถถูก จ่ายตามจริง ~" + yen(c.fare) : "อยู่นอกช่วงพาส: จ่ายตามจริง ~" + yen(c.fare) + " (คุ้มเพราะคะแนนสูงกว่าตัวเลือกที่ถูกกว่า)");
     }
     const ev = (data.events || []).filter(e => e.city === c.id && (e.months || []).includes(o.month));
-    if (ev.length) why.push("มีอีเวนต์เดือนนี้: " + ev.map(e => e.name + ((d => d ? " (" + d + ")" : "")((e.confirmed2027 && e.dates2027) || e.datesTypical))).join("; "));
+    if (ev.length) why.push("มีอีเวนต์เดือนนี้: " + ev.map(e => e.name + ((d => d ? " (" + d + ")" : "")(((e.confirmed2027 || e.yr) && e.dates2027) || e.datesTypical))).join("; "));
     if (d.block) why.push("ทริปค้างคืนต่อเนื่อง วันที่ " + (n - d.block.i) + "–" + (n - d.block.i + d.block.n - 1) + ": คืนนี้" + (d.block.i === d.block.n - 1 ? "นอนนอกฐานคืนสุดท้าย แล้วกลับฐานเช้าวันถัดไป" : "นอนนอกฐาน (ฝากกระเป๋าใหญ่ไว้ที่โรงแรมฐาน)"));
     else if (m.overnight === true) why.push("ที่นี่แนะนำให้ค้างคืน 1 คืน (ไป-กลับวันเดียวเหนื่อยมาก)");
     if (d.seg === "start") why.push(c.city ? "วันแรกหลังลงเครื่อง: วันเบา ๆ ในเมืองใกล้ที่พัก ให้ปรับตัวจากไฟลต์กลางคืน" : "วันแรกหลังลงเครื่อง: เลือกที่เดินทางสั้นที่สุดที่เหลือ (~" + c.mins + " นาที) ให้ปรับตัวจากไฟลต์กลางคืน");
@@ -2918,7 +2918,7 @@
       ${(() => { const cut = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; }, nm = t => cut(String(t || "").replace(/\s*[（(].*?[）)]/g, ""), 34);
         const list = (title, arr, vis) => { arr = arr.filter(Boolean); if (!arr.length) return ""; return `<div><b>${title}</b><ul class="plain hl">${arr.slice(0, vis).map(x => `<li>${E(x)}</li>`).join("")}</ul>${arr.length > vis ? `<details class="hlm"><summary>ดูต่ออีก ${arr.length - vis}</summary><ul class="plain hl">${arr.slice(vis).map(x => `<li>${E(x)}</li>`).join("")}</ul></details>` : ""}</div>`; };
         const st = ((m.day && m.day.stops) || []).filter(x => !/สถานี|Station|ฝากกระเป๋า|เช็ค/i.test(thOf(x, "name"))), star = st.filter(x => x.star), hl = (star.length >= 2 ? star.concat(st.filter(x => !x.star)) : st).slice(0, 8).map(x => nm(x.name));
-        const ev = evFor(m.id, S.month).slice(0, 4).map(e => cut(e.name, 44) + " (" + (evOk(e) ? "ยืนยันปี 2027" : "รอประกาศ") + ")");
+        const ev = evFor(m.id, S.month).slice(0, 4).map(e => cut(e.name, 44) + " (" + (!evOk(e) ? "รอประกาศ" : e.confirmed2027 ? "ยืนยันปี 2027" : tx("กำหนดเดิมทุกปี", "same rule every year")) + ")");
         const noteTxt = mo && mo.note ? mo.note : (!mo ? "ยังไม่มีข้อมูลเดือน " + MTH[S.month] + " สำหรับเมืองนี้ — เช็คฤดูกาลและวันปิดก่อนไป" : "");
         const note = noteTxt.split(/\s*;\s*/).map(x => cut(x, 120)).filter(Boolean);
         const clo = (m.closures || []).map(x => cut(x, 110));
@@ -3756,8 +3756,8 @@
 
   // ---------- festivals and events (static list, data/events.json and each hub's events)
   const EVENTS = (HB.id === "tokyo" ? JSON.parse(document.getElementById("events").textContent) : []).concat(((HUBDATA[HB.id] || {}).events) || []).filter(e => MOD[e.city]);
-  const evOk = e => !!(e.confirmed2027 && e.dates2027);
-  const evLabel = e => { if (e.confirmed2027 && e.dates2027) return (/20\d\d/.test(e.dates2027) ? "" : "ปี 2027: ") + e.dates2027; return (e.datesTypical || "ยังไม่ทราบวัน") + " · รอประกาศปี 2027"; };
+  const evOk = e => !!((e.confirmed2027 || e.yr) && e.dates2027); // yr: the official page says the event keeps the same dates (or the same rule) every year
+  const evLabel = e => { if (evOk(e)) return (/20\d\d/.test(e.dates2027) ? "" : tx("ปี 2027: ", "2027: ")) + e.dates2027 + (e.confirmed2027 ? "" : tx(" · จัดตามกำหนดเดิมทุกปี", " · same dates or rule every year")); return (e.datesTypical || "ยังไม่ทราบวัน") + " · รอประกาศปี 2027"; };
   const evFor = (ids, mo) => { const L = [].concat(ids).filter(Boolean).flatMap(x => String(x).split("+")); return EVENTS.filter(e => L.includes(e.city) && (!mo || (e.months || []).includes(mo))); };
   const evItem = e => `<li><b>${E(e.th || e.name)}</b><span class="sub">${E(e.name)}${e.jp ? " · " + esc(e.jp) : ""}</span><p>${E(evLabel(e))}${e.time ? " · " + E(e.time) : ""}${e.cost ? " · " + E(e.cost) : ""}</p>${e.tip ? `<p class="sub">${E(e.tip)}</p>` : ""}</li>`;
   const eventsSec = id => { const L = id ? evFor(id, S.month) : []; return L.length ? sec(`${ic("check", "sm")} งานและเทศกาลช่วง ${MTH[S.month]}`, "ตรวจวันที่ก่อนไปทุกครั้ง", `<ul class="xl">${L.map(evItem).join("")}</ul>`, 6) : ""; };
@@ -3779,7 +3779,7 @@
     const evl = L => `<ul class="xl">${L.map(e => evItem(e).replace("</b>", "</b> <span class=\"tag\">" + E(shortT(MOD[e.city])) + "</span>")).join("")}</ul>`;
     return sec(`${ic("check", "sm")} ปฏิทินงานและเทศกาล`, "แตะวันที่ที่มีเลขเพื่อดูงาน", `<div class="chips">${MONTHS.map(([v, l], i) => `<button class="chip" aria-pressed="${mi === i}" data-act="cmon" data-v="${i}">${l} 2027</button>`).join("")}</div>
       <div class="cal" role="grid">${DOW.map(x => `<span class="ch">${x}</span>`).join("")}${cells.join("")}</div>
-      <p class="sub" style="margin:8px 0 0">${E(tx("เลขสีเข้ม = มีงานที่ประกาศวันปี 2027 แล้ว เลขสีอ่อน = ใช้วันของปีก่อน เช็คหน้าทางการก่อนไปทุกครั้ง", "Dark number = at least one event with 2027 dates announced; light number = last year's dates. Check the official page before you go."))}</p>
+      <p class="sub" style="margin:8px 0 0">${E(tx("เลขสีเข้ม = มีงานที่ประกาศวันปี 2027 แล้ว หรือหน้าทางการระบุว่าจัดตามกำหนดเดิมทุกปี เลขสีอ่อน = ใช้วันของปีก่อนหรือช่วงปกติ เช็คหน้าทางการก่อนไปทุกครั้ง", "Dark number = at least one event with 2027 dates announced, or whose official page says it keeps the same dates or rule every year; light number = last year's or usual dates. Check the official page before you go."))}</p>
       ${day ? `<div class="cal-d"><h3>${S.cday} ${MONTHS[mi][1]}</h3>${evl(day)}</div>` : `<p class="empty" style="margin:12px 0 0">แตะวันที่ที่มีเลข เพื่อดูงานของวันนั้น</p>`}
       ${loose[mi].length ? `<details class="more" style="margin-top:12px"><summary>${ic("chev", "sm")}งานที่ยังไม่ระบุวัน / ทั้งเดือน (${loose[mi].length})</summary><div class="more-body">${evl(loose[mi])}</div></details>` : ""}`, 5);
   };

@@ -223,15 +223,15 @@ for hub, th, ev, has in evs:
     if m0 != cur:
         cur = m0
         rows += f'<h2>{E(FULL[m0])}</h2>'
-    conf = ev.get("confirmed2027")
-    dates = ev.get("dates2027") if conf and ev.get("dates2027") else ev.get("datesTypical")
+    conf, yr = ev.get("confirmed2027"), ev.get("yr")
+    dates = ev.get("dates2027") if (conf or yr) and ev.get("dates2027") else ev.get("datesTypical")
     link_html = mlink(hub, ev.get("city"), "ดูสถานที่/วิธีไป") if has else ""
     rows += (f'<h3>{E(ev.get("name", ""))} <span class="m">{E(ev.get("jp", ""))}</span></h3><p>{E(first_sent(ev.get("th", ""), 200))}</p>'
-             f'<p class="m">{"✓ ประกาศวันปี 2027 แล้ว: " if conf else "วันที่: "}{E(first_sent(dates or "ยังไม่ประกาศ", 220))} · ใกล้เมืองฐาน{E(th)} · {link_html}</p>'
+             f'<p class="m">{"✓ ประกาศวันปี 2027 แล้ว: " if conf else "กำหนดเดิมทุกปี ปี 2027 ตรงกับ: " if yr else "วันที่: "}{E(first_sent(dates or "ยังไม่ประกาศ", 220))} · ใกล้เมืองฐาน{E(th)} · {link_html}</p>'
              + (f'<p class="m">ค่าเข้า/ค่าใช้จ่าย: {E(first_sent(ev.get("cost", ""), 140))}</p>' if ev.get("cost") else ""))
 season_page("events-2027", f"เทศกาลและอีเวนต์ญี่ปุ่นปี 2027: {len(evs)} งานเด่นแยกตามเดือน | Nihontabi",
             "รวมเทศกาลและอีเวนต์ญี่ปุ่นที่เหมาะวางแผนปี 2027 แยกตามเดือนและเมืองฐาน พร้อมวันที่ปกติหรือวันที่ประกาศแล้ว", "เทศกาลและอีเวนต์ญี่ปุ่นปี 2027",
-            f"รวม {len(evs)} งานเด่นที่ใกล้เมืองฐาน 6 เมือง เรียงตามเดือน งานที่มีเครื่องหมาย ✓ คือมีวันที่ปี 2027 ที่ประกาศแล้วตามข้อมูลที่เก็บไว้ งานอื่นแสดงวันที่ของปีก่อนเป็นแนวทาง ตรวจวันที่จริงกับผู้จัดก่อนจองตั๋วหรือที่พัก", rows)
+            f"รวม {len(evs)} งานเด่นที่ใกล้เมืองฐาน 6 เมือง เรียงตามเดือน งานที่มีเครื่องหมาย ✓ คือมีวันที่ปี 2027 ที่ประกาศแล้วตามข้อมูลที่เก็บไว้ งานที่เขียนว่ากำหนดเดิมทุกปีคำนวณจากกฎในหน้าทางการ งานอื่นแสดงวันที่ของปีก่อนเป็นแนวทาง ตรวจวันที่จริงกับผู้จัดก่อนจองตั๋วหรือที่พัก", rows)
 
 # sakura
 sk = sorted(SAK, key=lambda x: str(x[3]["bloom"][0]))
@@ -281,7 +281,7 @@ snow = [m for m in ALL if "snow" in m["themes"] and max(sc(m, "jan"), sc(m, "feb
 wev = [x for x in evs if (x[2].get("months") or [""])[0] in ("dec", "jan", "feb", "mar")]
 rows = "<h2>เทศกาลและอีเวนต์ฤดูหนาว</h2>"
 for hub, th, ev, has in wev:
-    dd = (ev.get("dates2027") if ev.get("confirmed2027") else ev.get("datesTypical")) or "ยังไม่ประกาศ"
+    dd = (ev.get("dates2027") if ev.get("confirmed2027") or ev.get("yr") else ev.get("datesTypical")) or "ยังไม่ประกาศ"
     rows += f'<h3>{E(ev.get("name", ""))} <span class="m">{E(ev.get("jp", ""))}</span></h3><p>{E(first_sent(ev.get("th", ""), 200))}</p><p class="m">วันที่: {E(first_sent(dd, 200))} · ใกล้เมืองฐาน{E(th)}</p>'
 rows += "<h2>ที่เที่ยวหิมะที่เหมาะเดือนม.ค.–ก.พ.</h2><ul class=l>"
 for m in sorted(snow, key=lambda m: (m["hub"], m["mn"] or 999)):
