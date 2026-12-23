@@ -1209,8 +1209,8 @@
     ...{"osaka": {"id": "osaka", "short": "Namba", "ic": "ICOCA", "kanji": "大阪", "jp": "難波から、みんなで", "name": "Osaka Namba", "coord": [34.6659, 135.5013], "modes": [["all", "ทั้งหมด"], ["osaka", "แพลน Namba"]], "px": {"flight": 13000, "hotelNight": 3000, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to KIX from BKK", "hotelQ": "Namba Osaka", "airName": "Osaka (KIX)", "passNote": "แพลนของฐานนี้คำนวณแล้วว่าส่วนใหญ่ไม่ต้องซื้อ Pass ใช้ ICOCA จ่ายตามจริงถูกกว่า ยกเว้นแพลน Koyasan ที่ตั๋ว Nankai คุ้ม"}, "sendai": {"id": "sendai", "short": "Sendai", "ic": "Suica", "kanji": "仙台", "jp": "仙台から、みんなで", "name": "Sendai Station", "coord": [38.2601, 140.8824], "modes": [["all", "ทั้งหมด"], ["sendai", "แพลน Sendai"]], "px": {"flight": 16000, "hotelNight": 3000, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to SDJ from BKK", "hotelQ": "Sendai Station", "airName": "Sendai (SDJ)", "passNote": "ดูผลเทียบ Pass กับตั๋วเดี่ยวในแต่ละแพลน (ตัวเลขอยู่ในหมายเหตุงบ)"}, "nagoya": {"id": "nagoya", "short": "Nagoya", "ic": "manaca / Suica", "kanji": "名古屋", "jp": "名古屋から、みんなで", "name": "Nagoya Station", "coord": [35.1709, 136.8815], "modes": [["all", "ทั้งหมด"], ["nagoya", "แพลน Nagoya"]], "px": {"flight": 12000, "hotelNight": 2800, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to NGO from BKK", "hotelQ": "Nagoya Station", "airName": "Nagoya (NGO)", "passNote": "ดูผลเทียบ Pass กับตั๋วเดี่ยวในแต่ละแพลน (ตัวเลขอยู่ในหมายเหตุงบ)"}, "fukuoka": {"id": "fukuoka", "short": "Hakata", "ic": "SUGOCA / Suica", "kanji": "福岡", "jp": "博多から、みんなで", "name": "Fukuoka Hakata", "coord": [33.5902, 130.4207], "modes": [["all", "ทั้งหมด"], ["fukuoka", "แพลน Hakata"]], "px": {"flight": 10000, "hotelNight": 2800, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to FUK from BKK", "hotelQ": "Hakata Station", "airName": "Fukuoka (FUK)", "passNote": "ดูผลเทียบ Pass กับตั๋วเดี่ยวในแต่ละแพลน (ตัวเลขอยู่ในหมายเหตุงบ)"}, "sapporo": {"id": "sapporo", "short": "Sapporo", "ic": "Kitaca / Suica", "kanji": "札幌", "jp": "札幌から、みんなで", "name": "Sapporo Station", "coord": [43.0687, 141.3508], "modes": [["all", "ทั้งหมด"], ["sapporo", "แพลน Sapporo"]], "px": {"flight": 17000, "hotelNight": 4000, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to CTS from BKK", "hotelQ": "Sapporo Station", "airName": "Sapporo (CTS)", "passNote": "ดูผลเทียบ Pass กับตั๋วเดี่ยวในแต่ละแพลน (ตัวเลขอยู่ในหมายเหตุงบ)"}, "okinawa": {"id": "okinawa", "short": "Naha", "ic": "OKICA", "kanji": "那覇", "jp": "那覇から、みんなで", "name": "Naha (Asahibashi)", "coord": [26.2124, 127.6792], "modes": [["all", "ทั้งหมด"], ["okinawa", "แพลน Naha"]], "px": {"flight": 15000, "hotelNight": 3500, "asOf": "ประมาณการ ไม่ใช่ข้อมูลสด"}, "flightQ": "Flights to OKA from BKK", "hotelQ": "Asahibashi Naha", "airName": "Okinawa (OKA)", "passNote": "โอกินาวาไม่มีพาสรวมแบบ JR ตัวเลขค่าเดินทางในแต่ละวันเที่ยวเป็นตั๋วเดี่ยว บัส Yui Rail เรือ หรือตั๋วเครื่องบิน พร้อมหมายเหตุราคารถเช่า"}} };
   const HB = (() => { let b = "tokyo"; try { b = (JSON.parse(localStorage.getItem("jp:state")) || {}).base || "tokyo"; } catch (e) { } return HUBCFG[b] || HUBCFG.tokyo; })();
   const MODS_RAW = JSON.parse(document.getElementById("modules").textContent), TX = HUBDATA.tokyo || { mods: [], plans: [], monthsExtra: {} };
-  const fillDay = (d, M) => { const m = d.mod && M[d.mod]; if (m && m.day) ["title", "area", "transit", "passUsed", "must", "planB", "season", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) d[k] = JSON.parse(JSON.stringify(m.day[k])); }); return d; };
-  const PLANS = HB.id === "tokyo" ? (() => { const P = JSON.parse(document.getElementById("plans").textContent), M = Object.fromEntries(MODS_RAW.concat(TX.mods).map(m => [m.id, m])); TX.plans.forEach(p => { p.days.forEach(d => fillDay(d, M)); P.push(p); }); return P; })() : (() => { const hp = HUBDATA[HB.id].plans, mm = Object.fromEntries(HUBDATA[HB.id].mods.map(m => [m.id, m])); hp.forEach(p => { if (p.gen || p.car) p.days.forEach(d => { const m = mm[d.mod]; if (m && m.day) ["title", "area", "transit", "must", "planB", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) d[k] = m.day[k]; }); }); }); return hp; })();
+  const fillDay = (d, M) => { const m = d.mod && M[d.mod]; if (m && m.day) ["title", "area", "transit", "passUsed", "must", "planB", "season", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) { d[k] = JSON.parse(JSON.stringify(m.day[k])); const t = m.day._th && m.day._th[k]; if (t) d._th = Object.assign({}, d._th, { [k]: t }); } }); return d; };
+  const PLANS = HB.id === "tokyo" ? (() => { const P = JSON.parse(document.getElementById("plans").textContent), M = Object.fromEntries(MODS_RAW.concat(TX.mods).map(m => [m.id, m])); TX.plans.forEach(p => { p.days.forEach(d => fillDay(d, M)); P.push(p); }); return P; })() : (() => { const hp = HUBDATA[HB.id].plans, mm = Object.fromEntries(HUBDATA[HB.id].mods.map(m => [m.id, m])); hp.forEach(p => { if (p.gen || p.car) p.days.forEach(d => { const m = mm[d.mod]; if (m && m.day) ["title", "area", "transit", "must", "planB", "stops", "eats"].forEach(k => { if (!(k in d) && k in m.day) { d[k] = m.day[k]; const t = m.day._th && m.day._th[k]; if (t) d._th = Object.assign({}, d._th, { [k]: t }); } }); }); }); return hp; })();
   const GUIDE = JSON.parse(document.getElementById("guide").textContent);
   const PASSTH = JSON.parse(document.getElementById("passth").textContent);
   const PASSCAT = JSON.parse(document.getElementById("passcat").textContent), JPMAP = JSON.parse(document.getElementById("jpmap").textContent);
@@ -1243,7 +1243,7 @@
   // the same days in the same months stored under two ids: only the first one is listed (a shared link to the other still opens)
   { const seen = new Map(); PLANS.forEach(p => { if (p.car || !(p.days || []).length || !p.days.every(d => d.mod)) return; const k = p.days.map(d => d.mod).join(","), L = seen.get(k) || []; if (L.some(q => !q.months || !p.months || q.months.some(m => p.months.includes(m)))) p._dup = true; else { L.push(p); seen.set(k, L); } }); }
   PLANS.filter(p => p.car && p.carPlan && p.carPlan.mix).forEach(p => { const fx = d => { if (d && d.transit) MIX3H.forEach(([a, b]) => { d.transit = d.transit.replace(a, b); }); }; p.days.forEach(fx); ((p.en || {}).days || []).forEach(fx); });
-  PLANS.filter(p => p.car).forEach(p => p.days.forEach(d => { if (d._carFixed) return; d._carFixed = 1; if (d.cityTrain) { d.transit = [d.intro, d.transit, d.outro].filter(Boolean).join(" · "); return; } d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(s.name || "")).map(s => Object.assign({}, s, { time: "" })); }));
+  PLANS.filter(p => p.car).forEach(p => p.days.forEach(d => { if (d._carFixed) return; d._carFixed = 1; if (d.cityTrain) { d.transit = [d.intro, d.transit, d.outro].filter(Boolean).join(" · "); return; } d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(thOf(s, "name") || "")).map(s => Object.assign({}, s, { time: "" })); }));
   // The user's changes to a plan day are stored as operations (EDITS[planId][day n] = {b: which day it was made on, ops: [...]}) and replayed on the current
   // day, so later data fixes reach edited days; when that day number now holds another day, the edit is left out. Entries with "stops" are full copies from older versions.
   // Code that changes a day works on a copy, never in place: rawDays keeps the plan's own days by reference.
@@ -1319,7 +1319,8 @@
       alt.split(/;\s+/).forEach((seg, si) => { seg = seg.trim(); if (!seg) return; const isAlt = ai > 0 && si === 0;
         const c = seg.indexOf(": "); const rest = c > 0 ? seg.slice(c + 2) : "";
         const items = rest ? rest.split(/,\s+(?![^()]*\))/).map(x => x.trim()).filter(Boolean) : [];
-        if (c > 0 && c < 90 && items.length >= 3) { const li = add(ul, seg.slice(0, c + 1), isAlt); const sub = document.createElement("ul"); items.forEach(x => add(sub, x, false)); li.appendChild(sub); }
+        if (c > 0 && c < 90 && items.length >= 3 && !/[.!?]\s/.test(rest) && items.every(x => x.length <= 60 && !/^(?:and|or|but|which|so)\s/i.test(x))) { // a real list; running text with commas stays one sentence
+          const li = add(ul, seg.slice(0, c + 1), isAlt); const sub = document.createElement("ul"); items.forEach(x => add(sub, x, false)); li.appendChild(sub); }
         else add(ul, seg, isAlt); });
     });
     return ul;
@@ -1431,7 +1432,8 @@
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
   const PASS_NAME = { wide: "Wide Pass", east: "JR East Pass", other: "Pass เฉพาะทาง", none: "ไม่ใช้ Pass" };
-  const passInfo = d => { if (d && d._pk) return d._pk; const t = String((d && d.passUsed) || ""), head = t.split("—")[0];
+  function thOf(o, k) { const t = o && o._th && o._th[k]; return t && t[0] === o[k] ? t[1] : o && o[k]; } // a function declaration: it is used above this line while the plans are prepared
+  const passInfo = d => { if (d && d._pk) return d._pk; const t = String((d && thOf(d, "passUsed")) || ""), head = t.split("—")[0];
     if (!t || /^\s*(none|ยังไม่ใช้|ตั๋วเดี่ยว)/i.test(t)) return "none";
     { const hd = head.replace(/\([^)]*(ใช้ไม่ได้|ไม่ครอบคลุม)[^)]*\)/g, "").replace(/[;,]?\s*(Tokyo\s+)?Wide(\s*Pass)?\s*(ใช้ไม่ได้|ไม่ครอบคลุม)[^;,)]*/gi, ""), iw = hd.search(/wide/i), ie = hd.search(/east\s*pass/i);
       if (iw >= 0 && (ie < 0 || iw < ie)) return "wide"; if (ie >= 0) return "east"; }
@@ -1468,7 +1470,7 @@
     return ds.map((d, i) => {
       const inW = i >= from && i < from + k, j = i - from + 1;
       if (!inW) return Object.assign({}, d, { _pk: "none", passUsed: "ตั๋วเดี่ยว / Suica (นอกช่วง JR East Pass — " + (i === n - 1 ? "ช้อปแล้วไปสนามบินด้วย Skyliner/ตั๋วเดี่ยว" : "ไม่ใช้ Pass") + ")" });
-      let t = String(d.passUsed || "");
+      let t = String(thOf(d, "passUsed") || "");
       const wasEast = passInfo(d) === "east";
       if (wasEast) t = t.replace(/วันที่ \d+\s*\/\s*\d+/, "วันที่ " + j + "/5");
       else t = "JR East Pass วันที่ " + j + "/5" + (i === n - 1 ? " — ช้อปปิ้งสุดท้ายแล้วไปสนามบินด้วย Narita Express / Tokyo Monorail (ครอบคลุม; Skyliner ไม่ครอบคลุม)" : " — วันนี้ใช้ JR East Pass");
@@ -1503,7 +1505,7 @@
   // ---------- base / hub advisor: stay in Tokyo, or move the base north for far Tohoku days
   const LEGACY_MOD = [[/เซนได|Sendai|Matsushima|มัตสึชิมะ/i, "sendai-matsushima"], [/Yamadera|ยามาเดระ|Yamagata|ยามากาตะ/i, "yamagata-yamadera-ginzan"], [/Zao|ซาโอ/i, "zao-juhyo"],
     [/Hiraizumi|ฮิไรอิซึมิ|Morioka|โมริโอกะ/i, "morioka-hiraizumi"], [/Kakunodate|คาคุโนะ/i, "kakunodate-tazawako"], [/Aizu|ไอสึ/i, "aizu-wakamatsu-ouchijuku"]];
-  const modOfDay = d => d.mod && MOD[d.mod] ? d.mod : (LEGACY_MOD.find(x => x[0].test(String(d.title || "") + " " + String(d.area || ""))) || [])[1] || null;
+  const modOfDay = d => d.mod && MOD[d.mod] ? d.mod : (LEGACY_MOD.find(x => x[0].test(String(thOf(d, "title") || "") + " " + String(thOf(d, "area") || ""))) || [])[1] || null;
   function hubCard(days, who) {
     if (HB.id !== "tokyo") return "";
     const tU = id => (MOD[id] && MOD[id].fromUeno && MOD[id].fromUeno.minutes) || 0;
@@ -1532,18 +1534,18 @@
   const LEN_MIN = 3, LEN_MAX = 15, XCACHE = {};
   function extraDays(p, k) {
     const key = p.id + "|" + S.month + "|" + k; if (XCACHE[key]) return XCACHE[key];
-    const txt = p.days.map(d => (d.title || "") + " " + (d.area || "")).join(" ").toLowerCase();
+    const txt = p.days.map(d => (thOf(d, "title") || "") + " " + (thOf(d, "area") || "")).join(" ").toLowerCase();
     const used = new Set(p.days.map(d => d.mod).filter(Boolean));
     const okPass = m => p.mode === "wide" ? !!(m.passes && m.passes.tokyoWide) : p.mode === "east" ? !!(m.passes && m.passes.jrEast) : true;
     const okMode = m => p.mode === "city" ? (m.kind === "city" || cmin(m) * 2 <= 200) : p.mode === "hakone" ? cmin(m) * 2 <= 300 : true;
-    const cand = MODS.filter(m => m.kind !== "arrival" && m.kind !== "departure" && !m.overnight && !used.has(m.id) && okPass(m) && okMode(m) && mscore(m, S.month) >= 3 && !txt.includes(shortT(m).toLowerCase().split(/[ \/(]/)[0]))
+    const cand = MODS.filter(m => m.kind !== "arrival" && m.kind !== "departure" && !m.overnight && !used.has(m.id) && okPass(m) && okMode(m) && mscore(m, S.month) >= 3 && !txt.includes(shortT({ id: m.id, title: thOf(m, "title") }).toLowerCase().split(/[ \/(]/)[0]))
       .sort((a, b) => (mscore(b, S.month) * 100 - cmin(b)) - (mscore(a, S.month) * 100 - cmin(a)));
     const m = cand[k]; if (!m) return null;
     const day = modDay(m);
     return XCACHE[key] = Object.assign(day, { n: 100 + k, mod: m.id, optional: false, extra: true, title: "วันเสริม: " + day.title, passUsed: "ตั๋วเดี่ยว / " + HB.ic + " — " + (m.fare && m.fare.singleRT ? "ประมาณ ¥" + m.fare.singleRT.toLocaleString("en-US") + " ไป-กลับ " : "") + "(วันเสริม ไม่ใช้ Pass ของแพลนนี้ ซื้อตามเที่ยว)" });
   }
   function renumberPass(ds) {
-    let k = 0, any = false; const out = ds.map(d => { const t = String(d.passUsed || ""), head = t.split("—")[0], mm = /วันที่\s*(\d+)\s*\/\s*(\d+)/.exec(head);
+    let k = 0, any = false; const out = ds.map(d => { const t = String(thOf(d, "passUsed") || ""), head = t.split("—")[0], mm = /วันที่\s*(\d+)\s*\/\s*(\d+)/.exec(head);
       if (!mm || d._pk) return d; any = true; k++; if (+mm[1] === k) return d; return Object.assign({}, d, { passUsed: t.replace(/วันที่\s*\d+\s*\/\s*(\d+)/, "วันที่ " + k + "/$1") }); });
     return any ? out : ds;
   }
@@ -1691,10 +1693,10 @@
   const TRANS_RE = /บัส|รถ|skyliner|express|ตั๋ว|\bjr\b|metro|suica|pass|ไป-กลับ|locker|ล็อกเกอร์|ฝากกระเป๋า|taxi|แท็กซี่/i, FOODSEG_RE = /ชิม|เครป|กิน|อาหาร|ซื้อ|ขนม|ของฝาก|snack|เบียร์|ดื่ม/i;
   // entry fees of a stop; always read from the Thai text (_cost keeps it in English mode) so both languages give the same budget
   const actOfStop = st => st && st.cost ? Math.min(2000, String(st._cost || st.cost).split(/[;+]|\s\/\s/).filter(seg => /¥/.test(seg) && !TRANS_RE.test(seg) && !FOODSEG_RE.test(seg)).reduce((a, seg) => a + yenMid(seg), 0)) : 0;
-  const foodOfDay = d => { const mids = (d.eats || []).map(e => yenMid(e.price)).filter(x => x > 0).sort((a, b) => a - b); if (!mids.length) return 3500; return Math.max(2500, Math.min(6000, mids[Math.floor(mids.length / 2)] * 2.5)); };
+  const foodOfDay = d => { const mids = (d.eats || []).map(e => yenMid(thOf(e, "price"))).filter(x => x > 0).sort((a, b) => a - b); if (!mids.length) return 3500; return Math.max(2500, Math.min(6000, mids[Math.floor(mids.length / 2)] * 2.5)); };
   function planFoodAct(days) {
     const food = days.reduce((a, d) => a + foodOfDay(d), 0), stops = days.flatMap(d => d.stops || []), paid = stops.filter(st => actOfStop(st) > 0), act = paid.reduce((a, st) => a + actOfStop(st), 0);
-    return { food, act, paid: paid.length, foodDays: days.filter(d => (d.eats || []).some(e => yenMid(e.price) > 0)).length };
+    return { food, act, paid: paid.length, foodDays: days.filter(d => (d.eats || []).some(e => yenMid(thOf(e, "price")) > 0)).length };
   }
   // transport of a plan per person: its budget + added days + the airport trips when the plan's own figure does not already contain them (generated plans add the arrival/departure fares; the others say so in their note)
   const planTrans = (p, days) => { const tb = p.transportBudget || {}, base = tb.adultJPY || 0, swap = (p.gen || p.auto) && !p.car && days.some((d, i) => (rawDays(p)[i] || d).mod !== d.mod), rc = swap ? planCalc(p, days) : null, inc = !!(p.car || p.gen || p.auto || /skyliner|สนามบิน|airport|KIX|NRT|HND|\bARR\b/i.test(String(tb.note || "")));
@@ -1713,7 +1715,7 @@
     if (p.gen) p = adaptFor(p._orig || p) || p._orig || p; // show a generated plan as it will open: rebuilt to the chosen day count (title, route, cost), not its stored length
     const sty = "E", col = cardCollage(p);
     const L0 = S.len || 6, tm0 = /(\d+)\s*วัน/.exec(p.title || ""), base0 = nd(p) || (tm0 ? +tm0[1] : 0), dispTitle = planTitle(p);
-    const midD = (p.days || []).filter(d => d.mod && !/^(arrival|departure)$|arrival$|departure$/.test(d.mod) && d.passUsed != null), noP = d => String(d.passUsed).startsWith("ไม่ใช้พาส"), underN = midD.filter(d => !noP(d)).length, nPass = new Set(p.xpass || []).size;
+    const midD = (p.days || []).filter(d => d.mod && !/^(arrival|departure)$|arrival$|departure$/.test(d.mod) && d.passUsed != null), noP = d => String(thOf(d, "passUsed")).startsWith("ไม่ใช้พาส"), underN = midD.filter(d => !noP(d)).length, nPass = new Set(p.xpass || []).size;
     const patTxt = !midD.length ? "" : !underN ? "ไม่ใช้พาส" : underN === midD.length ? (nPass > 1 ? "พาสคลุมทุกวัน · " + nPass + " ใบ" : "พาสคลุมทุกวัน") : nPass > 1 ? "มิกซ์ " + nPass + " พาส + ตั๋วเดี่ยว" : "พาส 1 ใบ + ตั๋วเดี่ยว";
     const route = (() => { const n = p.days.length; return p.days.map((d, di) => ({ d, di })).filter(x => x.di > 0 && x.di < n - 1).map(({ d, di }) => { const id = modOfDay(d); const nm = id && MOD[id] ? shortT(MOD[id]) : String(d.area || d.title || "").split(/[·/→]/)[0].trim().slice(0, 22); return { n: di + 1, nm, pop: id ? (((POPULARITY[id] || {}).p) || 0) : 0 }; }); })();
     const strip = `<p class="proute">${(route.length > 5 ? route.slice().sort((x, y) => y.pop - x.pop || x.n - y.n).slice(0, 5).sort((x, y) => x.n - y.n) : route).map(r => E(r.nm)).join(" → ")}${route.length > 5 ? " …" : ""}</p>`;
@@ -2486,17 +2488,19 @@
   // ---------- day timing check: start / finish / back at Ueno, with suggestions
   const tmStr = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.round(m % 60)).padStart(2, "0");
   const tmNum = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim()); return m ? +m[1] * 60 + +m[2] : null; };
+  // English mode translates the data before the page reads it. thOf gives back the Thai source of a text that is also read as data (length of stay, "next day", pass of the day);
+  // a text the page has replaced since then is returned as it is.
   const parseDur = t => { t = String(t || ""); let mins = 0, got = false; const h = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*ชม/.exec(t); if (h) { mins += (h[2] ? (+h[1] + +h[2]) / 2 : +h[1]) * 60; got = true; }
     const n = /(\d+)(?:\s*[–-]\s*(\d+))?\s*นาที/.exec(t); if (n) { mins += n[2] ? (+n[1] + +n[2]) / 2 : +n[1]; got = true; } return got ? mins : 60; };
-  const NIGHT_RE = /ไฟ|illumination|light-?up|ยามค่ำ|กลางคืน|night|izakaya|อิซากายะ|ซาเก|บาร์|ไนต์|yokocho|golden gai|sky|ชมวิวตอนเย็น/i;
+  const NIGHT_RE = /(?:^|[^ถ])ไฟ|night|evening|illumination|light-?up|ยามค่ำ|กลางคืน|night|izakaya|อิซากายะ|ซาเก|บาร์|ไนต์|yokocho|golden gai|sky|ชมวิวตอนเย็น/i;
   function dayTiming(d) {
-    const cut = (d.stops || []).findIndex(x => /^วันถัดไป/.test(String(x.time || "")));
-    const st = (d.stops || []).slice(0, cut >= 0 ? cut : undefined).filter(x => tmNum(x.time) != null && !/ทางเลือก/.test(x.name || ""));
-    if (st.length < 2 || d.mod === "arrival" || d.mod === "departure" || /^\s*(ถึงโตเกียว|วันกลับ|วันแรก \(ถึง)|ช้อปของฝากสุดท้าย|เช็คเอาท์|check-?out/i.test(d.title || "")) return null;
-    const first = Math.min(...st.map(x => tmNum(x.time))), end = Math.max(...st.map(x => tmNum(x.time) + parseDur(x.dur))), lastStart = Math.max(...st.map(x => tmNum(x.time)));
+    const cut = (d.stops || []).findIndex(x => /^วันถัดไป/.test(String(thOf(x, "time") || "")));
+    const st = (d.stops || []).slice(0, cut >= 0 ? cut : undefined).filter(x => tmNum(x.time) != null && !/ทางเลือก/.test(thOf(x, "name") || ""));
+    if (st.length < 2 || d.mod === "arrival" || d.mod === "departure" || /^\s*(ถึงโตเกียว|วันกลับ|วันแรก \(ถึง)|ช้อปของฝากสุดท้าย|เช็คเอาท์|check-?out/i.test(thOf(d, "title") || "")) return null;
+    const first = Math.min(...st.map(x => tmNum(x.time))), end = Math.max(...st.map(x => tmNum(x.time) + parseDur(thOf(x, "dur")))), lastStart = Math.max(...st.map(x => tmNum(x.time)));
     const mid = d.mod && MOD[d.mod]; let far = mid ? ((mid.fromUeno && mid.fromUeno.minutes) || 0) : 0; if (!far) { const g = pg((st.find(x => pg(x.gps)) || {}).gps); far = g ? estTravelMin(hav(UENO, g)) : 0; } const back = end + (far > 60 ? far : 25);
-    const night = st.some(x => tmNum(x.time) >= 17 * 60 + 30) || st.some(x => NIGHT_RE.test((x.name || "") + " " + (x.hi || "")));
-    const overnight = (d.stops || []).some(x => /^วันถัดไป/.test(String(x.time || "")));
+    const night = st.some(x => tmNum(x.time) >= 17 * 60 + 30) || st.some(x => NIGHT_RE.test((thOf(x, "name") || "") + " " + (thOf(x, "hi") || "")));
+    const overnight = (d.stops || []).some(x => /^วันถัดไป/.test(String(thOf(x, "time") || "")));
     const tips = [], act = [];
     if (first < 8 * 60) tips.push(far >= 150 ? "ออกเช้ามากเพราะเมืองไกล — ปกติสำหรับวันนี้" : "เริ่มเช้าเกินไป แนะนำเริ่มราว 09:00"), far < 150 && act.push(["+60", "เลื่อนเริ่มช้าลง 1 ชม."]);
     if (first > 11 * 60 && !night && far < 120) tips.push("เริ่มสายไปหน่อย เวลาเที่ยวจะน้อย แนะนำเริ่ม 09:00–10:00"), act.push(["-60", "เลื่อนเริ่มเร็วขึ้น 1 ชม."]);
@@ -2505,7 +2509,7 @@
     if (night && !overnight && back > 21 * 60 + 30) tips.push(`กลับถึง ${HB.short} ราว ${tmStr(back)} — ดึกได้เพราะมีกิจกรรมช่วงเย็น/กลางคืน ตรวจรถไฟขบวนสุดท้าย`);
     const okTxt = !tips.length ? "เวลากำลังดี" : "";
     const lastTrain = !overnight && far >= 75 && !tips.some(x => /ขบวนสุดท้าย/.test(x)) ? far : 0; // far day trip: remind to look up the last train/bus back (no timetable data here)
-    const sight = st.reduce((a, x) => a + parseDur(x.dur), 0);
+    const sight = st.reduce((a, x) => a + parseDur(thOf(x, "dur")), 0);
     return { first, end, back, sight, overnight, tips, act: act.filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i), okTxt, lastTrain };
   }
   function timingNote(d, edit) {
@@ -2517,7 +2521,7 @@
     // a day built on a city module keeps that module (so swap/add still work); any other day is copied as it is in the plan
     const ids = p.days.map(d => d.mod && hasMod(d.mod) ? d.mod : ensurePlanDay("pd~" + p.id + "~" + d.n) ? "pd~" + p.id + "~" + d.n : null), skipped = ids.filter(x => !x).length, list = ids.filter(Boolean);
     const d0 = p.days[0] || {}, dz = p.days[p.days.length - 1] || {};
-    const arrLike = /arrival|ถึง|สนามบิน|Airport|KIX|NRT|HND|ITM|FUK|CTS|OKA|NGO|SDJ|วันแรก/i.test((d0.title || "") + " " + (d0.area || "")), depLike = /departure|วันกลับ|สนามบิน|Airport|เช็คเอาท์|ของฝากสุดท้าย|เที่ยวบินกลับ/i.test((dz.title || "") + " " + (dz.area || ""));
+    const arrLike = /arriv|ถึง|สนามบิน|Airport|KIX|NRT|HND|ITM|FUK|CTS|OKA|NGO|SDJ|วันแรก/i.test((thOf(d0, "title") || "") + " " + (thOf(d0, "area") || "")), depLike = /departure|วันกลับ|สนามบิน|Airport|เช็คเอาท์|ของฝากสุดท้าย|เที่ยวบินกลับ/i.test((thOf(dz, "title") || "") + " " + (thOf(dz, "area") || ""));
     if (list[0] !== "arrival" && !arrLike && hasMod("arrival")) list.unshift("arrival"); if (list[list.length - 1] !== "departure" && !depLike && hasMod("departure")) list.push("departure");
     const prev = TRIP; TRIP = { days: list.map(x => ({ opts: [x], pick: 0 })) }; S.tday = 0; S.tripUndo = TRIPMINE && prev && prev.days && prev.days.length ? 1 : 0; if (S.tripUndo) store.set("tripPrev", prev);
     S.importNote = tx(`คัดลอกจาก “${p.title}” แล้ว${skipped ? " (ข้าม " + skipped + " วันที่อ่านไม่ได้)" : ""} ปรับต่อได้เลย`, `Copied from “${pen(p, "title")}”${skipped ? " (" + skipped + " unreadable days skipped)" : ""}. You can edit from here`); saveTrip(); render();
@@ -2525,7 +2529,7 @@
   const dpBanner = () => !S.dpMode ? "" : `<section class="glass selbar rv" style="--i:0"><div class="sec-h"><h2>${S.dpMode === "swap" ? "เลือกเมืองที่จะใช้แทนวันที่ " : "เลือกเมืองที่จะเพิ่มสถานที่ให้วันที่ "}${(S.dpDay || 0) + 1}</h2><span class="aside">${E((PLANS.find(p => p.id === S.planId) || {}).title || "")}</span></div><p class="sub" style="margin:6px 0 0">แตะปุ่ม “${S.dpMode === "swap" ? "ใช้เมืองนี้" : "เลือกสถานที่จากเมืองนี้"}” ที่การ์ดเมืองด้านล่าง (ใช้ตัวกรองแนว/Pass/เดือนได้เหมือนเดิม)</p>${(() => { const r = dpRank(), near = r.list.filter(x => x.min <= 90).slice(0, 8); return `<p style="margin:10px 0 4px"><b>ไปต่อได้จริงจาก ${E(r.an.label)}</b> <span class="sub">(ประมาณเวลาเดินทาง ไม่ใช่ตารางจริง)</span></p><div class="chips">${near.length ? near.map(x => `<button class="chip" data-act="dppick" data-id="${esc(x.m.id)}">${E(shortT(x.m))} · ~${x.min} นาที</button>`).join("") : '<span class="sub">ไม่มีเมืองในระยะ ~90 นาที — ดูรายการด้านล่าง</span>'}</div><div class="chips" style="margin-top:8px"><button class="chip" aria-pressed="${S.dpNear !== false}" data-act="dpnear">แสดงเฉพาะที่ไปต่อได้ (≤ 90 นาที)</button></div>`; })()}<div class="actions"><button class="btn" data-act="dpcancel">ยกเลิก กลับไปแพลน</button></div></section>`;
   const dpBtn = m => !S.dpMode ? "" : `<div class="actions" style="margin-top:8px"><button class="btn pri" data-act="dppick" data-id="${esc(m.id)}">${S.dpMode === "swap" ? "ใช้เมืองนี้แทนวันที่ " + ((S.dpDay || 0) + 1) : "เลือกสถานที่จากเมืองนี้"}</button><span class="sub" style="align-self:center">${(() => { const c = modCenter(m), an = dpAnchor(); return c ? "~" + estTravelMin(hav(an.pt, c)) + " นาทีจาก " + E(an.label) : ""; })()}</span></div>`;
   // a place already visited on an earlier day of the same trip (same spot within 80 m): said on the stop, so nobody goes twice by accident
-  const seenOn = (s, days, di) => { const g = pg(s.gps); if (!g || !days || !di || /station|สถานี|airport|สนามบิน|hotel|โรงแรม|ที่พัก|บัสเทอร์มินัล|bus terminal/i.test(String(s.name || ""))) return 0; for (let k = 0; k < di; k++) if ((days[k].stops || []).some(x => { const q = pg(x.gps); return q && hav(g, q) < 0.08 && !/station|สถานี|airport|สนามบิน|hotel|โรงแรม|ที่พัก/i.test(String(x.name || "")); })) return k + 1; return 0; };
+  const seenOn = (s, days, di) => { const g = pg(s.gps); if (!g || !days || !di || /station|สถานี|airport|สนามบิน|hotel|โรงแรม|ที่พัก|บัสเทอร์มินัล|bus terminal/i.test(String(thOf(s, "name") || ""))) return 0; for (let k = 0; k < di; k++) if ((days[k].stops || []).some(x => { const q = pg(x.gps); return q && hav(g, q) < 0.08 && !/station|สถานี|airport|สนามบิน|hotel|โรงแรม|ที่พัก/i.test(String(thOf(x, "name") || "")); })) return k + 1; return 0; };
   const stopsHtml = (d, ed, days, di) => { const st = d.stops || [], out = [];
     st.forEach((s, i) => { out.push(stopItem(s, i + 3, i + 1, ed, seenOn(s, days, di))); if (i < st.length - 1) out.push(legRow(s, st[i + 1])); }); return out.join(""); };
   function dayMap(d) {
@@ -2542,13 +2546,13 @@
   // ---------- trip overview: numbered map of the cities visited + one-line-per-day table (built from each day's own data)
   function daysInfo(days) {
     const isEndMod = id => id && MOD[id] && (MOD[id].kind === "arrival" || MOD[id].kind === "departure");
-    const SKIPN = /สถานี|มื้อ|รถ|ฝากกระเป๋า|เช็ค|สนามบิน|กลับ|ซื้อของฝาก|station|airport|lunch|dinner|check|terminal|bus /i;
+    const SKIPN = /สถานี|มื้อ|รถ|ฝากกระเป๋า|เช็ค|สนามบิน|กลับ|ซื้อของฝาก|โรงแรม|ที่พัก|station|airport|lunch|dinner|check|terminal|bus |luggage|leave bags|\bhotels?\b|\breturn|souvenir shopping|\btrain\b/i;
     const clean = n => String(n || "").replace(EMO, "").replace(/\s*[(（].*$/, "").replace(/^[\s·\-–:]+/, "").trim();
     return days.map((d, i) => {
       let id = null; try { id = modOfDay(d); } catch (e) { }
       const end = isEndMod(id) || (d.mod && /arrival$|departure$/.test(String(d.mod)));
       const st = (d.stops && d.stops.length ? d.stops : (id && MOD[id] ? ((modDay(MOD[id]) || {}).stops || []) : [])).filter(x => x && x.name);
-      const real = st.filter(x => !SKIPN.test(x.name)), pickS = real.filter(x => x.star).concat(real.filter(x => !x.star)).slice(0, 3);
+      const real = st.filter(x => !SKIPN.test(thOf(x, "name"))), pickS = real.filter(x => x.star).concat(real.filter(x => !x.star)).slice(0, 3);
       const city = id && !end && MOD[id] ? shortT(MOD[id]).split(/[:：(（]/)[0].trim() : (d.area ? String(d.area).replace(/\s*[(（].*$/, "").trim() : String(d.title || "").split(/[:：→]/)[0].trim());
       const pts = st.map(x => pg(x.gps)).filter(Boolean); let ll = null;
       if (pts.length) { const la = pts.map(q => q[0]).sort((a, b) => a - b), lo = pts.map(q => q[1]).sort((a, b) => a - b), m = [la[la.length >> 1], lo[lo.length >> 1]], near = pts.filter(q => hav(q, m) < 40); ll = [near.reduce((a, q) => a + q[0], 0) / near.length, near.reduce((a, q) => a + q[1], 0) / near.length]; }
@@ -2656,7 +2660,7 @@
       if (pts.length >= 2 && (!BG || forceRegion || ext > 7 || !pts.every(inBG) || (BG.lon1 - BG.lon0) > 1.2)) { const fitM = M => M && M.img && pts.every(p => p.ll[1] >= M.lon0 && p.ll[1] <= M.lon1 && mercY(p.ll[0]) >= M.my0 && mercY(p.ll[0]) <= M.my1), cands = []; Object.values(HUBDATA._maps || {}).forEach(m => { if (m && m.near) cands.push(m.near); if (m && m.wide) cands.push(m.wide); }); const R = cands.filter(fitM).sort((x, y) => (x.lon1 - x.lon0) - (y.lon1 - y.lon0))[0] || null; if (R && (!BG || R !== BG)) { BG = R; regionBG = true; } } }
     const bgPts = BG ? pts.filter(inBG) : []; let bgOK = bgPts.length >= 2;
     if (bgOK) pts = bgPts;
-    if (pts.length < 2) { const sts = (d.stops || []).filter(x => x && x.name && !/สนามบิน|สถานี|มื้อ|ที่พัก|เช็ค/i.test(x.name)).slice(0, 9); if (sts.length < 2) return "";
+    if (pts.length < 2) { const sts = (d.stops || []).filter(x => x && x.name && !/สนามบิน|สถานี|มื้อ|ที่พัก|เช็ค/i.test(thOf(x, "name"))).slice(0, 9); if (sts.length < 2) return "";
       return sec(`${ic("map","sm")} ${d._label || "เส้นทางวันนี้"}`, "ยังไม่มีตำแหน่งบนแผนที่", `<p class="sub" style="margin:8px 0 10px">จุดแวะของวันนี้ยังไม่มีพิกัดสำหรับวาดแผนที่ ดูเส้นทางจริงใน Google Maps ได้เลย</p><div class="actions"><a class="btn pri" href="${esc("https://www.google.com/maps/dir/" + sts.map(x => encodeURIComponent(nameQ(x))).join("/"))}" target="_blank" rel="noopener">${ic("map","sm")}เปิดเส้นทางทั้งวันใน Google Maps</a></div>`, 3); }
     const W = 640, H = bgOK ? Math.round(640 * BG.h / BG.w) : 340, P = 44, midLat = pts.reduce((m, p) => m + p.ll[0], 0) / pts.length, kx = Math.cos(midLat * Math.PI / 180);
     const X = p => p.ll[1] * kx, Y = p => -p.ll[0];
@@ -2690,7 +2694,7 @@
       <div class="actions"><a class="btn pri" href="https://www.google.com/maps/dir/${wp}" target="_blank" rel="noopener">${ic("map","sm")}เปิดเส้นทางทั้งวันใน Google Maps</a></div>`, 3);
   }
 
-  const dishFb = s => { const dp = dishOf({ name: s.name, what: s.hi || "" }); if (!dp) return "";
+  const dishFb = s => { if (/airport|สนามบิน|空港|\bhotels?\b|โรงแรม|ホテル/i.test(s.name) && !/buffet|บุฟเฟ|breakfast|lunch|dinner|มื้อ/i.test(s.name)) return ""; const dp = dishOf({ name: s.name, what: s.hi || "" }); if (!dp) return "";
     return `<figure class="pic"><span class="ph-at" role="img" aria-label="${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))}" style="${esc(atStyle(dp.at, 300, 187))}"></span><figcaption>${tx("รูปตัวอย่างเมนู: ", "Sample dish photo: ")}${E(LANG === "en" ? (dp.en || dp.th || "") : (dp.th || dp.en || ""))}${tx(" (ไม่ใช่ร้านจริง)", " (not the actual restaurant)")} · ${tx("ภาพ ", "Photo ")}${E(dp.author || "")} ${E(dp.license || "")}</figcaption></figure>`; };
   let _SM = null; const NOLOGI = /สถานี|Station|ฝากกระเป๋า|เช็ค|รถ|บัส|เดินทาง|ขึ้น|กลับ|ล็อกเกอร์|ตั๋ว|เรือ|พัก|ซื้อ|ถึง|JR |Bus| → /;
   const areaFb = name => { if (NOLOGI.test(name)) return null; if (!_SM) { _SM = {}; (HB.id === "tokyo" ? MODS_RAW.concat(TX.mods) : HUBDATA[HB.id].mods).forEach(m => ((m.day && m.day.stops) || []).forEach(x => { if (!(x.name in _SM)) _SM[x.name] = m.id; })); } const mid = _SM[name]; if (!mid) return null; const c = cityPhoto(mid); return c && c.name !== name ? c : null; };
@@ -2768,7 +2772,7 @@
       const pri = st.filter(s => w.includes(s.name) || s.star), rest = st.filter(s => !(w.includes(s.name) || s.star));
       return [...pri, ...rest].slice(0, n).sort((x, y) => st.indexOf(x) - st.indexOf(y)); };
     let t = 8 * 60 + 30 + cmin(A); const stops = [];
-    [A, B].forEach((m, k) => { if (k === 1) t += pm; take(m, 3).forEach(s => { const c = JSON.parse(JSON.stringify(s)); c.time = hhmm(t); c.c = k; t += durMin(s.dur) + 20; stops.push(c); }); });
+    [A, B].forEach((m, k) => { if (k === 1) t += pm; take(m, 3).forEach(s => { const c = JSON.parse(JSON.stringify(s)); c.time = hhmm(t); c.c = k; t += durMin(thOf(s, "dur")) + 20; stops.push(c); }); });
     const cov = key => { const x = (A.passes || {})[key], y = (B.passes || {})[key]; return (x === true && y === true) ? true : (x === false || y === false) ? false : "verify"; };
     const months = {}; MONTHS.map(x => x[0]).forEach(mo => { const x = (A.months || {})[mo] || {}, y = (B.months || {})[mo] || {}; months[mo] = { score: Math.min(x.score || 0, y.score || 0), note: [x.note, y.note].filter(Boolean).join(" · ") }; });
     const d1 = A.day || {}, d2 = B.day || {};
@@ -2845,14 +2849,14 @@
     const c = (m.more || []).map(x => ({ x, g: pg(x.gps) })).filter(o => o.g && !have.includes(keyOf(o.x.name)) && keyOf(o.x.name).length > 2)
       .map(o => ({ ...o, k: Math.min(...pts.map(p => hav(p, o.g))) })).filter(o => o.k <= 5).sort((a, b) => a.k - b.k);
     let n = 0;
-    for (const o of c) { if (n >= 4) break; const dm = parseDur(o.x.dur) + 20;   // +20 min walking/transfer
+    for (const o of c) { if (n >= 4) break; const dm = parseDur(thOf(o.x, "dur")) + 20;   // +20 min walking/transfer
       // find a real gap between timed stops (or the end of the day, before 18:30) big enough, closest to this place
       let best = null;
       for (let i = 0; i <= stops.length; i++) {
         const prev = stops[i - 1], next = stops[i];
         const ps = prev ? tmNum(prev.time) : null, ns = next ? tmNum(next.time) : null;
         let start, room;
-        if (prev && ps != null) start = ps + parseDur(prev.dur); else if (!prev) start = 9 * 60 + 30; else continue;
+        if (prev && ps != null) start = ps + parseDur(thOf(prev, "dur")); else if (!prev) start = 9 * 60 + 30; else continue;
         if (next) { if (ns == null) continue; room = ns - start; } else room = 18 * 60 + 30 - start;
         if (room < dm) continue;
         const ref = pg((prev || next || {}).gps), dist = ref ? hav(ref, o.g) : 9;
@@ -2913,7 +2917,7 @@
       <details class="more"><summary>${ic("chev", "sm")}ไฮไลต์ · เดือนนี้ · ควรรู้</summary><div class="more-body">
       ${(() => { const cut = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; }, nm = t => cut(String(t || "").replace(/\s*[（(].*?[）)]/g, ""), 34);
         const list = (title, arr, vis) => { arr = arr.filter(Boolean); if (!arr.length) return ""; return `<div><b>${title}</b><ul class="plain hl">${arr.slice(0, vis).map(x => `<li>${E(x)}</li>`).join("")}</ul>${arr.length > vis ? `<details class="hlm"><summary>ดูต่ออีก ${arr.length - vis}</summary><ul class="plain hl">${arr.slice(vis).map(x => `<li>${E(x)}</li>`).join("")}</ul></details>` : ""}</div>`; };
-        const st = ((m.day && m.day.stops) || []).filter(x => !/สถานี|Station|ฝากกระเป๋า|เช็ค/i.test(x.name)), star = st.filter(x => x.star), hl = (star.length >= 2 ? star.concat(st.filter(x => !x.star)) : st).slice(0, 8).map(x => nm(x.name));
+        const st = ((m.day && m.day.stops) || []).filter(x => !/สถานี|Station|ฝากกระเป๋า|เช็ค/i.test(thOf(x, "name"))), star = st.filter(x => x.star), hl = (star.length >= 2 ? star.concat(st.filter(x => !x.star)) : st).slice(0, 8).map(x => nm(x.name));
         const ev = evFor(m.id, S.month).slice(0, 4).map(e => cut(e.name, 44) + " (" + (evOk(e) ? "ยืนยันปี 2027" : "รอประกาศ") + ")");
         const noteTxt = mo && mo.note ? mo.note : (!mo ? "ยังไม่มีข้อมูลเดือน " + MTH[S.month] + " สำหรับเมืองนี้ — เช็คฤดูกาลและวันปิดก่อนไป" : "");
         const note = noteTxt.split(/\s*;\s*/).map(x => cut(x, 120)).filter(Boolean);
@@ -3151,7 +3155,7 @@
   const CLM = { signin: () => tx("เข้าสู่ระบบก่อน (ปุ่มมุมขวาบน)", "Sign in first (button at the top right)"), deny: () => tx("ยังทำไม่ได้ตอนนี้ รอสักครู่แล้วลองใหม่", "Not possible right now. Wait a moment and try again"), err: () => tx("เชื่อมต่อไม่ได้ ลองใหม่เมื่อมีเน็ต", "No connection. Try again when you are online"), old: () => tx("มีคนแก้ทริปนี้ก่อนคุณ ดึงฉบับล่าสุดก่อน", "Someone changed this trip before you: get the latest version first"), full: () => tx("กลุ่มนี้เต็มแล้ว (12 คน)", "This group is full (12 people)"), gone: () => tx("ไม่พบทริปกลุ่มนี้ เจ้าของอาจลบไปแล้ว", "This group trip was not found. Its owner may have deleted it") };
   const clMsg = r => (CLM[r] || CLM.err)();
   const voteKey = s => { let a = 0x811c9dc5, b = 5381; for (const ch of placeId(s.name)) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; } return (a.toString(36) + b.toString(36)).padStart(8, "0"); }, VT = {}; // key -> { u, d, me }
-  const voteRow = s => { if (!cloud || !s.name || /→|สถานี|Station|สนามบิน|Airport|เช็ค|กลับ/i.test(s.name)) return ""; const k = voteKey(s), v = VT[k]; return `<div class="vt" data-vk="${esc(k)}">${voteIn(k, v)}</div>`; };
+  const voteRow = s => { if (!cloud || !s.name || /→|สถานี|Station|สนามบิน|Airport|เช็ค|กลับ/i.test(thOf(s, "name"))) return ""; const k = voteKey(s), v = VT[k]; return `<div class="vt" data-vk="${esc(k)}">${voteIn(k, v)}</div>`; };
   const voteIn = (k, v) => !v ? `<button class="btn sm" data-act="vtopen" data-v="${esc(k)}">${E(tx("คนไทยว่าไง", "What travellers say"))}</button>` : v.w ? `<span class="sub">${E(tx("กำลังโหลด…", "Loading…"))}</span>` : `<button class="btn sm" data-act="vote" data-v="${esc(k)}" data-w="1" aria-pressed="${v.me === 1}">👍 ${E(tx("น่าไป", "Worth it"))} ${v.u}</button> <button class="btn sm" data-act="vote" data-v="${esc(k)}" data-w="-1" aria-pressed="${v.me === -1}">👎 ${E(tx("ข้ามได้", "Skip it"))} ${v.d}</button>${v.msg ? `<p class="sub" role="alert" style="margin:4px 0 0">${E(v.msg)}</p>` : ""}`;
   const votePaint = k => document.querySelectorAll(`#app .vt[data-vk="${k}"]`).forEach(el => { el.innerHTML = voteIn(k, VT[k]); });
   const voteOpen = async k => { VT[k] = { w: 1 }; votePaint(k); const r = window.__ntCl ? await window.__ntCl.tally(k) : "err"; if (typeof r === "string") { delete VT[k]; votePaint(k); miniToast(clMsg(r)); return; } VT[k] = r; votePaint(k); };
@@ -3648,7 +3652,7 @@
       if (c.parking) parts.push(tx("จอดรถ: " + c.parking, "Parking: " + tEn(c.parking))); if (c.roadNotes) parts.push(tx("ถนน: " + c.roadNotes, "Road: " + tEn(c.roadNotes))); if (c.carRestriction && CARRULES.soft.has(id)) parts.push(tx("ข้อควรระวังการขับรถ: " + c.carRestriction, "Driving caution: " + tEn(c.carRestriction)));
       if (i === order.length - 1) parts.push(tx("ขากลับ: ขับจาก " + shortT(m) + " ไปคืนรถที่ " + apt2[2] + " ~" + back.min + " นาที (" + back.km + " กม.) เติมน้ำมันให้เต็มถังก่อนคืน และคืนรถให้ทันก่อนเช็คอินอย่างน้อย 3 ชม.", "Return: drive from " + nEn(m) + " to return the car at " + apt2[1] + " ~" + back.min + " min (" + back.km + " km), refuel to full before returning and return the car at least 3 h before check-in"));
       const d = fillDay({ n: i + 1, optional: false, mod: id, passUsed: "ขับรถเช่า (ไม่ใช้ตั๋ว/Pass) — ค่ารถรวมอยู่ในงบรถเช่าของแพลน", transit: (LANG === "en" ? parts.en : parts.th).join(" · "), driveMin: l.min + (i === order.length - 1 ? back.min : 0) }, MOD);
-      d._carFixed = 1; d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(s.name || "")).map(s => Object.assign({}, s, { time: "" })); days.push(d); enDays.push({ transit: parts.en.join(" · ") });
+      d._carFixed = 1; d.stops = (d.stops || []).filter(s => !CAR_TRANSIT_RX.test(thOf(s, "name") || "")).map(s => Object.assign({}, s, { time: "" })); days.push(d); enDays.push({ transit: parts.en.join(" · ") });
       const area = (CM[id] && CM[id][2]) || m.region || ""; if (!base.length || base[base.length - 1].area !== area) { if (i < order.length - 1) base.push({ area, nights: "1 คืน", why: "ใกล้จุดเที่ยววันถัดไป หาโรงแรมที่มีที่จอดรถ (ถามค่าจอดก่อนจอง)", _n: 1 }); } else if (base.length) { base[base.length - 1]._n++; base[base.length - 1].nights = base[base.length - 1]._n + " คืน"; } });
     base.forEach(b => delete b._n);
     const names = order.map(id => shortT(cand[id].m)), mn = (MONTHS.find(x => x[0] === mo) || [0, mo])[1], cnt = {}; order.forEach(id => cand[id].th.forEach(t => { cnt[t] = (cnt[t] || 0) + 1; }));
