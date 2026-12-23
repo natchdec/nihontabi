@@ -2546,9 +2546,12 @@
 "aug",
 "jul"
 ],
-"fit": "8/12",
-"verdict": "keep",
-"better": [],
+"fit": "6/12",
+"verdict": "relabel",
+"better": [
+"culture",
+"night"
+],
 "off_season": [],
 "unknown_modules": []
 },

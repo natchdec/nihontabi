@@ -4069,9 +4069,12 @@
 "months": [
 "may"
 ],
-"fit": "6/10",
-"verdict": "keep",
-"better": [],
+"fit": "5/10",
+"verdict": "relabel",
+"better": [
+"photo",
+"park"
+],
 "off_season": [],
 "unknown_modules": []
 },
@@ -4352,7 +4355,7 @@
 "aug",
 "jul"
 ],
-"fit": "7/10",
+"fit": "6/10",
 "verdict": "keep",
 "better": [],
 "off_season": [],
@@ -7744,9 +7747,12 @@
 "months": [
 "dec"
 ],
-"fit": "5/7",
-"verdict": "keep",
-"better": [],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"shop",
+"photo"
+],
 "off_season": [],
 "unknown_modules": []
 },

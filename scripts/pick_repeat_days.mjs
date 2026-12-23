@@ -8,7 +8,8 @@ new Function("module", "exports", src)(mod, mod.exports); const PE = mod.exports
 const emb = id => { const t = `<script type="application/json" id="${id}">`, i = H.indexOf(t); return JSON.parse(H.slice(i + t.length, H.indexOf("</script>", i))); };
 const passcat = emb("passcat"), xp = emb("xpass"), passwin = PE.TABLES.PASSWIN, FIX = J("data/plan_fix.json"), POP = (() => { const i = H.indexOf("const POPULARITY = ") + 19; let d = 0, j = i; for (; ; j++) { if (H[j] === "{") d++; if (H[j] === "}" && --d === 0) break; } return JSON.parse(H.slice(i, j + 1)); })(), out = {}, stat = {};
 // pages an AI-written title or tagline refers to without their name
-const PT = J("data/plan_text.json"), AIN = { "rainy-day-indoor-okinawa": /ฝน|ในร่ม/, "sapporo-ekimae-indoor-day": /ในร่ม|ใต้ดิน/ };
+const PT = J("data/plan_text.json"), AIN = { "rainy-day-indoor-okinawa": /ฝน|ในร่ม/, "sapporo-ekimae-indoor-day": /ในร่ม|ใต้ดิน/, "sapporo-sakura-hokkaido-shrine": /ซากุระ/ },
+  KEEP = new Set(["sendai-g-30858"]) /* the Tanabata festival on two of its three days; no other page fits the theme, and the page labels the shared stops */;
 const gps = s => { const m = /^\s*(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(String(s.gps || "")); return m && [+m[1], +m[2]]; }, SKIP = /→|สถานี|Station|駅|สนามบิน|Airport|โรงแรม|Hotel|กลับ|พักที่|Terminal|ターミナル/;
 const km = (a, b) => 111.2 * Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos(a[0] * Math.PI / 180));
 const MO = { "ม.ค.": "jan", "ก.พ.": "feb", "มี.ค.": "mar", "เม.ย.": "apr", "พ.ค.": "may", "มิ.ย.": "jun", "ก.ค.": "jul", "ส.ค.": "aug", "ก.ย.": "sep", "ต.ค.": "oct", "พ.ย.": "nov", "ธ.ค.": "dec" };
@@ -25,7 +26,7 @@ for (const h of ["tokyo", "osaka", "nagoya", "fukuoka", "sapporo", "sendai", "ok
   for (const p of gen) {
     const ids = p.days.map(d => d.mod), N = ids.length; if (ids.some(x => !D.MOD[x])) continue;
     const mids = [...ids.keys()].filter(i => moOf(p.days[i])), pairs = () => { const r = []; mids.forEach((i, a) => mids.slice(a + 1).forEach(j => { if (clash(ids[i], ids[j])) r.push([i, j]); })); return r; };
-    if (!pairs().length) continue; S.bad++;
+    if (!pairs().length || KEEP.has(p.id)) continue; S.bad++;
     const themes = (FIX.relabel || {})[p.id] || p.themes || [], serve = (id, mo) => themes.some(t => (FIX.themes[id] || []).includes(t)) && (!FIX.only[id] || FIX.only[id].includes(mo));
     const own = (p.passes || []).filter(q => q.adult).map((q, k) => { const w = /D(\d+)(?:\s*[–-]\s*D(\d+))?/.exec(String(q.days)) || []; return { id: (p.xpass || [])[k], name: q.name, price: q.adult, start: +w[1], end: +(w[2] || w[1]) }; }).filter(q => q.id && q.start);
     const cost = x => { const t = PE.passTable(x, D, own, P); return t.own ? t.own.total : t.base; }, ch = {}; let guard = 0;
@@ -37,11 +38,11 @@ for (const h of ["tokyo", "osaka", "nagoya", "fukuoka", "sapporo", "sendai", "ok
         const mo = moOf(p.days[k]), o = { hub: h, month: mo, days: N, themes, strategy: "none" }, ck = mo + N + themes.join(), cs = candCache[ck] || (candCache[ck] = I.buildCandidates(D, P, I.normalizeOpts(o, D).o).cands);
         const rest = mids.filter(x => x !== k), long = x => { const m = D.MOD[ids[x]]; return m && m.kind !== "city" && ((m.fromHub || m.fromUeno || {}).minutes || 0) >= 120; };
         const need = Math.min(0.6 * mids.length, mids.filter(x => serve(ids[x], mo)).length), have = rest.filter(x => serve(ids[x], mo)).length;
-        for (const strict of [1, 0]) { if (!strict && best) break; for (const c of cs) {
-          if (!text[c.id + "|" + mo] || c.m.overnight || c.s < 3 || rest.some(x => ids[x] === c.id || share(ids[x], c.id) || I.redundant(P, { id: c.id, city: c.city, pos: c.pos, away: c.away }, { id: ids[x], city: D.MOD[ids[x]].kind === "city", pos: P.pos[ids[x]] || null, away: D.MOD[ids[x]].away || null }))) continue;
+        for (const strict of [1, 0, -1]) { if (strict < 1 && best) break; /* -1: nothing else fits, so the theme is not required, one shared stop is allowed (the page labels it) and the trip may cost more */ for (const c of cs) {
+          if (!text[c.id + "|" + mo] || c.m.overnight || c.s < 3 || rest.some(x => ids[x] === c.id || share(ids[x], c.id) > (strict < 0 ? 1 : 0) || strict >= 0 && I.redundant(P, { id: c.id, city: c.city, pos: c.pos, away: c.away }, { id: ids[x], city: D.MOD[ids[x]].kind === "city", pos: P.pos[ids[x]] || null, away: D.MOD[ids[x]].away || null }))) continue;
           if (p.months.some(q => ((c.m.months || {})[q] || {}).score < 3 || (FIX.only[c.id] && !FIX.only[c.id].includes(q)))) continue;
-          if (have + (serve(c.id, mo) ? 1 : 0) < (strict ? ((FIX.relabel || {})[p.id] && themes.length === 2 ? 0.75 : 0.6) * mids.length : need) - 1e-9) continue;
-          const nx = ids.slice(); nx[k] = c.id; const dy = cost(nx) - c0, nearLong = [k - 1, k + 1].filter(long).length; if (dy > 6000) continue;
+          if (have + (serve(c.id, mo) ? 1 : 0) < (strict < 0 ? 0 : strict ? ((FIX.relabel || {})[p.id] && themes.length === 2 ? 0.75 : 0.6) * mids.length : need) - 1e-9) continue;
+          const nx = ids.slice(); nx[k] = c.id; const dy = cost(nx) - c0, nearLong = [k - 1, k + 1].filter(long).length; if (dy > (strict < 0 ? 20000 : 6000)) continue;
           const v = c.q * I.areaPenalty(P, c, rest.map(x => ({ c: { id: ids[x], city: D.MOD[ids[x]].kind === "city", pos: P.pos[ids[x]] || null } }))) * (c.long ? (nearLong ? 0.35 : 0.6) : c.mins <= 45 ? 1.2 : c.mins <= 75 ? 1 : 0.8) - dy / 2500 - (sig.has(key(nx, p)) ? 8 : 0);
           if (!best || v > best.v || (v === best.v && c.id < best.id)) best = { v, k, id: c.id, dy, mo };
         } }

@@ -2792,9 +2792,12 @@
 "nov",
 "oct"
 ],
-"fit": "5/7",
-"verdict": "keep",
-"better": [],
+"fit": "4/7",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
 "off_season": [],
 "unknown_modules": []
 },
@@ -5869,9 +5872,12 @@
 "nov",
 "oct"
 ],
-"fit": "6/9",
-"verdict": "keep",
-"better": [],
+"fit": "5/9",
+"verdict": "relabel",
+"better": [
+"food",
+"photo"
+],
 "off_season": [],
 "unknown_modules": []
 },
