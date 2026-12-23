@@ -1219,7 +1219,6 @@
   const phOf = name => { if (!PHR) return null; const m = PMON[name] && PMON[name][S.month]; return m || PHOTOS[name]; };
   const DMAPS = JSON.parse(document.getElementById("dmaps").textContent); Object.assign(DMAPS, (HUBDATA._dmaps || {})[HB.id] || {});
   PLANS.forEach(p => p.days.forEach(d => { if (!d.mod && !d.bgk && DMAPS[p.id + "-d" + d.n]) d.bgk = p.id + "-d" + d.n; }));
-  const MODES = HB.modes;
   const MODE_KJ = {city:"街",wide:"広",east:"東",hakone:"富",zone:"線",osaka:"関",sendai:"仙",nagoya:"名",fukuoka:"福",sapporo:"札",okinawa:"沖"};
   const MODE_NAME = {city:"ในเมือง",wide:"Tokyo Wide",east:"JR East",hakone:"Hakone·Fuji",zone:"Pass โซน",osaka:"Kansai",sendai:"Tohoku",nagoya:"Chubu",fukuoka:"Kyushu",sapporo:"Hokkaido",okinawa:"Okinawa"}; MODE_NAME.auto = "แผนอัตโนมัติ"; MODE_KJ.auto = "自"; MODE_NAME.car = "แผนขับรถ"; MODE_KJ.car = "車";
   const THEMES = [["sakura","ซากุระ"],["foliage","ใบไม้เปลี่ยนสี"],["shop","ช้อปปิ้ง"],["food","สายกิน"],["nature","ธรรมชาติ"],["onsen","ออนเซ็น"],["snow","หิมะ & ฤดูหนาว"],["photo","ถ่ายรูป/วิวสวย"],["festival","เทศกาล/อีเวนต์"],["culture","ประวัติศาสตร์/วัฒนธรรม"],["night","ไนต์ไลฟ์/ซาเก"],["anime","อนิเมะ/ป๊อปคัลเจอร์"],["park","สวนสนุก"],["chill","ชิลๆ เดินน้อย"]];
@@ -1410,7 +1409,6 @@
   };
   document.addEventListener("click", e => { const n = e.target.closest && e.target.closest("#app .dh [data-nt]"); if (!n || e.target.closest("a, button, summary, details")) return; n.classList.toggle("ncl"); });
   const howBtn = () => `<button class="howbtn" type="button" data-act="howto" aria-expanded="${!!S.how}">${E(tx("วิธีใช้", "How to use"))} ${S.how ? "▴" : "▾"}</button>`;
-  const foldBar = (k, label, sum) => `<button class="foldbar" data-act="fo" data-v="${k}" aria-expanded="${!!(S.fo || {})[k]}"><span><b>${E(label)}</b>${sum ? `<small>${E(sum)}</small>` : ""}</span><i aria-hidden="true">${(S.fo || {})[k] ? "▴" : "▾"}</i></button>`;
   const ic = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const yen = n => (typeof n === "number" && n > 0) ? "¥" + n.toLocaleString("en-US") : (n === 0 ? "ฟรี" : "—");
   const PASS_NAME = { wide: "Wide Pass", east: "JR East Pass", other: "Pass เฉพาะทาง", none: "ไม่ใช้ Pass" };
@@ -1546,8 +1544,6 @@
   const SEAS_TH = { sakura: ["mar", "apr", "may"], snow: ["nov", "dec", "jan", "feb", "mar", "apr"] };
   const themesEff = p => S.mall ? (p.themes || []) : (p.themes || []).filter(t => !SEAS_TH[t] || SEAS_TH[t].includes(S.month));
   const score = p => { const th = themesEff(p); return S.themes.reduce((n, t) => n + (t === "foliage" && !["sep", "oct", "nov", "dec"].includes(S.month) ? 0 : th.includes(t) ? (th[0] === t ? 2 : 1) : 0), 0); };
-  const visible = () => PLANS.filter(p => (S.mode === "all" || p.mode === S.mode) && (!nd(p) || (p.gen ? Math.abs(nd(p) - (S.len || 6)) <= 1 : nd(p) === (S.len || 6)) || (p.gen && (S.len || 6) > 10 && nd(p) >= 7)))
-    .map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s);
   const cur = () => { let p = PLANS.find(x => x.id === S.planId); if (p && p.gen && (p._orig || p).nDays) { adaptGen(p); p = PLANS.find(x => x.id === S.planId); } return p; };
   const nd = p => (p._orig || p).nDays;
   const aiOk = p => !!(p && p._ai && !p._orig && (S.mall || !S.month || (p.months || []).includes(S.month))); const pen = (p, k) => (aiOk(p) && p._ai[k]) || (LANG === "en" && p && p.en && p.en[k]) || (p && p[k]);
@@ -1601,7 +1597,6 @@
   const autoToday = () => { if (!/^\d{4}-\d{2}-\d{2}$/.test(S.tstart || "") || !TRIP || !TRIP.days) return; const n = new Date(), k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(S.tstart + "T00:00:00")) / 864e5), key = S.tstart + ":" + k; if (!(k >= 0 && k < TRIP.days.length)) return; let seen = null; try { seen = sessionStorage.getItem("jp:autoday"); } catch (e) { /* blocked: then jump every time */ } if (seen === key) return; try { sessionStorage.setItem("jp:autoday", key); } catch (e) { } S.tday = k; S.ttab = "days"; };
   const go = tab => { S.tab = tab; if (tab === "trip") autoToday(); anim = true; render(); window.scrollTo({ top: 0 }); };
   const sec = (title, aside, body, i = 0, cls = "") => `<section class="glass rv ${cls}" style="--i:${i}"><div class="sec-h"><h2>${title}</h2>${aside ? `<span class="aside">${aside}</span>` : ""}</div>${body}</section>`;
-  const transitHours = p => p.days.reduce((m, d) => { const x = /(\d+(?:\.\d+)?)\s*ชม/.exec(d.transit || ""); return Math.max(m, x ? +x[1] : 0); }, 0);
 
   let loadOthers = () => { };
   function draw() {
@@ -1665,22 +1660,12 @@
     return `<div class="pcol pcol-A${ps.length === 2 ? " n2" : ""}">${im(ps[0], "a1")}${ps.slice(1).map(f => im(f)).join("")}</div>`;
   }
   const PX_BASE = HB.px || {"flight": 15396, "hotelNight": 3286, "asOf": "21 ต.ค. 2026"};
-  function pxAvg() {
-    if (HB.id !== "tokyo" && HUBPX[HB.id]) { const d = HUBPX[HB.id], f = (d.flights || []).map(x => x.cheapestTHB).filter(x => typeof x === "number"), h = (d.hotels || []).map(x => x.perNightTHB).filter(x => typeof x === "number").sort((a, b) => a - b);
-      if (f.length && h.length) return { flight: f.reduce((a, b) => a + b, 0) / f.length, hotelNight: h[Math.floor(h.length / 2)], src: "live", asOf: pxTime(d.checkedAt) }; }
-    const run = RUNS[RUNS.length - 1];
-    const fw = S.fwin ? flightNow(S.fwin) : null;
-    const fmin = {}; if (run) (run.flights || []).forEach(f => { if (typeof f.cheapestTHB === "number" && !f.blocked && (fmin[f.wid] == null || f.cheapestTHB < fmin[f.wid])) fmin[f.wid] = f.cheapestTHB; });
-    const fl = fw != null ? [fw] : Object.values(fmin);
-    const hot = run ? (run.hotels || []).filter(qualifies).map(h => h.perNightTHB) : [];
-    const su = (S.hsel || {}).ueno, pick = su && run ? (run.hotels || []).filter(h => String(h.name).toLowerCase() === su && typeof h.perNightTHB === "number").map(h => h.perNightTHB) : [];
-    if (pick.length && fl.length) return { flight: fl.reduce((a, b) => a + b, 0) / fl.length, hotelNight: pick.reduce((a, b) => a + b, 0) / pick.length, src: "live", asOf: pxTime(run.checkedAt), picked: su };
-    const live = fl.length && hot.length;
-    return { flight: fl.length ? fl.reduce((a, b) => a + b, 0) / fl.length : PX_BASE.flight, hotelNight: hot.length ? hot.reduce((a, b) => a + b, 0) / hot.length : PX_BASE.hotelNight, src: live ? "live" : "base", asOf: live ? pxTime(run.checkedAt) : PX_BASE.asOf };
-  }
+  // flight and hotel for the chosen month: cheapest return fare and median room price from the monthly files; the hub's fixed estimate until they are loaded
+  const pxAvg = () => { const ym = ymForMonth(S.month), fr = fareFor(ym), hp = hotelFor(ym, 1); return { flight: fr ? fr.p : PX_BASE.flight, hotelNight: hp || PX_BASE.hotelNight, ym: fr ? ym : "", hym: hp ? ym : "", asOf: fr ? PXM.asOf : PX_BASE.asOf, hAsOf: hp ? HOTELPX.asOf : PX_BASE.asOf }; };
   const yenMid = t => { const m = String(t || "").match(/¥\s?([\d,]+)(?:\s*[–-]\s*¥?\s?([\d,]+))?/); if (!m) return 0; const a = +m[1].replace(/,/g, ""), b = m[2] ? +m[2].replace(/,/g, "") : a; return (a + b) / 2; };
   const TRANS_RE = /บัส|รถ|skyliner|express|ตั๋ว|\bjr\b|metro|suica|pass|ไป-กลับ|locker|ล็อกเกอร์|ฝากกระเป๋า|taxi|แท็กซี่/i, FOODSEG_RE = /ชิม|เครป|กิน|อาหาร|ซื้อ|ขนม|ของฝาก|snack|เบียร์|ดื่ม/i;
-  const actOfStop = st => st && st.cost ? Math.min(2000, String(st.cost).split(/[;+]|\s\/\s/).filter(seg => /¥/.test(seg) && !TRANS_RE.test(seg) && !FOODSEG_RE.test(seg)).reduce((a, seg) => a + yenMid(seg), 0)) : 0;
+  // entry fees of a stop; always read from the Thai text (_cost keeps it in English mode) so both languages give the same budget
+  const actOfStop = st => st && st.cost ? Math.min(2000, String(st._cost || st.cost).split(/[;+]|\s\/\s/).filter(seg => /¥/.test(seg) && !TRANS_RE.test(seg) && !FOODSEG_RE.test(seg)).reduce((a, seg) => a + yenMid(seg), 0)) : 0;
   const foodOfDay = d => { const mids = (d.eats || []).map(e => yenMid(e.price)).filter(x => x > 0).sort((a, b) => a - b); if (!mids.length) return 3500; return Math.max(2500, Math.min(6000, mids[Math.floor(mids.length / 2)] * 2.5)); };
   function planFoodAct(days) {
     const food = days.reduce((a, d) => a + foodOfDay(d), 0), stops = days.flatMap(d => d.stops || []), paid = stops.filter(st => actOfStop(st) > 0), act = paid.reduce((a, st) => a + actOfStop(st), 0);
@@ -1693,24 +1678,18 @@
     return { base, air, extra, inc, trans: base + air + extra }; };
   function planCostNums(p) {
     const days = planDays(p), n = days.length, nights = Math.max(0, n - 1), rate = rateNow();
-    const run = RUNS[RUNS.length - 1];
-    const fl = run ? (run.flights || []).map(f => f.cheapestTHB).filter(x => typeof x === "number") : [];
-    const hot = run ? (run.hotels || []).filter(qualifies) : [];
-    const byW = {}; hot.forEach(h => { (byW[h.wid] = byW[h.wid] || []).push(h.perNightTHB); });
-    const lows = Object.values(byW).map(a => Math.min(...a)), meds = Object.values(byW).map(a => { const q = a.slice().sort((x, y) => x - y); return q[Math.floor(q.length / 2)]; });
     const { trans } = planTrans(p, days), fa = planFoodAct(days), other = (trans + fa.food + fa.act) * rate;
     const av = pxAvg(), fl1 = av.flight, hot1 = av.hotelNight / 2 * nights;
-    return { n, other, trans, full: true, avg: fl1 + hot1 + other, flight: fl1, hotel: hot1, src: av.src, asOf: av.asOf };
+    return { n, other, trans, avg: fl1 + hot1 + other, flight: fl1, hotel: hot1 };
   }
   const costFoot = p => { const c = planCostNums(p), k = v => Math.round(v / 100) * 100;
     return `<span class="cost" title="รวมตั๋วบินเฉลี่ย ${thb(k(c.flight))} + โรงแรมเฉลี่ย ${thb(k(c.hotel))} (2 คน/ห้อง) + เดินทาง/อาหาร/กิจกรรมในญี่ปุ่น ${thb(k(c.other))}"><b>~${thb(k(c.avg))}</b><span>${tx(c.n + " วัน · ต่อคน", c.n + " days · per person")}</span><span>${tx("รวมตั๋วบิน + โรงแรม + อาหาร", "incl. flights + hotel + food")}</span></span>`; };
   function card(p, s, i, rank) {
     if (p.gen) p = adaptFor(p._orig || p) || p._orig || p; // show a generated plan as it will open: rebuilt to the chosen day count (title, route, cost), not its stored length
     const sty = "E", col = cardCollage(p);
-    const L0 = S.len || 6, tm0 = /(\d+)\s*วัน/.exec(p.title || ""), base0 = nd(p) || (tm0 ? +tm0[1] : 0), adapted0 = !!(tm0 && base0 && base0 !== L0), dispTitle = planTitle(p), adTag = adapted0 ? (p.gen ? `<span class="tag warn" title="แผนนี้ปรับจำนวนวันให้พอดีเมื่อเปิดดู">ปรับจาก ${base0} วัน</span>` : `<span class="tag warn" title="แพลนนี้ออกแบบไว้ ${base0} วัน แสดงเพราะใกล้กับ ${L0} วันที่เลือก">แพลน ${base0} วัน (ใกล้ ${L0} วัน)</span>`) : "";
+    const L0 = S.len || 6, tm0 = /(\d+)\s*วัน/.exec(p.title || ""), base0 = nd(p) || (tm0 ? +tm0[1] : 0), dispTitle = planTitle(p);
     const midD = (p.days || []).filter(d => d.mod && !/^(arrival|departure)$|arrival$|departure$/.test(d.mod) && d.passUsed != null), noP = d => String(d.passUsed).startsWith("ไม่ใช้พาส"), underN = midD.filter(d => !noP(d)).length, nPass = new Set(p.xpass || []).size;
     const patTxt = !midD.length ? "" : !underN ? "ไม่ใช้พาส" : underN === midD.length ? (nPass > 1 ? "พาสคลุมทุกวัน · " + nPass + " ใบ" : "พาสคลุมทุกวัน") : nPass > 1 ? "มิกซ์ " + nPass + " พาส + ตั๋วเดี่ยว" : "พาส 1 ใบ + ตั๋วเดี่ยว";
-    const patTag = (patTxt ? `<span class="tag ${nPass > 1 ? "ok" : ""}" title="รูปแบบการใช้พาสของแผนนี้">${esc(patTxt)}</span>` : "") + (p.overnight ? `<span class="tag">ค้างคืน</span>` : "");
     const route = (() => { const n = p.days.length; return p.days.map((d, di) => ({ d, di })).filter(x => x.di > 0 && x.di < n - 1).map(({ d, di }) => { const id = modOfDay(d); const nm = id && MOD[id] ? shortT(MOD[id]) : String(d.area || d.title || "").split(/[·/→]/)[0].trim().slice(0, 22); return { n: di + 1, nm, pop: id ? (((POPULARITY[id] || {}).p) || 0) : 0 }; }); })();
     const strip = `<p class="proute">${(route.length > 5 ? route.slice().sort((x, y) => y.pop - x.pop || x.n - y.n).slice(0, 5).sort((x, y) => x.n - y.n) : route).map(r => E(r.nm)).join(" → ")}${route.length > 5 ? " …" : ""}</p>`;
     const th3 = themesEff(p).slice().sort((x, y) => S.themes.includes(y) - S.themes.includes(x)).slice(0, 3).map(t => `<span class="tag ${S.themes.includes(t) ? "shu" : ""}">${esc(TH[t] || t)}</span>`).join(""), cn = planCostNums(p), kk = v => Math.round(v / 100) * 100;
@@ -1987,42 +1966,10 @@
         <div class="ksel">${sel}</div></div></div></section>`;
   }
   // ---------- pass guide (catalog researched 2026-10-29; items with a check date were verified against the official page, the rest are flagged)
-  const PG_GROUPS = [["all", "ทั้งหมด"], ["jr", "JR"], ["tokyo", "Tokyo / Kanto"], ["chubu", "Chubu / Nagoya"], ["kansai", "Kansai"], ["chugoku", "Chugoku / Shikoku"], ["kyushu", "Kyushu"], ["hokkaido", "Hokkaido"], ["tohoku", "Tohoku"], ["other", "อื่นๆ"]];
-  const PG_ST = { active: "ขายอยู่", discontinued: "เลิกขายแล้ว", unclear: "ไม่แน่ใจสถานะ", not_found: "ไม่พบสินค้า", expired: "หมดช่วงขาย", suspended: "ระงับการขาย" };
   const yenF = n => typeof n === "number" ? "¥" + n.toLocaleString("en-US") : "—";
   const cutT = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
   const thT = t => String(t || "").replace(/Consecutive\s*/gi, "").replace(/(\d+)-day/gi, "$1 วัน").replace(/One-?\s?day/gi, "1 วัน").replace(/pre-?purchase[^,;)]*/gi, "ซื้อล่วงหน้า").replace(/purchase(d)? (at|in) [^,;)]*/gi, "ซื้อในญี่ปุ่น").replace(/from the chosen start date/gi, "").replace(/\(\s*\)/g, "").replace(/\s+/g, " ").trim();
-  const pcatCard = p => { const rows = p.p || [], top = rows.slice(0, 3);
-    const dur = cutT(thT((p.v || "").split(/[;；]/)[0]).replace(/days?/gi, "วัน").replace(/consecutive/gi, "ติดต่อกัน"), 40);
-    return `<div class="pcard"><h3>${E(p.n)}</h3>
-      <div class="meta">${E(p.op || "")}${dur ? " · " + E(dur) : ""}${p.st !== "active" ? ` · <b>${PG_ST[p.st] || p.st}</b>` : ""}</div>
-      ${top.length ? `<table>${top.map(r => `<tr><td>${E(cutT(thT(r[0]), 34))}</td><td>${yenF(r[1])}</td><td>${r[2] != null ? "เด็ก " + yenF(r[2]) : ""}</td></tr>`).join("")}</table>` : `<div class="meta">ยังไม่มีราคาที่ยืนยัน</div>`}
-      <details class="more"><summary>${ic("chev", "sm")}รายละเอียด</summary><div class="more-body">
-        ${rows.length > 3 ? `<p><b>ราคาอื่น</b>${rows.slice(3).map(r => E(cutT(r[0], 28)) + " " + yenF(r[1])).join(" · ")}</p>` : ""}
-        ${p.ex ? `<p><b>ข้อจำกัด</b>${E(cutT(p.ex, 160))}</p>` : ""}${p.buy ? `<p><b>ซื้อที่</b>${E(cutT(p.buy, 120))}</p>` : ""}
-        <p class="meta">${p.ck ? "ตรวจกับหน้าทางการ " + esc(p.ck) : "ยังไม่ได้ตรวจกับหน้าทางการ — เช็คราคาก่อนซื้อ"}${(p.src || []).filter(u => /^https?:\/\//.test(u)).slice(0, 1).map(u => ` · <a href="${esc(u)}" target="_blank" rel="noopener">เว็บทางการ</a>`).join("")}</p>
-      </div></details></div>`; };
   const pType = p => /^JR/i.test(p.op || "") || p.g === "jr" ? 0 : /subway|metro|bus|tram|streetcar|one-?day|day ?pass|transportation|toei|city|sightseeing/i.test((p.n || "") + " " + (p.op || "")) ? 1 : 2;
-  const PTYPES = ["ตั๋ว JR", "รถไฟใต้ดิน / รถเมล์ในเมือง", "รถไฟเอกชนและตั๋วเที่ยวพื้นที่"];
-  const pgRows = (list, used) => `<div class="ptw"><table class="ptab"><thead><tr><th>Pass</th><th>ระยะเวลา</th><th>ราคาผู้ใหญ่</th><th>เด็ก</th></tr></thead><tbody>${list.map(p => { const pr = (p.p || []).map(r => r[1]).filter(x => typeof x === "number"), lo = pr.length ? Math.min(...pr) : null, hi = pr.length ? Math.max(...pr) : null, ch = (p.p || []).find(r => r[2] != null);
-      const T = PASSTH[p.id] || {}, dur = T.v || cutT(thT((p.v || "").split(/[;；]/)[0]).replace(/days?/gi, "วัน").replace(/consecutive/gi, "ติดต่อกัน"), 36);
-      return `<tr><td><b>${used.has(p.id) ? "★ " : ""}${E(cutT(p.n.replace(/\s*\(.*$/, ""), 44))}</b><small>${E(cutT((p.op || "").replace(/\s*\(.*$/, ""), 30))}</small>
-        <details class="more"><summary>${ic("chev", "sm")}รายละเอียด</summary><div class="more-body">${(p.p || []).length > 1 ? `<p><b>ราคา</b>${p.p.map((r, i) => E(cutT((T.rows && T.rows[i]) || thT(r[0]), 34)) + " " + yenF(r[1])).join(" · ")}</p>` : ""}${(T.ex || p.ex) ? `<p><b>ข้อจำกัด</b>${E(cutT(T.ex || p.ex, 160))}</p>` : ""}${(T.buy || p.buy) ? `<p><b>ซื้อที่</b>${E(cutT(T.buy || p.buy, 120))}</p>` : ""}<p class="meta">${p.ck ? "ตรวจกับหน้าทางการ " + esc(p.ck) : "ยังไม่ได้ตรวจกับหน้าทางการ — เช็คราคาก่อนซื้อ"}${(p.src || []).filter(u => /^https?:\/\//.test(u)).slice(0, 1).map(u => ` · <a href="${esc(u)}" target="_blank" rel="noopener">เว็บทางการ</a>`).join("")}</p></div></details></td>
-        <td>${E(dur)}</td><td>${lo == null ? "—" : lo === hi ? yenF(lo) : yenF(lo) + "–" + yenF(hi)}</td><td>${ch ? yenF(ch[2]) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
-  function passGuideSec() {
-    const nat = S.pghub === "*", g = S.pgrp || "all", hub = nat ? "" : (S.pghub || HB.id);
-    const act = PASSCAT.filter(p => p.st === "active"), used = new Set();
-    (PLANS || []).forEach(p => (p.xpass || []).forEach(x => used.add(x))); Object.values(MOD || {}).forEach(m => ((m.passes && m.passes.ok) || []).forEach(x => used.add(x)));
-    if (hub === "tokyo") ["jr-east-pass", "jr-tokyo-wide-pass", "east", "wide"].forEach(x => used.add(x));
-    const L = act.filter(p => nat ? (g === "all" || p.g === g) : p.h.includes(hub)).sort((a, b) => (used.has(b.id) ? 1 : 0) - (used.has(a.id) ? 1 : 0) || a.n.localeCompare(b.n));
-    const groups = PTYPES.map((t, i) => [t, L.filter(p => pType(p) === i)]).filter(x => x[1].length);
-    const nm = (JPMAP.hubs.find(h => h.id === hub) || {}).n || hub;
-    const body = groups.map(([t, l]) => `<h3 class="ptype">${esc(t)} <span>${l.length}</span></h3>${pgRows(l, used)}`).join("") || `<p class="empty">ไม่พบรายการ</p>`;
-    return sec(`${ic("ticket", "sm")} ${nat ? "Pass ทั้งประเทศ" : "Pass ที่เกี่ยวกับฐาน " + esc(nm)}`, `${L.length} รายการ${nat ? "" : " · ★ = ใช้ในแพลนของฐานนี้"}`,
-      `${nat ? `<div class="chips">${PG_GROUPS.map(([k, l]) => `<button class="chip" aria-pressed="${g === k}" data-act="pgrp" data-v="${k}">${esc(l)}</button>`).join("")}</div>` : ""}
-      <p class="sub" style="margin:8px 0 6px;font-size:13px;color:var(--ink-2)">สรุปราคาและระยะเวลา กด “รายละเอียด” ดูข้อจำกัดและที่ซื้อ ราคาเปลี่ยนบ่อย ตรวจซ้ำก่อนซื้อ</p>${body}
-      <div class="actions" style="margin-top:12px">${nat ? `<button class="btn sm" data-act="pghub" data-v="">กลับไปเฉพาะฐาน ${esc(HB.short)}</button>` : `<button class="btn sm" data-act="pghub" data-v="*">ดู Pass ทั้งประเทศ (${act.length})</button>`}</div>`, 1);
-  }
 
   // ---------- home overview map: pass zones + hubs (only Tokyo has plans yet; others show their passes)
 
@@ -2045,14 +1992,7 @@
           <text x="${h.x + (left ? -r - 4 : r + 4)}" y="${h.y + 4}" text-anchor="${left ? "end" : "start"}" font-size="12" fill="var(--ink)">${esc(h.n)}</text></g>`; }).join("")}</svg>`;
     const zp = id => PASSCAT.filter(p => p.h.includes(id) && p.st === "active");
     const cards = H.map(h => `<button class="hubc" aria-pressed="${h.id === HB.id}" data-act="hub" data-v="${h.id}"><i class="dot" style="background:${zc[h.zone] || "#999"}"></i><span><b>${E(h.t)}</b><small>${h.id === HB.id ? "ฐานที่ใช้อยู่ (แพลนและเมืองอยู่ด้านล่าง)" : liveH(h) ? "พร้อมใช้ · แตะเพื่อเปลี่ยนฐานทันที" : "กำลังจัดทำแพลน · มี Pass " + zp(h.id).length + " รายการ"}</small></span></button>`).join("");
-    let panel = "";
-    if (false && cur) {
-      const ps = zp(cur.id).sort((a, b) => (b.ck ? 1 : 0) - (a.ck ? 1 : 0)).slice(0, 5);
-      panel = `<div class="pcard" style="margin-top:12px"><h3>${E(cur.t)}</h3>${liveH(cur) ? `<div class="meta">ฐานนี้มีแพลนสำเร็จรูปและเมืองให้เลือกแล้ว${cur.id === HB.id ? " (ใช้อยู่ตอนนี้ เลื่อนลงด้านล่าง)" : ""}</div>` : `<div class="meta">แพลนและเมืองของฐานนี้กำลังจัดทำ ตอนนี้ดู Pass ที่ใช้ในโซนนี้ได้</div>`}
-        ${ps.length ? `<table>${ps.map(p => `<tr><td>${E(p.n)}</td><td>${p.p[0] ? yenF(p.p[0][1]) : "—"}</td><td>${p.ck ? "✓ ตรวจแล้ว" : "ยังไม่ยืนยัน"}</td></tr>`).join("")}</table>` : ""}
-        <div class="actions">${liveH(cur) && cur.id !== HB.id ? `<button class="btn sm pri" data-act="setbase" data-v="${cur.id}">ใช้ ${esc(cur.n)} เป็นฐาน</button>` : ""}<button class="btn sm" data-act="hubpass" data-v="${cur.id}">ดู Pass ของฐานนี้ทั้งหมด</button></div></div>`;
-    }
-    return sec(`${ic("map", "sm")} เริ่มตรงนี้ · แตะเมืองบนแผนที่เพื่อเลือกฐาน`, "ฐานปัจจุบัน: " + esc(HB.name) + " · สีพื้น = โซน Pass โดยประมาณ", `<div class="hubmap"><div>${svg}</div><div><div class="hubcards">${cards}</div></div></div>${panel}
+    return sec(`${ic("map", "sm")} เริ่มตรงนี้ · แตะเมืองบนแผนที่เพื่อเลือกฐาน`, "ฐานปัจจุบัน: " + esc(HB.name) + " · สีพื้น = โซน Pass โดยประมาณ", `<div class="hubmap"><div>${svg}</div><div><div class="hubcards">${cards}</div></div></div>
       <p class="sub" style="font-size:12px;color:var(--muted);margin:10px 0 0">วงส้ม = ฐานที่ใช้อยู่ · วงฟ้า = พร้อมใช้ แตะเพื่อเปลี่ยนฐาน · วงประ = กำลังจัดทำ · ขอบเขตสีเป็นการประมาณ ไม่ใช่ขอบเขตทางการของ Pass · ฐานที่พร้อมใช้: ${Object.values(HUBCFG).map(c => c.name).join(" · ")} · ฐานนอก Tokyo ยังไม่มีรูปถ่ายและแผนที่รายวัน</p>`, 1);
   }
 
@@ -2104,11 +2044,9 @@
     const LIM = 5;
     let lenFBv; const lenFB = () => { if (lenFBv === undefined) { const L = S.len || 6; lenFBv = L > 10 && PLANS.filter(p => nd(p) && Math.abs(nd(p) - L) <= 1 && planVisible(p)).length < 4; } return lenFBv; };
     const lenOk = p => p._dup ? false : !nd(p) || (p.gen ? Math.abs(nd(p) - (S.len || 6)) <= 1 : nd(p) === (S.len || 6)) || (p.gen && (S.len || 6) > 10 && nd(p) >= 7 && nd(p) >= (S.len || 6) - 4 && lenFB());
-    const top3Plans = () => { if (/^[xp]:/.test(String(S.pcat))) return ""; const cand = PLANS.filter(p => (S.pcat === "all" || p.mode === S.pcat) && (!S.themes.length || score(p) > 0) && lenOk(p)).map(p => ({ p, s: planScoreTop(p) })).sort((a, b) => b.s - a.s).slice(0, 5);
-      return cand.length ? `<section class="pgrp rv" style="--i:2"><div class="listhead"><h2>น่าไปที่สุด 5 อันดับ</h2><span>${topBasis()}</span></div><div class="cards">${cand.map(({ p }, k) => card(p, score(p), k + 3)).join("")}</div></section>` : ""; };
     let gn = 0; const grp = (title, sub, list, i) => { if (!list.length) return ""; S.pexp = S.pexp || {}; S.pgo = S.pgo || {}; const gfirst = gn++ === 0; if (MOB() && !gfirst && !S.pgo[title] && !S.pexp[title]) return `<section class="pgrp rv" style="--i:${i}"><div class="listhead"><h2>${title}</h2><span>${list.length} ${tx("แพลน", list.length === 1 ? "plan" : "plans")}</span></div><div class="actions" style="margin-top:8px"><button class="btn" data-act="pgo" data-v="${esc(title)}">${tx("ดู " + list.length + " แพลน", "Show " + list.length + " plans")}</button></div></section>`; const open = !!S.pexp[title] || list.length <= LIM, shown = open ? list : list.slice(0, LIM);
       return `<section class="pgrp rv" style="--i:${i}"><div class="listhead"><h2>${title}</h2><span>${sub} · ${list.length} ${tx("แพลน", list.length === 1 ? "plan" : "plans")} · ${tx("5 อันดับแรก = น่าไปที่สุดในหมวดนี้", "Top 5 = best matches in this group")}</span></div><div class="cards">${shown.map((p, k) => card(p, score(p), k + 3, k < 5 ? k + 1 : 0)).join("")}</div>${list.length > LIM ? `<div class="actions" style="margin-top:12px"><button class="btn" data-act="pmore" data-v="${esc(title)}">${open ? "แสดงน้อยลง" : "ดูเพิ่มอีก " + (list.length - LIM) + " แพลน"}</button></div>` : ""}</section>`; };
-    const JA = ["jan", "feb", "mar", "apr"], planFit = p => { const ids = p.days.map(d => d.mod).filter(id => id && MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure"); const sc = ids.map(id => mscore(MOD[id], S.month)).filter(x => x > 0); return sc.length ? sc.reduce((a, x) => a + x, 0) / sc.length : (ids.length ? 3 : 0); }, planVisible = p => p.hideAI ? false : ((S.themes || []).includes("chill") && planMaxMin(p) > EASY_MIN) ? false : (p.tf && !S.themes.length) ? false : S.mall ? true : p.months ? p.months.includes(S.month) : planFit(p) >= 3;
+    const planFit = p => { const ids = p.days.map(d => d.mod).filter(id => id && MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure"); const sc = ids.map(id => mscore(MOD[id], S.month)).filter(x => x > 0); return sc.length ? sc.reduce((a, x) => a + x, 0) / sc.length : (ids.length ? 3 : 0); }, planVisible = p => p.hideAI ? false : ((S.themes || []).includes("chill") && planMaxMin(p) > EASY_MIN) ? false : (p.tf && !S.themes.length) ? false : S.mall ? true : p.months ? p.months.includes(S.month) : planFit(p) >= 3;
     if (S.themes.length) { const L = Math.max(LEN_MIN, Math.min(LEN_MAX, S.len || 6)), tk = [HB.id, S.month, L, S.themes.slice().sort().join("+")].join("|");
       if (!TFILL[tk]) { TFILL[tk] = 1;
         const mine = PLANS.filter(p => planVisible(p) && lenOk(p) && score(p) > 0), WANT = 6;
@@ -2131,10 +2069,9 @@
     const byScore = arr => diverse(arr.filter(p => !p.car).filter(planVisible).filter(p => !S.themes.length || score(p) > 0).sort((a, b) => (S.month === "apr" ? aprS(b) - aprS(a) : 0) || score(b) - score(a) || planScoreTop(b) - planScoreTop(a)));
     const xsel = String(S.pcat).startsWith("x:"), xids = xsel ? xcatPasses(S.pcat).map(p => p.id) : [];
     const xgroup = xsel ? grp(esc((XCATS.find(c => c[0] === S.pcat) || [])[1] || "Pass"), esc(passLine(S.pcat)), byScore(PLANS.filter(p => p.mode === "zone" && (p.xpass || []).some(x => xids.includes(x)))), 2) : "";
-    const hsel = String(S.pcat).startsWith("p:"), hgroup = false && hsel ? grp(esc((HPC.find(c => c[0] === S.pcat) || [])[1] || "Pass"), "แพลนที่ใช้ Pass นี้", byScore(PLANS.filter(p => hpcMatch(p, S.pcat) && lenOk(p))), 2) : "";
+    const hsel = String(S.pcat).startsWith("p:");
     const hubCat = HB.id !== "tokyo";
-    const prim = p => (p.xpass || [])[0] || "", pcn = id => { const q = PASSCAT.find(x => x.id === id); return q ? q.n.replace(/\s*\(.*$/, "") : id; };
-    const pcl = id => { const q = PASSCAT.find(x => x.id === id), T = PASSTH[id] || {}, v = q && (q.p || []).map(r => r[1]).filter(x => typeof x === "number"); return q ? [v && v.length ? "เริ่ม ¥" + Math.min(...v).toLocaleString("en-US") : "", T.v || ""].filter(Boolean).join(" · ") : ""; };
+    const pcn = id => { const q = PASSCAT.find(x => x.id === id); return q ? q.n.replace(/\s*\(.*$/, "") : id; };
     const catHint = key => { const cc = {}; PLANS.filter(p => planCat(p) === key).forEach(p => (p.xpass || []).forEach(x => { cc[x] = (cc[x] || 0) + 1; }));
       const t = Object.keys(cc).sort((a, b) => cc[b] - cc[a]).slice(0, 2).map(id => { const q = PASSCAT.find(x => x.id === id), v = q && (q.p || []).map(r => r[1]).filter(x => typeof x === "number"); return q ? pcn(id) + (v && v.length ? " ¥" + Math.min(...v).toLocaleString("en-US") : "") : ""; }).filter(Boolean);
       return t.length ? tx(" · ตั๋วเหมาที่ช่วยประหยัด: ", " · Passes that save money: ") + t.join(", ") : ""; };
@@ -2170,17 +2107,8 @@
     const carAll = PLANS.filter(p => p.car), carMo = carAll.filter(p => S.mall || !p.months || p.months.includes(S.month)), carPool = carMo.length ? carMo : carAll, carL = Math.max(4, S.len || 6), carShort = (S.len || 6) < 4, carD = p => Math.abs(nd(p) - carL), carDmin = carPool.length ? Math.min(...carPool.map(carD)) : 0, carList = carPool.filter(p => carD(p) === carDmin).sort((x, y) => nd(x) - nd(y));
     const cq = S.cq || {}, cqOn = !!(cq.days || cq.style || cq.apt || cq.mix), carApts = [...new Set(carAll.map(p => p.carPlan && p.carPlan.airport).filter(Boolean))];
     const carFilt = cqOn ? carList.filter(p => (!cq.days || nd(p) === +cq.days) && (!cq.style || (p.carPlan || {}).style === cq.style) && (!cq.apt || (p.carPlan || {}).airport === cq.apt) && (!cq.mix || (cq.mix === "1") === !!(p.carPlan || {}).mix)) : carList;
-    const cqChip = (k, v, label) => `<button class="chip" aria-pressed="${cq[k] === v}" data-act="cq" data-v="${k}:${v}">${label}</button>`;
-    const CQS = { highlights: ["ไฮไลต์", "Highlights"], nature: ["ธรรมชาติ/วิว", "Nature & views"], culture: ["วัฒนธรรม", "Culture"], food: ["กิน/ช้อปปิ้ง", "Food & shopping"], onsen: ["ออนเซ็น/พักผ่อน", "Onsen & relaxing"] };
-    const carWiz = carAll.length >= 4 ? `<section class="glass rv" style="--i:1;margin-bottom:12px"><div class="listhead"><h2>${tx("ตัวช่วยเลือกแผนขับรถ", "Self-drive plan finder")}</h2><span>${tx("ตอบได้ 4 ข้อ ข้ามได้", "4 optional questions")}${cqOn ? ` · <button class="btn sm" data-act="cq" data-v="reset:1">${tx("ล้างคำตอบ", "Clear")}</button>` : ""}</span></div>
-      <div class="step"><span class="label"><i>1</i>${tx("จำนวนวัน", "Days")}</span><div class="chips">${[3, 4, 5, 6, 7].filter(n => carAll.some(p => nd(p) === n)).map(n => cqChip("days", String(n), n + " " + tx("วัน", "days"))).join("")}</div></div>
-      <div class="step"><span class="label"><i>2</i>${tx("แนวที่ชอบ", "Style")}</span><div class="chips">${Object.keys(CQS).filter(k => carAll.some(p => (p.carPlan || {}).style === k)).map(k => cqChip("style", k, tx(CQS[k][0], CQS[k][1]))).join("")}</div></div>
-      ${carAll.some(p => (p.carPlan || {}).mix) ? `<div class="step"><span class="label"><i>3</i>${tx("รูปแบบทริป", "Trip type")}</span><div class="chips">${cqChip("mix", "0", tx("ขับอย่างเดียว", "Driving only"))}${cqChip("mix", "1", tx("ขับ + เที่ยวในเมืองด้วยรถไฟ", "Drive + city days by train"))}</div></div>` : ""}
-      ${carApts.length > 1 ? `<div class="step"><span class="label"><i>4</i>${tx("รับ-คืนรถที่", "Pick up / return at")}</span><div class="chips">${carApts.map(a => cqChip("apt", a, a === "HND" ? tx("ฮาเนดะ (HND)", "Haneda (HND)") : a === "NRT" ? tx("นาริตะ (NRT)", "Narita (NRT)") : a)).join("")}</div></div>` : ""}
-      ${cqOn ? `<p class="sub" style="margin:8px 0 0">${carFilt.length ? tx("พบ ", "Found ") + carFilt.length + tx(" แผนที่ตรงกับที่เลือก", " matching plans") : tx("ยังไม่มีแผนที่ตรงทุกข้อ ลองเปลี่ยนหรือล้างคำตอบ", "No plan matches every answer: change or clear the answers")}</p>` : ""}</section>` : "";
     const carGroup = carList.length ? grp(tx("🚗 แผนขับรถ · รับ-คืนรถที่สนามบิน", "🚗 Self-drive plans · pick up and return at the airport"), (carShort ? tx("แผนขับรถเริ่มที่ 4 วัน ", "Self-drive plans start at 4 days. ") : "") + (carDmin ? tx("ไม่มีแผนขับรถ " + carL + " วันที่เหมาะกับเดือนนี้ (ลองกด “ทุกเดือน”) แสดงแผนที่ใกล้เคียงที่สุด (" + nd(carList[0]) + " วัน) ", "No " + carL + "-day self-drive plan fits this month (try “All months”), showing the closest (" + nd(carList[0]) + " days). ") : "") + tx("ขับต่อเนื่องหลายวัน เที่ยวนอกเมืองใหญ่ ไม่ต้องขับกลางเมือง", "Several days on the road outside the big city, no downtown driving"), carList, 1) : "";
     const legacy = PLANS.filter(p => p.legacy);
-    const legacyHtml = (false && legacy.length) ? `<details class="pgrp rv" style="--i:7"><summary class="listhead" style="cursor:pointer"><h2>แพลนเดิม (ฐานนอนเดิม ไม่ใช่ Tokyo)</h2><span>${legacy.length} แพลน</span></summary><div class="cards" style="margin-top:12px">${byScore(legacy).map((p, k) => card(p, score(p), k)).join("")}</div></details>` : "";
     return `<div class="hero glass rv${S.how ? " how-on" : ""}" style="--i:0"><div class="hero-in"><span class="hero-kanji" aria-hidden="true">${HB.kanji}</span>
         <span class="eyebrow">Japan trip planner</span>
         <h1><span class="jp">${HB.jp}</span>เลือกทริปญี่ปุ่นแบบที่ใช่</h1>${howBtn()}
@@ -2194,7 +2122,7 @@
         <div class="step"><span class="label"><i>3</i>จำนวนวัน</span><div class="chips">${lenCtl()}</div></div>
       </div></section>
       ${(() => { const vis = PLANS.filter(p => planVisible(p) && lenOk(p) && (!S.themes.length || score(p) > 0) && (!String(S.pcat).startsWith("p:") || hpcMatch(p, S.pcat)) && (HB.id !== "tokyo" || (xsel ? p.mode === "zone" && (p.xpass || []).some(x => xids.includes(x)) : S.pcat === "all" || p.mode === S.pcat))).length; const pnote = String(S.pcat).startsWith("p:") && S.pcat !== "p:none" && vis === 0 ? `<p class="ap-warn" style="margin:4px 2px 10px">${NOPLAN.has(S.pcat.slice(2)) ? "Pass นี้ยังจัดแผนอัตโนมัติไม่ได้ (ไม่ครอบคลุมสถานที่ในฐานนี้หรือยังไม่มีราคาในระบบ) ดูรายละเอียด Pass ด้านล่างได้" : "ไม่มีแผนที่ใช้ Pass นี้ในเดือน/จำนวนวันที่เลือก ลองเปลี่ยนเดือนหรือจำนวนวัน"}</p>` : ""; if (MOB()) return pnote + `<p class="sub" style="margin:2px 2px 8px;font-size:13px;color:var(--ink-2)">${tx("พบ", "Found")} <b>${vis}</b> ${tx("แพลน", "plans")} · ${S.mall ? tx("ทุกเดือน", "all months") : esc(MTH[S.month])} · ${Math.max(3, (S.len || 6) - 1) + "–" + ((S.len || 6) + 1)} ${tx("วัน", "days")}${S.themes.length > 1 ? " · " + tx("ตรงอย่างน้อย 1 แนวที่เลือก", "matching any of your styles") : ""}</p>`; return pnote + `<p class="sub" style="margin:4px 2px 10px;font-size:13px;color:var(--ink-2)">แสดง <b>${vis}</b> แพลน (${S.mall ? "ทุกเดือน" : "เดือน " + esc(MTH[S.month])} · ยาว ${Math.max(3, (S.len || 6) - 1) + "–" + ((S.len || 6) + 1) + " วัน" + (lenFB() ? " + แผนที่สั้นกว่าเล็กน้อย ปรับให้พอดีเมื่อเปิดแผน" : "")}) ${S.themes.length > 1 ? "ที่ตรงอย่างน้อย 1 แนวที่เลือก " : ""}จากแผนทั้งหมด ${PLANS.length} แผน (ยาว 3–15 วัน ทุกเดือน) · เปลี่ยนจำนวนวันด้านบนเพื่อดูแผนช่วงอื่น แต่ละหมวดแสดง 5 แผนแรก กด “ดูเพิ่ม” เพื่อดูที่เหลือ</p>`; })()}
-      ${(groups && groups.includes("<!--CARGRP-->") ? groups.replace("<!--CARGRP-->", carGroup) : carGroup + groups) || (String(S.pcat).startsWith("x:") ? `<p class="empty">ยังไม่มีแพลนสำเร็จรูปสำหรับ Pass นี้ — แตะเมืองบนแผนที่เพื่อเพิ่มเข้าทริป หรือดูรายละเอียดที่แท็บ "ข้อมูล"</p>` : `<p class="empty">ไม่มีแพลนที่ตรงเงื่อนไขนี้ ลองเลือกแนวอื่น หรือกดปุ่มด้านล่าง</p><div class="actions"><button class="btn" data-act="themeall">เลือกทุกแนว</button><button class="btn" data-act="mall">ดูทุกเดือน</button></div>`)}${legacyHtml}
+      ${(groups && groups.includes("<!--CARGRP-->") ? groups.replace("<!--CARGRP-->", carGroup) : carGroup + groups) || (String(S.pcat).startsWith("x:") ? `<p class="empty">ยังไม่มีแพลนสำเร็จรูปสำหรับ Pass นี้ — แตะเมืองบนแผนที่เพื่อเพิ่มเข้าทริป หรือดูรายละเอียดที่แท็บ "ข้อมูล"</p>` : `<p class="empty">ไม่มีแพลนที่ตรงเงื่อนไขนี้ ลองเลือกแนวอื่น หรือกดปุ่มด้านล่าง</p><div class="actions"><button class="btn" data-act="themeall">เลือกทุกแนว</button><button class="btn" data-act="mall">ดูทุกเดือน</button></div>`)}
       <div class="actions"><button class="btn" data-act="tab" data-tab="cmp">เทียบทุกแพลน</button></div>`;
   }
 
@@ -2213,7 +2141,7 @@
   const mlHideAttrib = map => { const hide = () => { try { const c = map.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (c && !c.dataset.userOpen) { c.classList.remove("maplibregl-compact-show"); c.removeAttribute("open"); } } catch (e) { } };
     try { const btn = () => map.getContainer().querySelector(".maplibregl-ctrl-attrib-button"); setTimeout(() => { const b = btn(); if (b) b.addEventListener("click", () => { const c = map.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (c) c.dataset.userOpen = "1"; }); }, 0); } catch (e) { }
     hide(); map.on("load", hide); map.on("resize", hide); [200, 800, 2000].forEach(t => setTimeout(hide, t)); };
-  let MLP = null, MLSTYLE = null; const MLINST = []; const mlNear = el => new Promise(res => { try { if (!el || !("IntersectionObserver" in window)) return res(); let done = false; const go = () => { if (done) return; done = true; io.disconnect(); clearInterval(iv); res(); }; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: "300px" }); io.observe(el); const iv = setInterval(() => { if (!document.body.contains(el)) go(); }, 1000); } catch (e) { res(); } }); // a map starts (library, style, tiles) only when its box is within 300 px of the screen
+  let MLP = null; const MLINST = []; const mlNear = el => new Promise(res => { try { if (!el || !("IntersectionObserver" in window)) return res(); let done = false; const go = () => { if (done) return; done = true; io.disconnect(); clearInterval(iv); res(); }; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: "300px" }); io.observe(el); const iv = setInterval(() => { if (!document.body.contains(el)) go(); }, 1000); } catch (e) { res(); } }); // a map starts (library, style, tiles) only when its box is within 300 px of the screen
   const loadML = () => MLP || (MLP = new Promise((res, rej) => { const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/vendor/maplibre-gl-4.7.1/maplibre-gl.css"; document.head.appendChild(css); const sc = document.createElement("script"); sc.src = "/vendor/maplibre-gl-4.7.1/maplibre-gl.js"; sc.onload = () => window.maplibregl ? res(window.maplibregl) : rej(new Error("no maplibre")); sc.onerror = () => rej(new Error("load")); document.head.appendChild(sc); }));
   const MLSTYLES = {}; const loadMLStyle = (nm = "liberty") => MLSTYLES[nm] || (MLSTYLES[nm] = fetch("https://tiles.openfreemap.org/styles/" + nm.replace("-dim", "")).then(r => { if (!r.ok) throw new Error("style"); return r.json(); }).then(st => { (st.layers || []).forEach(l => { const tf = l.layout && l.layout["text-field"]; if (tf && JSON.stringify(tf).indexOf("name") >= 0) l.layout["text-field"] = ["coalesce", ["get", "name:latin"], ["get", "name_en"], ["get", "name"]]; }); return /-dim$/.test(nm) ? dimStyle(st) : st; }));
   // ---------- region map (home + places tab): one persistent MapLibre map, moved into each re-render so zoom/pan survive taps
@@ -2235,7 +2163,6 @@
   const mlName = kind => (kind === "ig" ? "positron" : "liberty") + (isDark() ? "-dim" : "");
   // dark theme keeps the normal map look but lowers the brightness of every base-map colour (like a dimmer), instead of a separate dark palette
   const dimStyle = (st, f = 0.6) => {
-    const hsl2 = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, sa = 0; if (mx !== mn) { const d = mx - mn; sa = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, sa, l]; };
     const dim = str => { let m, r, g, b, a = 1;
       if ((m = /^#([0-9a-f]{3,8})$/i.exec(str))) { let h = m[1]; if (h.length === 3 || h.length === 4) h = h.split("").map(c => c + c).join(""); if (h.length !== 6 && h.length !== 8) return str; r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16); if (h.length === 8) a = parseInt(h.slice(6, 8), 16) / 255; }
       else if ((m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/i.exec(str))) { r = +m[1]; g = +m[2]; b = +m[3]; if (m[4] != null) a = m[4].endsWith("%") ? parseFloat(m[4]) / 100 : +m[4]; }
@@ -2492,7 +2419,6 @@
     const nd = JSON.parse(JSON.stringify(base)); mutate(nd, base); nd.aiEdited = true; nd.userEdited = true;
     (EDITS[p.id] = EDITS[p.id] || {})[nd.n] = nd; saveEdits(); applyEdits(); render();
   }
-  const dpModules = () => CATLIB.map(([key, title]) => [title, MODS.filter(m => m.kind !== "arrival" && m.kind !== "departure" && catOf(m) === key)]).filter(x => x[1].length);
   function dayEditPanel(p, d) {
     if (d.extra) return `<p class="sub" style="margin:8px 0 0">วันเสริมแก้ไขไม่ได้ — ลดจำนวนวันด้วยปุ่ม − แทน</p>`;
     const m = S.dpick && MOD[S.dpick];
@@ -2518,7 +2444,6 @@
   }
   // ---------- "most worth visiting": rating-based when real ratings exist, else a simple fit score
   const HOTELS = JSON.parse(document.getElementById("hotels").textContent);
-  const VNF = JSON.parse(document.getElementById("vnfares").textContent);
   const hotelCity = id => HOTELS.cities.find(c => c.mods.includes(id));
   const hotelBook = (c, h) => "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(h.n.replace(/\(.*?\)/g, "").trim() + " " + c.th);
   const hotelLine = mid => { const c = mid && hotelCity(mid); if (!c) return ""; S.hsel = S.hsel || {}; const sel = S.hsel[c.id], h = sel && c.items.find(x => x.n === sel);
@@ -2532,7 +2457,6 @@
     return 40 + fit + Math.min(st, 5) * 1.5 + Math.min(ph, 6) + Math.min(ev, 3) * 1.5; };
   const planScoreTop = p => { const ids = p.days.map(d => modOfDay(d)).filter(id => id && MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure"); if (!ids.length) return 0;
     return ids.reduce((a, id) => a + cityScore(MOD[id]), 0) / ids.length + (S.themes.length ? score(p) * 3 : 0); };
-  const topBasis = () => hasRatings ? `จัดอันดับจากคะแนนผู้ใช้ Japan Guide และจำนวนรีวิวของสถานที่เด่น (เมืองที่ไม่มีข้อมูลใช้คะแนนประมาณ) (${E(CRATE.asOf || "")}) ร่วมกับความเหมาะกับ${E(MTH[S.month])}` : `จัดอันดับเบื้องต้นจากความเหมาะกับ${E(MTH[S.month])} จำนวนจุดเด่น รูป และงานช่วงนี้ (ยังไม่ใช่เรตติ้งจาก TripAdvisor)`;
   // ---------- day timing check: start / finish / back at Ueno, with suggestions
   const tmStr = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.round(m % 60)).padStart(2, "0");
   const tmNum = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim()); return m ? +m[1] * 60 + +m[2] : null; };
@@ -2900,7 +2824,6 @@
     const have = stops.map(x => keyOf(x.name)), pts = stops.map(x => pg(x.gps)).filter(Boolean); if (!pts.length) return d;
     const c = (m.more || []).map(x => ({ x, g: pg(x.gps) })).filter(o => o.g && !have.includes(keyOf(o.x.name)) && keyOf(o.x.name).length > 2)
       .map(o => ({ ...o, k: Math.min(...pts.map(p => hav(p, o.g))) })).filter(o => o.k <= 5).sort((a, b) => a.k - b.k);
-    const FOOD = /มื้อ|dinner|lunch|ราเมน|เกี๊ยวซ่า|ซูชิ|คาเฟ่|ร้าน/i;
     let n = 0;
     for (const o of c) { if (n >= 4) break; const dm = parseDur(o.x.dur) + 20;   // +20 min walking/transfer
       // find a real gap between timed stops (or the end of the day, before 18:30) big enough, closest to this place
@@ -2945,17 +2868,6 @@
   const catOf = m => HB.id !== "tokyo" ? (m.kind === "city" ? "city" : cmin(m) <= 90 && !m.overnight ? "near" : "far") : (CAT_OF[m.id] || (m.kind === "city" ? "tokyo" : m.overnight ? "tohoku" : "east"));
   S.sel = Array.isArray(S.sel) ? S.sel.filter(hasMod) : []; S.want = S.want && typeof S.want === "object" ? S.want : {};
   S.planDays = S.planDays || 6; S.lpass = S.lpass || "";
-  const ticketLine = m => {
-    if (!m || m.kind === "arrival" || m.kind === "departure") return "";
-    const p = m.passes || {}, rt = m.fare && m.fare.singleRT, ok = [];
-    if (m.kind === "city") return `<p class="mc-tk">🎫 ไม่ต้องใช้ Pass · ${HB.id === "tokyo" ? "Suica หรือ Subway Ticket" : HB.ic}</p>`;
-    if (p.tokyoWide === true) ok.push("Wide");
-    if (p.jrEast === true) ok.push("East");
-    (p.ok || []).forEach(id => { const c = PASSCAT.find(x => x.id === id); if (c && ok.length < 4) ok.push(c.n.replace(/\s*[(/].*$/, "")); });
-    xpassFor(m.id).forEach(x => { const n = x.name.replace(/\s*[(/].*$/, "").replace(/\s*(Pass|Ticket)$/i, "").replace(/^(SEIBU|Odakyu|Mount)\s*/i, m => m.trim() + " "); if (!ok.includes(n) && ok.length < 4) ok.push(n); });
-    const per = rt ? `  |  ตั๋วเดี่ยว ~${yen(rt)}` : "";
-    return `<p class="mc-tk">🎫 ${ok.length ? "ใช้ได้: " + ok.map(E).join(" · ") : "ไม่มี Pass — ซื้อตั๋วตามเที่ยว"}${per}</p>`;
-  };
   // self-drive info (m.car from scripts/merge_car_data.py: OSRM estimate + researched parking/road facts)
   const carRow = m => { const c = m && m.car; if (!c || !c.ok) return "";
     if (c.rate === "city") return `<div class="mc-row"><span class="tag">${tx("🚗 ในเมือง: ไม่แนะนำขับ ใช้รถไฟ/เดิน", "🚗 City: not worth driving, use trains/walking")}</span></div>`;
@@ -2967,7 +2879,6 @@
     const sc = mscore(m, S.month), mo = m.months && m.months[S.month], w = S.want[m.id] || [];
     const stops = ((m.day && m.day.stops) || []).map(s => `<li data-ph="${esc(s.name)}">${w.includes(s.name) ? "★ " : ""}${E(s.name)}</li>`).join("") + ((m.more || []).length ? `</ul><p><b>สถานที่เพิ่มเติมแถวนี้ (${m.more.length})</b></p><ul class="plain">${m.more.map(s => `<li data-ph="${esc(s.name)}">${E(s.name)}</li>`).join("")}` : "");
     const eats = ((m.day && m.day.eats) || []).map(s => `<li>${E(s.name)}</li>`).join("");
-    const srcs = (m.sources || []).filter(s => safeUrl(s.u)).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${E(s.t)}</a>`).join("");
     const inTrip = TRIPMINE && TRIP.days.some(d => d.opts.some(o => o === m.id || String(o).split("+").includes(m.id)));
     const on = S.sel.includes(m.id);
     return `<article class="mc glass rv ${on ? "picked" : ""}" style="--i:${i}">
@@ -2983,7 +2894,6 @@
       ${(() => { const cut = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; }, nm = t => cut(String(t || "").replace(/\s*[（(].*?[）)]/g, ""), 34);
         const list = (title, arr, vis) => { arr = arr.filter(Boolean); if (!arr.length) return ""; return `<div><b>${title}</b><ul class="plain hl">${arr.slice(0, vis).map(x => `<li>${E(x)}</li>`).join("")}</ul>${arr.length > vis ? `<details class="hlm"><summary>ดูต่ออีก ${arr.length - vis}</summary><ul class="plain hl">${arr.slice(vis).map(x => `<li>${E(x)}</li>`).join("")}</ul></details>` : ""}</div>`; };
         const st = ((m.day && m.day.stops) || []).filter(x => !/สถานี|Station|ฝากกระเป๋า|เช็ค/i.test(x.name)), star = st.filter(x => x.star), hl = (star.length >= 2 ? star.concat(st.filter(x => !x.star)) : st).slice(0, 8).map(x => nm(x.name));
-        const eat = ((m.day && m.day.eats) || []).slice(0, 6).map(x => nm(x.name));
         const ev = evFor(m.id, S.month).slice(0, 4).map(e => cut(e.name, 44) + " (" + (evOk(e) ? "ยืนยันปี 2027" : "รอประกาศ") + ")");
         const noteTxt = mo && mo.note ? mo.note : (!mo ? "ยังไม่มีข้อมูลเดือน " + MTH[S.month] + " สำหรับเมืองนี้ — เช็คฤดูกาลและวันปิดก่อนไป" : "");
         const note = noteTxt.split(/\s*;\s*/).map(x => cut(x, 120)).filter(Boolean);
@@ -3005,9 +2915,6 @@
       places = places.slice(0, 14); list = list.filter(m => hit(m) || places.some(p => p.m.id === m.id)); }
     if (S.dpMode && S.dpNear !== false) { const ok = new Set(dpRank().list.filter(x => x.min <= 90).map(x => x.m.id)); list = list.filter(m => ok.has(m.id)); }
     const sorter = (a, b) => cityScore(b) - cityScore(a) || cmin(a) - cmin(b);
-    const mchips = MONTHS.map(([v, l]) => `<button class="chip" aria-pressed="${S.month === v}" data-act="month" data-v="${v}">${l}</button>`).join("");
-    const tchips = `<button class="chip" aria-pressed="${!S.lt.length}" data-act="ltall">เลือกทั้งหมด</button>` + MTHEMES.map(([v, l]) => `<button class="chip" aria-pressed="${S.lt.includes(v)}" data-act="lt" data-v="${v}">${l}</button>`).join("");
-    const pchips = (HB.id !== "tokyo" ? [["", "ทุก pass"], ["x:none", "ไม่ต้องใช้ Pass (ตั๋วเดี่ยว)"]] : [["", "ทุก pass"], ["tw", "Tokyo Wide ✓"], ["je", "JR East ✓"], ["x:greater-tokyo", "Greater Tokyo Pass ✓"], ["x:seibu", "Seibu ✓"], ["x:tobu", "Tobu / Nikko Pass ✓"], ["x:hakone,fuji-hakone", "Hakone / Fuji ✓"], ["x:tokyo-subway", "Subway Ticket ✓"], ["x:none", "ไม่ต้องใช้ Pass (ตั๋วเดี่ยว)"]]).map(([v, l]) => `<button class="chip" aria-pressed="${S.lpass === v}" data-act="lpass" data-v="${v}">${l}</button>`).join("");
     let k = 0;
     S.cexp = S.cexp || {};
     const groupsOld = CATLIB.map(([key, title, sub]) => { const items = list.filter(m => catOf(m) === key).sort(sorter); if (!items.length) return "";
@@ -3028,11 +2935,9 @@
       return `<section class="pgrp rv" style="--i:4"><div class="listhead"><h2>ธรรมชาติ</h2><span>${ns.length} จุด · ภูเขา ทะเล ทุ่งดอกไม้ อุทยาน (จุดที่จุดเด่นคือธรรมชาติ ไม่ใช่ตัวเมือง)</span></div><div class="cards">${shown.map((m, q) => modCard(m, q + 5)).join("")}</div>${ns.length > 8 ? `<div class="actions" style="margin-top:12px"><button class="btn" data-act="cmore" data-v="nat">${open ? "แสดงน้อยลง" : "ดูเพิ่มอีก " + (ns.length - 6) + " จุด"}</button></div>` : ""}</section>`; })();
     const groups = HASCM ? citySec + natSec : groupsOld;
     const topC = list.filter(m => m.kind === "daytrip" || m.kind === "city").slice().sort((a, b) => cityScore(b) - cityScore(a)).slice(0, 5);
-    const top3Cities = !S.dpMode && topC.length ? `<section class="pgrp rv" style="--i:2"><div class="listhead"><h2>น่าไปที่สุด 5 เมือง</h2><span>${topBasis()}</span></div><div class="cards">${topC.map(m => modCard(m, 3)).join("")}</div></section>` : "";
     const apSel = (id, label, opts, cur) => `<label class="msel"><span>${E(label)}</span><select data-msel="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
     const apChip = (act, v, label, on) => `<button class="chip" aria-pressed="${on}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
     const selChips = S.sel.map(id => `<button class="chip" aria-pressed="true" data-act="selrm" data-id="${esc(id)}" data-ph="city:${esc(id)}">${E(shortT(MOD[id]))} ×</button>`).join("");
-    const dchips = [5, 6, 7, 8].map(n => `<button class="chip" aria-pressed="${S.planDays === n}" data-act="plandays" data-v="${n}">${n} วัน</button>`).join("");
     const selbar = S.sel.length ? `<section class="glass selbar rv" style="--i:2"><div class="sec-h"><h2>เลือกไว้ ${S.sel.length} เมือง</h2><span class="aside">ให้ระบบจัดเป็นวันๆ ตามเมืองที่ไปด้วยกันได้</span></div>
         <div class="chips" style="margin-top:10px">${selChips}</div>
         <div class="actions"><button class="btn pri" data-act="apgo">${tx("จัดแพลนจาก " + S.sel.length + " เมืองที่เลือก", "Build a plan from " + S.sel.length + " picks")}</button><button class="btn" data-act="selclear">ล้างที่เลือก</button></div>${AP.err ? `<p class="ap-warn">${E(AP.err)}</p>` : ""}</section>` : "";
@@ -3220,76 +3125,34 @@
         return bar + readyCard() + todayCard() + nearCard() + editSec + (infoTrip(td) || overviewCard(td)) + strip + hubCard(td.map(x => Object.assign({}, x, { mod: x.mid })), "") + tripDayDetail(); })();
   }
 
-  const tripTools = () => [{ name: "set_trip_day", description: "เปลี่ยนเมือง/ตัวเลือกของหนึ่งวันในทริปของฉัน (planId mytrip) mode=replace แทนที่ตัวเลือกที่เลือกอยู่ด้วย moduleId, addOption เพิ่มเป็นตัวเลือกให้แยกกลุ่ม, remove เอา moduleId ออกจากวัน, newDay (dayN=0) เพิ่มเป็นวันใหม่ moduleId ต้องเป็น id จากรายการเมืองในแอปเท่านั้น",
-      inputSchema: { type: "object", properties: { dayN: { type: "number" }, moduleId: { type: "string" }, mode: { type: "string", enum: ["replace", "addOption", "remove", "newDay"] } }, required: ["moduleId", "mode"] },
-      execute: i => { const id = String(i.moduleId); if (!ensureMod(id)) throw new Error("ไม่มีเมืองนี้ในแอป: " + id); const mode = String(i.mode), n = Number(i.dayN);
-        if (mode === "newDay") { TRIP.days.splice(MOD[id].kind === "departure" ? TRIP.days.length : MOD[id].kind === "arrival" ? 0 : Math.max(0, TRIP.days.length - (MOD[TRIP.days[TRIP.days.length - 1].opts[0]].kind === "departure" ? 1 : 0)), 0, { opts: [id], pick: 0 }); }
-        else { const d = TRIP.days[n - 1]; if (!d) throw new Error("ไม่พบวันนั้น");
-          if (mode === "replace") { d.opts[d.pick] = id; d.opts = d.opts.filter((x, k) => d.opts.indexOf(x) === k); d.pick = Math.min(d.pick, d.opts.length - 1); }
-          else if (mode === "addOption") { if (!d.opts.includes(id)) d.opts.push(id); }
-          else if (mode === "remove") { d.opts = d.opts.filter(x => x !== id); if (!d.opts.length) { if (TRIP.days.length < 2) throw new Error("ลบวันสุดท้ายไม่ได้"); TRIP.days.splice(n - 1, 1); } d.pick = 0; }
-          else throw new Error("mode ไม่ถูกต้อง"); }
-        S.tday = Math.min(S.tday, TRIP.days.length - 1); saveTrip(); draw(); return "อัปเดตทริปแล้ว (ตอนนี้ " + TRIP.days.length + " วัน)"; } }];
-  const tripCtx = () => [RULES, "",
-    "โหมดนี้คือ ทริปของฉัน: ฐานที่พัก " + HB.name + ", เที่ยวไป-กลับ, ช่วง ม.ค.–ปลายมี.ค., เดือนที่เลือกในแอป " + MTH[S.month] + ", กลุ่ม ~" + S.people + " คน แยกกลุ่มได้ ไม่เน้นพิพิธภัณฑ์ planId ของทริปคือ mytrip dayN คือลำดับวัน (1..N) ใช้ set_trip_day เปลี่ยนเมืองของวัน และ set_day แก้รายละเอียดของวัน ห้ามเดา moduleId ต้องใช้ id จากรายการข้างล่าง",
-    "", "เมืองในแอป:",
-    MODS.map(m => m.id + ": " + m.title + " | " + mins(m) + " | " + MTH[S.month] + "=" + mscore(m, S.month) + "/5 | Tokyo Wide=" + (m.passes && m.passes.tokyoWide)).join("\n"),
-    "", "ทริปตอนนี้ (* คือตัวเลือกที่กำลังดู):",
-    TRIP.days.map((d, i) => "dayN=" + (i + 1) + " " + d.opts.map((id, k) => (k === d.pick ? "*" : "") + id).join(" | ") + " — " + (tripPlan().days[i].stops || []).map(s => s.time + " " + s.name).join(" → ")).join("\n")].join("\n");
-
-  // ---------- price tracker: reads db collection px_runs (one doc per day, id = YYYY-MM-DD)
+  // ---------- prices: static files written by the daily GitHub action
   const WINDOWS = [["w1", "2027-01-13", "2027-01-18"], ["w2", "2027-01-27", "2027-02-01"], ["w3", "2027-02-10", "2027-02-15"],
     ["w4", "2027-02-24", "2027-03-01"], ["w5", "2027-03-10", "2027-03-15"], ["w6", "2027-03-17", "2027-03-22"], ["w7", "2027-03-31", "2027-04-05"], ["w8", "2027-04-07", "2027-04-12"]].map(([id, ci, co]) => ({ id, ci, co }));
-  const WID = Object.fromEntries(WINDOWS.map(w => [w.id, w]));
-  const FWINDOWS = (() => { const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"), out = [];
-    for (let d = new Date("2027-01-07T00:00:00"); d <= new Date("2027-04-15T00:00:00"); d.setDate(d.getDate() + 7)) { const e = new Date(d); e.setDate(e.getDate() + 6); out.push({ id: "f" + iso(d).slice(5).replace("-", ""), ci: iso(d), co: iso(e) }); } return out; })();
-  const BUDGET = 4000, MAXD = 700, NIGHTS = 5;
-  let RUNS = [], PXERR = null, PXREADY = false;
-  S.pxw = WID[S.pxw] ? S.pxw : "w3"; S.rooms = S.rooms || 1; S.pxall = !!S.pxall;
+  S.rooms = S.rooms || 1; ["pxw", "pxall", "pxfull", "fwin"].forEach(k => { delete S[k]; }); // state keys of the former price tracker
   const thb = n => typeof n === "number" ? "฿" + Math.round(n).toLocaleString("en-US") : "—";
-  const dShort = iso => { const d = new Date(iso + "T00:00:00"); return d.getDate() + " " + ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."][d.getMonth()]; };
-  const pxTime = iso => { try { return new Date(iso).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso || ""; } };
   const spark = vals => { const v = vals.filter(x => typeof x === "number"); if (v.length < 2) return ""; const mn = Math.min(...v), mx = Math.max(...v), W = 96, H = 26, sp = mx - mn || 1;
     const pts = v.map((x, i) => (i * W / (v.length - 1)).toFixed(1) + "," + (H - 3 - (x - mn) / sp * (H - 6)).toFixed(1));
     return `<svg class="spk" viewBox="0 0 ${W} ${H}" aria-label="กราฟราคา ${v.length} ครั้ง"><polyline points="${pts.join(" ")}"/><circle cx="${pts[pts.length - 1].split(",")[0]}" cy="${pts[pts.length - 1].split(",")[1]}" r="2.5"/></svg>`; };
   const delta = (cur, prev) => { if (typeof cur !== "number" || typeof prev !== "number" || cur === prev) return ""; const d = cur - prev;
     return `<span class="${d < 0 ? "gain" : "loss"}">${d < 0 ? "▼" : "▲"} ${thb(Math.abs(d))}</span>`; };
-  const flightUrl = (w, ret) => "https://www.google.com/travel/flights?q=" + encodeURIComponent("Flights to TYO from BKK on " + w.ci + " through " + (ret || w.co)) + "&curr=THB&hl=th";
-  const hotelListUrl = w => "https://th.trip.com/hotels/list?cityId=228&provinceId=0&countryId=78&cityName=%E0%B9%82%E0%B8%95%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%A7&destName=Ueno%20Station&searchType=LM&checkin=" + w.ci + "&checkout=" + w.co + "&crn=1&adult=2&listFilters=29~1*29*1~2*2,17~1*17*1,50~8~98464190*8*98464190~35.7144478~139.7744237~1,80~0~1*80*0&curr=THB&locale=th-TH&old=1";
-  const flightsOf = wid => RUNS.map(r => ({ id: r.id, f: (r.flights || []).filter(x => x.wid === wid && !x.blocked && x.bagIncluded !== false && typeof x.cheapestTHB === "number").sort((a, b) => a.cheapestTHB - b.cheapestTHB)[0] })).filter(x => x.f);
-  const hotelRows = wid => { const byName = new Map();
-    RUNS.forEach(r => (r.hotels || []).filter(h => h.wid === wid && typeof h.perNightTHB === "number").forEach(h => { const k = String(h.name).toLowerCase(); if (!byName.has(k)) byName.set(k, []); byName.get(k).push({ id: r.id, h }); }));
-    const lastId = RUNS.length ? RUNS[RUNS.length - 1].id : null;
-    return [...byName.values()].map(a => ({ cur: a[a.length - 1].h, last: a[a.length - 1].id === lastId, prev: a.length > 1 ? a[a.length - 2].h : null, series: a.map(x => x.h.perNightTHB), min: Math.min(...a.map(x => x.h.perNightTHB)) })); };
-  const qualifies = h => typeof h.perNightTHB === "number" && h.perNightTHB <= BUDGET && typeof h.distM === "number" && h.distM <= MAXD && !h.dorm;
-
-  (async () => { try { const db = await window.claude.use("db");
-      if (!db) { PXERR = "nodb"; PXREADY = true; if (S.tab === "px" || S.tab === "trip") draw(); return; }
-      db.collection("px_runs").orderBy("checkedAt", "desc").limit(21).onSnapshot(snap => { RUNS = HB.id !== "tokyo" ? [] : snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => a.id < b.id ? -1 : 1); PXERR = null; PXREADY = true; if (S.tab === "px" || S.tab === "trip") draw(); },
-        e => { PXERR = (e && e.code) || "err"; PXREADY = true; if (S.tab === "px" || S.tab === "trip") draw(); });
-    } catch (e) { PXERR = "nodb"; PXREADY = true; } })();
-
-  let HUBPX = {};
-  let PXSUM = null; fetch("data/px_summary.json").then(r => r.json()).then(j => { PXSUM = j; if (S.tab === "px" || S.tab === "trip") draw(); }).catch(() => { });
+  // the price files arrive one by one: redraw once for all of them, only on pages that show prices
+  let pxT = 0; const pxDraw = () => { clearTimeout(pxT); pxT = setTimeout(() => { if (["px", "trip", "pick", "plan"].includes(S.tab)) draw(); }, 80); };
+  let PXSUM = null; fetch("data/px_summary.json").then(r => r.json()).then(j => { PXSUM = j; pxDraw(); }).catch(() => { });
   const pxStatic = (links) => { const d = PXSUM && PXSUM[HB.id]; if (!d || !(d.flights || []).length) return ""; const mx = Math.max(...d.flights.map(f => f.thb)), mn = Math.min(...d.flights.map(f => f.thb)), dm = x => { const t = String(x).split("-"); return (+t[2]) + " " + ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][(+t[1]) - 1] + " " + t[0]; };
     const rows = d.flights.map(f => `<tr><td>${esc(dm(f.dep))}</td><td style="width:55%"><div style="height:10px;border-radius:6px;background:linear-gradient(90deg,var(--accent,#c0392b),var(--accent,#c0392b));width:${Math.round(40 + 60 * (f.thb - mn) / Math.max(1, mx - mn) * 0.6)}%;opacity:${f.thb === mn ? 1 : .55}"></div></td><td class="num">${thb(f.thb)}</td><td class="num" style="opacity:.8">${f.directThb ? thb(f.directThb) : "–"}</td></tr>`).join("");
     const h = d.hotel || {}, ha = h.asOf && h.asOf !== d.asOf ? ` (ข้อมูลโรงแรม ณ ${esc(h.asOf)})` : "", hl = (h.median ? `ห้องคู่ต่อคืน ประมาณ ${thb(h.low)}–${thb(h.median)} (ต่ำสุด–กลาง)` : `ที่ถูกที่สุดที่พบ ${thb(h.low)} ต่อคืน`) + ha;
-    return pxHubDetail() + tgCard() + hotelCard() + pxCalc(d) + sec(`${ic("coin", "sm")} เช็กราคาล่าสุดก่อนจอง`, "", `<p class="mp-note" style="margin:0 0 8px">ราคาด้านบนเป็นค่าประมาณจากการค้นหาที่เก็บไว้ ไม่ใช่ราคาตอนจอง กดปุ่มด้านล่างเพื่อดูราคาจริงวันนี้</p>${links}`, 0); };
-  (async () => { try { if (HB.id === "tokyo") return; const db = await window.claude.use("db"); if (!db) return;
-      db.collection("px_hubs").onSnapshot(snap => { HUBPX = {}; snap.docs.forEach(d => { HUBPX[d.id] = d.data(); }); draw(); }, () => { });
-    } catch (e) { } })();
+    return pxHubDetail() + tgCard() + hotelCard() + (HB.id === "tokyo" ? hotelsOther() : "") + pxCalc(d) + sec(`${ic("coin", "sm")} เช็กราคาล่าสุดก่อนจอง`, "", `<p class="mp-note" style="margin:0 0 8px">ราคาด้านบนเป็นค่าประมาณจากการค้นหาที่เก็บไว้ ไม่ใช่ราคาตอนจอง กดปุ่มด้านล่างเพื่อดูราคาจริงวันนี้</p>${links}`, 0); };
 
   const MTHX = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-  let PXH = null; fetch("data/px_history.json").then(r => r.json()).then(j => { PXH = j; if (S.tab === "px") draw(); }).catch(() => { });
+  let PXH = null; fetch("data/px_history.json").then(r => r.json()).then(j => { PXH = j; if (S.tab === "px") pxDraw(); }).catch(() => { });
   const pxHist = (hid, k) => ((PXH && PXH[hid] && PXH[hid][k]) || []);
-  const pxTrend = (hid, k) => { const a = pxHist(hid, k); if (a.length < 2) return ""; const cur = a[a.length - 1][1], prev = a[a.length - 2][1], d = cur - prev; return d === 0 ? "" : `<small style="display:block;font-size:10px;color:${d < 0 ? "#2ea05a" : "#d9534f"}">${d < 0 ? "▼" : "▲"}${Math.abs(d).toLocaleString("en-US")}</small>`; };
   const hubMonths = hid => { const o = {}; ((PXSUM && PXSUM[hid] && PXSUM[hid].flights) || []).forEach(f => { const k = String(f.dep).slice(0, 7); if (!o[k] || f.thb < o[k].thb) o[k] = f; }); return o; };
   const pxHubName = h => h === "tokyo" ? "Tokyo" : (HUBCFG[h] && HUBCFG[h].short) || h;
   // ---------- selected hub: 12-month flight prices, non-stop vs 1-stop, best 10 date pairs per month (data/px_months.json, filled by the daily action)
   const AIRL = { XJ: "Thai AirAsia X", FD: "Thai AirAsia", AK: "AirAsia", D7: "AirAsia X", VJ: "VietJet Air", VZ: "Thai VietJet", NX: "Air Macau", ZG: "ZIPAIR Tokyo", SL: "Thai Lion Air", TG: "Thai Airways", VN: "Vietnam Airlines", HO: "Juneyao Air", MU: "China Eastern", CA: "Air China", CZ: "China Southern", HX: "Hong Kong Airlines", "5J": "Cebu Pacific", FM: "Shanghai Airlines", UO: "HK Express", MH: "Malaysia Airlines", MF: "XiamenAir", SC: "Shandong Airlines", NH: "ANA", JL: "Japan Airlines", BR: "EVA Air", CI: "China Airlines", CX: "Cathay Pacific", SQ: "Singapore Airlines", TR: "Scoot", KE: "Korean Air", OZ: "Asiana Airlines", MM: "Peach Aviation", GK: "Jetstar Japan", "3K": "Jetstar Asia", JX: "Starlux Airlines", IT: "Tigerair Taiwan", QR: "Qatar Airways", EK: "Emirates", TK: "Turkish Airlines", PR: "Philippine Airlines", GA: "Garuda Indonesia", HU: "Hainan Airlines", "3U": "Sichuan Airlines", "9C": "Spring Airlines", "7C": "Jeju Air", TW: "T'way Air", LJ: "Jin Air", BX: "Air Busan", AI: "Air India", UL: "SriLankan Airlines", W5: "Mahan Air", FY: "Firefly", OD: "Batik Air Malaysia", ID: "Batik Air", QZ: "Indonesia AirAsia", Z2: "AirAsia Philippines", XW: "NokScoot", DD: "Nok Air", WE: "Thai Smile", PG: "Bangkok Airways", "8L": "Lucky Air", GS: "Tianjin Airlines", KC: "Air Astana" };
   const airN = c => AIRL[c] || c;
   const HUBN = { SGN: "โฮจิมินห์", HAN: "ฮานอย", DAD: "ดานัง", KUL: "กัวลาลัมเปอร์", SIN: "สิงคโปร์", HKG: "ฮ่องกง", TPE: "ไทเป", ICN: "โซลอินชอน", GMP: "โซลกิมโป", PUS: "ปูซาน", PVG: "เซี่ยงไฮ้ผู่ตง", SHA: "เซี่ยงไฮ้หงเฉียว", PEK: "ปักกิ่ง", PKX: "ปักกิ่งต้าซิง", CAN: "กวางโจว", SZX: "เซินเจิ้น", CTU: "เฉิงตู", TFU: "เฉิงตู", KMG: "คุนหมิง", XIY: "ซีอาน", MFM: "มาเก๊า", HGH: "หางโจว", NKG: "หนานจิง", XMN: "เซียะเหมิน", CKG: "ฉงชิ่ง", MNL: "มะนิลา", CEB: "เซบู", CGK: "จาการ์ตา", DPS: "บาหลี", DMK: "ดอนเมือง", BKK: "สุวรรณภูมิ", KHH: "เกาสง", NRT: "นาริตะ", HND: "ฮาเนดะ", KIX: "คันไซ", ITM: "อิตามิ", NGO: "ชูบุ", FUK: "ฟุกุโอกะ", CTS: "ชินชิโตเสะ", SDJ: "เซนได", OKA: "โอกินาวา" };
-  let PXM = null; fetch("data/px_months.json").then(r => r.json()).then(j => { PXM = j; if (S.tab === "px") draw(); }).catch(() => { });
+  let PXM = null; fetch("data/px_months.json").then(r => r.json()).then(j => { PXM = j; pxDraw(); }).catch(() => { });
   const pxHubDetail = () => { const hubD = PXM && PXM.hubs && PXM.hubs[HB.id], name = pxHubName(HB.id);
     if (!hubD) return sec(`${ic("coin", "sm")} ตั๋วบิน BKK → ${E(name)} · 12 เดือน`, "", `<p class="empty">กำลังรอข้อมูลรอบถัดไป: แยกบินตรง / ต่อเครื่อง 1 จุด พร้อม 10 ช่วงวันที่ถูกสุดของแต่ละเดือน จะอัปเดตอัตโนมัติทุกวัน</p>`, 1);
     const months = Object.keys(hubD).filter(k => /^\d{4}-\d{2}$/.test(k)).sort(), cheap = m => { const d = hubD[m]; return { n: d.nonstop && d.nonstop[0] ? d.nonstop[0].p : null, o: d.one && d.one[0] ? d.one[0].p : null }; };
@@ -3310,7 +3173,7 @@
       <h3 style="margin:16px 0 8px;font-size:15px">${tx("10 ช่วงวันที่ถูกสุด", "10 cheapest dates")} · ${E(nm(selM))}</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">${list(d.nonstop, "บินตรง")}${list(d.one, "ต่อเครื่อง 1 จุด")}</div>`, 1); };
   // ---------- hotel prices per night for the selected hub (data/hotel_prices.json from scripts/update_hotels.mjs; card stays hidden until that file exists)
-  let HOTELPX = null; fetch("data/hotel_prices.json").then(r => r.ok ? r.json() : null).then(j => { HOTELPX = j; if (j && S.tab === "px") draw(); }).catch(() => { });
+  let HOTELPX = null; fetch("data/hotel_prices.json").then(r => r.ok ? r.json() : null).then(j => { HOTELPX = j; if (j) pxDraw(); }).catch(() => { });
   const hotelCard = () => { const d = HOTELPX && HOTELPX.hubs && HOTELPX.hubs[HB.id]; if (!d) return ""; const ms = Object.keys(d).filter(k => /^\d{4}-\d{2}$/.test(k)).sort(); if (!ms.length) return "";
     const nm = ymLab, mx = Math.max(...ms.map(m => d[m].median)), mn = Math.min(...ms.map(m => d[m].low));
     const cheapest = ms.slice().sort((a, b) => d[a].median - d[b].median)[0], selM = ms.includes(S.pxm) ? S.pxm : cheapest;
@@ -3321,22 +3184,6 @@
     return sec(`${ic("coin", "sm")} โรงแรมแถว ${E(pxHubName(HB.id))} · ราคาต่อคืน 12 เดือน`, `ข้อมูล ณ ${E(HOTELPX.asOf || "")}`,
       `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">${LANG === "en" ? `Google Hotels results for the area <b>${E(area || pxHubName(HB.id))}</b>: a room for 2 adults, 1 night, mid-week mid-month (Mon–Thu), from about 20 hotels Google shows each month. The table summarises all of them (lowest and median). Tap a month to see the hotel names. Real prices change by date, festivals and availability; check the booking site before deciding.` : `ผลค้นหา Google Hotels ย่าน <b>${E(area || pxHubName(HB.id))}</b> ห้องสำหรับผู้ใหญ่ 2 คน 1 คืน เข้าพักกลางสัปดาห์ กลางเดือน (จันทร์–พฤหัส) จากโรงแรมประมาณ 20 แห่งที่ Google แสดงในแต่ละเดือน ตารางสรุปจากทุกแห่ง "ถูกสุด" และ "ราคากลาง" แตะเดือนเพื่อดูรายชื่อโรงแรม ราคาจริงเปลี่ยนตามวัน ช่วงเทศกาลและห้องว่าง ตรวจที่เว็บจองก่อนตัดสินใจ`}</p>
       <div class="tblwrap"><table class="cmp fit"><thead><tr><th>เดือน</th><th style="text-align:right">ถูกสุด</th><th style="text-align:right">ราคากลาง</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${list}`, 1); };
-  const pxOverview = () => { if (!PXSUM) return "";
-    const ids = ["tokyo", "osaka", "nagoya", "fukuoka", "sapporo", "sendai", "okinawa"].filter(h => PXSUM[h] && (PXSUM[h].flights || []).length), per = {}; ids.forEach(h => per[h] = hubMonths(h));
-    const months = [...new Set(ids.flatMap(h => Object.keys(per[h])))].sort(); if (!months.length) return "";
-    const all = ids.flatMap(h => Object.values(per[h]).map(f => f.thb)), mn = Math.min(...all), mx = Math.max(...all);
-    const nm = ymLab;
-    const cell = (h, k) => { const f = per[h][k]; if (!f) return `<td class="num" style="opacity:.35">–</td>`; const rowMin = Math.min(...Object.values(per[h]).map(x => x.thb)), a = (0.08 + 0.5 * (1 - (f.thb - mn) / Math.max(1, mx - mn))).toFixed(2);
-      return `<td class="num" style="background:rgba(46,160,90,${a});${f.thb === rowMin ? "font-weight:700;outline:2px solid rgba(46,160,90,.9);outline-offset:-2px;border-radius:4px" : ""}">${(f.thb / 1000).toFixed(1)}k${pxTrend(h, k)}</td>`; };
-    const hn = pxHubName;
-    const body = ids.map(h => `<tr><td><a href="#" data-act="setbase" data-keep="px" data-v="${h}" style="font-weight:${h === HB.id ? 700 : 500}">${E(hn(h))}${h === "sendai" ? "*" : ""}</a></td>${months.map(k => cell(h, k)).join("")}</tr>`).join("");
-    const best = ids.map(h => { const m = Object.entries(per[h]).sort((a, b) => a[1].thb - b[1].thb)[0]; return { h, k: m[0], thb: m[1].thb }; }).sort((a, b) => a.thb - b.thb);
-    const hi = ids.map(h => Math.max(...Object.values(per[h]).map(f => f.thb))), me = per[HB.id] && Object.keys(per[HB.id]).length ? Object.entries(per[HB.id]).sort((a, b) => a[1].thb - b[1].thb) : null;
-    const tip = me ? `${hn(HB.id)}: ถูกสุด <b>${nm(me[0][0])} ${thb(me[0][1].thb)}</b> · แพงสุด ${nm(me[me.length - 1][0])} ${thb(me[me.length - 1][1].thb)} (ต่างกัน ${thb(me[me.length - 1][1].thb - me[0][1].thb)}/คน)` : "";
-    return sec(`${ic("coin", "sm")} เทียบตั๋วบินทุกฮับ · เดือนไหนถูกสุด`, `ข้อมูล ณ ${E(PXSUM[ids[0]].asOf)}`,
-      `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">ราคาไป-กลับถูกสุดต่อคน (BKK) เฉพาะทริปไม่เกิน 15 วัน แยกฮับและเดือน สีเขียวเข้ม = ถูก กรอบ = เดือนที่ถูกสุดของฮับนั้น แตะชื่อฮับเพื่อเปลี่ยนฐานและดูรายละเอียด</p>
-       <div class="tblwrap"><table class="cmp"><thead><tr><th>ฮับ</th>${months.map(k => `<th style="text-align:right">${nm(k)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
-       <p class="mp-note"><b>ถูกสุดโดยรวม:</b> ${E(hn(best[0].h))} ${nm(best[0].k)} ${thb(best[0].thb)}${best[1] ? " · รองลงมา " + E(hn(best[1].h)) + " " + nm(best[1].k) + " " + thb(best[1].thb) : ""}${tip ? "<br>" + tip : ""}<br>* เซนไดไม่มีตั๋วบินตรงในข้อมูล ใช้ราคาบินถึงโตเกียวแล้วต่อชินคันเซ็น ราคาแคชจากการค้นหา ไม่ใช่ราคาตอนจอง</p>`, 0); };
   // ---------- English mode: UI strings come from data/i18n_en.json (Thai UI text -> English; numbers kept). Plan/stop descriptions that are data stay in Thai.
   let I18N = null, I18N_LOAD = false;
   const i18nLoad = () => { if (I18N || I18N_LOAD) return; I18N_LOAD = true; Promise.all([fetch("data/i18n_en.json").then(r => r.ok ? r.json() : null), fetch("data/en/tpl.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([j, t]) => { I18N = j || {}; if (Array.isArray(t)) tplBuild(t); draw(); i18nShell(); }).catch(() => { I18N = {}; }); };
@@ -3422,7 +3269,6 @@
       <p class="mp-note">${tx("ตั๋วบินและที่พักใช้ราคาจริงล่าสุดของเดือนที่เลือก (ตั๋วบินไม่เกิน 15 วัน) ปรับจำนวนคน ระดับที่พัก และค่าใช้จ่ายรายวันได้ที่หน้า \"ราคา\" ไม่รวมตั๋ว Pass ประกัน ซิม และช้อปปิ้ง", "Flights and hotels use the latest real prices for the selected month (flights up to 15 days). Change travellers, hotel level and daily spend on the Prices tab. Excludes passes, insurance, SIM and shopping.")}</p>`, 1); };
   // ---------- export & share of the trip: calendar (.ics), Google My Maps (.kml), share link
   const dlFile = (name, mime, text) => { const b = new Blob([text], { type: mime + ";charset=utf-8" }), u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
-  const pad2 = n => String(n).padStart(2, "0");
   const tripKml = () => { const days = tripPlan().days, xe = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])), pm = [];
     days.forEach((d, i) => (d.stops || []).forEach(x => { const g = typeof pg === "function" ? pg(x.gps) : null; if (g) pm.push(`<Placemark><name>${xe(x.name)}</name><description>${xe("Day " + (i + 1) + " · " + (d.title || "") + (x.time ? " · " + x.time : ""))}</description><Point><coordinates>${g[1]},${g[0]},0</coordinates></Point></Placemark>`); }));
     return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xe("Nihontabi · " + HB.short)}</name>${pm.join("")}</Document></kml>`; };
@@ -3467,91 +3313,12 @@
     const body = CHK.map(g => { const n = g.items.filter(x => c[x[0]]).length, du = due(g); return `<h3 class="ck-h">${E(tx(g.g[0], g.g[1]))} <span class="sub">${n}/${g.items.length}${du ? " · " + E(du) : ""}</span></h3><ul class="ck">${g.items.map(row).join("")}</ul>`; }).join("");
     return sec(`${ic("check", "sm")} ${tx("เช็กลิสต์ก่อนไปญี่ปุ่น", "Pre-trip checklist for Japan")}`, `${done}/${all.length}`, `<div id="chkFold"><label class="sub" style="display:block;margin:6px 0 0">${E(tx("วันเริ่มทริป", "Trip start date"))} <input type="date" data-tstart value="${esc(ts)}" style="margin-left:6px;min-width:150px;min-height:40px"></label>${ahead ? `<p style="margin:8px 0 0"><b>${E(tx(`อีก ${D} วันถึงวันเดินทาง`, `${D} day${D === 1 ? "" : "s"} to go`))}</b></p>` : ""}<div style="height:6px;border-radius:4px;background:var(--tile-edge);margin:10px 0 0"><div style="height:100%;border-radius:4px;width:${Math.round(done / all.length * 100)}%;background:var(--shu)"></div></div>${body}<p class="sub" style="margin:12px 0 0">${E(tx("สำหรับคนไทย ติ๊กแล้วระบบจำไว้ในเครื่องนี้ (ซิงก์เมื่อเข้าสู่ระบบ) กฎเข้าเมืองเปลี่ยนได้ ตรวจกับเว็บทางการก่อนบินเสมอ", "For Thai travellers. Ticks are saved on this device (synced when signed in). Entry rules can change; always check the official sites before you fly."))}</p>${affNote()}</div>`, 1); };
   function vPx() {
-    if (HB.id !== "tokyo") {
-      const g = x => "https://www.google.com/travel/" + x, d = HUBPX[HB.id];
-      const links = `<div class="actions"><a class="btn pri" href="${g("flights?q=" + encodeURIComponent(HB.flightQ) + "&curr=THB&hl=th")}" target="_blank" rel="noopener">ดูตั๋วบิน BKK → ${HB.airName} (Google Flights)</a>
+    const g = x => "https://www.google.com/travel/" + x;
+    const links = `<div class="actions"><a class="btn pri" href="${g("flights?q=" + encodeURIComponent(HB.flightQ) + "&curr=THB&hl=th")}" target="_blank" rel="noopener">ดูตั๋วบิน BKK → ${HB.airName || "Tokyo"} (Google Flights)</a>
         <a class="btn" href="${g("hotels?q=" + encodeURIComponent("Hotels near " + (HB.hotelQ || "Ueno Station Tokyo")) + "&curr=THB&hl=th")}" target="_blank" rel="noopener">ดูโรงแรมย่าน ${HB.short} (Google)</a></div>${affRow("เปรียบเทียบราคา", PXLINKS())}${affNote()}`;
-      if (!d && PXSUM && PXSUM[HB.id]) return pxStatic(links);
-      if (!d) return sec(`${ic("coin", "sm")} ${tx("ราคาตั๋วบิน + โรงแรม · ฐาน ", "Flights + hotels · base ")}${HB.name}`, tx("ค่าประมาณ ตรวจราคาจริงก่อนจอง", "Estimates; check real prices before booking"),
-        `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">ตัวเลขในเว็บนี้เป็นค่าประมาณคร่าวๆ สำหรับวางงบ (ตั๋วบิน ~${thb(HB.px.flight)} · โรงแรม ~${thb(HB.px.hotelNight)}/ห้อง/คืน) ไม่ใช่ราคาจริง ตรวจราคาก่อนจองทุกครั้ง</p>${links}`, 0);
-      const fl = (d.flights || []).filter(f => typeof f.cheapestTHB === "number"), ho = (d.hotels || []).filter(h => typeof h.perNightTHB === "number").sort((a, b) => a.perNightTHB - b.perNightTHB).slice(0, 8);
-      return sec(`${ic("coin", "sm")} ${tx("ราคาตั๋วบิน + โรงแรม · ฐาน ", "Flights + hotels · base ")}${HB.name}`, d.checkedAt ? `${tx("เช็คล่าสุด ", "Last checked ")}${esc(pxTime(d.checkedAt))}` : "",
-        `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">ตัวติดตามรายสัปดาห์ (ไม่ใช่ราคาตอนจอง) ตั๋วบิน BKK → ${HB.airName} ไป-กลับ ต่อ 1 คน และโรงแรมย่าน ${HB.short} ห้องละ 2 ผู้ใหญ่ ตรวจราคาก่อนจองทุกครั้ง</p>
-        ${fl.length ? `<div class="tblwrap"><table class="cmp fl"><thead><tr><th>ช่วงเดินทาง</th><th style="text-align:right">ถูกสุด</th><th>สายการบิน</th></tr></thead><tbody>${fl.map(f => `<tr><td>${esc(f.dep || "")} – ${esc(f.ret || "")}</td><td class="num">${thb(f.cheapestTHB)}</td><td>${E(f.airline || "")}${f.stops != null ? " · " + (f.stops === 0 ? "บินตรง" : f.stops + " แวะ") : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="sub">ไม่มีข้อมูลตั๋วบินในรอบล่าสุด</p>`}
-        ${ho.length ? `<div class="tblwrap" style="margin-top:12px"><table class="cmp fl"><thead><tr><th>โรงแรม</th><th style="text-align:right">ต่อคืน</th><th>ระยะ</th></tr></thead><tbody>${ho.map(h => `<tr><td>${E(h.name)}${typeof h.rating === "number" ? " · " + h.rating : ""}</td><td class="num">${thb(h.perNightTHB)}</td><td>${typeof h.distM === "number" ? h.distM + " ม." : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="sub">ไม่มีข้อมูลโรงแรมในรอบล่าสุด</p>`}
-        ${(d.notes || []).length ? `<p class="mp-note">${(d.notes || []).slice(0, 3).map(E).join(" · ")}</p>` : ""}${links}`, 0);
-    }
-    if (!RUNS.length && PXSUM && PXSUM.tokyo) { const g = x => "https://www.google.com/travel/" + x, links = `<div class="actions"><a class="btn pri" href="${g("flights?q=" + encodeURIComponent(HB.flightQ) + "&curr=THB&hl=th")}" target="_blank" rel="noopener">ดูตั๋วบิน BKK → ${HB.airName || "Tokyo"} (Google Flights)</a><a class="btn" href="${g("hotels?q=" + encodeURIComponent("Hotels near " + (HB.hotelQ || "Ueno Station Tokyo")) + "&curr=THB&hl=th")}" target="_blank" rel="noopener">ดูโรงแรมย่าน ${HB.short} (Google)</a></div>${affRow("เปรียบเทียบราคา", PXLINKS())}${affNote()}`; return pxStatic(links); }
-    const last = RUNS[RUNS.length - 1];
-    const stale = last && last.checkedAt && (Date.now() - Date.parse(last.checkedAt)) > 36 * 3600e3;
-    const head = sec(`${ic("coin", "sm")} ติดตามราคา · ตั๋วบิน + โรงแรมใกล้ Ueno`, last ? `เช็คล่าสุด ${esc(pxTime(last.checkedAt))}` : "",
-      `<p class="sub" style="margin:10px 0 0;font-size:13.5px;color:var(--ink-2)">ตั๋วบิน BKK → Tokyo ไป-กลับ ชั้นประหยัด และโรงแรมห่างจากใจกลาง Ueno ไม่เกิน ${MAXD} ม. ราคาไม่เกิน ${thb(BUDGET)} ต่อห้องต่อคืน (2 ผู้ใหญ่) ช่วง ม.ค.–มี.ค. 2027 เอเจนต์เช็คราคาให้วันละครั้ง แล้วบันทึกเป็นประวัติในหน้านี้</p>
-       ${!PXREADY ? `<p class="empty">กำลังโหลดข้อมูล…</p>` : PXERR === "nodb" ? `<p class="empty">โหลดข้อมูลราคาไม่ได้ เปิดลิงก์นี้ในแอป Claude หรือ claude.ai ที่ล็อกอินบัญชีเดียวกัน</p>` : PXERR ? `<p class="empty">โหลดข้อมูลไม่สำเร็จ (${esc(PXERR)}) ลองรีเฟรช</p>` : !RUNS.length ? `<p class="empty">ยังไม่มีข้อมูลราคา เอเจนต์จะบันทึกครั้งแรกเร็วๆ นี้ ระหว่างนี้กดลิงก์ค้นหาตรงด้านล่างได้</p>` : ""}
-       ${stale ? `<p class="mc-note warnt">${ic("warn", "sm")} ข้อมูลล่าสุดเก่ากว่า 1.5 วัน เอเจนต์อาจไม่ได้ทำงาน (ต้องเปิดแอป Claude บนคอมพิวเตอร์ไว้)</p>` : ""}
-       <div class="step" style="margin-top:12px"><span class="label">จำนวนคน (ตั๋วบิน)</span><div class="chips"><button class="btn sm" data-act="people" data-v="-1">−</button><b class="mono" style="min-width:28px;text-align:center">${S.people}</b><button class="btn sm" data-act="people" data-v="1">+</button></div></div>
-       <div class="step" style="margin-top:8px"><span class="label">จำนวนห้อง (โรงแรม)</span><div class="chips"><button class="btn sm" data-act="rooms" data-v="-1">−</button><b class="mono" style="min-width:28px;text-align:center">${S.rooms}</b><button class="btn sm" data-act="rooms" data-v="1">+</button></div></div>`, 0);
-    // flights
-    const frows = FWINDOWS.map(w => { const ser = flightsOf(w.id), cur = ser[ser.length - 1], prev = ser[ser.length - 2]; if (!cur) return "";
-      const min = ser.length ? Math.min(...ser.map(x => x.f.cheapestTHB)) : null;
-      return `<tr><td><b>${dShort(w.ci)}${cur.f.ret ? " – " + dShort(cur.f.ret) : ""}</b><div class="sub">${cur.f.days ? cur.f.days + " วัน" : ""}${cur.f.duration ? " · บิน " + E(cur.f.duration) : ""}</div></td>
-        <td class="num">${cur ? thb(cur.f.cheapestTHB) : "—"}<div>${cur && prev ? delta(cur.f.cheapestTHB, prev.f.cheapestTHB) : ""}</div></td>
-        <td class="fdet">${cur && cur.f.cheapestAirline ? `<div><b>${E(cur.f.cheapestAirline)}</b></div><div class="sub">${cur.f.cheapestStops ? "แวะ " + cur.f.cheapestStops + " ครั้ง" : "บินตรง"}${cur.f.carrierType ? " · " + (cur.f.carrierType === "LCC" ? "Low-cost" : "Full Service") : ""}</div>${cur.f.bagIncluded === true ? `<div class="sub">กระเป๋า 1 ใบรวมแล้ว${cur.f.bagEstimated ? " (ประมาณ)" : ""}</div>` : ""}${cur.f.arrTokyo ? `<div class="sub">ถึง Tokyo ${E(cur.f.arrTokyo)}</div>` : ""}` : ""}</td>
-        <td class="num">${cur && typeof cur.f.nonstopCheapestTHB === "number" ? thb(cur.f.nonstopCheapestTHB) : "—"}${cur && cur.f.nonstopCheapestAirline ? `<div class="sub">${E(cur.f.nonstopCheapestAirline)}</div>` : ""}</td>
-        <td class="num">${cur ? thb(cur.f.cheapestTHB * S.people) : "—"}</td>
-        <td>${cur ? `<span class="tag ${cur.f.priceLevel === "low" ? "ok" : cur.f.priceLevel === "high" ? "warn" : ""}">${esc({ low: "ราคาต่ำ", typical: "ปกติ", high: "ราคาสูง" }[cur.f.priceLevel] || "—")}</span> ${esc(cur.f.cheapestRoute || "")}` : ""}${min != null ? `<div class="sub">ต่ำสุดที่เคยเห็น ${thb(min)}</div>` : ""}</td>
-        <td>${spark(ser.map(x => x.f.cheapestTHB))}</td>
-        <td><a class="btn sm" href="${esc(flightUrl(w, cur.f.ret))}" target="_blank" rel="noopener">เปิด</a></td></tr>`; }).join("");
-    const flights = sec(`${ic("train", "sm")} ตั๋วเครื่องบิน BKK → Tokyo ไป-กลับ`, "ต่อ 1 ผู้ใหญ่ · ชั้นประหยัด · THB",
-      `${flightSummary()}<div class="tblwrap"><table class="cmp fl"><thead><tr><th>ช่วงเดินทาง</th><th style="text-align:right">ถูกสุด</th><th>สายการบิน / เงื่อนไข</th><th style="text-align:right">บินตรงถูกสุด</th><th style="text-align:right">× ${S.people} คน</th><th>ระดับราคา</th><th>แนวโน้ม</th><th></th></tr></thead><tbody>${frows}</tbody></table></div>
-       <p class="mp-note">ตัวเก็บราคาค้นการออกเดินทางทุกวันพฤหัสฯ ม.ค.–เม.ย. 2027 ลองความยาวทริป 5/6/7 วัน แล้วเก็บราคาถูกสุดจากทุกสายการบิน (รวม Vietnam Airlines) ที่เข้าเงื่อนไข: บินตรงหรือต่อเครื่องไม่เกิน 1 ครั้ง เวลาเดินทางขาไปรวมไม่เกิน 12 ชม. ถึง Tokyo ช่วงเช้า และเป็น Full Service หรือ Low-cost ที่รวมกระเป๋าโหลด 1 ใบ (ราคาที่แสดงรวมค่ากระเป๋าแล้ว) ราคาจาก Google Flights เป็นราคาต่อ 1 ผู้ใหญ่ ไป-กลับ รวมภาษี ไม่รวมค่าสัมภาระ สายการบินส่วนใหญ่จองออนไลน์ได้ไม่เกิน 9 คนต่อรายการ กลุ่มใหญ่ต้องแยกเป็น 2 รายการหรือจองผ่านฝ่ายกลุ่มของสายการบิน ราคาอาจต่างจากที่แสดงตอนจองจริง</p>`, 1);
-    // hotels
-    const w = WID[S.pxw], rows = hotelRows(S.pxw).sort((a, b) => (qualifies(b.cur) - qualifies(a.cur)) || ((typeof b.cur.rating === "number" ? b.cur.rating : -1) - (typeof a.cur.rating === "number" ? a.cur.rating : -1)) || a.cur.perNightTHB - b.cur.perNightTHB);
-    const qrows = S.pxall ? rows : rows.filter(r => qualifies(r.cur)), shown = (S.pxfull || S.pxall) ? qrows : qrows.slice(0, 5);
-    const hrow = r => { const h = r.cur, ok = qualifies(h);
-      const uk = String(h.name).toLowerCase(), uon = (S.hsel || {}).ueno === uk;
-      return `<div class="hx ${ok ? "" : "off"} ${uon ? "on" : ""}"><div class="hx-main"><b>${E(h.name)}</b><div class="hx-s">${typeof h.distM === "number" ? "ห่าง Ueno ~" + h.distM + " ม." : ""}${typeof h.rating === "number" ? " · คะแนน " + h.rating : ""}${h.freeCancel ? " · ยกเลิกฟรี" : ""}${h.breakfast ? " · รวมอาหารเช้า" : ""}${h.roomsLeft ? ` · <span class="loss">เหลือ ${esc(h.roomsLeft)} ห้อง</span>` : ""}${!r.last ? " · <i>ไม่พบในการเช็คล่าสุด</i>" : ""}</div>
-        ${h.roomType ? `<div class="hx-s">${E(h.roomType)}</div>` : ""}</div>
-        <div class="hx-p"><div class="price">${thb(h.perNightTHB)}<small>/ห้อง/คืน</small></div><div>${delta(h.perNightTHB, r.prev && r.prev.perNightTHB)}</div><div class="sub">${S.rooms} ห้อง × ${NIGHTS} คืน = ${thb(h.perNightTHB * S.rooms * NIGHTS)}</div>${spark(r.series)}<div class="sub">ต่ำสุดที่เคยเห็น ${thb(r.min)}</div>${ok ? "" : `<span class="tag warn">${h.dorm ? "เตียงโฮสเทล" : h.perNightTHB > BUDGET ? "เกินงบ" : "ไกลเกิน"}</span>`}</div>
-        <div class="hx-a"><button class="btn sm ${uon ? "" : "pri"}" data-act="uenosel" data-v="${esc(uk)}" aria-pressed="${uon}">${uon ? "✓ เลือกแล้ว" : "เลือกที่นี่"}</button> ${safeUrl(h.url) ? `<a class="btn sm" href="${esc(h.url)}" target="_blank" rel="noopener">Trip.com</a> ` : ""}<a class="btn sm" href="${esc("https://www.google.com/travel/search?q=" + encodeURIComponent(h.name + " Tokyo") + "&hl=th&curr=THB")}" target="_blank" rel="noopener">Google</a></div></div>`; };
-    const qn = rows.filter(r => qualifies(r.cur)).length;
-    const hotels = sec(`${ic("bed", "sm")} โรงแรมใกล้ Ueno · 5 อันดับตามคะแนน`, `≤ ${MAXD} ม. · ≤ ${thb(BUDGET)}/ห้อง/คืน · ${qn} แห่งตรงเงื่อนไขในช่วงนี้`,
-      `<div class="chips" style="margin-top:10px">${WINDOWS.map(x => `<button class="chip" aria-pressed="${x.id === S.pxw}" data-act="pxw" data-v="${x.id}">${dShort(x.ci)}–${dShort(x.co)}</button>`).join("")}</div>
-       <div class="chips" style="margin-top:8px"><button class="chip" aria-pressed="${!!S.pxfull}" data-act="pxfull">ดูทั้งหมด (${qn})</button><button class="chip" aria-pressed="${S.pxall}" data-act="pxall">แสดงที่ไม่ตรงเงื่อนไขด้วย (${rows.length - qn})</button><a class="btn sm" href="${esc(hotelListUrl(w))}" target="_blank" rel="noopener">เปิดรายการใน Trip.com</a></div>
-       <div class="hxs">${shown.length ? shown.map(hrow).join("") : `<p class="empty">${RUNS.length ? "ช่วงนี้ยังไม่มีโรงแรมที่ตรงเงื่อนไข (ราคาต่อคืนที่ต่ำสุดอาจเกินงบ) กดแสดงที่ไม่ตรงเงื่อนไขเพื่อดูทั้งหมด" : "ยังไม่มีข้อมูล"}</p>`}</div>
-       <p class="mp-note">ราคาจาก Trip.com (ห้องละ 2 ผู้ใหญ่ ราคาต่อห้องต่อคืนที่แสดงหลังส่วนลด) ระยะทางวัดจากใจกลางย่าน Ueno ตามที่ Trip.com แสดง ไม่ใช่จากตัวสถานี ราคารวมภาษีและค่าธรรมเนียมจริงดูในหน้าจอง ค่าธรรมเนียมที่พักของโตเกียวอาจเพิ่มตอนเช็คอิน</p>`, 2);
-    return head + flights + hotels + hotelsOther();
-  }
-  // ---------- flight windows matched to plans: season fit + events + latest fare per window
-  const flightNow = wid => { const s2 = flightsOf(wid), l = s2[s2.length - 1]; return l ? l.f.cheapestTHB : null; };
-  const winDates = w => { const out = [], a = new Date(w.ci + "T00:00:00"), b = new Date(w.co + "T00:00:00"); for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) out.push([d.getMonth(), d.getDate()]); return out; };
-  const winFit = (p, w) => { const ids = [...new Set(planDays(p).map(d => modOfDay(d)).filter(id => id && MOD[id] && MOD[id].kind !== "arrival" && MOD[id].kind !== "departure"))], ds = winDates(w);
-    if (!ids.length) return { fit: 3, ev: 0 };
-    const fit = ids.reduce((a, id) => a + ds.reduce((b, [mi]) => b + mscore(MOD[id], MONTHS[Math.min(mi, MONTHS.length - 1)][0]), 0) / ds.length, 0) / ids.length;
-    const { idx } = calIndex(), evs = new Set(); ds.forEach(([mi, d]) => ((idx[mi] || {})[d] || []).forEach(e => { if (ids.includes(e.city)) evs.add(e.id); }));
-    return { fit, ev: evs.size }; };
-  const winRank = p => { const rows = FWINDOWS.map(w => Object.assign({ w, price: flightNow(w.id) }, winFit(p, w))).filter(r => r.price != null), best = Math.max(...rows.map(r => r.fit), 0);
-    rows.forEach(r => { r.ok = r.fit >= best - 0.5 && r.fit >= 3; });
-    const okp = rows.filter(r => r.ok && r.price != null).sort((a, b) => a.price - b.price); if (okp.length) okp[0].cheap = true; return rows.slice().sort((a, b) => (b.ok - a.ok) || (a.price - b.price)).slice(0, 6).sort((a, b) => a.w.ci < b.w.ci ? -1 : 1); };
-  const planWinCard = p => { if (HB.id !== "tokyo") return ""; const rows = winRank(p), have = rows.some(r => r.price != null);
-    const row = r => { const fe = (flightsOf(r.w.id).slice(-1)[0] || {}).f || {}; return `<div class="hx ${r.ok ? "" : "off"} ${S.fwin === r.w.id ? "on" : ""}"><div class="hx-main"><b>${dShort(r.w.ci)} – ${dShort(fe.ret || r.w.co)}</b>${fe.days ? ` <span class="tag">${fe.days} วัน</span>` : ""}<div class="hx-s">${pips(Math.round(r.fit))} เหมาะกับแพลนนี้ ${r.fit.toFixed(1)}/5${r.ev ? " · มีงาน " + r.ev + " รายการ" : ""}${r.ok ? "" : " · ไม่ค่อยเหมาะ"}</div>${r.cheap ? `<div class="hx-s"><span class="tag ok">ถูกสุดในช่วงที่เหมาะ</span></div>` : ""}</div>
-      <div class="hx-p"><div class="price">${r.price != null ? thb(r.price) : "—"}<small>/คน ไป-กลับ</small></div>${r.price != null ? `<div class="sub">× ${S.people} คน = ${thb(r.price * S.people)}</div>` : ""}</div>
-      <div class="hx-a">${r.price != null ? `<button class="btn sm ${S.fwin === r.w.id ? "" : "pri"}" data-act="fwin" data-v="${r.w.id}" aria-pressed="${S.fwin === r.w.id}">${S.fwin === r.w.id ? "✓ ใช้ในงบ" : "ใช้ช่วงนี้ในงบ"}</button>` : ""}</div></div>`; };
-    return sec(`${ic("ticket", "sm")} ช่วงบินที่เหมาะกับแพลนนี้`, have ? "ราคาตั๋วล่าสุดต่อช่วง" : "ยังไม่มีข้อมูลราคาตั๋ว",
-      `<div class="hxs">${rows.map(row).join("")}</div><p class="mp-note">ความเหมาะดูจากคะแนนฤดูกาลของเมืองในแพลนตามเดือนของช่วงนั้น และงานเทศกาลที่ตรงวัน ราคาเป็นตั๋ว BKK–Tokyo ไป-กลับ ต่อคน ของช่วง 5 คืนที่ตัวติดตามราคาเก็บไว้ (6 ช่วง) แพลนที่ยาวกว่า 5 คืนใช้ราคาช่วงที่ใกล้ที่สุดเป็นค่าประมาณ เลือกช่วงแล้วงบรวมจะใช้ราคาตั๋วช่วงนั้นแทนค่าเฉลี่ย</p>`, 6); };
-  const flightSummaryRetOf = wid => ((flightsOf(wid).slice(-1)[0] || {}).f || {});
-  const flightSummary = () => { if (HB.id !== "tokyo") return ""; const rows = FWINDOWS.map(w => ({ w, price: flightNow(w.id) })).filter(r => r.price != null).sort((a, b) => a.price - b.price); if (!rows.length) return "";
-    const fitFor = w => PLANS.map(p => ({ p, f: winFit(p, w).fit })).filter(x => x.f >= 3.5).sort((a, b) => b.f - a.f).slice(0, 6);
-    const blk = (r, i) => { const L = fitFor(r.w); return `<div class="hx ${i ? "" : "on"}"><div class="hx-main"><b>${i ? "ถูกรองลงมา" : "ถูกที่สุดตอนนี้"}: ${dShort(r.w.ci)} – ${dShort(flightSummaryRetOf(r.w.id).ret || r.w.co)}${flightSummaryRetOf(r.w.id).days ? " (" + flightSummaryRetOf(r.w.id).days + " วัน)" : ""}</b><div class="hx-s">${L.length ? "เหมาะกับ: " + L.map(x => E(x.p.title)).join(" · ") : "ยังไม่มีแพลนที่เหมาะมากกับช่วงนี้ (เมืองส่วนใหญ่คะแนนฤดูกาลต่ำ)"}</div></div><div class="hx-p"><div class="price">${thb(r.price)}<small>/คน</small></div><div class="sub">× ${S.people} = ${thb(r.price * S.people)}</div></div></div>`; };
-    return `<div class="hxs" style="margin-bottom:12px">${rows.slice(0, 2).map(blk).join("")}</div>`; };
-  function vnSec() {
-    const last = RUNS[RUNS.length - 1], live = last && Array.isArray(last.vn) && last.vn.length ? last.vn : null, rows = (live || VNF.fares).slice().sort((a, b) => a.thb - b.thb);
-    const lv = { page: "ราคาจากหน้าเว็บ", unverified: "ยังไม่ยืนยัน", exact: "วันที่ตรง" };
-    const tr = f => `<tr><td><b>${dShort(f.dep)} – ${dShort(f.ret)}</b><div class="sub">${f.days} วัน</div></td><td class="num">${thb(f.thb)}<div class="sub">${E(f.route || "")}</div></td><td class="num">${thb(f.thb * S.people)}</td><td><span class="tag ${f.level === "unverified" ? "warn" : ""}">${E(lv[f.level] || f.level || "")}</span><div class="sub">${E(f.note || "")}</div></td><td>${safeUrl(f.src) ? `<a class="btn sm" href="${esc(f.src)}" target="_blank" rel="noopener">ดูที่มา</a>` : ""}</td></tr>`;
-    const p = VNF.promo;
-    return sec(`${ic("ticket", "sm")} Vietnam Airlines · BKK → Tokyo ช่วง 5–7 วัน`, `ข้อมูล ${E(VNF.asOf)} · ต่อ 1 ผู้ใหญ่ · ชั้นประหยัด`,
-      `<div class="hx on"><div class="hx-main"><b>โปรที่พบในโซเชียล (ยังไม่ยืนยัน)</b><div class="hx-s">${E(p.route)} · ${E(p.period)}</div><div class="hx-s">${E(p.check)}</div><div class="hx-s">แหล่ง: ${E(p.from)} · อีกเส้นทาง: ${E(p.osaka.route)} เริ่มต้น ${thb(p.osaka.thb)}</div></div><div class="hx-p"><div class="price">${thb(p.thb)}<small>/คน ไป-กลับ รวมภาษี</small></div><div class="sub">× ${S.people} คน = ${thb(p.thb * S.people)}</div></div></div>
-       <div class="tblwrap" style="margin-top:12px"><table class="cmp fit"><thead><tr><th>ช่วงเดินทาง</th><th style="text-align:right">ราคา/คน</th><th style="text-align:right">× ${S.people} คน</th><th>สถานะ</th><th></th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>
-       <p class="mp-note">ตัวเลขเป็นราคา "เริ่มต้น" ที่เห็นในหน้าเว็บของสายการบิน (แคช ไม่ใช่ราคาตอนจอง) ยังไม่ทราบภาษี สัมภาระ และเส้นทางแวะของบางรายการ ตั๋ว Vietnam Airlines จาก Bangkok ไป Tokyo ต้องแวะที่ Ho Chi Minh หรือ Hanoi/Da Nang จึงควรเช็คเวลาบินรวม (เป้าหมายไม่เกิน 12 ชม.) ก่อนจอง ยังหาตั๋วทริป 6 วันตรงวันที่ที่ราคาต่ำกว่านี้ไม่พบ ต้องเปิดปฏิทินราคาของ vietnamairlines.com ฝั่งไทยเอง แล้วส่งวันที่มาให้อัปเดต</p>`, 3);
+    if (PXSUM && PXSUM[HB.id]) return pxStatic(links);
+    return sec(`${ic("coin", "sm")} ${tx("ราคาตั๋วบิน + โรงแรม · ฐาน ", "Flights + hotels · base ")}${HB.name}`, tx("ค่าประมาณ ตรวจราคาจริงก่อนจอง", "Estimates; check real prices before booking"),
+      `<p class="sub" style="margin:8px 0 10px;font-size:13.5px;color:var(--ink-2)">ตัวเลขในเว็บนี้เป็นค่าประมาณคร่าวๆ สำหรับวางงบ (ตั๋วบิน ~${thb(PX_BASE.flight)} · โรงแรม ~${thb(PX_BASE.hotelNight)}/ห้อง/คืน) ไม่ใช่ราคาจริง ตรวจราคาก่อนจองทุกครั้ง</p>${links}`, 0);
   }
   function hotelsOther() {
     S.hsel = S.hsel || {}; if (!HOTELS.cities.some(c => c.id === S.hcity)) S.hcity = HOTELS.cities[0].id;
@@ -3779,45 +3546,34 @@
   }
   function budgetCard(o) {
     const n = o ? o.n : TRIP.days.length, nights = Math.max(0, n - 1), r = o ? null : tripCalc(), rate = rateNow();
-    const run = RUNS[RUNS.length - 1];
-    const fl = run ? (run.flights || []).map(f => f.cheapestTHB).filter(x => typeof x === "number") : [];
-    const hot = run ? (run.hotels || []).filter(qualifies) : [];
-    const byW = {}; hot.forEach(h => { (byW[h.wid] = byW[h.wid] || []).push(h.perNightTHB); });
-    const lows = Object.values(byW).map(a => Math.min(...a)), meds = Object.values(byW).map(a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; });
     const cs = r ? r.cheap || { set: r.best, total: r.total } : { set: [], total: 0 }, transJPY = o ? o.trans : r ? cs.total : 0;
     const foodJ = o && o.food != null ? o.food : S.food * n, actJ = o && o.act != null ? o.act : S.act;
     const other = (transJPY + foodJ + actJ) * rate;
-    const av = pxAvg(), fLo = av.flight, fHi = av.flight, hLo = av.hotelNight / 2 * nights, hHi = hLo;
-    const rng = (a, b) => a == null ? "ยังไม่มีข้อมูล" : (Math.round(a) === Math.round(b) ? thb(a) : thb(a) + " – " + thb(b));
-    const tLo = (fLo || 0) + (hLo || 0) + other, tHi = (fHi || 0) + (hHi || 0) + other;
+    const av = pxAvg(), fl = av.flight, ho = av.hotelNight / 2 * nights, tot = fl + ho + other;
     const chipRow = (key, vals, fmt, label) => `<div class="step" style="margin-top:8px"><span class="label">${label}</span><div class="chips">${vals.map(v => `<button class="chip" aria-pressed="${S[key] === v}" data-act="bset" data-k="${key}" data-v="${v}">${fmt(v)}</button>`).join("")}</div></div>`;
     return sec(`${ic("coin", "sm")} ${tx("สรุปงบต่อคน", "Budget per person")}`, tx(`${n} วัน · ${nights} คืน`, `${n} days · ${nights} nights`),
-      `<ul class="xl"><li><b>${tx("ตั๋วเครื่องบิน BKK ⇄ ", "Flights BKK ⇄ ")}${HB.id === "tokyo" ? "Tokyo" : HB.airName}</b><span class="price">${rng(fLo, fHi)}</span><p class="sub">${HB.id !== "tokyo" && !HUBPX[HB.id] ? "ค่าประมาณคร่าวๆ แก้ไม่ได้ในเพจนี้ — ยังไม่มีข้อมูลจากตัวติดตามรายสัปดาห์ของฐานนี้ ตรวจราคาจริงก่อนจอง" : HB.id !== "tokyo" ? tx("จากตัวติดตามรายสัปดาห์ (เช็คล่าสุด " + esc(av.asOf) + ") ไม่ใช่ราคาตอนจอง", "From the weekly tracker (last checked " + esc(av.asOf) + "), not the booking price") : tx(`ค่าเฉลี่ยจาก 6 ช่วงที่ติดตามไว้ (${av.src === "live" ? "ล่าสุด " : "รอบแรก "}${esc(av.asOf)})`, `Average of the 6 tracked periods (${av.src === "live" ? "latest " : "first run "}${esc(av.asOf)})`)}</p></li>
-        <li><b>${HB.id === "tokyo" ? tx("โรงแรมใกล้ Ueno", "Hotel near Ueno") : tx("โรงแรมย่าน ", "Hotel in ") + HB.short}${tx(" (2 คนต่อห้อง)", " (2 people per room)")}</b><span class="price">${rng(hLo, hHi)}</span><p class="sub">${tx(`${nights} คืน เฉลี่ย ${thb(av.hotelNight)}/ห้อง/คืน จากโรงแรมที่ตรงเงื่อนไข ≤ ${thb(BUDGET)}/ห้อง/คืน ใกล้ ${HB.short}`, `${nights} ${nights === 1 ? "night" : "nights"}, average ${thb(av.hotelNight)}/room/night from hotels matching ≤ ${thb(BUDGET)}/room/night near ${HB.short}`)}</p></li>
+      `<ul class="xl"><li><b>${tx("ตั๋วเครื่องบิน BKK ⇄ ", "Flights BKK ⇄ ")}${HB.id === "tokyo" ? "Tokyo" : HB.airName}</b><span class="price">${thb(fl)}</span><p class="sub">${av.ym ? tx(`ไป-กลับ ถูกสุดของ ${ymLab(av.ym)} (ข้อมูล ${esc(av.asOf)}) ไม่ใช่ราคาตอนจอง`, `Cheapest return fare in ${ymLab(av.ym)} (data ${esc(av.asOf)}), not the booking price`) : tx(`ค่าประมาณ (${esc(av.asOf)}) ตรวจราคาจริงก่อนจอง`, `Estimate (${esc(av.asOf)}); check the real price before booking`)}</p></li>
+        <li><b>${HB.id === "tokyo" ? tx("โรงแรมใกล้ Ueno", "Hotel near Ueno") : tx("โรงแรมย่าน ", "Hotel in ") + HB.short}${tx(" (2 คนต่อห้อง)", " (2 people per room)")}</b><span class="price">${thb(ho)}</span><p class="sub">${tx(`${nights} คืน × ${thb(av.hotelNight)}/ห้อง/คืน`, `${nights} ${nights === 1 ? "night" : "nights"} × ${thb(av.hotelNight)}/room/night`)} ${av.hym ? tx(`(ราคากลางของ ${ymLab(av.hym)} · ข้อมูล ${esc(av.hAsOf)})`, `(median for ${ymLab(av.hym)} · data ${esc(av.hAsOf)})`) : tx(`(ค่าประมาณ ${esc(av.hAsOf)})`, `(estimate, ${esc(av.hAsOf)})`)}</p></li>
         <li><b>${tx("เดินทางในญี่ปุ่น", "Getting around Japan")}</b><span class="price" data-nofx>${yen(Math.round(transJPY))} ≈ ${thb(transJPY * rate)}</span><p class="sub">${o ? E(o.sub) : cs.set.length ? tx("ใช้ตั๋วที่ถูกสุด: ", "Cheapest tickets: ") + cs.set.map(calcName).join(" + ") : tx("ตั๋วเดี่ยวทั้งทริป", "Single tickets for the whole trip")}</p></li>
         <li><b>${tx("อาหาร", "Food")}</b><span class="price" data-nofx>${yen(Math.round(foodJ))} ≈ ${thb(foodJ * rate)}</span><p class="sub">${o && o.foodNote ? E(o.foodNote) : tx(yen(S.food) + " ต่อวัน × " + n + " วัน", yen(S.food) + " per day × " + n + " days")}</p></li>
         <li><b>${tx("ค่าเข้า/กิจกรรมอื่นๆ", "Entry fees / other activities")}</b><span class="price" data-nofx>${yen(Math.round(actJ))} ≈ ${thb(actJ * rate)}</span>${o && o.actNote ? `<p class="sub">${E(o.actNote)}</p>` : ""}</li>
-        <li><b>${tx("รวมต่อคน (ประมาณ)", "Total per person (estimate)")}</b><span class="price" style="font-size:16px">${(fLo != null && hLo != null) ? (Math.round(tLo / 100) === Math.round(tHi / 100) ? thb(tLo) : thb(tLo) + " – " + thb(tHi)) : "—"}</span><p class="sub">${(fLo != null && hLo != null) ? tx("ทั้งกลุ่ม " + S.people + " คน ≈ ", "Whole group of " + S.people + " ≈ ") + thb(tLo * S.people) + (Math.round(tLo / 100) === Math.round(tHi / 100) ? "" : " – " + thb(tHi * S.people)) : "รอข้อมูลตั๋วบินและโรงแรมจากตัวติดตามราคา"}</p></li></ul>
+        <li><b>${tx("รวมต่อคน (ประมาณ)", "Total per person (estimate)")}</b><span class="price" style="font-size:16px">${thb(tot)}</span><p class="sub">${tx("ทั้งกลุ่ม " + S.people + " คน ≈ ", "Whole group of " + S.people + " ≈ ") + thb(tot * S.people)}</p></li></ul>
        ${chipRow("rate", [0, 0.2, 0.22, 0.24], v => v ? "¥1 = ฿" + v : (FX ? tx("เรทล่าสุด ฿" + FX.r.toFixed(3) + (FX.d ? " (" + FX.d + ")" : ""), "latest rate ฿" + FX.r.toFixed(3) + (FX.d ? " (" + FX.d + ")" : "")) : "¥1 = ฿0.21"), tx("อัตราแลกเปลี่ยน (ใช้ทั้งหน้าเว็บ)", "Exchange rate (used on every page)"))}${o ? "" : chipRow("food", [2500, 3500, 5000], v => yen(v) + "/วัน", "อาหารต่อวัน") + chipRow("act", [0, 6000, 12000], v => v ? yen(v) : "ไม่มี", "ค่าเข้า/กิจกรรม")}
        ${affRow("เช็กราคาจริงก่อนจอง", [affA("flights", HB.short, "ตั๋วเครื่องบิน"), affA("booking", HB.short + " hotel", "โรงแรม Booking.com")])}${affNote()}
        <p class="mp-note">ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อวางงบ ราคาตั๋วบิน/โรงแรมเปลี่ยนทุกวัน ไม่รวมของฝาก ช้อปปิ้ง และประกัน อัตราแลกเปลี่ยนปรับเองได้</p>`, 3);
   }
 
-  // ---------- festivals and events (static list + optional db overlay evt/<id> written by the monthly check)
+  // ---------- festivals and events (static list, data/events.json and each hub's events)
   const EVENTS = (HB.id === "tokyo" ? JSON.parse(document.getElementById("events").textContent) : []).concat(((HUBDATA[HB.id] || {}).events) || []).filter(e => MOD[e.city]);
-  let EVT = {};
-  (async () => { try { const db = await window.claude.use("db"); if (!db) return;
-      db.collection("evt").onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data() || {}; }); EVT = o; if (["lib", "trip", "plan", "info"].includes(S.tab)) draw(); }, () => {});
-    } catch (e) {} })();
-  const evOk = e => !!((EVT[e.id] && EVT[e.id].ok && EVT[e.id].d) || (e.confirmed2027 && e.dates2027));
-  const evLabel = e => { const o = EVT[e.id]; if (o && o.ok && o.d) return "ปี 2027: " + o.d; if (e.confirmed2027 && e.dates2027) return "ปี 2027: " + e.dates2027; return (e.datesTypical || "ยังไม่ทราบวัน") + " · รอประกาศปี 2027"; };
+  const evOk = e => !!(e.confirmed2027 && e.dates2027);
+  const evLabel = e => { if (e.confirmed2027 && e.dates2027) return "ปี 2027: " + e.dates2027; return (e.datesTypical || "ยังไม่ทราบวัน") + " · รอประกาศปี 2027"; };
   const evFor = (ids, mo) => { const L = [].concat(ids).filter(Boolean).flatMap(x => String(x).split("+")); return EVENTS.filter(e => L.includes(e.city) && (!mo || (e.months || []).includes(mo))); };
   const evItem = e => `<li><b>${E(e.th || e.name)}</b><span class="sub">${E(e.name)}${e.jp ? " · " + esc(e.jp) : ""}</span><p>${E(evLabel(e))}${e.time ? " · " + E(e.time) : ""}${e.cost ? " · " + E(e.cost) : ""}</p>${e.tip ? `<p class="sub">${E(e.tip)}</p>` : ""}</li>`;
   const eventsSec = id => { const L = id ? evFor(id, S.month) : []; return L.length ? sec(`${ic("check", "sm")} งานและเทศกาลช่วง ${MTH[S.month]}`, "ตรวจวันที่ก่อนไปทุกครั้ง", `<ul class="xl">${L.map(evItem).join("")}</ul>`, 6) : ""; };
   const MON_IDX = { "ม.ค.": 0, "ก.พ.": 1, "มี.ค.": 2, "เม.ย.": 3, "พ.ค.": 4, "มิ.ย.": 5, "ก.ค.": 6, "ส.ค.": 7, "ก.ย.": 8, "ต.ค.": 9, "พ.ย.": 10, "ธ.ค.": 11 };
   const MRE = "(ม\\.ค\\.|ก\\.พ\\.|มี\\.ค\\.|เม\\.ย\\.|พ\\.ค\\.|มิ\\.ย\\.|ก\\.ค\\.|ส\\.ค\\.|ก\\.ย\\.|ต\\.ค\\.|พ\\.ย\\.|ธ\\.ค\\.)";
   function evRanges(e) {
-    const o = EVT[e.id], t = String((o && o.ok && o.d) || (e.confirmed2027 && e.dates2027) || e.datesTypical || ""), out = [];
+    const t = String((e.confirmed2027 && e.dates2027) || e.datesTypical || ""), out = [];
     let m; const r1 = new RegExp("(\\d{1,2})\\s*" + MRE + "?\\s*[–-]\\s*(\\d{1,2})\\s*" + MRE, "g");
     while ((m = r1.exec(t))) { const m2 = MON_IDX[m[4]], m1 = m[2] ? MON_IDX[m[2]] : m2; out.push(m1 > m2 ? [0, 1, m2, +m[3]] : [m1, +m[1], m2, +m[3]]); }
     if (!out.length) { const r2 = new RegExp("(\\d{1,2})\\s*" + MRE, "g"); while ((m = r2.exec(t))) { const mm = MON_IDX[m[2]]; if (mm >= 0) out.push([mm, +m[1], mm, +m[1]]); } }
@@ -4130,7 +3886,6 @@
       ${pt === "money" ? `
       ${p.car ? carPlanCard(p) : planPassCmp(p, days) || passPlanCard(p, days)}
       ${passes ? sec(`${ic("train","sm")} Pass และตั๋ว`, "", `<ul class="xl">${passes}</ul>${p.transportBudget?.note ? `<p class="sub" style="margin:10px 0 0;font-size:13px;color:var(--ink-2);white-space:pre-line">${E(p.transportBudget.note)}</p>` : ""}`, 5) : ""}
-      ${p.car ? "" : planWinCard(p)}
       ${p.auto && !p.car ? apBanner() : ""}
       ${planBudgetCard(p, days)}
 ` : ""}
@@ -4158,13 +3913,6 @@
   }
 
   const XPASS = JSON.parse(document.getElementById("xpass").textContent);
-  const XSKIP = new Set(["jr-pass-7day", "jr-east-pass", "jr-tokyo-wide-pass", "tokyo-metro-24h", "toei-one-day", "keisei-skyliner-tst", "tokyo-free-kippu", "metro-toei-common-1day", "hokuriku-arch-pass"]);
-  const xpassFor = id => XPASS.filter(p => !XSKIP.has(p.id) && p.conf !== "low" && (p.cover || []).includes(id));
-  const XTOP = ["jr-tokyo-wide-pass", "jr-east-pass", "greater-tokyo-pass", "tokyo-subway-ticket", "seibu-kawagoe-pass", "seibu-1day-pass", "tobu-nikko-pass-all-area", "hakone-freepass"];
-  function xpassHome() {
-    const L = XTOP.map(id => XPASS.find(p => p.id === id)).filter(Boolean); if (!L.length) return "";
-    return sec(`${ic("ticket", "sm")} Pass ที่ควรรู้ ตามโซน`, "ตรวจกับเว็บผู้ให้บริการ", `<div class="pgrid">${L.map(p => `<div class="pgi"><b>${E(p.name.replace(/\s*[(/].*$/, ""))}</b><span class="price">${E(p.price)}</span><span class="sub">${E(p.valid)}</span></div>`).join("")}</div><div class="actions"><button class="btn" data-act="tab" data-tab="info">ดู Pass ทั้งหมด (${XPASS.length}) และคุ้มไหม</button></div>`, 1);
-  }
   const XG = [
     ["main", "Pass หลักของทริป", "ตัวเลือกที่ควรตัดสินใจก่อน", ["jr-tokyo-wide-pass", "jr-east-pass", "greater-tokyo-pass"]],
     ["zone", "Pass เฉพาะโซน", "ถ้าเที่ยวโซนเดียวหลายวัน", ["tobu-nikko-pass-all-area", "tobu-nikko-pass-world-heritage", "tobu-kawagoe-discount-premium", "seibu-kawagoe-pass", "seibu-kawagoe-access-ticket", "seibu-1day-pass", "seibu-chichibu-free-ticket", "hakone-freepass", "fuji-hakone-pass", "enoshima-kamakura-freepass", "fujikyu-limited-express-free-pass", "fuji-five-lakes-passport"]],
@@ -4374,9 +4122,6 @@
     if (a === "cview") { S.cview = v; return render(); }
     if (a === "citytog") { S.copen = S.copen || {}; S.copen[v] = !S.copen[v]; return render(); }
     if (a === "cmore") { S.cexp = S.cexp || {}; S.cexp[v] = !S.cexp[v]; return render(); }
-    if (a === "fwin") { S.fwin = S.fwin === v ? null : v; save(); return render(); }
-    if (a === "pxfull") { S.pxfull = !S.pxfull; return render(); }
-    if (a === "uenosel") { S.hsel = S.hsel || {}; if (S.hsel.ueno === v) delete S.hsel.ueno; else S.hsel.ueno = v; save(); return render(); }
     if (a === "hcity") { S.hcity = v; return render(); }
     if (a === "hsel") { const [cid, i] = String(v).split("|"), c = HOTELS.cities.find(x => x.id === cid), h = c && c.items[+i]; if (!h) return; S.hsel = S.hsel || {}; if (S.hsel[cid] === h.n) delete S.hsel[cid]; else S.hsel[cid] = h.n; save(); return render(); }
     if (a === "vmore") { S.vexp = S.vexp || {}; S.vexp[v] = !S.vexp[v]; return render(); }
@@ -4544,8 +4289,6 @@
     if (a === "thx") { THX.open = !THX.open; return render(); }
     if (a === "apadv") { AP.adv = !AP.adv; return render(); }
     if (a === "rooms") { S.rooms = Math.max(1, Math.min(30, S.rooms + (+v))); return render(); }
-    if (a === "pxw") { S.pxw = v; return render(); }
-    if (a === "pxall") { S.pxall = !S.pxall; return render(); }
     if (a === "pxmonth") { S.pxm = v; return render(); }
     if (a === "tripkml") { dlFile("nihontabi-trip.kml", "application/vnd.google-earth.kml+xml", tripKml()); return; }
     if (a === "triplink") { const url = tripLink(), lab = t.textContent; const done = ok => { t.textContent = ok ? tx("คัดลอกลิงก์แล้ว ✓", "Link copied ✓") : tx("คัดลอกไม่ได้", "Could not copy"); setTimeout(() => { t.textContent = lab; }, 2500); if (!ok) prompt(tx("คัดลอกลิงก์นี้", "Copy this link"), url); }; (navigator.clipboard ? navigator.clipboard.writeText(url).then(() => done(true), () => done(false)) : Promise.resolve(done(false))); return; }
@@ -4571,86 +4314,8 @@
     if (a === "day") { S.day = +v; anim = true; render(); document.querySelector(MOB() ? ".dh" : ".strip")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   });
 
-  // ---------- AI chat (per-viewer edits, kept in localStorage)
   const $a = id => document.getElementById(id);
-  const str = (v, n = 600) => typeof v === "string" ? v.slice(0, n) : "";
-  const GPS = /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/;
-  const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  const cleanStop = s => {
-    const o = { time: str(s.time, 12), name: str(s.name, 120), star: !!s.star, hi: str(s.hi, 900), tip: str(s.tip, 700), kid: str(s.kid, 500), dur: str(s.dur, 40), cost: str(s.cost, 120), book: str(s.book, 160) };
-    const g = str(s.gps, 40).trim();
-    if (GPS.test(g)) { o.gps = g; o.gpsSrc = s.gpsSrc === "osm" ? "osm" : "approx"; o.map = mapUrl(g.replace(/\s/g, "")); }
-    else o.map = mapUrl(o.name + " Japan");
-    return o;
-  };
-  const cleanEat = e => { const o = { name: str(e.name, 120), what: str(e.what, 400), price: str(e.price, 60) }; const t = str(e.tb, 80); if (/^[^|]{1,40}\|[^|]{0,40}$/.test(t)) o.tb = t; const g = str(e.gps, 40).trim(); if (GPS.test(g)) o.gps = g; return o; };
-  const RULES = [
-    "คุณคือผู้ช่วยปรับแพลนเที่ยวญี่ปุ่นในแอป Japan Trip Planner สำหรับทริป (ผู้ใหญ่ทั้งหมด ไม่มีเด็ก) ตอบเป็นภาษาไทย กระชับ เป็นกันเอง",
-    "กติกา:",
-    "- ถ้าผู้ใช้ขอเปลี่ยนแพลน ให้เรียก get_day ดูรายละเอียดวันนั้นก่อน แล้วเรียก set_day เพื่อบันทึกการแก้ไข (แก้ได้ทีละวัน ถ้าแก้หลายวันให้เรียกหลายครั้ง) จากนั้นสรุปสั้นๆ ว่าเปลี่ยนอะไร",
-    "- ตอนส่ง stops ใน set_day ต้องส่งรายการทั้งวัน ไม่ใช่เฉพาะจุดที่เปลี่ยน จุดเดิมที่ไม่แก้ให้คัดลอก field เดิมมาครบ รวม gps และ gpsSrc ส่วนจุดใหม่ห้ามเดาพิกัด ปล่อย gps ว่าง ระบบจะทำลิงก์ค้นหาแผนที่ให้เอง",
-    "- ห้ามแต่งข้อมูลที่ไม่มั่นใจ (ราคา เวลาเปิด-ปิด วันหยุด) ถ้าไม่แน่ใจ ให้ใส่คำว่า ควรเช็คอีกครั้ง ในช่อง cost หรือ book และบอกผู้ใช้ตรงๆ ว่าในแชทนี้คุณค้นเน็ตไม่ได้",
-    "- รักษาจังหวะให้เหมาะกับกลุ่มเพื่อน (3–5 จุดต่อวัน นั่งรถไฟรวมไม่เกิน ~3 ชม. ต่อวัน) เวลาเรียงตามลำดับ",
-    "- ถ้าการเปลี่ยนกระทบ pass (เช่น JR Tokyo Wide Pass ใช้ได้ 3 วันติดกัน) ให้เตือนผู้ใช้",
-    "- ถ้าผู้ใช้อยากเปลี่ยนทั้งชุดเป็นแพลนอื่น ให้แนะนำแพลนที่เหมาะจากรายการ แล้วบอกให้ไปแท็บเลือกแพลน",
-    "- เครื่องมือนี้แก้ข้อมูล pass และวันที่ตัดได้ไม่ได้ ถ้าผู้ใช้อยากเปลี่ยนเรื่องนี้ ให้อธิบายวิธีแทน"
-  ].join("\n");
-  const turns = [];
-  const ctxText = () => { if (S.tab === "trip" || S.tab === "lib") return tripCtx();
-    const p = cur(); const days = p ? planDays(p) : [];
-    const others = PLANS.map(x => x.id + ": " + x.title + " [" + MODE_NAME[x.mode] + "]").join("\n");
-    const now = p
-      ? "แพลนที่เปิดอยู่: " + p.id + " (" + p.title + ") โหมด " + S.len + " วัน, กำลังดู D" + (S.day + 1) + " (dayN=" + (days[S.day] && days[S.day].n) + ")\n" +
-        p.days.map(d => "dayN=" + d.n + (d.optional ? " (ตัดได้ถ้า 5 วัน)" : "") + " " + d.title + " | " + d.area + " | " + (d.stops || []).map(s => s.time + " " + s.name).join(" → ")).join("\n")
-      : "ผู้ใช้ยังไม่ได้เปิดแพลนใดเลย (ถ้าขอแก้ ให้บอกให้เลือกแพลนก่อน)";
-    return RULES + "\n\nแพลนทั้งหมดในแอป:\n" + others + "\n\n" + now;
-  };
-  const dayOf = i => { if (i.planId === "mytrip") { const tp = tripPlan(), td = tp.days.find(x => x.n === Number(i.dayN)); if (!td) throw new Error("ไม่พบวันนั้น"); return [tp, td]; } const p = PLANS.find(x => x.id === i.planId); const d = p && p.days.find(x => x.n === Number(i.dayN)); if (!d) throw new Error("ไม่พบวันนั้น"); return [p, d]; };
-  const aiTools = () => [...tripTools(),
-    { name: "get_day", description: "ดึงรายละเอียดเต็มของหนึ่งวันในแพลน (title, area, transit, must, planB, season, stops, eats) เรียกก่อนแก้ทุกครั้ง",
-      inputSchema: { type: "object", properties: { planId: { type: "string" }, dayN: { type: "number" } }, required: ["planId", "dayN"] },
-      execute: i => { const [, d] = dayOf(i); const c = JSON.parse(JSON.stringify(d)); delete c.aiEdited; return c; } },
-    { name: "set_day", description: "บันทึกการแก้ไขของหนึ่งวัน ใส่เฉพาะ field ที่ต้องการเปลี่ยนใน day ถ้าส่ง stops หรือ eats ต้องเป็นรายการใหม่ทั้งชุด (stops สูงสุด 8, eats สูงสุด 6) การแก้อยู่เฉพาะเครื่องของผู้ใช้",
-      inputSchema: { type: "object", properties: { planId: { type: "string" }, dayN: { type: "number" }, day: { type: "object", properties: {
-        title: { type: "string" }, area: { type: "string" }, transit: { type: "string" }, must: { type: "string" }, planB: { type: "string" }, season: { type: "string" },
-        stops: { type: "array", items: { type: "object", properties: { time: { type: "string" }, name: { type: "string" }, star: { type: "boolean" }, hi: { type: "string" }, tip: { type: "string" }, kid: { type: "string" }, dur: { type: "string" }, cost: { type: "string" }, book: { type: "string" }, gps: { type: "string" }, gpsSrc: { type: "string" } }, required: ["time", "name"] } },
-        eats: { type: "array", items: { type: "object", properties: { name: { type: "string" }, what: { type: "string" }, price: { type: "string" }, gps: { type: "string" } }, required: ["name"] } } } } }, required: ["planId", "dayN", "day"] },
-      execute: i => {
-        const [p, d] = dayOf(i); const x = i.day; if (!x || typeof x !== "object") throw new Error("ข้อมูลไม่ถูกต้อง");
-        const m = JSON.parse(JSON.stringify(d));
-        ["title", "area", "transit", "must", "planB", "season"].forEach(k => { if (typeof x[k] === "string" && x[k].trim()) m[k] = str(x[k], 600); });
-        if (Array.isArray(x.stops)) { const st = x.stops.filter(s => s && typeof s.name === "string").slice(0, 8).map(cleanStop); if (!st.length) throw new Error("stops ว่าง"); m.stops = st; }
-        if (Array.isArray(x.eats)) m.eats = x.eats.filter(e => e && typeof e.name === "string").slice(0, 6).map(cleanEat);
-        if (p.id === "mytrip") { const mid = d.mid; delete m.mid; delete m.aiEdited; MEDITS[mid] = m; saveMEdits(); draw(); return "บันทึกแล้ว"; } m.aiEdited = true; (EDITS[p.id] = EDITS[p.id] || {})[m.n] = m; saveEdits(); applyEdits(); draw(); return "บันทึกแล้ว";
-      } }
-  ];
-  const ERR = { not_granted: "ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude", rate_limited: "ใช้บ่อยเกินไป รอสักครู่แล้วลองใหม่", session_expired: "ต้องล็อกอิน Claude ใหม่", upstream_error: "เชื่อมต่อไม่สำเร็จ ลองส่งอีกครั้ง", tools_unavailable: "แอปที่เปิดอยู่ยังแก้แพลนให้ไม่ได้", refused: "AI ตอบเรื่องนี้ไม่ได้ ลองเปลี่ยนคำขอ" };
-  const bubble = (cls, text) => { const el = document.createElement("div"); el.className = "msg " + cls; el.textContent = text; $a("aiMsgs").append(el); el.scrollIntoView({ block: "end" }); return el; };
-  let ctl = null, sampleFn = null;
-  const suggestions = () => (S.tab === "trip" || S.tab === "lib") ? ["เปลี่ยนวัน 3 เป็นเมืองที่ดูหิมะ", "ทำให้ทริปเดินน้อยลง", "วันไหนใช้ pass ไม่คุ้มบ้าง", "เพิ่มตัวเลือกช้อปปิ้งให้วัน 5"] : cur()
-    ? ["ขอเบาลง เดินน้อยลงทั้งแพลน", "ทำ D" + (S.day + 1) + " ให้เป็นแบบฝนตก", "เพิ่มร้านเหล้า/อิซากายะตอนเย็น", "ถ้าเหลือ 4 วัน ตัดอะไรดี"]
-    : ["แนะนำแพลนที่เหมาะกับเรา", "แพลนไหนเหนื่อยน้อยสุด"];
-  const openChat = () => {
-    $a("aiSheet").hidden = false;
-    if (!$a("aiMsgs").children.length) bubble("sys", "บอกได้เลยว่าอยากเปลี่ยนอะไร เช่น สลับร้าน เพิ่มที่เที่ยว ลดความเหนื่อย AI จะแก้แพลนให้ทีละวัน (เก็บเฉพาะเครื่องนี้ คืนค่าเดิมได้)");
-    $a("aiSuggest").innerHTML = suggestions().map(t => "<button type=\"button\">" + esc(t) + "</button>").join("");
-    $a("aiInput").focus();
-  };
-  const closeChat = () => { if (ctl) ctl.abort(); $a("aiSheet").hidden = true; };
-  async function send(text) {
-    if (!sampleFn || !text.trim() || ctl) return;
-    text = text.trim(); turns.push({ role: "user", content: text }); bubble("u", text); $a("aiInput").value = "";
-    const out = bubble("a", ""); const th = document.createElement("span"); th.className = "thinking"; th.textContent = "กำลังคิด"; out.append(th);
-    ctl = new AbortController(); $a("aiSend").textContent = "หยุด";
-    try {
-      const r = await sampleFn([{ role: "user", content: ctxText() }, ...turns.slice(-12)], { cache: false, signal: ctl.signal, tools: aiTools(), onText: u => { out.textContent = u.text; out.scrollIntoView({ block: "end" }); } });
-      out.textContent = r.text + (r.truncated ? "\n(ตอบยาวเกินจึงถูกตัด ลองขอทีละวัน)" : ""); turns.push({ role: "assistant", content: r.text });
-    } catch (e) {
-      if (e && e.text) { out.textContent = e.text + "\n(ขาดตอน)"; turns.push({ role: "assistant", content: e.text }); } else out.remove();
-      if (e && e.code !== "cancelled") bubble("sys", ERR[e.code] || ERR.upstream_error);
-    } finally { ctl = null; $a("aiSend").textContent = "ส่ง"; }
-  }
-  // ---------- feedback: one doc per person at fb/<id>, readable only by the owner
+  // ---------- feedback: sent through Firestore (reports/<uid>_<n>), needs the Google sign-in in the header
   (() => {
     let kind = "idea", busy = false, last = 0;
     const sh = $a("fbSheet"), msg = $a("fbMsg"), say = t => { msg.textContent = t; };
@@ -4667,32 +4332,16 @@
       if (Date.now() - last < 20000) { say("ส่งถี่เกินไป รอสักครู่แล้วลองใหม่"); return; }
       busy = true; $a("fbSend").disabled = true; say("กำลังส่ง…");
       try {
-        let user = null, db = null; try { user = await window.claude.use("user"); db = await window.claude.use("db"); } catch (e) { /* not inside the Claude app */ }
-        if (!user || !db) { // the live site: send through Firestore (reports/<uid>_<n>), needs the Google sign-in in the header
-          if (!window.__ntSend) { say("ส่งความเห็นไม่ได้ในเบราว์เซอร์นี้ ลองใหม่อีกครั้ง"); return; }
-          const r = await window.__ntSend({ k: kind, t: text.slice(0, 600), hub: String(HB.id), plan: String(S.planId || "").slice(0, 80), day: +S.day || 0, tab: String(S.tab || "").slice(0, 20), lang: String(LANG || "th").slice(0, 5) });
-          if (r === "signin") { say("ต้องเข้าสู่ระบบ Google ก่อนจึงจะส่งได้ (ปุ่มมุมบนของหน้า) ข้อความที่พิมพ์ยังอยู่"); return; }
-          if (r === "limit") { say("วันนี้ส่งครบ 5 ฉบับแล้ว หรือเวลาเซิร์ฟเวอร์ข้ามวัน ลองใหม่พรุ่งนี้นะ"); return; }
-          if (r !== "ok") { say("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"); return; }
-          last = Date.now(); $a("fbText").value = ""; say("ส่งแล้ว ขอบคุณมากครับ"); setTimeout(close, 1200); return;
-        }
-        const id = (await user.me()).id, ref = db.doc("fb/" + id), snap = await ref.get();
-        const old = snap.exists && snap.data() && Array.isArray(snap.data().m) ? snap.data().m : [];
-        await ref.set({ m: old.concat([{ k: kind, t: text.slice(0, 1000), tab: String(S.tab || ""), at: new Date().toISOString() }]).slice(-20) });
+        if (!window.__ntSend) { say("ส่งความเห็นไม่ได้ในเบราว์เซอร์นี้ ลองใหม่อีกครั้ง"); return; }
+        const r = await window.__ntSend({ k: kind, t: text.slice(0, 600), hub: String(HB.id), plan: String(S.planId || "").slice(0, 80), day: +S.day || 0, tab: String(S.tab || "").slice(0, 20), lang: String(LANG || "th").slice(0, 5) });
+        if (r === "signin") { say("ต้องเข้าสู่ระบบ Google ก่อนจึงจะส่งได้ (ปุ่มมุมบนของหน้า) ข้อความที่พิมพ์ยังอยู่"); return; }
+        if (r === "limit") { say("วันนี้ส่งครบ 5 ฉบับแล้ว หรือเวลาเซิร์ฟเวอร์ข้ามวัน ลองใหม่พรุ่งนี้นะ"); return; }
+        if (r !== "ok") { say("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"); return; }
         last = Date.now(); $a("fbText").value = ""; say("ส่งแล้ว ขอบคุณมากครับ"); setTimeout(close, 1200);
       } catch (e) { say("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"); }
       finally { busy = false; $a("fbSend").disabled = false; }
     });
   })();
-  $a("aiBtn").addEventListener("click", openChat);
-  $a("aiClose").addEventListener("click", closeChat);
-  $a("aiSheet").addEventListener("click", e => { if (e.target.id === "aiSheet") closeChat(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$a("aiSheet").hidden) closeChat(); });
-  $a("aiForm").addEventListener("submit", e => { e.preventDefault(); if (ctl) { ctl.abort(); return; } send($a("aiInput").value); });
-  $a("aiInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $a("aiForm").requestSubmit(); } });
-  $a("aiSuggest").addEventListener("click", e => { const b = e.target.closest("button"); if (b) send(b.textContent); });
-  $a("aiReset").addEventListener("click", () => { EDITS = {}; saveEdits(); applyEdits(); MEDITS = {}; saveMEdits(); S.day = 0; render(); bubble("sys", "คืนค่าแพลนทั้งหมดเป็นแบบเดิมแล้ว"); });
-  (async () => { try { sampleFn = await window.claude.use("sample"); } catch (e) { sampleFn = null; } if (sampleFn) $a("aiBtn").hidden = false; })();
   let tip = null;
   const tipEl = () => { if (!tip) { tip = document.createElement("div"); tip.id = "phTip"; tip.hidden = true; document.body.append(tip); } return tip; };
   const phEntry = key => { if (!key) return null; if (key.startsWith("city:")) { const c = cityPhoto(key.slice(5)); const mm = MOD[key.slice(5).split("+")[0]], fm = mm && mm.fromUeno && mm.fromUeno.minutes; const inf = mm && mm.kind !== "arrival" && mm.kind !== "departure" ? [fm ? "ราว " + fm + " นาที จาก " + (HUBCFG[HB.id] ? HUBCFG[HB.id].short : "ฐาน") : "", String(mm.pitch || "").slice(0, 150)].filter(Boolean) : null; return c ? { f: c.p, label: c.name, city: mm, info: inf } : (mm && inf ? { f: null, label: String(mm.title || "").replace(/[:：].*$/, "").slice(0, 60), city: mm, info: inf.concat(["(ยังไม่มีรูปสถานที่นี้)"]) } : null); }
@@ -4719,7 +4368,7 @@
     const endD = () => { drag = null; }; km.addEventListener("pointerup", endD); km.addEventListener("pointercancel", endD);
     km.addEventListener("dblclick", e => { if (e.target.closest(".kd,.kzb")) return; const r = km.getBoundingClientRect(); kzSet(km, KZ.z * 1.8, e.clientX - r.left, e.clientY - r.top); });
     kzApply(km); };
-  const fitMaps = () => { const H2 = innerHeight; document.querySelectorAll(".kmap").forEach(el => { if (el.closest(".kgrid-city")) { el.style.removeProperty("max-width"); return; } const m = /aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/.exec(el.getAttribute("style") || ""); if (!m) return; const ar = +m[1] / +m[2]; if (innerWidth < 720) { el.style.removeProperty("max-width"); const g0 = el.closest(".kgrid"); if (g0) g0.style.removeProperty("--mw"); return; } const mw = 480; el.style.setProperty("max-width", mw + "px", "important"); const g = el.closest(".kgrid"); if (g) g.style.setProperty("--mw", mw + "px"); });
+  const fitMaps = () => { document.querySelectorAll(".kmap").forEach(el => { if (el.closest(".kgrid-city")) { el.style.removeProperty("max-width"); return; } const m = /aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/.exec(el.getAttribute("style") || ""); if (!m) return; const ar = +m[1] / +m[2]; if (innerWidth < 720) { el.style.removeProperty("max-width"); const g0 = el.closest(".kgrid"); if (g0) g0.style.removeProperty("--mw"); return; } const mw = 480; el.style.setProperty("max-width", mw + "px", "important"); const g = el.closest(".kgrid"); if (g) g.style.setProperty("--mw", mw + "px"); });
     document.querySelectorAll(".kmap").forEach(km => { kzInit(km); if (KZ.z > 1) return; const r = km.getBoundingClientRect(); km.querySelectorAll(".kl").forEach(l => { const q = l.getBoundingClientRect(); if (!q.width) return; if (q.right > r.right - 2 && l.classList.contains("r")) l.classList.replace("r", "l"); else if (q.left < r.left + 2 && l.classList.contains("l")) l.classList.replace("l", "r"); }); });
     document.querySelectorAll(".hubmap svg").forEach(sv => { sv.style.width = ""; sv.style.maxWidth = ""; sv.style.marginInline = ""; }); };
   { let fmT = 0; new MutationObserver(() => { clearTimeout(fmT); fmT = setTimeout(fitMaps, 30); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener("resize", () => { clearTimeout(fmT); fmT = setTimeout(fitMaps, 30); }); fitMaps(); setTimeout(fitMaps, 600); setTimeout(fitMaps, 1800); }
@@ -4736,7 +4385,7 @@
   draw(); wxLoad();
   try { history.scrollRestoration = "manual"; } catch (e) { }
   { const st = history.state; if (st && st.nt && st.h === HB.id && st.tab === S.tab && st.p === navKey().p) { navCur = st; if (st.y) navScroll(st.y); } else navSync(0); }
-  let __t25 = 0; const __slow = (() => { try { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$|3g/.test(c.effectiveType || ""))); } catch (e) { return false; } })();
+ const __slow = (() => { try { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$|3g/.test(c.effectiveType || ""))); } catch (e) { return false; } })();
   // other cities' summaries are only needed to draw where a chosen pass reaches outside this base: load them when a pass is picked, not on every visit
   let othersAsked = false; loadOthers = async () => { if (othersAsked || !S.hpass || S.hpass === "none" || __slow) return; othersAsked = true; let n = 0; for (const h of __HUBS.filter(x => x !== __B)) { if (HUBDATA[h] && HUBDATA[h]._stub) { await __loadHub(h); n++; } } if (n && (S.tab === "pick" || S.tab === "lib")) draw(); };
   setTimeout(loadOthers, 1500);
