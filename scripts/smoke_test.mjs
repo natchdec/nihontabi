@@ -81,6 +81,12 @@ async function walk(hub, lang) {
   await click('.tab[data-tab="info"]'); await sl(900); // emergency + phrase cards (static, offline)
   { const it = await pg.evaluate(() => (document.querySelector("#app") || {}).innerText || ""); for (const k of ["110", "119", "050-3816-2787"]) if (!it.includes(k)) fail(tag, `info tab lacks emergency number ${k}`); await click('[data-act="itab"][data-v="phr"]'); await sl(500); if (!(await pg.evaluate(() => document.body.innerHTML.includes("ここへ行きたいです")))) fail(tag, "info tab lacks the phrase card"); await click('[data-act="itab"][data-v="emg"]'); }
   await click('.tab[data-tab="pick"]'); await sl(600);
+  if (lang === "th" && hub === HUBS[0]) { // the plan-name button in the header stays readable on very narrow phones
+    const vp = pg.viewport(); await pg.setViewport({ width: 320, height: 640, isMobile: true }); await sl(500);
+    const pw = await pg.evaluate(() => Math.round(document.querySelector("#selPill").getBoundingClientRect().width));
+    if (pw < 150) fail(tag, `header plan button is only ${pw}px wide at 320px`);
+    await pg.setViewport(vp); await sl(500);
+  }
   if (!await click('[data-act="open"]')) fail(tag, "no plan card to open"); await sl(2200);
   const nTabs = await pg.evaluate(() => document.querySelectorAll(".ptabs button").length);
   if (nTabs !== 4) fail(tag, `plan page has ${nTabs} sub-tabs, expected 4`);
