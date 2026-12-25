@@ -76,7 +76,7 @@ for h, L in docs.items():
         warn = [t(f"วันแรกของทริปที่ตรงช่วงซากุระบานของทุกจุดในแผน: ราว {span(a0, b0, 0)} (คิดจากวันบานเต็มที่เฉลี่ยของสถานีกรมอุตุฯ ญี่ปุ่นที่ใกล้ที่สุด หรือช่วงบานที่ระบุของจุดนั้น) ถ้าไปนอกช่วงนี้บางจุดอาจยังไม่บานหรือร่วงแล้ว",
                   f"First day of the trip that fits the bloom at every sakura stop in this plan: about {span(a0, b0, 1)} (from the average full-bloom dates of the nearest Japan Meteorological Agency station, or the bloom period stated for the place). Outside it some places may not be open yet or already over"), t(*FORE)]
         warn += [w for w in r["warnings"] if t.get(w)][:3]
-        H["plans"].append({"id": f"{h}-skf-{mo}{n:02d}", "sakura": True, "mode": h, "hub": h, "gen": True, "title": title, "tagline": tag,
+        H["plans"].append({"id": f"{h}-skf-{mo}{n:02d}", "sakura": True, "bloom": o["range"], "mode": h, "hub": h, "gen": True, "title": title, "tagline": tag,
             "who": t(f"แผนที่ระบบจัดให้สำหรับเดือน {mt} จากที่เที่ยวที่เหมาะกับเดือนนั้นและช่วงวันที่ใช้ Pass ให้คุ้ม ปรับจำนวนวันและเงื่อนไขเองได้ที่หน้า “เมือง” (จัดแพลนอัตโนมัติ)",
                      f"A plan the system made for {me} from places that suit the month, with pass days used well; change the number of days and conditions yourself on the “City” page (auto-plan)"),
             "base": base, "passes": [{"name": t(f"{x['name']} {x['days']} วัน", f"{x['name']} {x['days']} days"), "days": f"D{x['startDay']}–D{x['endDay']}", "adult": x["price"], "child": 0, "note": ""} for x in P]

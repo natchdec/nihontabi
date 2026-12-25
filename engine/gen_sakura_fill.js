@@ -3,7 +3,7 @@
 // usage: node engine/gen_sakura_fill.js <hub> <out dir> [month]   -> <out dir>/<hub>[_month].json ; then python3 scripts/add_sakura_fill.py <out dir>
 // A "sakura day" is a day page listed by hand in engine/sakura_days.json for that month. A plan is kept only when one departure date exists that puts
 // EVERY sakura day inside the usual viewing window of its place (JMA full-bloom normals in data/seasons.json, -4/+8 days), so Tokyo's 1 April and
-// Hirosaki's 25 April never end up in one 5-day plan. The departure range is stored in plan.bloom.
+// Hirosaki's 25 April never end up in one 5-day plan. The departure range is stored in plan.bloom (shown in the plan header).
 const fs = require("fs"), path = require("path"), PE = require("./plan_engine.js");
 const ROOT = path.resolve(__dirname, ".."), DATA = path.join(ROOT, "data"), hub = process.argv[2], OUT = process.argv[3];
 const J = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")), html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
