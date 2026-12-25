@@ -272,7 +272,7 @@
       errs, warn,
       o: {
         hub, month, days, pace, strategy, themes, maxPasses, passes: sel, keepPassOrder: !!o.keepPassOrder, cheapest: !!o.cheapest,
-        maxOneWayMin, allowOvernight: !!o.allowOvernight, mustInclude: must, avoid, budgetJPY: budget,
+        maxOneWayMin, allowOvernight: !!o.allowOvernight, noReuse: !!o.noReuse, mustInclude: must, avoid, budgetJPY: budget,
         arrival, departure, free,
         yenPerPoint: o.yenPerPoint > 0 ? +o.yenPerPoint : DEFAULT_YEN_PER_POINT,
         popExp: o.popExp > 0 ? +o.popExp : (days >= 7 ? 1.8 : 1)
@@ -441,7 +441,7 @@
     });
     // with user-chosen passes, the pace's city days are wanted outside the windows (do not waste pass days)
     // (never more than the pool can supply: each city module may be used at most twice)
-    const cityMax = cityTarget(o), citySupply = 2 * cands.filter(c => c.city).length;
+    const cityMax = cityTarget(o), citySupply = (o.noReuse ? 1 : 2) * cands.filter(c => c.city).length;
     const cityMin = Math.min(citySupply, o.strategy === "select" ? Math.min(cityMax, cap.out) : cityMax);
     const chosen = [], useCount = {}, relaxed = [];
     const paidBy = (c, t) => (t === "out" ? 0 : covYen(coverOf(data, P, cfg[t].id, c.id, o), c.fare)), costIn = (c, t) => c.fare - paidBy(c, t);
@@ -468,7 +468,7 @@
       while (remaining() > 0) {
         let best = null;
         for (const c of cands) {
-          const n = useCount[c.id] || 0, reuse = n === 1 && c.city && stage >= 3;
+          const n = useCount[c.id] || 0, reuse = n === 1 && c.city && stage >= 3 && !o.noReuse;
           if (n && !reuse) continue;
           if (c.s < 3 && !c.must && stage < 4) continue;
           if (!reuse && stage < 5 && chosen.some(x => { if (x.c.id === c.id) return false; const q = redundant(P, c, x.c); return q === "spots" ? stage < 3 : q; })) continue;

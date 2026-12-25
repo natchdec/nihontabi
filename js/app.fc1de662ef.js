@@ -272,7 +272,7 @@
       errs, warn,
       o: {
         hub, month, days, pace, strategy, themes, maxPasses, passes: sel, keepPassOrder: !!o.keepPassOrder, cheapest: !!o.cheapest,
-        maxOneWayMin, allowOvernight: !!o.allowOvernight, mustInclude: must, avoid, budgetJPY: budget,
+        maxOneWayMin, allowOvernight: !!o.allowOvernight, noReuse: !!o.noReuse, mustInclude: must, avoid, budgetJPY: budget,
         arrival, departure, free,
         yenPerPoint: o.yenPerPoint > 0 ? +o.yenPerPoint : DEFAULT_YEN_PER_POINT,
         popExp: o.popExp > 0 ? +o.popExp : (days >= 7 ? 1.8 : 1)
@@ -441,7 +441,7 @@
     });
     // with user-chosen passes, the pace's city days are wanted outside the windows (do not waste pass days)
     // (never more than the pool can supply: each city module may be used at most twice)
-    const cityMax = cityTarget(o), citySupply = 2 * cands.filter(c => c.city).length;
+    const cityMax = cityTarget(o), citySupply = (o.noReuse ? 1 : 2) * cands.filter(c => c.city).length;
     const cityMin = Math.min(citySupply, o.strategy === "select" ? Math.min(cityMax, cap.out) : cityMax);
     const chosen = [], useCount = {}, relaxed = [];
     const paidBy = (c, t) => (t === "out" ? 0 : covYen(coverOf(data, P, cfg[t].id, c.id, o), c.fare)), costIn = (c, t) => c.fare - paidBy(c, t);
@@ -468,7 +468,7 @@
       while (remaining() > 0) {
         let best = null;
         for (const c of cands) {
-          const n = useCount[c.id] || 0, reuse = n === 1 && c.city && stage >= 3;
+          const n = useCount[c.id] || 0, reuse = n === 1 && c.city && stage >= 3 && !o.noReuse;
           if (n && !reuse) continue;
           if (c.s < 3 && !c.must && stage < 4) continue;
           if (!reuse && stage < 5 && chosen.some(x => { if (x.c.id === c.id) return false; const q = redundant(P, c, x.c); return q === "spots" ? stage < 3 : q; })) continue;
@@ -1225,7 +1225,10 @@
     walk(PHOTOS); walk(PMON);
     for (const o of items) { const [n, k] = o.f.slice(2).split(":"); const u = "img/p/" + n + "_" + k + ".webp"; Object.defineProperty(o, "f", { value: u, enumerable: true, configurable: true, writable: true }); }
   } catch (e) { } })();
-  const phOf = name => { if (!PHR) return null; const m = PMON[name] && PMON[name][S.month]; return m || PHOTOS[name]; };
+  // a photo may have season versions (photo.z = [{m: [months], s: "sp"|"au", f, a, l, p}]): the month is the visitor's, or the plan's own when the plan is not made for that month (or "all months" is on)
+  const planMo = p => { const ms = p && p.months; return ms && ms.length && (S.mall || !ms.includes(S.month)) ? ms[0] : S.month; };
+  let PHPL = {}; const phMonth = () => { if (S.tab !== "plan") return S.month; if (PHPL.id !== S.planId || !PHPL.p) PHPL = { id: S.planId, p: PLANS.find(x => x.id === S.planId) }; return planMo(PHPL.p); };
+  const phOf = (name, mo) => { if (!PHR) return null; const M = mo || phMonth(), m = PMON[name] && PMON[name][M]; if (m) return m; const q = PHOTOS[name]; return (q && q.z && q.z.find(x => x.m.includes(M))) || q; };
   const DMAPS = JSON.parse(document.getElementById("dmaps").textContent); Object.assign(DMAPS, (HUBDATA._dmaps || {})[HB.id] || {});
   PLANS.forEach(p => p.days.forEach(d => { if (!d.mod && !d.bgk && DMAPS[p.id + "-d" + d.n]) d.bgk = p.id + "-d" + d.n; }));
   const MODE_KJ = {city:"街",wide:"広",east:"東",hakone:"富",zone:"線",osaka:"関",sendai:"仙",nagoya:"名",fukuoka:"福",sapporo:"札",okinawa:"沖"};
@@ -1647,11 +1650,11 @@
   const PH_SEAS = [["sp", /sakura|cherry|blossom|hanami|桜|花見|\bplum\b|梅/i, ["jan", "feb", "mar", "apr", "may"]], ["au", /autumn|(?:^|[^a-z])fall(?:$|[^a-z])|foliage|k[oō]y[oō]|momiji|紅葉|黄葉/i, ["sep", "oct", "nov", "dec"]], ["wi", /snow|winter|juhyo|樹氷|雪|illuminat/i, ["nov", "dec", "jan", "feb", "mar"]]], PH_SMEMO = {};
   const offSeason = ph => { if (S.mall || !S.month) return false; const k = ph.p || ph.f; let s = PH_SMEMO[k]; if (s === undefined) { let u = String(ph.p || ""); try { u = decodeURIComponent(u); } catch (e) { } u = u.split("/").pop(); s = PH_SMEMO[k] = PH_SEAS.find(x => ph.s ? x[0] === ph.s : x[1].test(u)) || null; } return !!s && !s[2].includes(S.month); };
   function picCands(p) {
-    const n = p.days.length, toks = picTokens(p), out = [];
-    p.days.forEach((d, di) => (d.stops || []).forEach(st => { const ph = phOf(st.name); if (!ph || !ph.f) return; const mid = n < 3 || (di > 0 && di < n - 1);
+    const n = p.days.length, toks = picTokens(p), out = [], pm = planMo(p), th = p.sakura || (p.themes || []).includes("sakura") ? "sp" : p.foliage || (p.themes || []).includes("foliage") ? "au" : "";
+    p.days.forEach((d, di) => (d.stops || []).forEach(st => { const ph = phOf(st.name, pm); if (!ph || !ph.f) return; const mid = n < 3 || (di > 0 && di < n - 1);
       const txt = (st.name + " " + (d.title || "") + " " + (d.area || "")).toLowerCase(), hits = toks.filter(t => txt.includes(t)).length;
       const generic = /ameyoko|アメ横|อาเมโยโกะ|haneda|narita|skyliner|สนามบิน|เช็คอิน|เช็คเอาท์|ฝากกระเป๋า|tokyo station|ueno park|อุเอโนะ/i.test(st.name) ? 40 : 0, stn = /^\s*(สถานี|station)|station\b|สถานี\s/i.test(st.name) ? 18 : 0;
-      PIC_NM[ph.f] = st.name; out.push({ di, f: ph.f, id: ph.p || ph.f, pl: placeId(st.name), score: (st.star ? 0 : 10) + (mid ? 0 : 30) + generic + stn + (offSeason(ph) ? 200 : 0) - 20 * Math.min(hits, 2) }); }));
+      PIC_NM[ph.f] = st.name; out.push({ di, f: ph.f, id: ph.p || ph.f, pl: placeId(st.name), score: (st.star ? 0 : 10) + (mid ? 0 : 30) + generic + stn + (offSeason(ph) ? 200 : 0) - (th && ph.s === th ? 60 : 0) - 20 * Math.min(hits, 2) }); }));
     return out;
   }
   function picAlloc() {

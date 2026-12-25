@@ -32,8 +32,9 @@ if (dishes) {
 let photoRefs = 0;
 for (const h of HUBS) {
   const H = readJson(`data/hub_${h}.json`); if (!H) continue;
-  for (const [name, v] of Object.entries(H.photos || {})) {
-    if (!v || !v.f) continue; photoRefs++;
+  for (const [name, v] of Object.entries(H.photos || {}).flatMap(([k, x]) => [[k, x], ...((x && x.z) || []).map(z => [k + " (season)", z])])) {
+    if (!v || !v.f) { if (v && v.z) fail(`hub_${h}`, `"${name.slice(0, 40)}" has season photos but no base photo`); continue; } photoRefs++;
+    if (/ \(season\)$/.test(name) && !(v.m && v.m.length && ["sp", "au"].includes(v.s) && v.a && v.l && v.p)) fail(`hub_${h}`, `season photo of "${name.slice(0, 40)}" lacks months, season or credit`);
     const m = /^at(\d+):(\d+)$/.exec(v.f);
     const file = m ? `img/p/${m[1]}_${m[2]}.webp` : v.f;
     if (!/^img\//.test(file)) continue;

@@ -7,7 +7,7 @@ def add(v):
         seen.setdefault(v["p"], (re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(v.get("a") or ""))).strip(), str(v.get("l") or "")))
 def walk(o):
     if isinstance(o, dict):
-        if "p" in o and ("l" in o or "a" in o): add(o)
+        if "p" in o and ("l" in o or "a" in o): add(o); walk(o.get("z"))      # z = season versions of the photo
         else:
             for x in o.values(): walk(x)
     elif isinstance(o, list):
