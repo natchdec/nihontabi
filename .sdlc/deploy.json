@@ -1,0 +1,9 @@
+{
+  "target": "nihontabi.web.app (Firebase Hosting + GitHub main)",
+  "backup": ["sh .sdlc/release.sh backup"],
+  "deploy": ["sh .sdlc/release.sh deploy"],
+  "verify": [{ "command": "node scripts/live_check.mjs" }],
+  "uat": [{ "command": "node scripts/live_check.mjs --expect-local" }],
+  "rollback": ["sh .sdlc/release.sh rollback"],
+  "timeoutMinutes": 20
+}
